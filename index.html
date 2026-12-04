@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '28';
+      window.__APP_VERSION__ = '29';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -2275,12 +2275,14 @@
       }
 
       // ---------- True fullscreen + landscape lock ----------
-      // Requested from the Watch tap (a user gesture) so the browser
-      // allows it; every step fails silently and the player simply
-      // stays in the v21 full-viewport dialog. Exiting (toggle, or a
-      // device Back gesture the browser handles) returns the player
-      // to its large normal size inside the dialog, keeps the video
-      // playing from the same position, and unlocks the orientation.
+      // v29: fullscreen happens ONLY from the fullscreen button
+      // (toggleTrueFullscreen, a user gesture, so the browser
+      // allows it). Opening an episode never requests it.
+      // Every step fails silently and the player simply stays in
+      // the small-screen view. Exiting (toggle, or a device Back
+      // gesture the browser handles) returns the player to its
+      // small-screen layout, keeps the video playing from the same
+      // position, and unlocks the orientation.
       function lockLandscape() {
         try {
           if (screen.orientation && screen.orientation.lock) {
@@ -2722,8 +2724,10 @@
       function openPlayer(d, ep, resumeAt) {
         loadEpisode(d, ep, resumeAt);
         if (!playerDlg.open) playerDlg.showModal();
-        // True fullscreen + landscape lock, inside the tap gesture chain.
-        enterTrueFullscreen();
+        // v29: opening an episode NEVER goes fullscreen by itself —
+        // the player stays in the small-screen view (video pinned at
+        // the top, episodes below). Fullscreen happens only when the
+        // user taps the fullscreen button (toggleTrueFullscreen).
         if (document.body.classList.contains('tv-mode')) playerCenterBtn.focus();
       }
       // Closing the player stops playback and destroys the player in
