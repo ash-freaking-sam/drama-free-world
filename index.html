@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '26';
+      window.__APP_VERSION__ = '27';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -295,7 +295,7 @@
       #playerDialog { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; background: #000; color: #fff; }
       #playerDialog .dialog-body { height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; padding: 16px; display: flex; flex-direction: column; justify-content: flex-start; box-sizing: border-box; overflow-y: auto; }
       #playerDialog .dialog-body h2 { font-size: 1.25rem; color: #fff; }
-      #playerDialog .dialog-close { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; }
+      #playerDialog .dialog-close { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; z-index: 40; }
       /* v23: our own player over a YouTube IFrame API player — no
          YouTube control bar or branding. The "small screen" state IS
          this large full-width 16:9 view; true fullscreen (landscape,
@@ -305,6 +305,17 @@
         background: #000; border-radius: 12px; overflow: hidden; margin-top: 12px;
       }
       .player-wrap:fullscreen, .player-wrap:-webkit-full-screen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; margin: 0; }
+      /* Sticky video (v27): YouTube on mobile keeps the video pinned
+         at the top while the title, episodes, comments and
+         recommendations scroll below it. In v26 the whole dialog
+         scrolled, so the video scrolled away out of view. The wrap
+         is sticky at the top of the dialog-body scroll container in
+         small screen only (:not(.is-fs) leaves true fullscreen
+         untouched). top: -12px compensates the wrap's 12px
+         margin-top so the stuck video sits flush with the top edge.
+         The close button keeps a higher z-index so it stays above
+         the stuck video and stays tappable. */
+      #playerDialog:not(.is-fs) .dialog-body .player-wrap { position: sticky; top: -12px; z-index: 30; }
       .player-api-host, .player-api-host iframe, .player-api-host div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
       #playerFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none; }
       .player-wrap.player-fallback #playerFrame { display: block; }
@@ -344,7 +355,26 @@
       .player-vol::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: none; }
       .player-cc { width: auto; min-width: 44px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 800; }
       .player-cc.is-active { background: #fff; color: #000; }
-      @media (max-width: 480px) { .player-vol { display: none; } }
+      /* Loop / repeat (v27): replays the current episode when it
+         ends instead of showing the end screen. Same inverted look
+         as the CC toggle when active. */
+      .player-loop { font-size: 1.25rem; font-weight: 800; }
+      .player-loop.is-active { background: #fff; color: #000; }
+      /* Narrow portrait phones (v27): the bottom bar gained a Loop
+         button, so the buttons shrink and the volume button hides
+         (phones have hardware volume buttons) so every control
+         still fits in one row. */
+      @media (max-width: 480px) {
+        .player-vol { display: none; }
+        #playerVolBtn { display: none; }
+        .player-bar { padding: 10px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
+        .player-bar-row { gap: 6px; }
+        .player-btn { width: 36px; height: 36px; }
+        .player-btn svg { width: 19px; height: 19px; }
+        .player-loop { font-size: 1.05rem; }
+        .player-time { font-size: 12px; }
+        .player-cc, .player-quality, .player-speed { min-width: 40px; padding: 0 8px; font-size: 12px; }
+      }
       /* In the plain-iframe fallback (API failed to load) there is no
          play/pause or seek to control — only the fullscreen toggle
          stays, and the bar never auto-hides. */
@@ -381,6 +411,17 @@
       .player-speed-menu button { background: none; border: 0; color: #fff; text-align: left; padding: 10px 14px; font-size: 14px; cursor: pointer; }
       .player-speed-menu button.is-active { background: rgba(255,255,255,.18); font-weight: 700; }
       .player-speed-menu button:hover { background: rgba(255,255,255,.12); }
+      /* Sleep timer (v27): a chip on the video shows the remaining
+         time; the option lives in the action row below the video
+         (the chip inside the frame shows in fullscreen too). */
+      .player-sleep-chip { position: absolute; top: 10px; left: 10px; z-index: 5; background: rgba(0,0,0,.65); color: #fff; font-weight: 700; font-size: .85rem; padding: 6px 12px; border-radius: 999px; pointer-events: none; }
+      .player-sleep-chip[hidden] { display: none; }
+      .player-sleep-wrap { position: relative; display: inline-flex; }
+      .player-sleep-menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 6; display: none; flex-direction: column; background: rgba(0,0,0,.92); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden; min-width: 140px; }
+      .player-sleep-menu.open { display: flex; }
+      .player-sleep-menu button { background: none; border: 0; color: #fff; text-align: left; padding: 10px 14px; font-size: 14px; cursor: pointer; font-family: inherit; }
+      .player-sleep-menu button.is-active { background: rgba(255,255,255,.18); font-weight: 700; }
+      .player-sleep-menu button:hover { background: rgba(255,255,255,.12); }
       body.tv-mode .player-speed { font-size: 1rem; }
       /* End screen (v24): when a video ends, the video area never
          sits black — a YouTube-style Next Episode screen takes its
@@ -454,6 +495,16 @@
       .player-upnext[hidden] { display: none; }
       #playerDialog.is-fs .player-upnext, #playerDialog.is-fs .player-all-eps, #playerDialog.is-fs .player-comments, #playerDialog.is-fs .player-recs, #playerDialog.is-fs .player-channel, #playerDialog.is-fs .player-actions, #playerDialog.is-fs .player-title, #playerDialog.is-fs .player-label { display: none; }
       .player-upnext-label { font-weight: 700; color: rgba(255,255,255,.85); font-size: .95rem; margin-bottom: 8px; }
+      /* Autoplay toggle (v27): a small switch next to the Up Next
+         heading. Off = the end screen still shows, but nothing
+         auto-plays. The choice is remembered on this device. */
+      .player-upnext-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+      .player-upnext-head .player-upnext-label { margin-bottom: 0; }
+      .player-autoplay-toggle { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; color: rgba(255,255,255,.85); font-weight: 700; font-size: .9rem; cursor: pointer; font-family: inherit; padding: 2px 0; }
+      .player-autoplay-pill { width: 38px; height: 22px; border-radius: 999px; background: rgba(255,255,255,.25); position: relative; flex: 0 0 auto; transition: background .2s ease; }
+      .player-autoplay-knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .2s ease; }
+      .player-autoplay-toggle[aria-pressed="true"] .player-autoplay-pill { background: var(--gold); }
+      .player-autoplay-toggle[aria-pressed="true"] .player-autoplay-knob { left: 19px; }
       .player-upnext-row { flex: 0 0 auto; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
       .player-upnext-row .player-end-thumb { flex: 0 0 112px; width: 112px; }
       .player-upnext-row .player-end-thumb:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -499,6 +550,20 @@
       .player-rec-info { flex: 1 1 auto; min-width: 0; }
       .player-rec-title { display: block; font-weight: 700; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .player-rec-meta { display: block; color: rgba(255,255,255,.65); font-size: .88rem; margin-top: 3px; }
+      /* Watch History (v27): rows of watched episodes, newest first,
+         each with poster, episode number and progress bar. Tapping
+         one resumes it (the same data-continue handler as Continue
+         Watching). */
+      .history-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+      .history-row { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); color: var(--ink); border-radius: 14px; padding: 10px 12px; cursor: pointer; font-family: inherit; }
+      .history-poster { flex: 0 0 56px; width: 56px; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; background: #2a2140; position: relative; }
+      .history-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .history-info { flex: 1 1 auto; min-width: 0; }
+      .history-title { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .history-meta { display: block; color: var(--muted); font-size: .88rem; margin-top: 3px; }
+      .history-track { display: block; height: 5px; background: rgba(128,128,128,.3); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+      .history-fill { display: block; height: 100%; background: var(--gold); }
+      .history-clear { margin-top: 16px; }
       /* Note line under the "Full Episode Free" heading. */
       .section-head .section-note { flex: 1 1 100%; color: var(--faint); font-size: .92rem; line-height: 1.5; }
       .ep-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
@@ -1043,6 +1108,12 @@
         font-size: 1.3rem; line-height: 1;
       }
       .icon-btn svg { width: 20px; height: 20px; display: block; }
+      /* Voice search mic (v27): hidden unless the browser has
+         speech recognition — the JS adds .on only then. While
+         listening the button turns red. */
+      .search-mic { display: none; }
+      .search-mic.on { display: inline-flex; }
+      .search-mic.listening { background: var(--accent); border-color: var(--accent); color: #fff; }
       /* Full-screen search view (native-app style). */
       .search-view {
         position: fixed; inset: 0; z-index: 120; background: var(--bg);
@@ -1268,6 +1339,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="jdrama" type="button">J-Drama</button>
         <button class="tab" role="tab" aria-selected="false" data-section="world" type="button">World</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
       <div class="filters" id="eraFilters" aria-label="Filter by era">
         <button class="chip" type="button" data-era="all" aria-pressed="true">All eras</button>
@@ -1338,6 +1410,7 @@
               <button class="player-btn" id="playerNextBtn" type="button" aria-label="Next episode">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l8-7z" fill="currentColor"/><path d="M16 5h2v14h-2z" fill="currentColor"/></svg>
               </button>
+              <button class="player-btn player-loop" id="playerLoopBtn" type="button" aria-label="Repeat episode" aria-pressed="false"><span aria-hidden="true">↻</span></button>
               <button class="player-btn" id="playerVolBtn" type="button" aria-label="Mute">
                 <svg class="ic-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
                 <svg class="ic-mute" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
@@ -1370,6 +1443,7 @@
             <button type="button" data-rate="2">2x</button>
           </div>
           <div class="player-seek-flash" id="playerSeekFlash" aria-hidden="true"></div>
+          <div class="player-sleep-chip" id="playerSleepChip" hidden></div>
           <div class="player-end" id="playerEnd" hidden>
             <div class="player-end-inner">
               <div class="player-end-head">
@@ -1399,10 +1473,22 @@
         <div class="player-actions" id="playerActions">
           <button class="player-action-btn" id="playerLikeBtn" type="button" aria-pressed="false">👍 <span id="playerLikeLabel">Like</span></button>
           <button class="player-action-btn" id="playerShareBtn" type="button">↗ Share</button>
+          <span class="player-sleep-wrap">
+            <button class="player-action-btn" id="playerSleepBtn" type="button" aria-haspopup="true" aria-expanded="false">⏱ <span id="playerSleepLabel">Sleep</span></button>
+            <span class="player-sleep-menu" id="playerSleepMenu" role="menu" aria-label="Sleep timer">
+              <button type="button" data-min="0" class="is-active">Off</button>
+              <button type="button" data-min="15">15 minutes</button>
+              <button type="button" data-min="30">30 minutes</button>
+              <button type="button" data-min="60">60 minutes</button>
+            </span>
+          </span>
         </div>
         <p class="player-label" id="playerLabel"></p>
         <div class="player-upnext" id="playerUpNext" hidden>
-          <div class="player-upnext-label" id="playerUpNextLabel">Up Next</div>
+          <div class="player-upnext-head">
+            <div class="player-upnext-label" id="playerUpNextLabel">Up Next</div>
+            <button class="player-autoplay-toggle" id="playerAutoplayToggle" type="button" aria-pressed="true"><span class="player-autoplay-pill" aria-hidden="true"><span class="player-autoplay-knob"></span></span> Autoplay</button>
+          </div>
           <div class="player-upnext-row" id="playerUpNextRow"></div>
         </div>
         <div class="player-all-eps" id="playerAllEps" hidden>
@@ -1552,6 +1638,7 @@
       <button type="button" data-section="jdrama" aria-selected="false"><span class="nav-glyph">J</span>J-Drama</button>
       <button type="button" data-section="world" aria-selected="false"><span class="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3.2a15.6 15.6 0 0 0-1.2-5.3A8 8 0 0 1 19.9 11zM12 4.1c.9 1.2 2 3.4 2.3 6.9H9.7C10 7.5 11.1 5.3 12 4.1zM8.5 5.7A15.6 15.6 0 0 0 7.3 11H4.1a8 8 0 0 1 4.4-5.3zM4.1 13h3.2c.2 2 .6 3.8 1.2 5.3A8 8 0 0 1 4.1 13zm3.2 0h6.9c-.2 2.9-1.3 5.4-2.2 6.9C11.1 18.4 10 15.9 9.8 13H7.3zm9.4 0h3.2a8 8 0 0 1-4.4 5.3c.6-1.5 1-3.3 1.2-5.3z"/></svg></span>World</button>
       <button type="button" data-section="mylist" aria-selected="false"><span class="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1z"/></svg></span>My List</button>
+      <button type="button" data-section="history" aria-selected="false"><span class="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l5 3 1-1.7-4-2.3z"/></svg></span>History</button>
     </nav>
 
     <!-- Full-screen search view (native-app style): opened from the
@@ -1561,6 +1648,7 @@
       <div class="search-view-bar">
         <button class="btn icon-btn" id="searchBackBtn" type="button" aria-label="Back" style="display:inline-flex">←</button>
         <input id="searchViewInput" type="search" placeholder="Search dramas…" aria-label="Search dramas" autocomplete="off" />
+        <button class="btn icon-btn search-mic" id="searchMicBtn" type="button" aria-label="Voice search">🎙</button>
         <button class="btn search-clear" id="searchClearBtn" type="button">Clear</button>
       </div>
       <div class="search-view-results" id="searchViewResults"></div>
@@ -1606,7 +1694,7 @@
         { id:'the-last-of-us', title:'The Last of Us', section:'world', year:2023, rating:8.8, episodes:16, runtime:'55 min', genres:['Drama','Horror'], grad:'linear-gradient(150deg,#1e2410,#4a571d 55%,#7d9440)', syn:'Twenty years after an outbreak, a smuggler escorts a teenage girl who may be humanity\u2019s last hope across America.' }
       ];
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', world:'World' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', world:'World', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -1817,6 +1905,13 @@
       var playerCommentsList = document.getElementById('playerCommentsList');
       var playerRecs = document.getElementById('playerRecs');
       var playerRecsList = document.getElementById('playerRecsList');
+      // Loop, sleep timer, autoplay toggle (v27).
+      var playerLoopBtn = document.getElementById('playerLoopBtn');
+      var playerSleepBtn = document.getElementById('playerSleepBtn');
+      var playerSleepLabel = document.getElementById('playerSleepLabel');
+      var playerSleepMenu = document.getElementById('playerSleepMenu');
+      var playerSleepChip = document.getElementById('playerSleepChip');
+      var playerAutoplayToggle = document.getElementById('playerAutoplayToggle');
       var ytPlayer = null;
       var ytPlayerReady = false;
       var ytApiPromise = null;
@@ -2280,7 +2375,7 @@
               }
             }
             else if (e.data === window.YT.PlayerState.PAUSED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); }
-            else if (e.data === window.YT.PlayerState.ENDED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showEndScreen(); }
+            else if (e.data === window.YT.PlayerState.ENDED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); if (loopOn && playerCurrent) { try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e) {} } else showEndScreen(); }
             else if (e.data === window.YT.PlayerState.CUED) { setPlayIcons(false); showPlayerControls(); }
           },
           onPlaybackQualityChange: function(e) { setQualityLabel(e.data); },
@@ -2353,10 +2448,11 @@
             '<span class="player-end-thumb-ep">EP ' + ep + '</span></button>';
         }).join('');
         playerEnd.hidden = false;
-        // Autoplay (v24): only when a next episode exists. Counts
-        // 5 → 0 on the end screen, then the next episode starts on
-        // its own. Cancel leaves the end screen up to pick from.
-        if (hasNext) startEndCountdown(next); else cancelEndCountdown();
+        // Autoplay (v24): only when a next episode exists and the
+        // autoplay toggle (v27) is on. Counts 5 → 0 on the end
+        // screen, then the next episode starts on its own. Cancel
+        // leaves the end screen up to pick from.
+        if (hasNext && autoplayOn) startEndCountdown(next); else cancelEndCountdown();
         if (document.body.classList.contains('tv-mode')) playerEndFeature.focus();
       }
       function showEndScreen() { buildEndScreen(); showPlayerControls(); }
@@ -2485,6 +2581,96 @@
       }
       playerCcBtn.addEventListener('click', function() { setCaptions(!captionsOn); showPlayerControls(); });
 
+      // Loop / repeat (v27): replay the current episode when it
+      // ends instead of showing the end screen. Session only.
+      var loopOn = false;
+      playerLoopBtn.addEventListener('click', function() {
+        loopOn = !loopOn;
+        playerLoopBtn.classList.toggle('is-active', loopOn);
+        playerLoopBtn.setAttribute('aria-pressed', loopOn ? 'true' : 'false');
+        showPlayerControls();
+      });
+
+      // Sleep timer (v27): pause playback when the time runs out.
+      // The chip on the video shows the remaining time in small
+      // screen and fullscreen (it lives inside the video frame).
+      // Closing the player clears the timer.
+      var sleepTimeout = null, sleepTick = null, sleepEndAt = 0, sleepMinutes = 0;
+      function fmtSleep(ms) {
+        var s = Math.max(0, Math.ceil(ms / 1000));
+        var m = Math.floor(s / 60), r = s % 60;
+        return m + ':' + (r < 10 ? '0' : '') + r;
+      }
+      function markSleepMenu(mins) {
+        var btns = playerSleepMenu.querySelectorAll('button');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-active', parseInt(btns[i].getAttribute('data-min'), 10) === mins);
+      }
+      function updateSleepChip() { if (sleepEndAt) playerSleepChip.textContent = '⏱ ' + fmtSleep(sleepEndAt - Date.now()); }
+      function clearSleepTimer() {
+        if (sleepTimeout) { clearTimeout(sleepTimeout); sleepTimeout = null; }
+        if (sleepTick) { clearInterval(sleepTick); sleepTick = null; }
+        sleepEndAt = 0; sleepMinutes = 0;
+        playerSleepChip.hidden = true;
+        playerSleepLabel.textContent = 'Sleep';
+        playerSleepBtn.classList.remove('is-active');
+        markSleepMenu(0);
+      }
+      function pauseForSleep() {
+        if (playerMode === 'api' && ytPlayer && ytPlayerReady) { try { ytPlayer.pauseVideo(); } catch (e) {} }
+        else { try { playerFrame.src = ''; } catch (e) {} }
+        setPlayIcons(false); showPlayerControls();
+      }
+      function setSleepTimer(mins) {
+        clearSleepTimer();
+        if (!mins) return;
+        sleepMinutes = mins;
+        sleepEndAt = Date.now() + mins * 60000;
+        playerSleepLabel.textContent = mins + 'm';
+        playerSleepBtn.classList.add('is-active');
+        markSleepMenu(mins);
+        playerSleepChip.hidden = false;
+        updateSleepChip();
+        sleepTick = setInterval(updateSleepChip, 1000);
+        sleepTimeout = setTimeout(function() {
+          clearSleepTimer();
+          pauseForSleep();
+          toast('Sleep timer ended — playback paused');
+        }, mins * 60000);
+      }
+      playerSleepBtn.addEventListener('click', function() {
+        var open = playerSleepMenu.classList.toggle('open');
+        playerSleepBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      playerSleepMenu.addEventListener('click', function(e) {
+        var b = e.target.closest('[data-min]');
+        if (!b) return;
+        setSleepTimer(parseInt(b.getAttribute('data-min'), 10) || 0);
+        playerSleepMenu.classList.remove('open');
+        playerSleepBtn.setAttribute('aria-expanded', 'false');
+      });
+
+      // Autoplay next toggle (v27): remembered on this device.
+      // Off = the end screen still shows, but nothing auto-plays.
+      var AUTOPLAY_KEY = 'dfwAutoplayV1';
+      function loadAutoplay() {
+        try { var v = localStorage.getItem(AUTOPLAY_KEY); return v === null ? true : v === '1'; } catch (e) { return true; }
+      }
+      function saveAutoplay(on) { try { localStorage.setItem(AUTOPLAY_KEY, on ? '1' : '0'); } catch (e) {} }
+      var autoplayOn = loadAutoplay();
+      function syncAutoplayToggle() { playerAutoplayToggle.setAttribute('aria-pressed', autoplayOn ? 'true' : 'false'); }
+      syncAutoplayToggle();
+      playerAutoplayToggle.addEventListener('click', function() {
+        autoplayOn = !autoplayOn;
+        saveAutoplay(autoplayOn);
+        syncAutoplayToggle();
+        if (!autoplayOn) cancelEndCountdown();
+        else if (!playerEnd.hidden && playerCurrent) {
+          var d = byId(playerCurrent.id);
+          var next = playerCurrent.ep + 1;
+          if (d && next <= (d.episodes || 1)) startEndCountdown(next);
+        }
+      });
+
       function loadEpisode(d, ep, resumeAt) {
         var v = (OFFICIAL_VIDEOS[d.id] || {})[ep];
         playerCurrent = { id: d.id, ep: ep };
@@ -2493,6 +2679,7 @@
         hideEndScreen();
         playerQualityMenu.classList.remove('open');
         playerSpeedMenu.classList.remove('open');
+        playerSleepMenu.classList.remove('open');
         playerNextBtn.disabled = !(ep < (d.episodes || 1));
         buildUpNextRow();
         buildChannelRow(v);
@@ -2537,6 +2724,8 @@
         playerWrap.classList.remove('player-fallback', 'controls-hidden');
         playerQualityMenu.classList.remove('open');
         playerSpeedMenu.classList.remove('open');
+        playerSleepMenu.classList.remove('open');
+        clearSleepTimer();
         if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
         lastTapAt = 0;
         if (playerHideTimer) { clearTimeout(playerHideTimer); playerHideTimer = null; }
@@ -2685,6 +2874,48 @@
         return '<section><div class="section-head"><h2>Continue Watching</h2><p class="section-note">Pick up right where you left off — your place is saved on this device.</p></div><div class="grid">' + items.join('') + '</div></section>';
       }
 
+      // Watch History (v27): every episode with a saved position,
+      // newest first — the same localStorage data Continue Watching
+      // uses. Tapping a row resumes it (the data-continue handler
+      // below already does that). Clearing history clears the
+      // shared map, so Continue Watching empties too.
+      function historySectionHTML() {
+        var map = loadContinue();
+        var keys = Object.keys(map).sort(function(a, b) { return (map[b].at || 0) - (map[a].at || 0); });
+        var items = [];
+        keys.forEach(function(key) {
+          var parts = key.split(':');
+          var d = byId(parts[0]);
+          if (!d) return;
+          var ep = parseInt(parts[1], 10);
+          var en = map[key];
+          if (!en || !en.d || en.d <= 0) return;
+          var pct = Math.max(0, Math.min(100, Math.round(en.t / en.d * 100)));
+          items.push(
+            '<button class="history-row" type="button" data-continue="' + key + '">' +
+            '<span class="history-poster" style="background:' + (d.grad || '#2a2140') + '">' +
+            (d.custom ? '' : '<img src="assets/posters/' + d.id + '.jpg" alt="" loading="lazy" onerror="this.remove()" />') +
+            '</span>' +
+            '<span class="history-info">' +
+            '<span class="history-title">' + esc(d.title) + ' — Episode ' + ep + '</span>' +
+            '<span class="history-meta">' + pct + '% watched · ' + esc(d.runtime || '') + '</span>' +
+            '<span class="history-track"><span class="history-fill" style="width:' + pct + '%"></span></span>' +
+            '</span></button>'
+          );
+        });
+        var head = '<section><div class="section-head"><h2>Watch History</h2><p class="section-note">Episodes you have watched on this device, newest first. Tap one to resume it.</p></div>';
+        if (!items.length) return head + '<p class="empty">No watch history yet — watch an episode and it will show up here.</p></section>';
+        return head + '<div class="history-list">' + items.join('') + '</div><button class="btn btn-danger history-clear" id="clearHistoryBtn" type="button">Clear history</button></section>';
+      }
+      // Clear history (v27): empties the shared Continue Watching
+      // map, so the Continue Watching row empties too.
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('#clearHistoryBtn')) return;
+        saveContinueMap({});
+        render();
+        toast('Watch history cleared');
+      });
+
       function render() {
         var q = state.query.trim().toLowerCase();
         var list = DRAMAS.filter(function(d) {
@@ -2698,6 +2929,17 @@
         else if (state.sort === 'newest') list.sort(function(a,b){ return b.year - a.year; });
         else if (state.sort === 'az') list.sort(function(a,b){ return a.title.localeCompare(b.title); });
         var el = document.getElementById('catalog');
+        // Watch History (v27): its own view over the Continue
+        // Watching data — not a drama filter.
+        if (state.section === 'history') {
+          el.classList.remove('home-rows');
+          el.classList.add('single-grid');
+          document.body.classList.remove('home-view');
+          var hCount = Object.keys(loadContinue()).length;
+          document.getElementById('resultCount').textContent = hCount + (hCount === 1 ? ' watched' : ' watched');
+          el.innerHTML = historySectionHTML();
+          return;
+        }
         // v16: Netflix-style home = sideways poster rows per section;
         // any other view (single section, search results, My List) = grid.
         var isHomeRows = (state.section === 'home' && !q && state.era === 'all');
@@ -2870,6 +3112,43 @@
         renderSearchResults();
       });
       searchViewInput.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSearchView(); });
+      // Voice search (v27, YouTube-style): the mic fills the query
+      // by voice. Shown only when the browser has speech
+      // recognition (Chrome on Android does); otherwise hidden with
+      // no error. The browser asks for the mic itself — no extra
+      // permission is requested here.
+      var searchMicBtn = document.getElementById('searchMicBtn');
+      var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRec) {
+        searchMicBtn.classList.add('on');
+        var voiceRecog = null, voiceListening = false;
+        searchMicBtn.addEventListener('click', function() {
+          if (voiceListening) { try { voiceRecog.stop(); } catch (e) {} return; }
+          try {
+            voiceRecog = new SpeechRec();
+            voiceRecog.lang = 'en-US';
+            voiceRecog.interimResults = false;
+            voiceRecog.maxAlternatives = 1;
+            voiceRecog.onresult = function(ev) {
+              var text = '';
+              try { text = ev.results[0][0].transcript || ''; } catch (e) {}
+              if (text) {
+                searchViewInput.value = text;
+                state.query = text;
+                document.getElementById('searchInput').value = text;
+                renderSearchResults();
+              }
+            };
+            voiceRecog.onend = function() { voiceListening = false; searchMicBtn.classList.remove('listening'); searchMicBtn.textContent = '🎙'; searchViewInput.placeholder = 'Search dramas…'; };
+            voiceRecog.onerror = function() { voiceListening = false; searchMicBtn.classList.remove('listening'); searchMicBtn.textContent = '🎙'; searchViewInput.placeholder = 'Search dramas…'; };
+            voiceRecog.start();
+            voiceListening = true;
+            searchMicBtn.classList.add('listening');
+            searchMicBtn.textContent = '🔴';
+            searchViewInput.placeholder = 'Listening…';
+          } catch (e) { voiceListening = false; }
+        });
+      }
       // Card / hero open (event delegation)
       document.addEventListener('click', function(e) {
         var c = e.target.closest('[data-open-drama]');
