@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '30';
+      window.__APP_VERSION__ = '31';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1699,10 +1699,10 @@
         { id:'falling-into-your-smile', title:'Falling Into Your Smile', section:'cdrama', year:2021, rating:8.2, episodes:31, runtime:'45 min', genres:['Esports','Romance'], grad:'linear-gradient(150deg,#0d2b3d,#155a80 55%,#3d9ec4)', syn:'The first female pro player in a top esports league proves herself — and falls for her team captain.', free:'Full episodes free on WeTV\u2019s official YouTube channel.' },
         { id:'love-o2o', title:'Love O2O', section:'cdrama', year:2016, rating:7.9, episodes:30, runtime:'45 min', genres:['Romance','Gaming'], grad:'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)', syn:'A gaming goddess marries the top player in-game, then discovers he is her university\u2019s most admired senior.', free:'All 30 episodes free in full on CROTON MEDIA English Official\u2019s YouTube channel — Mandarin audio, English subtitles.' },
         { id:'till-the-end-of-the-moon', title:'Till the End of the Moon', section:'cdrama', year:2023, rating:8.1, episodes:40, runtime:'50 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#170d33,#37218a 55%,#5f47d6)', syn:'An immortal cultivator travels back in time to stop a frail hostage prince from becoming the Devil King.', free:'Official episodes free on YOUKU\u2019s official YouTube channels — availability varies by episode.' },
-        { id:'you-are-my-glory', title:'You Are My Glory', section:'cdrama', year:2021, rating:8.6, episodes:32, runtime:'45 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'A famous actress who is terrible at gaming hires her former classmate, a handsome aerospace engineer, to teach her so she can keep an endorsement deal.' },
-        { id:'word-of-honor', title:'Word of Honor', section:'cdrama', year:2021, rating:8.5, episodes:36, runtime:'45 min', genres:['Wuxia','Adventure'], grad:'linear-gradient(150deg,#1a1a2b,#3d3d6e 55%,#6e6ea8)', syn:'The leader of an assassin organisation fakes his death to escape, and joins a mysterious wanderer to uncover a conspiracy over a legendary treasure.' },
-        { id:'ashes-of-love', title:'Ashes of Love', section:'cdrama', year:2018, rating:8.5, episodes:63, runtime:'45 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#3d0d1a,#801538 55%,#c43d6e)', syn:'The daughter of the Flower Deity, raised without feelings, falls in love with the Fire Deity — and their romance shakes the heavenly realm.' },
-        { id:'go-go-squid', title:'Go Go Squid!', section:'cdrama', year:2019, rating:8.4, episodes:41, runtime:'45 min', genres:['Romance','Esports'], grad:'linear-gradient(150deg,#0d3d2b,#157a4a 55%,#3dc488)', syn:'A brilliant computer science student and online singer falls for a retired esports legend building a championship team.' },
+        { id:'you-are-my-glory', title:'You Are My Glory', section:'cdrama', year:2021, rating:8.6, episodes:32, runtime:'45 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'A famous actress who is terrible at gaming hires her former classmate, a handsome aerospace engineer, to teach her so she can keep an endorsement deal.', note:'EP1–EP3 free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles. EP4–EP32 are not posted in full on YouTube.' },
+        { id:'word-of-honor', title:'Word of Honor', section:'cdrama', year:2021, rating:8.5, episodes:36, runtime:'45 min', genres:['Wuxia','Adventure'], grad:'linear-gradient(150deg,#1a1a2b,#3d3d6e 55%,#6e6ea8)', syn:'The leader of an assassin organisation fakes his death to escape, and joins a mysterious wanderer to uncover a conspiracy over a legendary treasure.', free:'All 36 episodes free in full on YOUKU\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        { id:'ashes-of-love', title:'Ashes of Love', section:'cdrama', year:2018, rating:8.5, episodes:63, runtime:'45 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#3d0d1a,#801538 55%,#c43d6e)', syn:'The daughter of the Flower Deity, raised without feelings, falls in love with the Fire Deity — and their romance shakes the heavenly realm.', note:'EP1–EP21 free in full on SENTV English - C-Drama\u2019s official YouTube channel — Mandarin audio, English subtitles. EP22–EP63 are not posted on YouTube.' },
+        { id:'go-go-squid', title:'Go Go Squid!', section:'cdrama', year:2019, rating:8.4, episodes:41, runtime:'45 min', genres:['Romance','Esports'], grad:'linear-gradient(150deg,#0d3d2b,#157a4a 55%,#3dc488)', syn:'A brilliant computer science student and online singer falls for a retired esports legend building a championship team.', free:'All 41 episodes free in full on CROTON MEDIA English Official\u2019s YouTube channel — Mandarin audio, English subtitles.' },
         // ---------- J-Drama ----------
         { id:'alice-in-borderland', title:'Alice in Borderland', section:'jdrama', year:2020, rating:7.7, episodes:16, runtime:'50 min', genres:['Thriller','Sci-Fi'], grad:'linear-gradient(150deg,#0a2e2e,#14666b 55%,#2fa3a8)', syn:'Three friends emerge from a Tokyo restroom to find the city empty — and deadly games waiting for them.' },
         { id:'hana-yori-dango', title:'Hana Yori Dango', section:'jdrama', year:2005, rating:8.0, episodes:9, runtime:'45 min', genres:['Romance','School'], grad:'linear-gradient(150deg,#40260d,#8a5a1d 55%,#d19a3d)', syn:'The Japanese original: a scholarship girl defies the F4, the elite school\u2019s ruling clique.' },
@@ -1989,11 +1989,141 @@
           28: { id: '6WnlK4fDTyE', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
           29: { id: 'znlV54ciZok', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
           30: { id: 'nzIIINrAGVo', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' }
-        }
+        },
+        // v31: Go Go Squid! EP1-EP41 all confirmed from the
+        // official CROTON MEDIA English Official playlist
+        // (PLjjzpOKBM3mogUpdLBPBMqhG3wFFSVBAe) - every ID verified
+        // individually via oEmbed against that channel. Word of
+        // Honor EP1-EP36 all confirmed from the official YOUKU
+        // playlist (PLIPiKkS-FpK8vzrUX38UYkoEuRH_jf8PC) - every ID
+        // verified individually via oEmbed against YOUKU. You Are
+        // My Glory EP1-EP3 confirmed on Tencent Video (EP1 by
+        // opening the watch page, EP2-EP3 via oEmbed); EP4-EP32
+        // are not posted in full on YouTube - Tencent's own "Full
+        // Version" playlist holds only EP1-EP3, the rest are WeTV
+        // VIP only. The "C-Drama Heaven" EP1-EP32 playlist is not
+        // the official channel, so it was NOT mapped. Ashes of
+        // Love EP1-EP21 confirmed one by one by opening the watch
+        // pages - all on SENTV English - C-Drama, about 2 hours
+        // each; EP22-EP63 are not posted on YouTube (SENTV's
+        // playlist has 21 videos, EP21 labelled "END"). K-dramas
+        // and J-dramas: no official full episodes on YouTube for
+        // any of the 7 - Netflix/tvN/Fuji TV post only trailers
+        // and clips (the "1 Litre of tears.Full version" upload
+        // is a fan channel, not Fuji TV).
+        'go-go-squid': {
+          1: { id: 'ZY5PUB3DLuI', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          2: { id: 'SCF9FzJflzk', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          3: { id: 'ptya821SfUY', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          4: { id: 'kBSLLvQE7pg', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          5: { id: 'ZN_QN6xf6Go', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          6: { id: '7-aLCX95n8Q', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          7: { id: 'e37sKNJUyYQ', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          8: { id: 'Up9VBanNusE', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          9: { id: 'fFyooUgpEVM', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          10: { id: 'Tmi4OGdJKJQ', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          11: { id: '_CBhiHcaU2c', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          12: { id: '8N1k83-BzM4', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          13: { id: 'GPWba3YPuRc', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          14: { id: 'yi5byOcfQ08', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          15: { id: 'Kgp50GcxtoU', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          16: { id: 'hninjvOjS3o', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          17: { id: 'V1cuAXKFrSE', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          18: { id: 'v4E2Nvk85ws', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          19: { id: 'kDs8OPfAnAo', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          20: { id: 'IUHD7fWTYac', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          21: { id: '4GtIvARU930', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          22: { id: '05d4ginbceA', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          23: { id: '4f3VCKlTXg4', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          24: { id: 'znTRFpwNjq0', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          25: { id: 'UZHkYi6GOu4', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          26: { id: 'TWLconIlhxw', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          27: { id: 'WXgOYf-Pnsc', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          28: { id: 'tv2dXWRKvGg', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          29: { id: 'wDZPsbwsG2M', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          30: { id: 'z20bk-1neM4', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          31: { id: 'UFdFQNPPwlg', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          32: { id: 'XM5JmlsPLzg', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          33: { id: '6XetOts_ayU', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          34: { id: 'Yo46hpECTcU', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          35: { id: 'JMHHexF_auA', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          36: { id: 'lRAge6ivdZ4', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          37: { id: 'U3vo0tkWcko', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          38: { id: 'bDw_3eElDOY', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          39: { id: '9x93XVhBo0M', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          40: { id: '8UTBvPLp-RM', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' },
+          41: { id: 'l_qU5cihSVQ', kind: 'full', label: 'CROTON MEDIA English Official · Mandarin audio, English subtitles' }
+        },
+        'word-of-honor': {
+          1: { id: '1Vf7l1_M8Tw', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          2: { id: '5dp0i3SdaM0', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          3: { id: '1iPU46xDbS4', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          4: { id: 'HZzwEpw5uk8', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          5: { id: 'EiAkdUqDtm8', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          6: { id: 'Z6FjmAn4QPM', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          7: { id: 'm51UiPeYqdk', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          8: { id: '97BqS_KCkQQ', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          9: { id: 'QdfseC4tJ5E', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          10: { id: 'BMaC9Qc1Pc4', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          11: { id: 'd41JJEuk3nM', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          12: { id: 'IYF2mYGku1E', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          13: { id: '8yFg4ZqEL_0', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          14: { id: 'hxlYCxUCRi4', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          15: { id: 'qdS4Vn9kOCs', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          16: { id: 'D5RalspHrHg', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          17: { id: 'VpWhQCXBbGs', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          18: { id: '62ZHZfG13co', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          19: { id: 'Gp6d1hD4P8A', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          20: { id: '2GOOGhpT8h8', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          21: { id: 'Lb2Zf60luNg', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          22: { id: 'BP1QApI_mQ8', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          23: { id: '3Gca7naQIF0', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          24: { id: 'sgKLypjZyCo', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          25: { id: 'vjnQn3RMnfo', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          26: { id: 'JJ_MtvDtkyc', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          27: { id: '0NUzh17Oz9Q', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          28: { id: 'uoNGy2yXI5w', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          29: { id: 'xpz2IDF0Nso', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          30: { id: 'DBNeQpSl46Q', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          31: { id: 'Go3hRxIFYpw', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          32: { id: 'GVGKeaBI-vA', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          33: { id: 'cIJhFEJDCKA', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          34: { id: 'nsdTXlN0GWQ', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          35: { id: 'MViJdgUugfU', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          36: { id: 'vZg2_zwDRGA', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' }
+        },
+        'you-are-my-glory': {
+          1: { id: '_79_dZCUz6g', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          2: { id: 'n8lgQNv0XfY', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          3: { id: '9r2RbUqchuY', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' }
+        },
+        'ashes-of-love': {
+          1: { id: 'WBV4rBsBwQQ', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          2: { id: 'P2BPDXtPl1E', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          3: { id: 'QtBa1I8vtzI', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          4: { id: 'NXVHCoikJV4', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          5: { id: 'eGHYOFINlJo', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          6: { id: 'nCJ42QrGU48', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          7: { id: 'AtE0qJkB9K8', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          8: { id: 'fynXBxnWkig', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          9: { id: 'icirm1ns9Tk', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          10: { id: 'nKqwRuqZ2tA', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          11: { id: 'b9gkkhTCCwg', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          12: { id: 'mrVWZ4lD1Co', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          13: { id: '77cUGFiOZ84', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          14: { id: 'gdNc3IdcE3k', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          15: { id: 'NApMZTK2qmY', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          16: { id: 'hO6UqRx1UJ4', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          17: { id: 'gcQryUM4sWw', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          18: { id: 'eZ59S0M4PN0', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          19: { id: 'qB9mp4qJjs0', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          20: { id: 'rWOOjvVdar8', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' },
+          21: { id: 'lfUdchFSoAI', kind: 'full', label: 'SENTV English - C-Drama · Mandarin audio, English subtitles' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -3137,7 +3267,7 @@
           // or World drama in the catalog has an official full episode
           // on YouTube, so none is listed here.
           var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
-          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 40 episodes of Go Ahead, EP1–EP3 of The Untamed, EP1–EP2 of Hidden Love, EP1 of Nirvana in Fire, and EP1–EP2 of Love O2O play in full inside the app.</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
+          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 50 episodes of The Untamed, all 54 of Nirvana in Fire, all 40 of Go Ahead, all 30 of Love O2O, all 41 of Go Go Squid! and all 36 of Word of Honor play in full inside the app; EP1–EP2 of Hidden Love, EP1–EP3 of You Are My Glory and EP1–EP21 of Ashes of Love are free too (EP3–EP6 of Hidden Love are official highlights).</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
           html += sectionBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
           html += sectionBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
           html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
