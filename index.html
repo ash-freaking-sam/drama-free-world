@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '32';
+      window.__APP_VERSION__ = '33';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1105,7 +1105,7 @@
       /* Sami's note: the top of the app and the whole app still feel like
          a web page. What gave it away: a full search bar with a red
          Search button and a gold + Add Drama button in the header; an
-         era-filter row with a Sort dropdown and a "55 dramas" count; a
+         era-filter row with a Sort dropdown and a "52 dramas" count; a
          long description paragraph in the hero; poster cards with dark
          card backgrounds and title/rating text under every poster; and
          5-6 small posters visible at once in each row, like a desktop
@@ -1329,7 +1329,7 @@
             <button class="btn btn-ghost" type="button" id="heroListBtn">+ My List</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">55 dramas</span>
+            <span id="statTotal">52 dramas</span>
             <span>K · C · J · World</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1690,7 +1690,6 @@
         { id:'twenty-five-twenty-one', title:'Twenty-Five Twenty-One', section:'kdrama', year:2022, rating:8.8, episodes:16, runtime:'70 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#3d1a2b,#8c2e5a 55%,#d16b9b)', syn:'In the 1998 IMF crisis, a 22-year-old fencer and a 25-year-old man whose family lost everything chase their dreams — and each other.' },
         { id:'hotel-del-luna', title:'Hotel del Luna', section:'kdrama', year:2019, rating:8.5, episodes:16, runtime:'75 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#0d0d2b,#2b2b6e 55%,#5a5ab0)', syn:'A cursed hotel owner runs a hotel for ghosts, and a human manager is forced to work for her under the moonlight.' },
         { id:'the-glory', title:'The Glory', section:'kdrama', year:2022, rating:8.9, episodes:16, runtime:'55 min', genres:['Thriller','Revenge'], grad:'linear-gradient(150deg,#1c0d0d,#571d1d 55%,#8c2b2b)', syn:'Brutally bullied in high school, Moon Dong-eun spends 18 years building a revenge plan — starting as a teacher at her bully\u2019s child\u2019s school.' },
-        { id:'true-beauty', title:'True Beauty', section:'kdrama', year:2020, rating:8.3, episodes:16, runtime:'70 min', genres:['Romance','Comedy','Drama'], grad:'linear-gradient(150deg,#3d0d2b,#8c1d5a 55%,#d6336c)', syn:'After years of bullying over her looks, a high-school girl masters makeup and becomes her school\u2019s \u201cgoddess\u201d — until two boys get close enough to see the real her.' },
         // ---------- C-Drama ----------
         { id:'hidden-love', title:'Hidden Love', section:'cdrama', year:2023, rating:8.6, episodes:25, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)', syn:'Sang Zhi\u2019s secret crush on her brother\u2019s friend Duan Jiaxu slowly becomes a sweet, grown-up love story.', note:'YOUKU\u2019s official YouTube channels have the opening episodes in full and official highlights for later episodes — Mandarin audio, English subtitles. Not every episode is posted in full.' },
         { id:'the-untamed', title:'The Untamed', section:'cdrama', year:2019, rating:8.4, episodes:50, runtime:'45 min', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Two cultivators with opposite temperaments unravel a years-old mystery across the clan world.', free:'All 50 episodes free in full on WeTV English / Tencent Video\u2019s official YouTube channels — Mandarin audio, English subtitles.' },
@@ -1713,7 +1712,6 @@
         { id:'immortal-samsara', title:'Immortal Samsara', section:'cdrama', year:2022, rating:8.4, episodes:59, runtime:'45 min', genres:['Fantasy','Romance','Xianxia'], grad:'linear-gradient(150deg,#241a10,#57401d 55%,#8f6f35)', syn:'Lotus fairy Yan Dan, who spent 900 years forgetting Lord Ying Yuan after a failed love trial, reunites with his reincarnation, demon hunter Tang Zhou, to hunt four ancient artifacts.', free:'All 59 episodes free in full on YOUKU English\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-long-ballad', title:'The Long Ballad', section:'cdrama', year:2021, rating:8.6, episodes:49, runtime:'45 min', genres:['Action','Historical','Romance','War'], grad:'linear-gradient(150deg,#170d33,#37218a 55%,#5f47d6)', syn:'In 626 CE Tang China, Li Changge survives the Xuanwu Gate coup that slaughtered her family and, disguised as a man, seeks revenge — until enemy general Ashile Sun captures her and makes her his military strategist.', free:'All 49 episodes free in full on Huace Croton TV English\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'joy-of-life', title:'Joy of Life', section:'cdrama', year:2019, rating:8.9, episodes:46, runtime:'45 min', genres:['Historical','Political','Romance','Adventure'], grad:'linear-gradient(150deg,#10331c,#1e6e3d 55%,#42a35e)', syn:'Fan Xian, a young man with memories of the 21st century living in the Southern Qing empire, is drawn into court intrigue and assassination plots after discovering he is the Emperor\u2019s secret son.', note:'EP1–EP29 and EP31–EP46 free in full on YoYo English Channel\u2019s official YouTube channel — Mandarin audio, English subtitles. EP30 is not available (the video is now private).' },
-        { id:'meteor-garden', title:'Meteor Garden', section:'cdrama', year:2018, rating:7.9, episodes:49, runtime:'45 min', genres:['Romance','Comedy','Drama'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'Ordinary girl Dong Shancai wins a place at elite Ming De University, where she clashes with F4 — the four richest, handsomest boys in school, led by arrogant Dao Ming Si — and slowly wins his heart.' },
         // ---------- J-Drama ----------
         { id:'alice-in-borderland', title:'Alice in Borderland', section:'jdrama', year:2020, rating:7.7, episodes:16, runtime:'50 min', genres:['Thriller','Sci-Fi'], grad:'linear-gradient(150deg,#0a2e2e,#14666b 55%,#2fa3a8)', syn:'Three friends emerge from a Tokyo restroom to find the city empty — and deadly games waiting for them.' },
         { id:'hana-yori-dango', title:'Hana Yori Dango', section:'jdrama', year:2005, rating:8.0, episodes:9, runtime:'45 min', genres:['Romance','School'], grad:'linear-gradient(150deg,#40260d,#8a5a1d 55%,#d19a3d)', syn:'The Japanese original: a scholarship girl defies the F4, the elite school\u2019s ruling clique.' },
@@ -1731,7 +1729,6 @@
         { id:'stranger-things', title:'Stranger Things', section:'world', year:2016, rating:8.6, episodes:42, runtime:'50 min', genres:['Sci-Fi','Horror'], grad:'linear-gradient(150deg,#2b0d0d,#6e1d1d 55%,#a83d2b)', syn:'A boy vanishes in Hawkins, Indiana — and a girl with psychokinetic powers and a parallel dimension appear.' },
         { id:'breaking-bad', title:'Breaking Bad', section:'world', year:2008, rating:9.5, episodes:62, runtime:'49 min', genres:['Crime','Drama'], grad:'linear-gradient(150deg,#0d2417,#175732 55%,#2b8a52)', syn:'A mild chemistry teacher with terminal cancer becomes a ruthless meth kingpin in New Mexico.' },
         { id:'the-last-of-us', title:'The Last of Us', section:'world', year:2023, rating:8.8, episodes:16, runtime:'55 min', genres:['Drama','Horror'], grad:'linear-gradient(150deg,#1e2410,#4a571d 55%,#7d9440)', syn:'Twenty years after an outbreak, a smuggler escorts a teenage girl who may be humanity\u2019s last hope across America.' },
-        { id:'game-of-thrones', title:'Game of Thrones', section:'world', year:2011, rating:8.5, episodes:73, runtime:'60 min', genres:['Fantasy','Drama','Action'], grad:'linear-gradient(150deg,#101010,#3d3d3d 55%,#6e6259)', syn:'Seven noble families fight for control of Westeros and the Iron Throne while an ancient evil awakens in the far north.' },
       ];
 
       var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', world:'World', history:'History' };
