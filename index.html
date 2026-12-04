@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '21';
+      window.__APP_VERSION__ = '22';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1362,11 +1362,30 @@
         },
         'the-untamed': {
           1: { id: 'MRc2oD6wweM', kind: 'full', label: 'WeTV English · English subtitles' }
+        },
+        // v22: three more C-dramas with verified official full episodes.
+        // Nirvana in Fire EP1 (China Zone) and Go Ahead EP1 (Huace
+        // Croton TV English) were confirmed by opening the actual
+        // YouTube watch pages; Love O2O EP1–EP2 (CROTON MEDIA English
+        // Official) the same way. Original Mandarin audio with English
+        // subtitles throughout; no dubs are mapped (the "[ENG DUB] Go
+        // Ahead EP1" upload was excluded). Go Ahead EP2's ID could not
+        // be confirmed from the official playlist, so only EP1 is
+        // mapped for it; unmapped episodes use the search embed.
+        'nirvana-in-fire': {
+          1: { id: 'x-gVdZAVNUA', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' }
+        },
+        'go-ahead': {
+          1: { id: '6M6Mgksix1o', kind: 'full', label: 'Huace Croton TV English · 43:47 · Mandarin audio, English subtitles' }
+        },
+        'love-o2o': {
+          1: { id: '5JoG7kjMjEs', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          2: { id: 'BWa-8j2tF1Q', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' }
         }
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o'];
 
       var playerDlg = document.getElementById('playerDialog');
       var playerFrame = document.getElementById('playerFrame');
@@ -1452,13 +1471,14 @@
           var html = '';
           var my = list.filter(function(d){ return !!state.myList[d.id]; });
           if (my.length) html += sectionBlock('My List', my);
-          // Full Episode Free (v19): only dramas with a verified
-          // official full episode on YouTube. Right now that is
-          // Hidden Love (EP1–EP2 in full) and The Untamed (EP1 in
-          // full) — no K-drama in the catalog has an official full
-          // episode on YouTube, so none is listed here.
+          // Full Episode Free (v19, extended v22): only dramas with a
+          // verified official full episode on YouTube. That is Hidden
+          // Love (EP1–EP2 in full), The Untamed (EP1 in full), Nirvana
+          // in Fire (EP1 in full), Go Ahead (EP1 in full) and Love O2O
+          // (EP1–EP2 in full) — no K-drama in the catalog has an
+          // official full episode on YouTube, so none is listed here.
           var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
-          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — EP1 and EP2 of Hidden Love and EP1 of The Untamed play in full inside the app.</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
+          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — EP1 and EP2 of Hidden Love, EP1 of The Untamed, EP1 of Nirvana in Fire, EP1 of Go Ahead, and EP1 and EP2 of Love O2O play in full inside the app.</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
           html += sectionBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
           html += sectionBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
           html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
