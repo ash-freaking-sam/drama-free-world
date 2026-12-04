@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '22';
+      window.__APP_VERSION__ = '23';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -279,7 +279,7 @@
       .detail-meta { color: var(--muted); font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 10px; }
       .detail-meta .star { color: var(--gold); }
       .dialog-body p.syn { color: var(--muted); line-height: 1.6; }
-      /* ---------- episode player (v19) ---------- */
+      /* ---------- episode player (v19; custom controls v23) ---------- */
       /* The player works in every context — installed app, browser tab
          and TV — so none of these rules is scoped to app mode. The
          player opens full-screen: the dialog fills the whole viewport
@@ -290,11 +290,68 @@
       #playerDialog .dialog-body { height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; padding: 16px; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
       #playerDialog .dialog-body h2 { font-size: 1.25rem; color: #fff; }
       #playerDialog .dialog-close { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; }
+      /* v23: our own player over a YouTube IFrame API player — no
+         YouTube control bar or branding. The "small screen" state IS
+         this large full-width 16:9 view; true fullscreen (landscape,
+         edge-to-edge) is only a toggle away, never a mini window. */
       .player-wrap {
         position: relative; width: 100%; aspect-ratio: 16 / 9;
         background: #000; border-radius: 12px; overflow: hidden; margin-top: 12px;
       }
-      .player-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+      .player-wrap:fullscreen, .player-wrap:-webkit-full-screen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; margin: 0; }
+      .player-api-host, .player-api-host iframe, .player-api-host div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+      #playerFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none; }
+      .player-wrap.player-fallback #playerFrame { display: block; }
+      .player-wrap.player-fallback .player-api-host { display: none; }
+      /* Transparent tap layer over the video: tap toggles play/pause
+         and wakes the controls. It sits above the video but below the
+         buttons, so the control bar stays clickable. */
+      .player-tap { position: absolute; inset: 0; z-index: 2; background: transparent; }
+      .player-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; border: none; background: rgba(0,0,0,.55); color: #fff; display: flex; align-items: center; justify-content: center; z-index: 3; cursor: pointer; transition: opacity .25s ease; padding: 0; }
+      .player-center svg { width: 38px; height: 38px; display: block; }
+      .player-center:active { transform: translate(-50%, -50%) scale(.94); }
+      .player-wrap.is-playing .player-center, .player-wrap.controls-hidden .player-center { opacity: 0; pointer-events: none; }
+      .player-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 12px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0)); transition: opacity .25s ease; }
+      .player-wrap.controls-hidden .player-bar { opacity: 0; pointer-events: none; }
+      .player-btn { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+      .player-btn svg { width: 22px; height: 22px; display: block; }
+      .player-btn:active { background: rgba(255,255,255,.35); }
+      .player-btn .fs-shrink { display: none; }
+      .player-btn.is-fs .fs-shrink { display: block; }
+      .player-btn.is-fs .fs-expand { display: none; }
+      .player-seek { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; height: 6px; border-radius: 999px; background: rgba(255,255,255,.35); outline: none; cursor: pointer; padding: 0; margin: 0; }
+      .player-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+      .player-seek::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: none; }
+      .player-time { flex: 0 0 auto; color: #fff; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      /* In the plain-iframe fallback (API failed to load) there is no
+         play/pause or seek to control — only the fullscreen toggle
+         stays, and the bar never auto-hides. */
+      .player-wrap.player-fallback .player-center, .player-wrap.player-fallback #playerPlayBtn, .player-wrap.player-fallback .player-seek, .player-wrap.player-fallback .player-time { display: none; }
+      .player-wrap.player-fallback.controls-hidden .player-bar { opacity: 1; pointer-events: auto; }
+      body.tv-mode .player-center { width: 110px; height: 110px; }
+      body.tv-mode .player-center svg { width: 48px; height: 48px; }
+      body.tv-mode .player-btn { width: 54px; height: 54px; }
+      body.tv-mode .player-btn svg { width: 28px; height: 28px; }
+      body.tv-mode .player-time { font-size: 1.05rem; }
+      body.tv-mode .player-seek { height: 9px; }
+      /* Quality selector (v23): a small menu above the control bar.
+         setPlaybackQuality is only a suggestion — YouTube plays the
+         closest available quality and reports it back, so a missing
+         quality falls back silently with no error. */
+      .player-quality { width: auto; min-width: 54px; padding: 0 11px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+      .player-quality-menu { position: absolute; right: 12px; bottom: 66px; z-index: 5; display: none; flex-direction: column; background: rgba(0,0,0,.88); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden; min-width: 116px; }
+      .player-quality-menu.open { display: flex; }
+      .player-quality-menu button { background: none; border: 0; color: #fff; text-align: left; padding: 10px 14px; font-size: 14px; cursor: pointer; }
+      .player-quality-menu button.is-active { background: rgba(255,255,255,.18); font-weight: 700; }
+      .player-quality-menu button:hover { background: rgba(255,255,255,.12); }
+      .player-wrap.player-fallback #playerQualityBtn, .player-wrap.player-fallback .player-quality-menu { display: none; }
+      /* Continue Watching (v23): the progress bar and the episode chip
+         sit ON the poster, so they stay visible in every view — the
+         card body is hidden in the installed app mode. */
+      .continue-card .poster { position: relative; }
+      .continue-ep-chip { position: absolute; top: 8px; right: 8px; z-index: 2; background: rgba(0,0,0,.68); color: #fff; font-size: .72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; }
+      .continue-track { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255,255,255,.35); z-index: 2; }
+      .continue-fill { display: block; height: 100%; background: var(--gold); }
       .player-label { color: rgba(255,255,255,.72); line-height: 1.55; font-size: .95rem; margin: 12px 0 0; }
       .player-label b { color: #fff; }
       body.tv-mode .player-label { font-size: 1.15rem; }
@@ -1119,8 +1176,34 @@
       <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
       <div class="dialog-body">
         <h2 id="playerTitle"></h2>
-        <div class="player-wrap">
-          <iframe id="playerFrame" title="Episode player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        <div class="player-wrap" id="playerWrap">
+          <div class="player-api-host" id="playerApiHost"></div>
+          <iframe id="playerFrame" title="Episode player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <div class="player-tap" id="playerTap" aria-hidden="true"></div>
+          <button class="player-center" id="playerCenterBtn" type="button" aria-label="Play">
+            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+          </button>
+          <div class="player-bar" id="playerBar">
+            <button class="player-btn" id="playerPlayBtn" type="button" aria-label="Play or pause">
+              <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <input class="player-seek" id="playerSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" />
+            <span class="player-time" id="playerTime">0:00 / 0:00</span>
+            <button class="player-btn player-quality" id="playerQualityBtn" type="button" aria-label="Video quality"><span id="playerQualityLabel">Auto</span></button>
+            <button class="player-btn" id="playerFsBtn" type="button" aria-label="Full screen">
+              <svg class="fs-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="fs-shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="player-quality-menu" id="playerQualityMenu" role="menu" aria-label="Video quality">
+            <button type="button" data-q="auto" class="is-active">Auto</button>
+            <button type="button" data-q="hd1080">1080p</button>
+            <button type="button" data-q="hd720">720p</button>
+            <button type="button" data-q="large">480p</button>
+            <button type="button" data-q="medium">360p</button>
+          </div>
         </div>
         <p class="player-label" id="playerLabel"></p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
@@ -1284,7 +1367,7 @@
         { id:'descendants-of-the-sun', title:'Descendants of the Sun', section:'kdrama', year:2016, rating:8.2, episodes:16, runtime:'60 min', genres:['Romance','Action'], grad:'linear-gradient(150deg,#3a3410,#857a1e 55%,#c4b552)', syn:'A special-forces captain and a doctor fall in love while serving together on a peacekeeping mission abroad.' },
         // ---------- C-Drama ----------
         { id:'hidden-love', title:'Hidden Love', section:'cdrama', year:2023, rating:8.6, episodes:25, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)', syn:'Sang Zhi\u2019s secret crush on her brother\u2019s friend Duan Jiaxu slowly becomes a sweet, grown-up love story.', note:'YOUKU\u2019s official YouTube channels have the opening episodes in full and official highlights for later episodes — Mandarin audio, English subtitles. Not every episode is posted in full.' },
-        { id:'the-untamed', title:'The Untamed', section:'cdrama', year:2019, rating:8.4, episodes:50, runtime:'45 min', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Two cultivators with opposite temperaments unravel a years-old mystery across the clan world.', free:'Episode 1 free in full on WeTV\u2019s official YouTube channel — other episodes open the official search inside the player.' },
+        { id:'the-untamed', title:'The Untamed', section:'cdrama', year:2019, rating:8.4, episodes:50, runtime:'45 min', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Two cultivators with opposite temperaments unravel a years-old mystery across the clan world.', free:'Episodes 1–3 free in full on WeTV / Tencent Video\u2019s official YouTube channels — other episodes open the official search inside the player.' },
         { id:'nirvana-in-fire', title:'Nirvana in Fire', section:'cdrama', year:2015, rating:8.9, episodes:54, runtime:'45 min', genres:['History','Political'], grad:'linear-gradient(150deg,#241a10,#57401d 55%,#8f6f35)', syn:'A frail strategist returns to the capital under a new identity to clear the names of 70,000 wronged soldiers.' },
         { id:'eternal-love', title:'Eternal Love', section:'cdrama', year:2017, rating:8.3, episodes:58, runtime:'45 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#2e1440,#5c2a85 55%,#945fd0)', syn:'A fox queen and the crown prince of heaven meet across three lives and three worlds.' },
         { id:'go-ahead', title:'Go Ahead', section:'cdrama', year:2020, rating:8.5, episodes:40, runtime:'45 min', genres:['Family','Romance'], grad:'linear-gradient(150deg,#10331c,#1e6e3d 55%,#42a35e)', syn:'Three unrelated kids raised as siblings by two fathers grow up, drift apart, and find their way back.' },
@@ -1344,12 +1427,20 @@
       // only exist officially as the combined EP03-04 (19:38) and
       // EP05-06 (19:10) highlights — YOUKU never posted standalone
       // full EP3-EP6 on YouTube. The Untamed: EP1 is WeTV English's
-      // official full episode; no other episode ID was verified, so
-      // the rest fall back to the official search.
+      // official full episode; EP2-EP3 are Tencent Video / WeTV's
+      // official full episodes (verified v23 by opening the watch
+      // pages); EP4+ could not be confirmed, so they fall back to the
+      // official search. Go Ahead: all 40 episodes are official
+      // Huace Croton TV English full episodes (v23, playlist-verified).
       // No K-drama in this catalog has an official full episode on
       // YouTube — all 12 were checked (Netflix/tvN/JTBC/SBS post only
       // clips, scenes and trailers; every "full episode" result is a
-      // fan upload or a dub, so none is mapped). Never guess an ID:
+      // fan upload or a dub, so none is mapped). v23 also checked all
+      // 6 J-dramas and all 6 World dramas — none has an official full
+      // episode on YouTube either (Netflix/BBC/HBO post only clips and
+      // trailers; The Last of Us EP1 was on Sky/HBO YouTube in 2023
+      // but region-locked and the promo has ended, and it could not be
+      // confirmed playable now, so it is not mapped). Never guess an ID:
       // unmapped episodes use the search embed with an honest label.
       var OFFICIAL_VIDEOS = {
         'hidden-love': {
@@ -1361,7 +1452,13 @@
           6: { id: '30isL6aisn4', kind: 'highlights', label: 'YOUKU ROMANCE · EP05–06 · 19:10 · Mandarin audio, English subtitles — not the full 45-minute episode' }
         },
         'the-untamed': {
-          1: { id: 'MRc2oD6wweM', kind: 'full', label: 'WeTV English · English subtitles' }
+          1: { id: 'MRc2oD6wweM', kind: 'full', label: 'WeTV English · English subtitles' },
+          // v23: EP2–EP3 confirmed by opening the actual watch pages —
+          // official Tencent Video / WeTV playlist, Mandarin audio,
+          // English subtitles. EP4+ could not be confirmed (the rest
+          // of the official playlist is hidden), so they stay unmapped.
+          2: { id: 'bohaJwUECcY', kind: 'full', label: 'Tencent Video / WeTV · Mandarin audio, English subtitles' },
+          3: { id: '3dL5SB8b2TQ', kind: 'full', label: 'Tencent Video / WeTV · Mandarin audio, English subtitles' }
         },
         // v22: three more C-dramas with verified official full episodes.
         // Nirvana in Fire EP1 (China Zone) and Go Ahead EP1 (Huace
@@ -1369,14 +1466,60 @@
         // YouTube watch pages; Love O2O EP1–EP2 (CROTON MEDIA English
         // Official) the same way. Original Mandarin audio with English
         // subtitles throughout; no dubs are mapped (the "[ENG DUB] Go
-        // Ahead EP1" upload was excluded). Go Ahead EP2's ID could not
-        // be confirmed from the official playlist, so only EP1 is
-        // mapped for it; unmapped episodes use the search embed.
+        // Ahead EP1" upload was excluded).
+        // v23: Go Ahead EP2–EP40 all confirmed from the official Huace
+        // Croton TV English "Go Ahead ENG SUB | Full Eps" playlist
+        // (PLiL-CuIBxVwMz9Zk9tUc2Q_lFUL_nBS8y) — every ID below was
+        // read off that playlist page, original audio, English subs.
+        // Nirvana in Fire EP2+ and Love O2O EP3+ are still unmapped:
+        // no confirmable official playlist IDs were found for them
+        // (the Nirvana playlist link is a short URL that cannot be
+        // opened here). Hidden Love EP7+ has no official standalone
+        // full episode — YOUKU only posted EP1–EP2 in full.
         'nirvana-in-fire': {
           1: { id: 'x-gVdZAVNUA', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' }
         },
         'go-ahead': {
-          1: { id: '6M6Mgksix1o', kind: 'full', label: 'Huace Croton TV English · 43:47 · Mandarin audio, English subtitles' }
+          1: { id: '6M6Mgksix1o', kind: 'full', label: 'Huace Croton TV English · 43:47 · Mandarin audio, English subtitles' },
+          2: { id: '3Yu-lz7wKOg', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          3: { id: 'cONRZ20LOw0', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          4: { id: 'bSJxYE4LV4E', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          5: { id: '-6zbCXOvI80', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          6: { id: 'Sf7v6aO5cBc', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          7: { id: 'YLe6vc6qsnU', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          8: { id: 'GjvpvvDrbwM', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          9: { id: 'chabIzKqt1M', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          10: { id: 'tO87OXwfDyA', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          11: { id: 'jKgHgRE9eZs', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          12: { id: 'diakEe2TjN4', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          13: { id: 'RZv26GQY-TQ', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          14: { id: '1iXXc_sZUaM', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          15: { id: 'AGoWrU3skFU', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          16: { id: '5BEPAM3Eay0', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          17: { id: 'b5SFlhDfYYs', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          18: { id: 'bF2PBWdJSXo', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          19: { id: 'l_0Gl9sY9ls', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          20: { id: 'Ok68UHqxLms', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          21: { id: 'PRGFSsHB9H8', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          22: { id: 'R5gMypjUGog', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          23: { id: '205ILkq_huo', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          24: { id: 'TLZAm37_XBs', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          25: { id: 'cZH8emu8jkk', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          26: { id: 'MkErig7k2Ns', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          27: { id: 'Z8Aqy74W3I4', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          28: { id: 'C2EhcA-ajDc', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          29: { id: 's4OQmkvMTCQ', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          30: { id: 'aPucy24XZB0', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          31: { id: '7GzriroQ6u8', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          32: { id: '-rQnWvKOSfc', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          33: { id: 'iZ9WTdUBZNs', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          34: { id: '3fkKlhVWTBI', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          35: { id: 'oAyHmTG9Vjg', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          36: { id: 'q9qrzPTF_Po', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          37: { id: 'BPOPkGqPHIM', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          38: { id: '36zZr6gY5vE', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          39: { id: 'kxrdtGwunZ0', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' },
+          40: { id: 'uCtdXeuDN4A', kind: 'full', label: 'Huace Croton TV English · Mandarin audio, English subtitles' }
         },
         'love-o2o': {
           1: { id: '5JoG7kjMjEs', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
@@ -1387,32 +1530,401 @@
       // YouTube — shown in the "Full Episode Free" row on Home.
       var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o'];
 
+      // ---------- Custom player (v23) ----------
+      // The video stream still comes from official YouTube (the only
+      // legal source), but the player is ours: the YouTube IFrame API
+      // drives playback with no YouTube control bar or branding
+      // (controls=0, modestbranding=1) and our own controls — big
+      // centre play/pause, seek bar, time, fullscreen toggle — are
+      // drawn over it. The dialog stays full-screen (v21); on Watch
+      // tap we also try true fullscreen + landscape lock, both
+      // failing gracefully back to the dialog. Closing stops playback
+      // and destroys the player instance. The plain iframe is only a
+      // fallback when the API script cannot load.
       var playerDlg = document.getElementById('playerDialog');
+      var playerWrap = document.getElementById('playerWrap');
+      var playerApiHost = document.getElementById('playerApiHost');
       var playerFrame = document.getElementById('playerFrame');
-      function openPlayer(d, ep) {
+      var playerTap = document.getElementById('playerTap');
+      var playerCenterBtn = document.getElementById('playerCenterBtn');
+      var playerPlayBtn = document.getElementById('playerPlayBtn');
+      var playerSeek = document.getElementById('playerSeek');
+      var playerTime = document.getElementById('playerTime');
+      var playerFsBtn = document.getElementById('playerFsBtn');
+      var playerQualityBtn = document.getElementById('playerQualityBtn');
+      var playerQualityLabel = document.getElementById('playerQualityLabel');
+      var playerQualityMenu = document.getElementById('playerQualityMenu');
+      var ytPlayer = null;
+      var ytPlayerReady = false;
+      var ytApiPromise = null;
+      var playerMode = 'api'; // 'api' | 'iframe'
+      var playerSeekTimer = null;
+      var playerHideTimer = null;
+      var playerSeeking = false;
+      var playerPlaying = false;
+      // Continue Watching (v23): which drama/episode is playing now,
+      // and where to resume from when a saved position exists.
+      var playerCurrent = null; // { id, ep }
+      var playerResumePending = 0; // seconds, consumed on first PLAYING
+      var lastProgressSave = 0;
+
+      // ---------- Continue Watching storage ----------
+      // Local, on this device only: drama id + episode -> { t, d, at }.
+      // A position is kept only while it is worth resuming: at least
+      // 10s in, and more than 30s from the end. Finishing (or getting
+      // within ~30s of the end) clears it, so finished episodes leave
+      // the row on their own.
+      var CONTINUE_KEY = 'dfwContinueV1';
+      function loadContinue() {
+        try { return JSON.parse(localStorage.getItem(CONTINUE_KEY) || '{}') || {}; } catch (e) { return {}; }
+      }
+      function saveContinueMap(map) {
+        try { localStorage.setItem(CONTINUE_KEY, JSON.stringify(map)); } catch (e) {}
+      }
+      function recordProgress(id, ep, t, d) {
+        if (!id || !ep || !d || d < 60 || t < 10) return;
+        var map = loadContinue();
+        var key = id + ':' + ep;
+        if (t >= d - 30) { if (map[key]) { delete map[key]; saveContinueMap(map); } return; }
+        map[key] = { t: Math.floor(t), d: Math.floor(d), at: Date.now() };
+        var keys = Object.keys(map);
+        if (keys.length > 20) {
+          keys.sort(function(a, b) { return (map[a].at || 0) - (map[b].at || 0); });
+          while (keys.length > 20) { delete map[keys.shift()]; }
+        }
+        saveContinueMap(map);
+      }
+      function clearContinue(id, ep) {
+        var map = loadContinue();
+        var key = id + ':' + ep;
+        if (map[key]) { delete map[key]; saveContinueMap(map); }
+      }
+      function saveCurrentProgress() {
+        if (!playerCurrent || !ytPlayer || !ytPlayerReady) return;
+        var dur = 0, cur = 0;
+        try { dur = ytPlayer.getDuration() || 0; cur = ytPlayer.getCurrentTime() || 0; } catch (e) {}
+        recordProgress(playerCurrent.id, playerCurrent.ep, cur, dur);
+      }
+      function recordProgressThrottled(t, d) {
+        var now = Date.now();
+        if (now - lastProgressSave < 5000) return;
+        lastProgressSave = now;
+        if (playerCurrent) recordProgress(playerCurrent.id, playerCurrent.ep, t, d);
+      }
+
+      // ---------- Quality selector ----------
+      // setPlaybackQuality is only a suggestion: YouTube plays the
+      // closest available quality and reports it back through
+      // onPlaybackQualityChange, so a quality that does not exist for
+      // this video just falls back silently with no error.
+      var QUALITY_LABELS = { auto: 'Auto', hd1080: '1080p', hd720: '720p', large: '480p', medium: '360p', small: '240p', highres: '1080p+' };
+      function setQualityLabel(q) {
+        playerQualityLabel.textContent = QUALITY_LABELS[q] || q || 'Auto';
+      }
+      function markQualityMenu(q) {
+        setQualityLabel(q);
+        var btns = playerQualityMenu.querySelectorAll('button');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-active', btns[i].getAttribute('data-q') === q);
+      }
+      function setPlayerQuality(q) {
+        if (playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        try { ytPlayer.setPlaybackQuality(q); } catch (e) {}
+        markQualityMenu(q);
+      }
+
+      function ensureYtApi() {
+        if (ytApiPromise) return ytApiPromise;
+        ytApiPromise = new Promise(function(resolve) {
+          if (window.YT && window.YT.Player) { resolve(true); return; }
+          var prev = window.onYouTubeIframeAPIReady;
+          window.onYouTubeIframeAPIReady = function() { if (prev) prev(); resolve(true); };
+          var s = document.createElement('script');
+          s.src = 'https://www.youtube.com/iframe_api';
+          s.async = true;
+          s.onerror = function() { resolve(false); };
+          document.head.appendChild(s);
+          // Give up after 8s: the plain iframe fallback plays instead.
+          setTimeout(function() { resolve(!!(window.YT && window.YT.Player)); }, 8000);
+        });
+        return ytApiPromise;
+      }
+
+      function fmtTime(sec) {
+        sec = Math.max(0, Math.floor(sec || 0));
+        return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
+      }
+      function paintSeek(pct) {
+        pct = Math.max(0, Math.min(100, pct));
+        playerSeek.style.background = 'linear-gradient(to right, #fff 0%, #fff ' + pct + '%, rgba(255,255,255,.35) ' + pct + '%, rgba(255,255,255,.35) 100%)';
+      }
+      function setPlayIcons(playing) {
+        playerPlaying = playing;
+        playerWrap.classList.toggle('is-playing', playing);
+        [playerCenterBtn, playerPlayBtn].forEach(function(btn) {
+          var p = btn.querySelector('.ic-play'), q = btn.querySelector('.ic-pause');
+          if (p) p.style.display = playing ? 'none' : 'block';
+          if (q) q.style.display = playing ? 'block' : 'none';
+          btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+        });
+      }
+      function updateSeek() {
+        if (!ytPlayer || !ytPlayerReady || playerSeeking) return;
+        var dur = 0, cur = 0;
+        try { dur = ytPlayer.getDuration() || 0; cur = ytPlayer.getCurrentTime() || 0; } catch (e) {}
+        if (dur > 0) {
+          var pct = cur / dur * 100;
+          playerSeek.value = pct;
+          paintSeek(pct);
+          playerTime.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+          recordProgressThrottled(cur, dur);
+        }
+      }
+      function startSeekTimer() { stopSeekTimer(); playerSeekTimer = setInterval(updateSeek, 500); }
+      function stopSeekTimer() { if (playerSeekTimer) { clearInterval(playerSeekTimer); playerSeekTimer = null; } }
+      function showPlayerControls() {
+        playerWrap.classList.remove('controls-hidden');
+        if (playerHideTimer) { clearTimeout(playerHideTimer); playerHideTimer = null; }
+        // Auto-hide only while playing (and never in the iframe
+        // fallback, where the bar holds the only fullscreen button).
+        if (playerPlaying && playerMode === 'api') {
+          playerHideTimer = setTimeout(function() { playerWrap.classList.add('controls-hidden'); playerQualityMenu.classList.remove('open'); }, 3000);
+        }
+      }
+      function togglePlay() {
+        playerQualityMenu.classList.remove('open');
+        if (playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        try {
+          if (ytPlayer.getPlayerState() === window.YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
+          else ytPlayer.playVideo();
+        } catch (e) {}
+        showPlayerControls();
+      }
+
+      // ---------- True fullscreen + landscape lock ----------
+      // Requested from the Watch tap (a user gesture) so the browser
+      // allows it; every step fails silently and the player simply
+      // stays in the v21 full-viewport dialog. Exiting (toggle, or a
+      // device Back gesture the browser handles) returns the player
+      // to its large normal size inside the dialog, keeps the video
+      // playing from the same position, and unlocks the orientation.
+      function lockLandscape() {
+        try {
+          if (screen.orientation && screen.orientation.lock) {
+            var r = screen.orientation.lock('landscape');
+            if (r && r.catch) r.catch(function() {});
+          }
+        } catch (e) {}
+      }
+      function syncFsButton() {
+        var on = !!document.fullscreenElement;
+        playerFsBtn.classList.toggle('is-fs', on);
+        playerFsBtn.setAttribute('aria-label', on ? 'Small screen' : 'Full screen');
+      }
+      function enterTrueFullscreen() {
+        if (document.fullscreenElement) { lockLandscape(); return; }
+        var p = null;
+        try {
+          if (playerWrap.requestFullscreen) p = playerWrap.requestFullscreen();
+          else if (playerWrap.webkitRequestFullscreen) p = playerWrap.webkitRequestFullscreen();
+        } catch (e) { p = null; }
+        if (p && p.then) p.then(function() { lockLandscape(); }).catch(function() {});
+        else if (p) lockLandscape();
+      }
+      function exitTrueFullscreen() {
+        try {
+          if (document.fullscreenElement) {
+            var p = document.exitFullscreen();
+            if (p && p.catch) p.catch(function() {});
+          }
+        } catch (e) {}
+        try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+      }
+      function toggleTrueFullscreen() {
+        if (document.fullscreenElement) exitTrueFullscreen();
+        else enterTrueFullscreen();
+      }
+      document.addEventListener('fullscreenchange', function() {
+        // A Back gesture that exits fullscreen lands here: the video
+        // keeps playing, the player is back to its large normal size,
+        // the orientation unlocks, and the button flips to "expand".
+        if (!document.fullscreenElement) {
+          try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+        }
+        syncFsButton();
+      });
+
+      function destroyApiPlayer() {
+        stopSeekTimer();
+        if (ytPlayer) { try { ytPlayer.stopVideo(); } catch (e) {} try { ytPlayer.destroy(); } catch (e) {} ytPlayer = null; }
+        ytPlayerReady = false;
+        playerApiHost.innerHTML = '';
+      }
+      function startApiPlayer(v, d, ep) {
+        playerMode = 'api';
+        playerWrap.classList.remove('player-fallback');
+        playerFrame.style.display = 'none';
+        playerFrame.src = '';
+        destroyApiPlayer();
+        var holder = document.createElement('div');
+        playerApiHost.appendChild(holder);
+        var vars = { controls: 0, modestbranding: 1, rel: 0, playsinline: 1, autoplay: 1, fs: 0, disablekb: 1 };
+        var opts = { host: 'https://www.youtube-nocookie.com', playerVars: vars, events: {
+          onReady: function(e) {
+            ytPlayerReady = true;
+            // Resume from a saved Continue Watching position, if any.
+            try { if (playerResumePending > 0) e.target.seekTo(playerResumePending, true); } catch (err) {}
+            try { e.target.playVideo(); } catch (err) {}
+            setPlayIcons(true); startSeekTimer(); showPlayerControls();
+          },
+          onStateChange: function(e) {
+            if (e.data === window.YT.PlayerState.PLAYING) {
+              setPlayIcons(true); startSeekTimer(); showPlayerControls();
+              // If the onReady seek did not take (video had not cued
+              // yet), seek once now from the saved position.
+              if (playerResumePending > 0) {
+                var cur = 0;
+                try { cur = ytPlayer.getCurrentTime() || 0; } catch (err) {}
+                if (cur < playerResumePending - 5) { try { ytPlayer.seekTo(playerResumePending, true); } catch (err) {} }
+                playerResumePending = 0;
+              }
+            }
+            else if (e.data === window.YT.PlayerState.PAUSED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); }
+            else if (e.data === window.YT.PlayerState.ENDED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showPlayerControls(); }
+            else if (e.data === window.YT.PlayerState.CUED) { setPlayIcons(false); showPlayerControls(); }
+          },
+          onPlaybackQualityChange: function(e) { setQualityLabel(e.data); },
+          onError: function() {
+            document.getElementById('playerLabel').innerHTML = '<b>This video could not play here.</b> — try another episode.';
+            setPlayIcons(false); showPlayerControls();
+          }
+        } };
+        if (v) opts.videoId = v.id;
+        else { vars.listType = 'search'; vars.list = d.title + ' episode ' + ep + ' official full episode english subtitles'; }
+        ytPlayer = new window.YT.Player(holder, opts);
+        setPlayIcons(false);
+        markQualityMenu('auto');
+        playerSeek.value = 0; paintSeek(0); playerTime.textContent = '0:00 / 0:00';
+        showPlayerControls();
+      }
+      function startIframePlayer(v, d, ep) {
+        // Fallback when the IFrame API script cannot load: the old
+        // plain youtube-nocookie embed, with only the fullscreen
+        // toggle as our own control.
+        playerMode = 'iframe';
+        destroyApiPlayer();
+        playerWrap.classList.add('player-fallback');
+        if (v) playerFrame.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&autoplay=1' + (playerResumePending > 0 ? '&start=' + Math.floor(playerResumePending) : '');
+        else playerFrame.src = 'https://www.youtube-nocookie.com/embed?listType=search&list=' + encodeURIComponent(d.title + ' episode ' + ep + ' official full episode english subtitles');
+        playerFrame.style.display = 'block';
+        setPlayIcons(false);
+        showPlayerControls();
+      }
+
+      function openPlayer(d, ep, resumeAt) {
         var v = (OFFICIAL_VIDEOS[d.id] || {})[ep];
+        playerCurrent = { id: d.id, ep: ep };
+        playerResumePending = resumeAt || 0;
+        lastProgressSave = 0;
+        playerQualityMenu.classList.remove('open');
         document.getElementById('playerTitle').textContent = d.title + ' — Episode ' + ep;
         var labelEl = document.getElementById('playerLabel');
         if (v) {
-          playerFrame.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&autoplay=1';
           labelEl.innerHTML = '<b>✓ ' + (v.kind === 'full' ? 'Official full episode' : 'Official highlights') + '</b> — ' + esc(v.label);
         } else {
-          var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
-          playerFrame.src = 'https://www.youtube-nocookie.com/embed?listType=search&list=' + encodeURIComponent(q);
           labelEl.innerHTML = '<b>Top YouTube result for the official search</b> — please check it is the official upload. No verified official video for this episode yet.';
         }
         if (!playerDlg.open) playerDlg.showModal();
+        // True fullscreen + landscape lock, inside the tap gesture chain.
+        enterTrueFullscreen();
+        showPlayerControls();
+        ensureYtApi().then(function(ok) {
+          if (!playerDlg.open) return; // closed while the API was loading
+          if (ok) startApiPlayer(v, d, ep); else startIframePlayer(v, d, ep);
+        });
+        if (document.body.classList.contains('tv-mode')) playerCenterBtn.focus();
       }
-      // Closing the player stops playback in every case (close button,
-      // Escape, TV remote Back): the dialog's close event clears the
-      // iframe src.
-      playerDlg.addEventListener('close', function() { playerFrame.src = ''; });
+      // Closing the player stops playback and destroys the player in
+      // every case (close button, Escape, TV remote Back): the
+      // dialog's close event tears the API player down, clears the
+      // iframe src, and exits true fullscreen / unlocks orientation.
+      playerDlg.addEventListener('close', function() {
+        saveCurrentProgress();
+        destroyApiPlayer();
+        playerFrame.src = '';
+        playerFrame.style.display = 'none';
+        playerWrap.classList.remove('player-fallback', 'controls-hidden');
+        playerQualityMenu.classList.remove('open');
+        if (playerHideTimer) { clearTimeout(playerHideTimer); playerHideTimer = null; }
+        exitTrueFullscreen();
+        setPlayIcons(false);
+        playerSeek.value = 0; paintSeek(0); playerTime.textContent = '0:00 / 0:00';
+        // Refresh Home so the Continue Watching row shows the new
+        // (or cleared) position right away.
+        var hadCurrent = !!playerCurrent;
+        playerCurrent = null;
+        playerResumePending = 0;
+        if (hadCurrent) render();
+      });
       // Episode Watch buttons open the player instead of leaving the app.
       document.addEventListener('click', function(e) {
         var w = e.target.closest('[data-play-episode]');
         if (!w || !currentDrama) return;
         e.preventDefault();
         openPlayer(currentDrama, parseInt(w.getAttribute('data-play-episode'), 10));
+      });
+      // Our own controls: tap the video or the buttons to play/pause,
+      // drag the seek bar, toggle fullscreen. Any pointer movement
+      // wakes the controls again.
+      playerTap.addEventListener('click', function() { togglePlay(); });
+      playerCenterBtn.addEventListener('click', function() { togglePlay(); });
+      playerPlayBtn.addEventListener('click', function() { togglePlay(); });
+      playerFsBtn.addEventListener('click', function() { toggleTrueFullscreen(); showPlayerControls(); });
+      playerWrap.addEventListener('pointermove', function() { showPlayerControls(); });
+      playerSeek.addEventListener('input', function() {
+        playerSeeking = true;
+        var pct = parseFloat(playerSeek.value) || 0;
+        paintSeek(pct);
+        if (ytPlayer && ytPlayerReady) {
+          var dur = 0;
+          try { dur = ytPlayer.getDuration() || 0; } catch (e) {}
+          playerTime.textContent = fmtTime(dur * pct / 100) + ' / ' + fmtTime(dur);
+        }
+        showPlayerControls();
+      });
+      playerSeek.addEventListener('change', function() {
+        playerSeeking = false;
+        if (ytPlayer && ytPlayerReady) {
+          var dur = 0;
+          try { dur = ytPlayer.getDuration() || 0; } catch (e) {}
+          try { ytPlayer.seekTo(dur * (parseFloat(playerSeek.value) || 0) / 100, true); } catch (e) {}
+        }
+        showPlayerControls();
+      });
+      // Quality selector: tap the label to open the menu, tap an
+      // option to request it. The menu closes on any other control.
+      playerQualityBtn.addEventListener('click', function() {
+        playerQualityMenu.classList.toggle('open');
+        showPlayerControls();
+      });
+      playerQualityMenu.addEventListener('click', function(e) {
+        var b = e.target.closest('[data-q]');
+        if (!b) return;
+        setPlayerQuality(b.getAttribute('data-q'));
+        playerQualityMenu.classList.remove('open');
+        showPlayerControls();
+      });
+      // Continue Watching cards reopen the player at the saved time.
+      document.addEventListener('click', function(e) {
+        var c = e.target.closest('[data-continue]');
+        if (!c) return;
+        e.preventDefault();
+        var parts = c.getAttribute('data-continue').split(':');
+        var d = byId(parts[0]);
+        if (!d) return;
+        var ep = parseInt(parts[1], 10);
+        var entry = loadContinue()[parts[0] + ':' + ep];
+        currentDrama = d;
+        openPlayer(d, ep, entry ? entry.t : 0);
       });
 
       function cardHTML(d) {
@@ -1434,6 +1946,42 @@
         if (!list.length) return '';
         return '<section><div class="section-head"><h2>' + name + '</h2></div><div class="grid">' +
           list.map(cardHTML).join('') + '</div></section>';
+      }
+
+      // Continue Watching (v23): episodes with a saved playback
+      // position, most recent first. The progress bar and the episode
+      // chip sit on the poster so they show in the installed app too.
+      function continueSectionHTML() {
+        var map = loadContinue();
+        var keys = Object.keys(map).sort(function(a, b) { return (map[b].at || 0) - (map[a].at || 0); }).slice(0, 10);
+        var items = [];
+        keys.forEach(function(key) {
+          var parts = key.split(':');
+          var d = byId(parts[0]);
+          if (!d) return;
+          var ep = parseInt(parts[1], 10);
+          var en = map[key];
+          if (!en || !en.d || en.d <= 0) return;
+          var pct = Math.max(0, Math.min(100, Math.round(en.t / en.d * 100)));
+          var left = Math.max(0, en.d - en.t);
+          var leftTxt = left >= 3600 ? Math.floor(left / 3600) + 'h ' + Math.floor(left % 3600 / 60) + 'm left' : Math.ceil(left / 60) + ' min left';
+          items.push(
+            '<button class="poster-card continue-card" type="button" data-continue="' + key + '">' +
+            '<span class="poster' + (d.custom ? '' : ' has-img') + '" data-initials="' + initials(d.title) + '" style="background:' + d.grad + '">' +
+            (d.custom ? '' : '<img class="poster-img" src="assets/posters/' + d.id + '.jpg" alt="' + esc(d.title) + ' poster" loading="lazy" onerror="this.parentNode.classList.remove(\'has-img\');this.remove()" />') +
+            '<span class="poster-badge">' + SECTION_NAMES[d.section] + '</span>' +
+            '<span class="poster-title">' + esc(d.title) + '</span>' +
+            '<span class="continue-ep-chip">EP ' + ep + ' · ' + leftTxt + '</span>' +
+            '<span class="continue-track"><span class="continue-fill" style="width:' + pct + '%"></span></span>' +
+            '</span>' +
+            '<span class="card-body">' +
+            '<h3>' + esc(d.title) + '</h3>' +
+            '<span class="card-meta">Episode ' + ep + ' · ' + pct + '% watched · ' + leftTxt + '</span>' +
+            '</span></button>'
+          );
+        });
+        if (!items.length) return '';
+        return '<section><div class="section-head"><h2>Continue Watching</h2><p class="section-note">Pick up right where you left off — your place is saved on this device.</p></div><div class="grid">' + items.join('') + '</div></section>';
       }
 
       function render() {
@@ -1469,16 +2017,18 @@
         }
         if (state.section === 'home' && !q && state.era === 'all') {
           var html = '';
+          html += continueSectionHTML();
           var my = list.filter(function(d){ return !!state.myList[d.id]; });
           if (my.length) html += sectionBlock('My List', my);
-          // Full Episode Free (v19, extended v22): only dramas with a
-          // verified official full episode on YouTube. That is Hidden
-          // Love (EP1–EP2 in full), The Untamed (EP1 in full), Nirvana
-          // in Fire (EP1 in full), Go Ahead (EP1 in full) and Love O2O
-          // (EP1–EP2 in full) — no K-drama in the catalog has an
-          // official full episode on YouTube, so none is listed here.
+          // Full Episode Free (v19, extended v22, v23): only dramas with a
+          // verified official full episode on YouTube. That is Go Ahead
+          // (all 40 episodes in full), The Untamed (EP1–EP3 in full),
+          // Hidden Love (EP1–EP2 in full), Nirvana in Fire (EP1 in
+          // full) and Love O2O (EP1–EP2 in full) — no K-drama, J-drama
+          // or World drama in the catalog has an official full episode
+          // on YouTube, so none is listed here.
           var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
-          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — EP1 and EP2 of Hidden Love, EP1 of The Untamed, EP1 of Nirvana in Fire, EP1 of Go Ahead, and EP1 and EP2 of Love O2O play in full inside the app.</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
+          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 40 episodes of Go Ahead, EP1–EP3 of The Untamed, EP1–EP2 of Hidden Love, EP1 of Nirvana in Fire, and EP1–EP2 of Love O2O play in full inside the app.</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
           html += sectionBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
           html += sectionBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
           html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
