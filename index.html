@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '23';
+      window.__APP_VERSION__ = '24';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -168,20 +168,22 @@
         background: linear-gradient(100deg, #2b1030 0%, #571d3d 45%, #8c2b3f 100%);
         min-height: 340px; display: flex; align-items: flex-end;
       }
+      /* Cinematic bottom gradient over the full-bleed poster art, so
+         the title and buttons stay readable on any poster. */
       .hero::after {
-        content: "Hidden Love"; position: absolute; right: -10px; top: 8px;
-        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
-        font-size: clamp(4rem, 14vw, 10rem); line-height: .95; text-align: right;
-        color: rgba(255,255,255,.13); pointer-events: none; max-width: 70%;
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(16,14,24,.22) 0%, rgba(16,14,24,0) 32%, rgba(16,14,24,.16) 55%, rgba(16,14,24,.85) 86%, rgba(16,14,24,.94) 100%);
+        pointer-events: none;
       }
-      .hero-body { position: relative; z-index: 1; padding: 28px; max-width: 620px; }
+      .hero-body { position: relative; z-index: 1; padding: 28px 28px 32px; max-width: 620px; }
       .hero-kicker { color: #ffd9dd; font-weight: 800; letter-spacing: .14em; font-size: .78rem; text-transform: uppercase; }
-      .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 8px 0 6px; line-height: 1.02; }
-      .hero-meta { color: #ffe9eb; font-weight: 600; display: flex; gap: 14px; flex-wrap: wrap; }
+      .hero h1 { font-size: clamp(2.6rem, 7vw, 4rem); margin: 8px 0 8px; line-height: 1.02; font-weight: 800; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+      .hero-meta { color: #ffe9eb; font-weight: 600; display: flex; gap: 14px; flex-wrap: wrap; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
       .hero-meta .star { color: var(--gold); }
-      .hero p { color: #f6dfe2; line-height: 1.55; margin: 12px 0 20px; }
+      .hero p { color: #f6dfe2; line-height: 1.55; margin: 12px 0 20px; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
       .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-      .hero-actions .btn { padding: 12px 26px; font-size: 1.02rem; }
+      .hero-actions .btn { padding: 14px 30px; font-size: 1.08rem; }
+      .hero-actions .btn-accent { box-shadow: 0 8px 24px rgba(255,77,94,.45); }
       .btn-ghost { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); color: #fff; }
       .btn-ghost:hover { background: rgba(255,255,255,.22); }
 
@@ -201,11 +203,11 @@
       .filters .spacer { flex: 1; }
 
       /* ---------- sections & grid ---------- */
-      .section-head { display: flex; align-items: baseline; gap: 14px; margin: 30px 0 6px; flex-wrap: wrap; }
-      .section-head h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0; }
+      .section-head { display: flex; align-items: baseline; gap: 14px; margin: 34px 0 8px; flex-wrap: wrap; }
+      .section-head h2 { font-size: clamp(1.75rem, 4.5vw, 2.4rem); margin: 0; font-weight: 800; }
       .section-head p { color: var(--muted); margin: 0; }
       .grid {
-        display: grid; gap: 18px; margin-top: 16px;
+        display: grid; gap: 20px; margin-top: 18px;
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
       }
       @media (min-width: 760px) { .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
@@ -213,7 +215,10 @@
         background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
         overflow: hidden; text-align: left; padding: 0; color: var(--ink); width: 100%;
         display: flex; flex-direction: column;
+        box-shadow: 0 10px 28px rgba(0,0,0,.35);
+        transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
       }
+      .poster-card:hover, .poster-card:focus-visible { transform: translateY(-4px); border-color: rgba(255,179,64,.55); box-shadow: 0 16px 34px rgba(0,0,0,.45); }
       .poster {
         aspect-ratio: 2 / 3; position: relative; display: flex; align-items: flex-end;
         padding: 14px; overflow: hidden;
@@ -225,11 +230,12 @@
       /* The poster art carries its own title, so the big overlay title is
          only for dramas without a poster image (e.g. ones added by Sami). */
       .poster.has-img .poster-title { display: none; }
+      /* Full poster art, never cropped: object-fit contain keeps both
+         leads in frame (the poster is 2:3 portrait). The hero's dark
+         gradient fills the rest, so the text stays readable. */
       .hero-poster {
         position: absolute; top: 0; right: 0; height: 100%;
-        width: min(44%, 360px); object-fit: cover; object-position: center 18%;
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%);
-        mask-image: linear-gradient(90deg, transparent, #000 42%);
+        width: min(44%, 360px); object-fit: contain; object-position: right center;
         pointer-events: none;
       }
       .detail-poster {
@@ -311,7 +317,13 @@
       .player-center svg { width: 38px; height: 38px; display: block; }
       .player-center:active { transform: translate(-50%, -50%) scale(.94); }
       .player-wrap.is-playing .player-center, .player-wrap.controls-hidden .player-center { opacity: 0; pointer-events: none; }
-      .player-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 12px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0)); transition: opacity .25s ease; }
+      /* Bottom bar, YouTube-style (v24): the seek slider sits above
+         the bar like YouTube's progress bar; below it, left to
+         right: play/pause, Next, volume, time, then (right side)
+         CC, quality and fullscreen. Our own look, no YouTube bar. */
+      .player-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; display: flex; flex-direction: column; gap: 6px; padding: 12px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,0)); transition: opacity .25s ease; }
+      .player-bar-row { display: flex; align-items: center; gap: 10px; }
+      .player-bar-spacer { flex: 1 1 auto; }
       .player-wrap.controls-hidden .player-bar { opacity: 0; pointer-events: none; }
       .player-btn { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; border: none; background: rgba(255,255,255,.18); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
       .player-btn svg { width: 22px; height: 22px; display: block; }
@@ -319,14 +331,24 @@
       .player-btn .fs-shrink { display: none; }
       .player-btn.is-fs .fs-shrink { display: block; }
       .player-btn.is-fs .fs-expand { display: none; }
-      .player-seek { -webkit-appearance: none; appearance: none; flex: 1 1 auto; min-width: 0; height: 6px; border-radius: 999px; background: rgba(255,255,255,.35); outline: none; cursor: pointer; padding: 0; margin: 0; }
+      .player-seek { -webkit-appearance: none; appearance: none; width: 100%; flex: 1 1 auto; min-width: 0; height: 6px; border-radius: 999px; background: rgba(255,255,255,.35); outline: none; cursor: pointer; padding: 0; margin: 0; }
       .player-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
       .player-seek::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: none; }
       .player-time { flex: 0 0 auto; color: #fff; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .player-btn:disabled { opacity: .35; cursor: default; }
+      .player-btn .ic-mute { display: none; }
+      .player-btn.is-muted .ic-mute { display: block; }
+      .player-btn.is-muted .ic-vol { display: none; }
+      .player-vol { -webkit-appearance: none; appearance: none; width: 72px; height: 5px; border-radius: 999px; background: rgba(255,255,255,.35); outline: none; cursor: pointer; padding: 0; margin: 0; flex: 0 0 auto; }
+      .player-vol::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
+      .player-vol::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: none; }
+      .player-cc { width: auto; min-width: 44px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+      .player-cc.is-active { background: #fff; color: #000; }
+      @media (max-width: 480px) { .player-vol { display: none; } }
       /* In the plain-iframe fallback (API failed to load) there is no
          play/pause or seek to control — only the fullscreen toggle
          stays, and the bar never auto-hides. */
-      .player-wrap.player-fallback .player-center, .player-wrap.player-fallback #playerPlayBtn, .player-wrap.player-fallback .player-seek, .player-wrap.player-fallback .player-time { display: none; }
+      .player-wrap.player-fallback .player-center, .player-wrap.player-fallback #playerPlayBtn, .player-wrap.player-fallback .player-seek, .player-wrap.player-fallback .player-time, .player-wrap.player-fallback #playerVolBtn, .player-wrap.player-fallback .player-vol, .player-wrap.player-fallback #playerCcBtn { display: none; }
       .player-wrap.player-fallback.controls-hidden .player-bar { opacity: 1; pointer-events: auto; }
       body.tv-mode .player-center { width: 110px; height: 110px; }
       body.tv-mode .player-center svg { width: 48px; height: 48px; }
@@ -339,12 +361,57 @@
          closest available quality and reports it back, so a missing
          quality falls back silently with no error. */
       .player-quality { width: auto; min-width: 54px; padding: 0 11px; border-radius: 999px; font-size: 13px; font-weight: 700; }
-      .player-quality-menu { position: absolute; right: 12px; bottom: 66px; z-index: 5; display: none; flex-direction: column; background: rgba(0,0,0,.88); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden; min-width: 116px; }
+      .player-quality-menu { position: absolute; right: 12px; bottom: 84px; z-index: 5; display: none; flex-direction: column; background: rgba(0,0,0,.88); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden; min-width: 116px; }
       .player-quality-menu.open { display: flex; }
       .player-quality-menu button { background: none; border: 0; color: #fff; text-align: left; padding: 10px 14px; font-size: 14px; cursor: pointer; }
       .player-quality-menu button.is-active { background: rgba(255,255,255,.18); font-weight: 700; }
       .player-quality-menu button:hover { background: rgba(255,255,255,.12); }
       .player-wrap.player-fallback #playerQualityBtn, .player-wrap.player-fallback .player-quality-menu { display: none; }
+      /* End screen (v24): when a video ends, the video area never
+         sits black — a YouTube-style Next Episode screen takes its
+         place, with the next episode featured and the rest in a
+         single horizontal row. It lives inside the video frame, so
+         it works in both the large normal size and true fullscreen.
+         The inner wrapper uses margin auto (not justify-content)
+         so a tall end screen still scrolls from the top. */
+      .player-end { position: absolute; inset: 0; z-index: 6; background: rgba(8,6,14,.96); display: flex; flex-direction: column; padding: 18px; box-sizing: border-box; overflow-y: auto; }
+      .player-end[hidden] { display: none; }
+      .player-end-inner { width: 100%; max-width: 860px; margin: auto; }
+      .player-end-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      .player-end-head h3 { margin: 0; font-size: 1.3rem; color: #fff; }
+      .player-end-replay { padding: 10px 18px; font-size: .95rem; white-space: nowrap; }
+      /* Autoplay countdown (v24): counts 5 → 0 on the end screen,
+         then the next episode starts on its own. Cancel leaves the
+         end screen up for the user to pick. No countdown on the last
+         episode — Replay is shown instead. */
+      .player-end-count { margin: 2px 0 12px; color: #fff; font-weight: 600; font-size: .98rem; }
+      .player-end-count[hidden] { display: none; }
+      .player-end-count b { color: var(--gold); }
+      .player-end-count button { margin-left: 10px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
+      .player-end-feature { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--gold); border-radius: 14px; padding: 12px; cursor: pointer; color: #fff; font-family: inherit; appearance: none; }
+      .player-end-feature-poster { flex: 0 0 96px; width: 96px; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; position: relative; background: #2a2140; }
+      .player-end-feature-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .player-end-feature-info { flex: 1 1 auto; min-width: 0; }
+      .player-end-feature-ep { display: block; color: var(--gold); font-weight: 800; font-size: .95rem; }
+      .player-end-feature-title { display: block; font-size: 1.15rem; font-weight: 700; margin: 2px 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .player-end-feature-play { display: inline-block; background: var(--accent); color: #fff; font-weight: 800; padding: 8px 18px; border-radius: 999px; font-size: .95rem; }
+      .player-end-row-label { margin: 16px 0 8px; font-weight: 700; color: rgba(255,255,255,.85); font-size: .95rem; }
+      .player-end-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+      .player-end-thumb { flex: 0 0 92px; width: 92px; padding: 0; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; overflow: hidden; background: #2a2140; cursor: pointer; position: relative; font-family: inherit; appearance: none; }
+      .player-end-thumb img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+      .player-end-thumb-ep { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 6px; font-size: .8rem; font-weight: 800; color: #fff; background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0)); text-align: left; }
+      .player-end-thumb:focus-visible, .player-end-feature:focus-visible, .player-end-replay:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+      body.tv-mode .player-end-feature-poster { flex: 0 0 150px; width: 150px; }
+      body.tv-mode .player-end-thumb { flex: 0 0 150px; width: 150px; }
+      body.tv-mode .player-end-head h3 { font-size: 1.8rem; }
+      body.tv-mode .player-end-feature-title { font-size: 1.5rem; }
+      body.tv-mode .player-end-feature-ep, body.tv-mode .player-end-row-label { font-size: 1.2rem; }
+      @media (max-width: 480px) {
+        .player-end { padding: 12px; }
+        .player-end-feature-poster { flex: 0 0 72px; width: 72px; }
+        .player-end-thumb { flex: 0 0 76px; width: 76px; }
+        .player-end-feature-title { font-size: 1rem; }
+      }
       /* Continue Watching (v23): the progress bar and the episode chip
          sit ON the poster, so they stay visible in every view — the
          card body is hidden in the installed app mode. */
@@ -732,6 +799,7 @@
       }
       html.is-installed body:not(.tv-mode) .hero-poster {
         left: 0; right: 0; width: 100%;
+        object-fit: contain; object-position: center;
         -webkit-mask-image: none; mask-image: none;
       }
       html.is-installed body:not(.tv-mode) .hero::after {
@@ -1185,17 +1253,29 @@
             <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
           </button>
           <div class="player-bar" id="playerBar">
-            <button class="player-btn" id="playerPlayBtn" type="button" aria-label="Play or pause">
-              <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-              <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
-            </button>
             <input class="player-seek" id="playerSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" />
-            <span class="player-time" id="playerTime">0:00 / 0:00</span>
-            <button class="player-btn player-quality" id="playerQualityBtn" type="button" aria-label="Video quality"><span id="playerQualityLabel">Auto</span></button>
-            <button class="player-btn" id="playerFsBtn" type="button" aria-label="Full screen">
-              <svg class="fs-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <svg class="fs-shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
+            <div class="player-bar-row">
+              <button class="player-btn" id="playerPlayBtn" type="button" aria-label="Play or pause">
+                <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+                <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+              </button>
+              <button class="player-btn" id="playerNextBtn" type="button" aria-label="Next episode">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l8-7z" fill="currentColor"/><path d="M16 5h2v14h-2z" fill="currentColor"/></svg>
+              </button>
+              <button class="player-btn" id="playerVolBtn" type="button" aria-label="Mute">
+                <svg class="ic-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+                <svg class="ic-mute" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              </button>
+              <input class="player-vol" id="playerVol" type="range" min="0" max="100" step="1" value="100" aria-label="Volume" />
+              <span class="player-time" id="playerTime">0:00 / 0:00</span>
+              <span class="player-bar-spacer"></span>
+              <button class="player-btn player-cc" id="playerCcBtn" type="button" aria-label="Subtitles" aria-pressed="false">CC</button>
+              <button class="player-btn player-quality" id="playerQualityBtn" type="button" aria-label="Video quality"><span id="playerQualityLabel">Auto</span></button>
+              <button class="player-btn" id="playerFsBtn" type="button" aria-label="Full screen">
+                <svg class="fs-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="fs-shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
           </div>
           <div class="player-quality-menu" id="playerQualityMenu" role="menu" aria-label="Video quality">
             <button type="button" data-q="auto" class="is-active">Auto</button>
@@ -1203,6 +1283,25 @@
             <button type="button" data-q="hd720">720p</button>
             <button type="button" data-q="large">480p</button>
             <button type="button" data-q="medium">360p</button>
+          </div>
+          <div class="player-end" id="playerEnd" hidden>
+            <div class="player-end-inner">
+              <div class="player-end-head">
+                <h3 id="playerEndTitle">Next Episode</h3>
+                <button class="btn btn-accent player-end-replay" id="playerEndReplay" type="button">↻ Replay</button>
+              </div>
+              <div class="player-end-count" id="playerEndCount" hidden>Next episode in <b id="playerEndCountNum">5</b>… <button type="button" id="playerEndCancel">Cancel</button></div>
+              <button class="player-end-feature" id="playerEndFeature" type="button" data-end-ep="0">
+                <span class="player-end-feature-poster" id="playerEndFeaturePoster"></span>
+                <span class="player-end-feature-info">
+                  <span class="player-end-feature-ep" id="playerEndFeatureEp"></span>
+                  <span class="player-end-feature-title" id="playerEndFeatureTitle"></span>
+                  <span class="player-end-feature-play" id="playerEndFeaturePlay">▶ Play</span>
+                </span>
+              </button>
+              <div class="player-end-row-label" id="playerEndRowLabel">Up Next</div>
+              <div class="player-end-row" id="playerEndRow"></div>
+            </div>
           </div>
         </div>
         <p class="player-label" id="playerLabel"></p>
@@ -1554,6 +1653,26 @@
       var playerQualityBtn = document.getElementById('playerQualityBtn');
       var playerQualityLabel = document.getElementById('playerQualityLabel');
       var playerQualityMenu = document.getElementById('playerQualityMenu');
+      // End screen (v24): shown over the video area when an episode
+      // ends, so the frame never sits black.
+      var playerEnd = document.getElementById('playerEnd');
+      var playerEndTitle = document.getElementById('playerEndTitle');
+      var playerEndReplay = document.getElementById('playerEndReplay');
+      var playerEndFeature = document.getElementById('playerEndFeature');
+      var playerEndFeaturePoster = document.getElementById('playerEndFeaturePoster');
+      var playerEndFeatureEp = document.getElementById('playerEndFeatureEp');
+      var playerEndFeatureTitle = document.getElementById('playerEndFeatureTitle');
+      var playerEndFeaturePlay = document.getElementById('playerEndFeaturePlay');
+      var playerEndRowLabel = document.getElementById('playerEndRowLabel');
+      var playerEndRow = document.getElementById('playerEndRow');
+      var playerEndCount = document.getElementById('playerEndCount');
+      var playerEndCountNum = document.getElementById('playerEndCountNum');
+      var playerEndCancel = document.getElementById('playerEndCancel');
+      // Bottom bar (v24, YouTube-style layout): Next, volume, CC.
+      var playerNextBtn = document.getElementById('playerNextBtn');
+      var playerVolBtn = document.getElementById('playerVolBtn');
+      var playerVol = document.getElementById('playerVol');
+      var playerCcBtn = document.getElementById('playerCcBtn');
       var ytPlayer = null;
       var ytPlayerReady = false;
       var ytApiPromise = null;
@@ -1774,10 +1893,14 @@
             // Resume from a saved Continue Watching position, if any.
             try { if (playerResumePending > 0) e.target.seekTo(playerResumePending, true); } catch (err) {}
             try { e.target.playVideo(); } catch (err) {}
+            // Keep the volume/mute and subtitles the user picked.
+            try { e.target.setVolume(parseInt(playerVol.value, 10) || 100); if (playerMuted) e.target.mute(); } catch (err) {}
+            if (captionsOn) applyCaptions();
             setPlayIcons(true); startSeekTimer(); showPlayerControls();
           },
           onStateChange: function(e) {
             if (e.data === window.YT.PlayerState.PLAYING) {
+              hideEndScreen();
               setPlayIcons(true); startSeekTimer(); showPlayerControls();
               // If the onReady seek did not take (video had not cued
               // yet), seek once now from the saved position.
@@ -1789,7 +1912,7 @@
               }
             }
             else if (e.data === window.YT.PlayerState.PAUSED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); }
-            else if (e.data === window.YT.PlayerState.ENDED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showPlayerControls(); }
+            else if (e.data === window.YT.PlayerState.ENDED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showEndScreen(); }
             else if (e.data === window.YT.PlayerState.CUED) { setPlayIcons(false); showPlayerControls(); }
           },
           onPlaybackQualityChange: function(e) { setQualityLabel(e.data); },
@@ -1820,12 +1943,154 @@
         showPlayerControls();
       }
 
-      function openPlayer(d, ep, resumeAt) {
+      // ---------- End screen (v24) ----------
+      // When an episode ends, the video area shows a YouTube-style
+      // Next Episode screen instead of sitting black: the next
+      // episode featured with the drama poster, and the following
+      // episodes in a single horizontal row. Tapping any of them
+      // plays it right away in the same player, keeping the current
+      // fullscreen/small-screen state. On the last episode the
+      // featured card becomes a Replay, and the row lists earlier
+      // episodes. The overlay appears ONLY on ended.
+      function posterEndImg(d) {
+        return '<img src="assets/posters/' + d.id + '.jpg" alt="" loading="lazy" onerror="this.remove()" />';
+      }
+      function hideEndScreen() { cancelEndCountdown(); playerEnd.hidden = true; }
+      function buildEndScreen() {
+        var cur = playerCurrent;
+        if (!cur) return;
+        var d = byId(cur.id);
+        if (!d) return;
+        var total = d.episodes || 1;
+        var next = cur.ep + 1;
+        var hasNext = next <= total;
+        var target = hasNext ? next : cur.ep;
+        playerEndTitle.textContent = hasNext ? 'Next Episode' : 'All Caught Up';
+        playerEndFeatureEp.textContent = hasNext ? 'Episode ' + next : 'Episode ' + cur.ep;
+        playerEndFeatureTitle.textContent = d.title;
+        playerEndFeaturePoster.style.background = d.grad || '#2a2140';
+        playerEndFeaturePoster.innerHTML = posterEndImg(d);
+        playerEndFeaturePlay.textContent = hasNext ? '▶ Play' : '↻ Replay';
+        playerEndFeature.setAttribute('data-end-ep', target);
+        playerEndFeature.setAttribute('aria-label', (hasNext ? 'Play Episode ' : 'Replay Episode ') + target + ' of ' + d.title);
+        var list = [];
+        if (hasNext) { for (var e = next + 1; e <= total; e++) list.push(e); }
+        else { for (var e2 = 1; e2 < cur.ep; e2++) list.push(e2); }
+        playerEndRowLabel.textContent = hasNext ? 'Up Next' : 'More Episodes';
+        playerEndRowLabel.style.display = list.length ? '' : 'none';
+        playerEndRow.style.display = list.length ? '' : 'none';
+        playerEndRow.innerHTML = list.map(function(ep) {
+          return '<button class="player-end-thumb" type="button" data-end-ep="' + ep + '" aria-label="Play Episode ' + ep + ' of ' + esc(d.title) + '" style="background:' + (d.grad || '#2a2140') + '">' +
+            posterEndImg(d) +
+            '<span class="player-end-thumb-ep">EP ' + ep + '</span></button>';
+        }).join('');
+        playerEnd.hidden = false;
+        // Autoplay (v24): only when a next episode exists. Counts
+        // 5 → 0 on the end screen, then the next episode starts on
+        // its own. Cancel leaves the end screen up to pick from.
+        if (hasNext) startEndCountdown(next); else cancelEndCountdown();
+        if (document.body.classList.contains('tv-mode')) playerEndFeature.focus();
+      }
+      function showEndScreen() { buildEndScreen(); showPlayerControls(); }
+      // Autoplay countdown (v24): a plain interval, cancelled by
+      // hiding the end screen (new episode, Cancel, close, replay).
+      var playerEndTimer = null;
+      var playerEndTarget = 0;
+      function cancelEndCountdown() {
+        if (playerEndTimer) { clearInterval(playerEndTimer); playerEndTimer = null; }
+        playerEndCount.hidden = true;
+      }
+      function startEndCountdown(nextEp) {
+        cancelEndCountdown();
+        playerEndTarget = nextEp;
+        var n = 5;
+        playerEndCountNum.textContent = n;
+        playerEndCount.hidden = false;
+        playerEndTimer = setInterval(function() {
+          n--;
+          if (n <= 0) { cancelEndCountdown(); playEndEpisode(playerEndTarget); return; }
+          playerEndCountNum.textContent = n;
+        }, 1000);
+      }
+      playerEndCancel.addEventListener('click', function() { cancelEndCountdown(); showPlayerControls(); });
+      function playEndEpisode(ep) {
+        var cur = playerCurrent;
+        if (!cur) return;
+        var d = byId(cur.id);
+        if (!d) return;
+        loadEpisode(d, ep, 0);
+      }
+      // End-screen taps: the featured card, any row poster, or the
+      // Replay button all play that episode in the same player.
+      playerEnd.addEventListener('click', function(e) {
+        var t = e.target.closest('[data-end-ep]');
+        if (t) { var ep = parseInt(t.getAttribute('data-end-ep'), 10); if (ep > 0) playEndEpisode(ep); return; }
+        if (e.target.closest('#playerEndReplay') && playerCurrent) playEndEpisode(playerCurrent.ep);
+      });
+
+      // ---------- Next / volume / subtitles (v24) ----------
+      // Next skips to the following episode right away, in the same
+      // player. The button is disabled on the last episode.
+      function playNextEpisode() {
+        var cur = playerCurrent;
+        if (!cur) return;
+        var d = byId(cur.id);
+        if (!d || cur.ep >= (d.episodes || 1)) return;
+        loadEpisode(d, cur.ep + 1, 0);
+      }
+      playerNextBtn.addEventListener('click', function() { playNextEpisode(); showPlayerControls(); });
+      // Volume: the slider sets the level, the speaker button mutes
+      // and unmutes. Both are API-only and fail silently without it.
+      var playerMuted = false;
+      function syncVolButton() {
+        playerVolBtn.classList.toggle('is-muted', playerMuted);
+        playerVolBtn.setAttribute('aria-label', playerMuted ? 'Unmute' : 'Mute');
+      }
+      function setPlayerMuted(m) {
+        playerMuted = m;
+        syncVolButton();
+        if (playerMode === 'api' && ytPlayer && ytPlayerReady) {
+          try { if (m) ytPlayer.mute(); else ytPlayer.unMute(); } catch (e) {}
+        }
+      }
+      function setPlayerVolume(v) {
+        v = Math.max(0, Math.min(100, v));
+        playerVol.value = v;
+        if (playerMode === 'api' && ytPlayer && ytPlayerReady) {
+          try { ytPlayer.setVolume(v); } catch (e) {}
+        }
+        if (v > 0 && playerMuted) setPlayerMuted(false);
+        else if (v === 0 && !playerMuted) setPlayerMuted(true);
+      }
+      playerVolBtn.addEventListener('click', function() { setPlayerMuted(!playerMuted); showPlayerControls(); });
+      playerVol.addEventListener('input', function() { setPlayerVolume(parseInt(playerVol.value, 10) || 0); showPlayerControls(); });
+      // Subtitles (CC): a simple on/off toggle for English captions
+      // through the IFrame API captions module. If the video has no
+      // captions, the calls fail silently and nothing changes.
+      var captionsOn = false;
+      function applyCaptions() {
+        if (playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        try {
+          if (captionsOn) { ytPlayer.loadModule('captions'); ytPlayer.setOption('captions', 'track', { languageCode: 'en' }); }
+          else { ytPlayer.unloadModule('captions'); }
+        } catch (e) {}
+      }
+      function setCaptions(on) {
+        captionsOn = on;
+        playerCcBtn.classList.toggle('is-active', on);
+        playerCcBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        applyCaptions();
+      }
+      playerCcBtn.addEventListener('click', function() { setCaptions(!captionsOn); showPlayerControls(); });
+
+      function loadEpisode(d, ep, resumeAt) {
         var v = (OFFICIAL_VIDEOS[d.id] || {})[ep];
         playerCurrent = { id: d.id, ep: ep };
         playerResumePending = resumeAt || 0;
         lastProgressSave = 0;
+        hideEndScreen();
         playerQualityMenu.classList.remove('open');
+        playerNextBtn.disabled = !(ep < (d.episodes || 1));
         document.getElementById('playerTitle').textContent = d.title + ' — Episode ' + ep;
         var labelEl = document.getElementById('playerLabel');
         if (v) {
@@ -1833,14 +2098,17 @@
         } else {
           labelEl.innerHTML = '<b>Top YouTube result for the official search</b> — please check it is the official upload. No verified official video for this episode yet.';
         }
-        if (!playerDlg.open) playerDlg.showModal();
-        // True fullscreen + landscape lock, inside the tap gesture chain.
-        enterTrueFullscreen();
         showPlayerControls();
         ensureYtApi().then(function(ok) {
           if (!playerDlg.open) return; // closed while the API was loading
           if (ok) startApiPlayer(v, d, ep); else startIframePlayer(v, d, ep);
         });
+      }
+      function openPlayer(d, ep, resumeAt) {
+        loadEpisode(d, ep, resumeAt);
+        if (!playerDlg.open) playerDlg.showModal();
+        // True fullscreen + landscape lock, inside the tap gesture chain.
+        enterTrueFullscreen();
         if (document.body.classList.contains('tv-mode')) playerCenterBtn.focus();
       }
       // Closing the player stops playback and destroys the player in
@@ -1850,6 +2118,7 @@
       playerDlg.addEventListener('close', function() {
         saveCurrentProgress();
         destroyApiPlayer();
+        hideEndScreen();
         playerFrame.src = '';
         playerFrame.style.display = 'none';
         playerWrap.classList.remove('player-fallback', 'controls-hidden');
@@ -1948,6 +2217,15 @@
           list.map(cardHTML).join('') + '</div></section>';
       }
 
+      // Trending Now (v24): the 8 highest-rated dramas in the
+      // catalog, as a single horizontal row. Only a highlight of
+      // dramas already in the catalog — no new content.
+      function trendingSectionHTML() {
+        var top = DRAMAS.slice().sort(function(a, b) { return b.rating - a.rating; }).slice(0, 8);
+        if (!top.length) return '';
+        return '<section><div class="section-head"><h2>Trending Now</h2><p class="section-note">The highest-rated dramas in the catalog right now.</p></div><div class="grid">' + top.map(cardHTML).join('') + '</div></section>';
+      }
+
       // Continue Watching (v23): episodes with a saved playback
       // position, most recent first. The progress bar and the episode
       // chip sit on the poster so they show in the installed app too.
@@ -2018,6 +2296,7 @@
         if (state.section === 'home' && !q && state.era === 'all') {
           var html = '';
           html += continueSectionHTML();
+          html += trendingSectionHTML();
           var my = list.filter(function(d){ return !!state.myList[d.id]; });
           if (my.length) html += sectionBlock('My List', my);
           // Full Episode Free (v19, extended v22, v23): only dramas with a
