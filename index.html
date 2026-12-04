@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '34';
+      window.__APP_VERSION__ = '35';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -238,6 +238,40 @@
         width: min(44%, 360px); object-fit: contain; object-position: right center;
         pointer-events: none;
       }
+      /* ---------- v35: rotating hero carousel ---------- */
+      /* Dots to jump between featured slides — bottom-right of the
+         hero, above the gradient. The poster and body fade briefly
+         while a slide swaps so the change never flashes. */
+      .hero-dots {
+        position: absolute; right: 16px; bottom: 14px; z-index: 3;
+        display: flex; gap: 7px; align-items: center;
+      }
+      .hero-dot {
+        width: 9px; height: 9px; border-radius: 50%; border: none;
+        background: rgba(255,255,255,.45); padding: 0; cursor: pointer;
+        transition: background .2s ease, transform .2s ease;
+      }
+      .hero-dot[aria-selected="true"] { background: #fff; transform: scale(1.35); }
+      .hero-poster, .hero-body { transition: opacity .25s ease; }
+      .hero.changing .hero-poster, .hero.changing .hero-body { opacity: 0; }
+      /* ---------- v35: section views hide the hero ---------- */
+      /* Tapping a section must show that section's dramas at once, not
+         the same full-screen hero with the grid hidden below the fold.
+         The hero (and its carousel) only lives on Home; every other
+         view — single section, search results, My List, History —
+         hides it so the grid starts at the top. The footer still
+         carries the "Made By Ashrafi Islam Sami" credit. */
+      body.section-view .hero { display: none; }
+      /* ---------- v35: section buttons must never miss a tap ---------- */
+      /* No tap delay or gesture ambiguity on the pills and tab bar. */
+      .tab, .app-nav button { touch-action: manipulation; -webkit-tap-highlight-color: rgba(255,255,255,.18); }
+      /* The bottom tab bar holds 8 tabs now (Home, K, C, J, PH, PK,
+         My List, History) — it scrolls sideways instead of squeezing
+         every label unreadably small, and the selected tab is always
+         scrolled into view by goSection(). */
+      .app-nav { overflow-x: auto; scrollbar-width: none; }
+      .app-nav::-webkit-scrollbar { display: none; }
+      .app-nav button { flex: 0 0 auto; min-width: 54px; }
       .detail-poster {
         width: 100%; height: 190px; object-fit: cover; object-position: center 20%;
         border-radius: 14px; margin-bottom: 16px; display: block;
@@ -1105,7 +1139,7 @@
       /* Sami's note: the top of the app and the whole app still feel like
          a web page. What gave it away: a full search bar with a red
          Search button and a gold + Add Drama button in the header; an
-         era-filter row with a Sort dropdown and a "61 dramas" count; a
+         era-filter row with a Sort dropdown and a "71 dramas" count; a
          long description paragraph in the hero; poster cards with dark
          card backgrounds and title/rating text under every poster; and
          5-6 small posters visible at once in each row, like a desktop
@@ -1269,7 +1303,7 @@
     <div class="splash" id="splash" aria-hidden="true">
       <img src="assets/icon-512.png" alt="" width="104" height="104" />
       <p class="splash-name">Drama Free World</p>
-      <p class="splash-sub">K-Drama · C-Drama · J-Drama · World</p>
+      <p class="splash-sub">K-Drama · C-Drama · J-Drama · Philippines · Pakistan</p>
       <span class="credit splash-credit">Made By Ashrafi Islam Sami</span>
     </div>
     <script>
@@ -1316,26 +1350,30 @@
     <div class="tv-hint" id="tvHint" aria-hidden="true">Remote: ← ↑ → ↓ diye ghuro &nbsp;·&nbsp; OK diye kholo &nbsp;·&nbsp; Back diye fire jao</div>
 
     <main>
-      <!-- Featured -->
-      <section class="hero" aria-label="Featured drama">
-        <img class="hero-poster" src="assets/posters/hidden-love.jpg" alt="" aria-hidden="true" onerror="this.remove()" />
+      <!-- Featured — rotating hero carousel (v35): one featured drama
+           at a time, auto-advancing, swipeable, dots to jump. The
+           content is filled by renderHero(); the static markup below is
+           slide 1 (Hidden Love) so the page never shows an empty hero. -->
+      <section class="hero" id="heroCarousel" aria-label="Featured drama">
+        <img class="hero-poster" id="heroPoster" src="assets/posters/hidden-love.jpg" alt="" aria-hidden="true" onerror="this.remove()" />
         <div class="hero-body">
-          <div class="hero-kicker">Featured · C-Drama</div>
-          <h1>Hidden Love</h1>
-          <div class="hero-meta"><span><span class="star">★</span> 8.6</span><span>2023</span><span>25 episodes</span><span>Romance · Youth</span></div>
-          <p class="hero-desc">Sang Zhi falls for her brother's friend Duan Jiaxu, five years older — a secret crush that slowly turns into a sweet, grown-up love story. YOUKU's official YouTube channels carry the opening episodes in full, plus official highlights for later episodes — Mandarin audio with English subtitles.</p>
+          <div class="hero-kicker" id="heroKicker">Featured · C-Drama</div>
+          <h1 id="heroTitle">Hidden Love</h1>
+          <div class="hero-meta" id="heroMeta"><span><span class="star">★</span> 8.6</span><span>2023</span><span>25 episodes</span><span>Romance · Youth</span></div>
+          <p class="hero-desc" id="heroDesc">Sang Zhi falls for her brother's friend Duan Jiaxu, five years older — a secret crush that slowly turns into a sweet, grown-up love story. YOUKU's official YouTube channels carry the opening episodes in full, plus official highlights for later episodes — Mandarin audio with English subtitles.</p>
           <div class="hero-actions">
-            <button class="btn btn-accent" type="button" data-open-drama="hidden-love">▶ Play</button>
+            <button class="btn btn-accent" id="heroPlayBtn" type="button" data-open-drama="hidden-love">▶ Play</button>
             <button class="btn btn-ghost" type="button" id="heroListBtn">+ My List</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">61 dramas</span>
-            <span>K · C · J · World</span>
+            <span id="statTotal">71 dramas</span>
+            <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
           </div>
           <div><span class="credit hero-credit">Made By Ashrafi Islam Sami</span></div>
         </div>
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured dramas"></div>
       </section>
 
       <!-- Download the app -->
@@ -1354,7 +1392,8 @@
         <button class="tab" role="tab" aria-selected="false" data-section="kdrama" type="button">K-Drama</button>
         <button class="tab" role="tab" aria-selected="false" data-section="cdrama" type="button">C-Drama</button>
         <button class="tab" role="tab" aria-selected="false" data-section="jdrama" type="button">J-Drama</button>
-        <button class="tab" role="tab" aria-selected="false" data-section="world" type="button">World</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -1378,7 +1417,7 @@
 
       <footer>
         <div class="footer-credit"><span class="credit">Made By Ashrafi Islam Sami</span></div>
-        Drama Free World — a catalog of Korean, Chinese, Japanese and world dramas. Episode ▶ Watch buttons play video inside the app — official full episodes where the owners have posted them on YouTube (YOUKU, WeTV and others), otherwise the top result of an official search, labelled honestly. Missing a favourite? Tap <b>＋ Add Drama</b> at the top to put it into the catalog.
+        Drama Free World — a catalog of Korean, Chinese, Japanese, Philippines and Pakistani dramas. Episode ▶ Watch buttons play video inside the app — official full episodes where the owners have posted them on YouTube (YOUKU, WeTV and others), otherwise the top result of an official search, labelled honestly. Missing a favourite? Tap <b>＋ Add Drama</b> at the top to put it into the catalog.
       </footer>
     </main>
 
@@ -1549,7 +1588,8 @@
                 <option value="kdrama">K-Drama</option>
                 <option value="cdrama">C-Drama</option>
                 <option value="jdrama">J-Drama</option>
-                <option value="world">World</option>
+                <option value="phdrama">Philippines</option>
+                <option value="pkdrama">Pakistan</option>
               </select>
             </div>
             <div class="field">
@@ -1653,7 +1693,8 @@
       <button type="button" data-section="kdrama" aria-selected="false"><span class="nav-glyph">K</span>K-Drama</button>
       <button type="button" data-section="cdrama" aria-selected="false"><span class="nav-glyph">C</span>C-Drama</button>
       <button type="button" data-section="jdrama" aria-selected="false"><span class="nav-glyph">J</span>J-Drama</button>
-      <button type="button" data-section="world" aria-selected="false"><span class="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3.2a15.6 15.6 0 0 0-1.2-5.3A8 8 0 0 1 19.9 11zM12 4.1c.9 1.2 2 3.4 2.3 6.9H9.7C10 7.5 11.1 5.3 12 4.1zM8.5 5.7A15.6 15.6 0 0 0 7.3 11H4.1a8 8 0 0 1 4.4-5.3zM4.1 13h3.2c.2 2 .6 3.8 1.2 5.3A8 8 0 0 1 4.1 13zm3.2 0h6.9c-.2 2.9-1.3 5.4-2.2 6.9C11.1 18.4 10 15.9 9.8 13H7.3zm9.4 0h3.2a8 8 0 0 1-4.4 5.3c.6-1.5 1-3.3 1.2-5.3z"/></svg></span>World</button>
+      <button type="button" data-section="phdrama" aria-selected="false"><span class="nav-glyph">PH</span>Philippines</button>
+      <button type="button" data-section="pkdrama" aria-selected="false"><span class="nav-glyph">PK</span>Pakistan</button>
       <button type="button" data-section="mylist" aria-selected="false"><span class="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1z"/></svg></span>My List</button>
       <button type="button" data-section="history" aria-selected="false"><span class="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l5 3 1-1.7-4-2.3z"/></svg></span>History</button>
     </nav>
@@ -1722,13 +1763,24 @@
         { id:'one-liter-of-tears', title:'One Liter of Tears', section:'jdrama', year:2005, rating:8.9, episodes:11, runtime:'45 min', genres:['Drama','Melodrama'], grad:'linear-gradient(150deg,#2b2b33,#55556b 55%,#8c8ca8)', syn:'Based on the real diary of Aya Kito, a 15-year-old girl diagnosed with a degenerative disease, and her fight to live every day fully.' },
         { id:'nodame-cantabile', title:'Nodame Cantabile', section:'jdrama', year:2006, rating:8.2, episodes:11, runtime:'50 min', genres:['Comedy','Music'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'A talented but messy pianist and a perfectionist conducting student fall in love through classical music.' },
         { id:'legal-high', title:'Legal High', section:'jdrama', year:2012, rating:8.1, episodes:11, runtime:'55 min', genres:['Comedy','Law'], grad:'linear-gradient(150deg,#1a2b10,#3d6e1e 55%,#6ea83d)', syn:'A lawyer who will win at any cost takes on cases with a passionate rookie attorney who still believes in justice.' },
-        // ---------- World ----------
-        { id:'peaky-blinders', title:'Peaky Blinders', section:'world', year:2013, rating:8.8, episodes:36, runtime:'60 min', genres:['Crime','History'], grad:'linear-gradient(150deg,#14161c,#333a47 55%,#5d6a7d)', syn:'A notorious gang in 1920s Birmingham, led by the ambitious Tommy Shelby, climbs from street crime to power.' },
-        { id:'money-heist', title:'Money Heist', section:'world', year:2017, rating:8.2, episodes:41, runtime:'50 min', genres:['Crime','Thriller'], grad:'linear-gradient(150deg,#330d0d,#7a1a1a 55%,#b03030)', syn:'The Professor recruits eight thieves to pull off the most ambitious heists in recorded history — in Spain.' },
-        { id:'wednesday', title:'Wednesday', section:'world', year:2022, rating:8.5, episodes:16, runtime:'45 min', genres:['Comedy','Fantasy'], grad:'linear-gradient(150deg,#101010,#2e2e38 55%,#55556b)', syn:'Wednesday Addams investigates a monstrous mystery at Nevermore Academy while mastering her psychic ability.' },
-        { id:'stranger-things', title:'Stranger Things', section:'world', year:2016, rating:8.6, episodes:42, runtime:'50 min', genres:['Sci-Fi','Horror'], grad:'linear-gradient(150deg,#2b0d0d,#6e1d1d 55%,#a83d2b)', syn:'A boy vanishes in Hawkins, Indiana — and a girl with psychokinetic powers and a parallel dimension appear.' },
-        { id:'breaking-bad', title:'Breaking Bad', section:'world', year:2008, rating:9.5, episodes:62, runtime:'49 min', genres:['Crime','Drama'], grad:'linear-gradient(150deg,#0d2417,#175732 55%,#2b8a52)', syn:'A mild chemistry teacher with terminal cancer becomes a ruthless meth kingpin in New Mexico.' },
-        { id:'the-last-of-us', title:'The Last of Us', section:'world', year:2023, rating:8.8, episodes:16, runtime:'55 min', genres:['Drama','Horror'], grad:'linear-gradient(150deg,#1e2410,#4a571d 55%,#7d9440)', syn:'Twenty years after an outbreak, a smuggler escorts a teenage girl who may be humanity\u2019s last hope across America.' },
+        // ---------- Philippines (v35) ----------
+        { id:'maria-clara-at-ibarra', title:'Maria Clara at Ibarra', section:'phdrama', year:2022, rating:8.2, episodes:105, runtime:'45 min', genres:['Historical','Fantasy','Romance'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'Klay, a Gen Z nursing student, wakes up inside the world of Jos\u00e9 Rizal\u2019s novels Noli Me Tangere and El Filibusterismo, where she meets Maria Clara and Crisostomo Ibarra.', free:'All 105 episodes free in full on GMA Network\u2019s official YouTube channel — Tagalog audio, English subtitles.' },
+        { id:'encantadia', title:'Encantadia', section:'phdrama', year:2016, rating:7.9, episodes:218, runtime:'45 min', genres:['Fantasy','Adventure','Action'], grad:'linear-gradient(150deg,#0d2b1a,#1e6e3d 55%,#42a35e)', syn:'In the enchanted realm of Encantadia, four sisters — the Sang\u2019gres Pirena, Amihan, Alena and Danaya — guard the elemental gems against the dark kingdom of Hathoria.', free:'All 218 episodes free in full on GMA Network\u2019s official YouTube channel — Tagalog audio, English subtitles.' },
+        { id:'black-rider', title:'Black Rider', section:'phdrama', year:2023, rating:7.3, episodes:188, runtime:'45 min', genres:['Action','Drama'], grad:'linear-gradient(150deg,#14161c,#333a47 55%,#5d6a7d)', syn:'Elias Guerrero, a motorcycle delivery rider, becomes the masked vigilante Black Rider to fight the Golden Scorpion syndicate that destroyed his family.', free:'All 188 episodes free in full on GMA Network\u2019s official YouTube channel — Tagalog audio, English subtitles.' },
+        { id:'voltes-v-legacy', title:'Voltes V: Legacy', section:'phdrama', year:2023, rating:7.6, episodes:90, runtime:'45 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#330d0d,#7a1a1a 55%,#b03030)', syn:'Humanity\u2019s last hope against the Boazan invasion is Voltes V, a giant robot piloted by three brothers and two friends searching for their missing father.', free:'All 90 episodes free in full with English subtitles on Questor Worldwide, the show\u2019s production company channel — GMA\u2019s own uploads are Philippines-only.' },
+        { id:'widows-war', title:'Widows\u2019 War', section:'phdrama', year:2024, rating:7.0, episodes:48, runtime:'45 min', genres:['Thriller','Mystery','Drama'], grad:'linear-gradient(150deg,#101010,#2e2e38 55%,#55556b)', syn:'Former best friends Sam and George meet again as widows mourning their husbands — and the suspicion and secrets between them turn deadly.', note:'EP1–EP48 free in full on GMA Network\u2019s official YouTube channel — Tagalog audio, English subtitles. EP49–EP145 are geo-blocked outside the Philippines, so only the first 48 episodes are listed.' },
+        // ---------- Pakistan (v35) ----------
+        { id:'humsafar', title:'Humsafar', section:'pkdrama', year:2011, rating:8.8, episodes:23, runtime:'40 min', genres:['Drama','Romance','Family'], grad:'linear-gradient(150deg,#14161c,#333a47 55%,#5d6a7d)', syn:'Ashar and Khirad are forced to marry — and Sara, Ashar\u2019s childhood friend who believed she would marry him, stands between them. Stars Fawad Khan and Mahira Khan.', free:'All 23 episodes free in full on HUM TV\u2019s official YouTube channel — Urdu audio, English subtitles.' },
+        { id:'ehd-e-wafa', title:'Ehd-e-Wafa', section:'pkdrama', year:2019, rating:8.5, episodes:25, runtime:'40 min', genres:['Comedy','Drama','Romance'], grad:'linear-gradient(150deg,#0d2b3d,#155a80 55%,#3d9ec4)', syn:'Four school friends with different hopes and dreams watch their friendship tested by hardship, betrayal and time.', free:'All 25 episodes free in full on HUM TV\u2019s official YouTube channel — Urdu audio, English subtitles.' },
+        { id:'zindagi-gulzar-hai', title:'Zindagi Gulzar Hai', section:'pkdrama', year:2012, rating:8.8, episodes:26, runtime:'40 min', genres:['Drama','Romance'], grad:'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)', syn:'Kashaf, a simple and mature girl whose father left her mother, meets Zaroon — but will her doubts about men stand in the way of happiness? Stars Fawad Khan and Sanam Saeed.', free:'All 26 episodes free in full on HUM TV\u2019s official YouTube channel — Urdu audio, English subtitles.' },
+        { id:'parizaad', title:'Parizaad', section:'pkdrama', year:2021, rating:9.1, episodes:30, runtime:'40 min', genres:['Drama'], grad:'linear-gradient(150deg,#101010,#2e2e38 55%,#55556b)', syn:'Based on Hashim Nadeem\u2019s novel: Parizaad, born poor and dark-skinned into a family of eleven, fights a society obsessed with fair skin. All episodes carry English subtitles.', free:'All 30 episodes free in full on HUM TV\u2019s official YouTube channel — Urdu audio, English subtitles.' },
+        { id:'suno-chanda', title:'Suno Chanda', section:'pkdrama', year:2018, rating:8.7, episodes:30, runtime:'40 min', genres:['Comedy','Drama','Romance'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'Jiya and Arsal hate each other — but their families want them married. Their plans to cancel the wedding slowly turn into love. Season 1 only; Season 2 is a separate season.', free:'All 30 episodes (Season 1) free in full on HUM TV\u2019s official YouTube channel — Urdu audio, English subtitles.' },
+        { id:'yakeen-ka-safar', title:'Yakeen Ka Safar', section:'pkdrama', year:2017, rating:8.8, episodes:29, runtime:'40 min', genres:['Drama','Romance'], grad:'linear-gradient(150deg,#0d2b1a,#1e6e3d 55%,#42a35e)', syn:'Three families battle devils within and outside: Zubia, who saw her father murder her mother; and Noori, a poor village girl left for dead who seeks justice. Stars Sajal Ali and Ahad Raza Mir.', free:'All 29 episodes free in full on HUM TV\u2019s official YouTube channel — Urdu audio, English subtitles.' },
+        { id:'mere-paas-tum-ho', title:'Mere Paas Tum Ho', section:'pkdrama', year:2019, rating:8.3, episodes:24, runtime:'40 min', genres:['Drama','Romance'], grad:'linear-gradient(150deg,#330d0d,#7a1a1a 55%,#b03030)', syn:'Danish, a simple honest officer, revolves his world around his wife Mehwish and son Roomi — until Mehwish is drawn to wealthy businessman Shehwaar. Stars Humayun Saeed and Ayeza Khan.', free:'All 24 YouTube parts (23 broadcast episodes — the finale is in 2 parts) free in full on ARY Digital\u2019s official YouTube channel — Urdu audio, English subtitles (CC).' },
+        { id:'chupke-chupke', title:'Chupke Chupke', section:'pkdrama', year:2021, rating:8.4, episodes:30, runtime:'40 min', genres:['Comedy','Family','Drama'], grad:'linear-gradient(150deg,#1a2b10,#3d6e1e 55%,#6ea83d)', syn:'A Ramadan romantic comedy: after the Nawab\u2019s death, his two widows Naik Bakht and Naik Parwar clash on every occasion. Stars Osman Khalid Butt and Ayeza Khan.', free:'All 30 episodes free in full on HUM TV\u2019s official YouTube channel — Urdu audio, English subtitles.' },
+        { id:'kabhi-main-kabhi-tum', title:'Kabhi Main Kabhi Tum', section:'pkdrama', year:2024, rating:8.9, episodes:34, runtime:'40 min', genres:['Drama','Romance'], grad:'linear-gradient(150deg,#2e1440,#5c2a85 55%,#945fd0)', syn:'When money-minded Adeel calls off his wedding to Sharjeena, she proposes instead to his younger brother Mustafa — and a face-saving arrangement slowly turns into something real. Stars Fahad Mustafa and Hania Aamir.', free:'All 34 episodes free in full on ARY Digital\u2019s official YouTube channel — Urdu audio, English subtitles.' },
+        { id:'when-i-fly-towards-you', title:'When I Fly Towards You', section:'cdrama', year:2023, rating:9.0, episodes:24, runtime:'35 min', genres:['Romance','Youth','Comedy'], grad:'linear-gradient(150deg,#1d3a5f,#3d7ab8 55%,#8fc3e8)', syn:'In the autumn of 2012, Su Zai Zai transfers to Yucai High School and immediately falls for the aloof top student Zhang Lu Rang — a sweet first love that grows up slowly.', free:'All 24 episodes free in full on YOUKU\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        { id:'gen-z', title:'Gen Z', section:'cdrama', year:2023, rating:8.2, episodes:40, runtime:'45 min', genres:['Medical','Life','Romance'], grad:'linear-gradient(150deg,#14261c,#1e5c40 55%,#3f9e6e)', syn:'Orphan Sun Tou Tou gets a fresh start when a traditional Chinese medicine professor takes her on as a student — herbs, healing and a slow-burn romance.', free:'All 40 episodes free in full on Youhug Media\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-story-of-ming-lan', title:'The Story of Ming Lan', section:'cdrama', year:2018, rating:8.7, episodes:73, runtime:'45 min', genres:['Historical','Family','Romance'], grad:'linear-gradient(150deg,#1a2b1a,#2e5c2e 55%,#5c9b4f)', syn:'A concubine-born daughter of the Sheng family survives court intrigue and family politics with wit and patience, rising to become the matriarch of the Gu household.', free:'All 73 episodes free in full on Daylight Entertainment\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'story-of-yanxi-palace', title:'Story of Yanxi Palace', section:'cdrama', year:2018, rating:8.7, episodes:70, runtime:'45 min', genres:['Historical','Palace','Romance'], grad:'linear-gradient(150deg,#33101a,#6e1d33 55%,#a83d55)', syn:'Embroidery maid Wei Yingluo enters the Forbidden City to investigate her sister\u2019s death, outwitting rivals to become the emperor\u2019s most trusted consort.', free:'All 70 episodes free in full on China Huanyu Ent.\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-romance-of-tiger-and-rose', title:'The Romance of Tiger and Rose', section:'cdrama', year:2020, rating:8.5, episodes:24, runtime:'45 min', genres:['Romance','Comedy','Fantasy'], grad:'linear-gradient(150deg,#2b0d2b,#5c155a 55%,#9b3d9e)', syn:'A screenwriter wakes up inside her own script as the villainous third princess, and must win over the male lead to survive her own story.', free:'All 24 episodes free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
@@ -1740,7 +1792,7 @@
         { id:'ruyis-royal-love-in-the-palace', title:'Ruyi\u2019s Royal Love in the Palace', section:'cdrama', year:2018, rating:8.4, episodes:87, runtime:'45 min', genres:['Historical','Palace','Romance'], grad:'linear-gradient(150deg,#1a0d2b,#3d1d5c 55%,#6e3d8f)', syn:'Ulanara Ruyi, the emperor\u2019s first love, becomes empress — then watches her marriage crumble under palace politics and betrayal.', free:'All 87 episodes free in full on MZTV\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
       ];
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', world:'World', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -1784,14 +1836,12 @@
       // WeTV English channel). Go Ahead: all 40 episodes are official
       // Huace Croton TV English full episodes (v23, playlist-verified).
       // No K-drama in this catalog has an official full episode on
-      // YouTube — all 12 were checked (Netflix/tvN/JTBC/SBS post only
+      // YouTube — all 16 were checked (Netflix/tvN/JTBC/SBS post only
       // clips, scenes and trailers; every "full episode" result is a
-      // fan upload or a dub, so none is mapped). v23 also checked all
-      // 6 J-dramas and all 6 World dramas — none has an official full
-      // episode on YouTube either (Netflix/BBC/HBO post only clips and
-      // trailers; The Last of Us EP1 was on Sky/HBO YouTube in 2023
-      // but region-locked and the promo has ended, and it could not be
-      // confirmed playable now, so it is not mapped). Never guess an ID:
+      // fan upload or a dub, so none is mapped). The 9 J-dramas were
+      // checked too — none has an official full episode on YouTube
+      // either (Netflix/Fuji TV post only clips and trailers, so none
+      // is mapped). Never guess an ID:
       // unmapped episodes use the search embed with an honest label.
       var OFFICIAL_VIDEOS = {
         'hidden-love': {
@@ -3047,10 +3097,1031 @@
           86: { id: '-Mk8LuIrBto', kind: 'full', label: 'MZTV · Mandarin audio, English subtitles' },
           87: { id: 'QwPwf0dz0Sg', kind: 'full', label: 'MZTV · Mandarin audio, English subtitles' },
         },
+        // When I Fly Towards You (v35): all 24 episodes are official
+        // YOUKU full episodes, ENG SUB — verified one by one from the
+        // official YOUKU playlist PLIPiKkS-FpK85Ldm2HSl-0Xwj2hN7T59g
+        // (SayMei's Nov 2026 check also lists 24 of 24 free).
+        'when-i-fly-towards-you': {
+          1: { id: 'juqpXP34V48', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          2: { id: 'lR77IiGNBIw', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          3: { id: 'ecKG__P_86o', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          4: { id: 'obAOrz5Stw0', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          5: { id: 'pRTpTTBmiEs', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          6: { id: 'ZhbrU3InWSY', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          7: { id: '2oMNzK_C1fg', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          8: { id: '1ECNYuz2R48', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          9: { id: 'esQaIgUbO5E', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          10: { id: 'A_oAoRLtb9A', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          11: { id: 'PiRmB9K0cUs', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          12: { id: '7moI88G3ZLY', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          13: { id: 'nwtbOphTIiE', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          14: { id: 'IKnYDelOVeU', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          15: { id: 'mIcKNsCBUuU', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          16: { id: 'PLWIh6wofY4', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          17: { id: '3-yVDQD5Onc', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          18: { id: 'uuiTlE1SV0g', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          19: { id: 'IPx-GP1UGnM', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          20: { id: 'CJcS_lbwYzs', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          21: { id: '27iqjKW7n5I', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          22: { id: 'lhsEs0sFwCM', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          23: { id: 'u_BiskyGAmA', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+          24: { id: 'XsEwWUgK4lg', kind: 'full', label: 'YOUKU · Mandarin audio, English subtitles' },
+        },
+        // Gen Z (v35): all 40 episodes are official Youhug Media
+        // Official Channel full episodes, ENG SUB — verified one by
+        // one from the official playlist
+        // PLDuzvnRIfxZrxlCXTD0xu5PBunhzT7_ai. Note: the playlist's
+        // flat listing mislabels two entries (EP17 shown as EP16,
+        // EP36 shown as EP35); the real video titles confirm EP17 is
+        // i9949ge4ua4 and EP36 is TdonioWPWDs, both ~45 min.
+        'gen-z': {
+          1: { id: '8E25Sz4q7C0', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          2: { id: '7uwJog4IYWY', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          3: { id: 'klnttdWlLvg', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          4: { id: 'cpCuhxdbP3M', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          5: { id: 'GsuEr3--Rwo', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          6: { id: 'ar5nslsgHis', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          7: { id: 'KpuMNEBxYNs', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          8: { id: '1bWfIaHipqw', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          9: { id: '157g0j0OaBg', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          10: { id: '-CvkAplxMt0', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          11: { id: 'asP8HwhELmE', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          12: { id: 'jtkQwCWG1uc', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          13: { id: 'qFQA8E_kgI8', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          14: { id: 'DrIil1zrm44', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          15: { id: 'saRIoOePhdE', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          16: { id: 'uEUv2fEAaMQ', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          17: { id: 'i9949ge4ua4', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          18: { id: 'A0ugXgB7QP8', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          19: { id: 'pLWYDTsom5g', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          20: { id: 'WkBSnKaCZHY', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          21: { id: 'HHNXUMyDjRg', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          22: { id: 'gRuFGjmetfQ', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          23: { id: 'hDHTwe1MLzY', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          24: { id: 'k2tgL6FHqdI', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          25: { id: 'jqZXA8fEGX4', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          26: { id: 'AjX4unwOkRU', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          27: { id: 'SsQiWv0M-eA', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          28: { id: '8dkl5FVrzz8', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          29: { id: 'ILg4m7TGBwY', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          30: { id: 'aaDl-YQswEc', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          31: { id: 'TP3pNfeQbzo', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          32: { id: 'NlcUv5qQuOY', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          33: { id: 'ygxNSpkxgKY', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          34: { id: 'FBUAyRS5yS4', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          35: { id: '94FPeHwzjbQ', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          36: { id: 'TdonioWPWDs', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          37: { id: 'obsTNqWCpyg', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          38: { id: 'Oa_DLF7MQF0', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          39: { id: 's39qrfApo8c', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+          40: { id: 'O555SfhS6OA', kind: 'full', label: 'Youhug Media Official Channel · Mandarin audio, English subtitles' },
+        },
+        // Maria Clara at Ibarra (v35): all 105 episodes are official GMA Network full episodes, ENG SUB — verified from the official GMA playlist PLGRhcC_vtOraae_SmKqg4PmyLGfIZRqPd; EP1/EP48/EP50/EP105 spot-checked playable outside the Philippines with English subtitles.
+        'maria-clara-at-ibarra': {
+          1: { id: 'QrdlJOuC-wM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          2: { id: 'P_M71MTs1EU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          3: { id: 'xWhA6epPfwg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          4: { id: 'vT3FOfxfH0E', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          5: { id: '48fVPsPbHlw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          6: { id: 'wpRWbkWaq2o', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          7: { id: 'fHtneC7RC6M', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          8: { id: 'F8_hMQQRYSg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          9: { id: '0xLaKzXfgTg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          10: { id: 'o8p8iksSiKQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          11: { id: 'GlJqMZqebNc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          12: { id: 'xMPnhoqqlZ4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          13: { id: 'SwYP1ve14QE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          14: { id: 'ANExKryxUho', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          15: { id: 'zAZ5mRNYOD8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          16: { id: 'ZTGMqyRFm30', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          17: { id: 'noYSx39YkTM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          18: { id: '19gtWuknE7A', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          19: { id: 'l-Rgz1-uPZc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          20: { id: '80rwHw8AiYY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          21: { id: 'J2KY0_XwBJk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          22: { id: 'gwO1mv-6BmE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          23: { id: 'FUHlCvbJzMA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          24: { id: 'EhOGwkmOQXs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          25: { id: 'mrCk1bwkoCI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          26: { id: 'b-vpJg_HodU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          27: { id: 'XHNXlaVBJ4U', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          28: { id: 'xuHkUl6rSmU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          29: { id: 'A_MNPayXwlQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          30: { id: 'qQF1ZHPpfAk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          31: { id: '-4xPSQEG_jw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          32: { id: 'qNChpOsMXFY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          33: { id: 'uJcRm4AvDjk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          34: { id: '1DWZnvdDz3g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          35: { id: 'WaMw8oOql4E', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          36: { id: 'BWEtSDYLI8o', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          37: { id: 'PBnAEEzMfBo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          38: { id: '5VcqlWdbqxI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          39: { id: 'jSY0DqkiWsI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          40: { id: 'zaz1sQMwVBI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          41: { id: 'lEw4v675hig', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          42: { id: 'NjV48uAh0Hg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          43: { id: 'PPg78dZ97Hk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          44: { id: 'SFdLBUrDHS4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          45: { id: 'Dwdr6ss-9b4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          46: { id: 'HlYzf634tJM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          47: { id: 'J8xx3igIwHg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          48: { id: '16HxUtDaqBs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          49: { id: 'oqlHgGW9dSo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          50: { id: 'OM8fl8wJZXQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          51: { id: 'XWiS1gNlQk8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          52: { id: 'hhDIzfrBtm8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          53: { id: 'EB81k6J3VvQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          54: { id: 'SHmOmN8Y3VA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          55: { id: 'X8ploK5x1Z0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          56: { id: 'kAd6tfnk8Io', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          57: { id: 'pkm1S2kCuOA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          58: { id: 'rIiHkxwm4SU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          59: { id: 'tPlDKytzGjg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          60: { id: 'OwTAUmdeydc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          61: { id: 'Lvke-dcPDWQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          62: { id: 'Xs-tVkTPilc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          63: { id: 'pSgjv6QK5Nk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          64: { id: 'SGViuIfIAqk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          65: { id: 'RH5Xl9PkdS0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          66: { id: '7KlUN6BAZUw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          67: { id: 'iBqlo6LQc0U', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          68: { id: 'nG_1lXmSdiU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          69: { id: 'uAC_XO4WYj0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          70: { id: 'V9NcT_b64RA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          71: { id: 'LPDN87jr56w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          72: { id: 'Jn7FotY-YME', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          73: { id: 'ipVQ52ysx2U', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          74: { id: 'AR32F00RgNs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          75: { id: 'NvWzIrewh1E', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          76: { id: 's4mrVBthL6E', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          77: { id: '9ZQs4SeI-Xo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          78: { id: 'vZEZgdexipE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          79: { id: '2RqlIYM0CH4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          80: { id: 'xzhEsdBzz_w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          81: { id: 'KEjaIVz3em0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          82: { id: 'tRJcx_exNxU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          83: { id: 'Tu_FJRb9IFE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          84: { id: 'cYiM7B9O2oU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          85: { id: 'L_2jVw6o4JU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          86: { id: 'wRpq1lzYanI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          87: { id: 'DC74M7L7QkE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          88: { id: '_FlRDjLRCfs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          89: { id: '9PWr6uaP4RY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          90: { id: 'hjLEsooVgV0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          91: { id: '1zTiO9Kpb-c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          92: { id: 'JkMte9GlV0c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          93: { id: 'Sza_7TPFRQE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          94: { id: 'Pw2Uovld68g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          95: { id: 'up2mI6PdjNY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          96: { id: 'MSCLxRaKeXs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          97: { id: 'Dx5_-Z8APAw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          98: { id: 'S8YrSvTlhBM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          99: { id: 'Nz_0qGFFywk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          100: { id: 'UdRJM0I8vLc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          101: { id: 'fRsRcYpi7tw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          102: { id: 'sGgqNxf-li8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          103: { id: '75qcF0wmxz0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          104: { id: 'GidG6s45X3o', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          105: { id: 'UN8WwFKW4Ag', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+        },
+        // Encantadia 2016 (v35): all 218 episodes are official GMA Network full episodes, ENG SUB — verified from the official GMA EN-sub playlist PLGRhcC_vtOrZSXUh6V9VvUVNiBboC3Ofy; EP44/45/46/93/146/153/208 come from GMA’s second official playlist PLGRhcC_vtOrb9DLVQyal6UEBd1UnzrAWc (same channel, same uploads).
+        'encantadia': {
+          1: { id: '2fm_ODqxuSE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          2: { id: 'hVKsd5b3Whg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          3: { id: 'mhCrHAYfeH0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          4: { id: 'f-hwy9hW7lU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          5: { id: 'mFXst6_mGoA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          6: { id: '0SXK9Ri7mnQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          7: { id: 'XBilR-3M3OE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          8: { id: 'i2VrhAwdwM8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          9: { id: 'yprGyEFUn08', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          10: { id: 'nMlQpkM9veA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          11: { id: '6snsu_EOdV8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          12: { id: 'b7LVxVZgWiI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          13: { id: '8nYWiVogAns', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          14: { id: '2hH0BBCahTY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          15: { id: 'oDyjYnBiqTY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          16: { id: 'DpBpUvvqwxg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          17: { id: 'w0eDYOKxcRM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          18: { id: '5q09NoJgL_w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          19: { id: 'wGKpa0d-mtA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          20: { id: '0UUGvicwP7A', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          21: { id: 'bhUBje0gqGo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          22: { id: 'j_zob_Pqcwg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          23: { id: 'wIIQM3SCy9s', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          24: { id: 'mBE0CEcUrX4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          25: { id: 'LGwbzsas1xQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          26: { id: 'xcQjYnt8uzs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          27: { id: 'qS7D5IouZbY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          28: { id: '6mr_7xdougI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          29: { id: 'tzj83OAPcFQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          30: { id: 'rOtynpLb0jw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          31: { id: 'bkhljXAh6Bw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          32: { id: 'fOrmtvsG6M0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          33: { id: 'klXrdE9du5k', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          34: { id: 'd4MMpQULiZ0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          35: { id: '-hqZONrMuB0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          36: { id: 'amIGhz3oshs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          37: { id: 'tYbKu-UMHW4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          38: { id: 'ye1DE_Xt3Nk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          39: { id: 'wFVCHMdrk6w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          40: { id: 'DV3pBGb0VA4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          41: { id: 'TajEBllnowI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          42: { id: 'HyUhgxiPJwg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          43: { id: 'gXkk2643Wjs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          44: { id: '6BS7R6aEyRQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          45: { id: 'wuHnuYwe2wI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          46: { id: 'a72hWcHS3bI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          47: { id: 'ibXgqkCLaKs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          48: { id: 'nsj9_OvHWdk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          49: { id: 'AxDd_MgeDVA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          50: { id: 'JN9FLA74iGo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          51: { id: 'uq7MefNUmHk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          52: { id: 'z53f9FRAxxo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          53: { id: '4l9CSJJPtx8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          54: { id: 'OgGkVIQhSH4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          55: { id: 'LM9dQwv3390', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          56: { id: 'rTLR310vbNI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          57: { id: 'KdMYCFrDvKI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          58: { id: '8694WbDIvZQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          59: { id: 'dsieAN46PLc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          60: { id: '9SH45cHnxQ8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          61: { id: 'KNLHR-Uiuc4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          62: { id: 'DpXx0QDn7Vc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          63: { id: 'D-5uUEFjX3c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          64: { id: '_cmjecW_aNU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          65: { id: '_UJZCOT5-k8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          66: { id: 'uX1zDtDnHJE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          67: { id: 'joQgSlhk2qo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          68: { id: 'KMg6tBD_9ZQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          69: { id: 'tnq2wxS22qc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          70: { id: 'gHXvA0MumpY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          71: { id: '2vmd6kAl9FU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          72: { id: 'lTw23sO05ZY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          73: { id: 'jkb-nDSxicc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          74: { id: 'K5A_-M4x-ps', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          75: { id: 'RHGlcbSk4uo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          76: { id: 'RQUK6koWwA0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          77: { id: 'I3hbzK71Y0A', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          78: { id: '0fq0B3yLPh4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          79: { id: '7EJAgMBIA1o', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          80: { id: 'CAJafMPOwKM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          81: { id: 'pG78KevWDIg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          82: { id: 's7Ma-NUHOKc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          83: { id: 'IRJF0qWnDY0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          84: { id: 'FSz-wm2xTPg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          85: { id: 'oHmhmdzTkPs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          86: { id: 'Fjr5dAcIiKU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          87: { id: '42ePyMxP8cM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          88: { id: '0aRegEdEToc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          89: { id: 'yLUm1J9zlAY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          90: { id: '1sKgxq7p7oU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          91: { id: 'yEygSLYIjJk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          92: { id: '4AnOYA4PERQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          93: { id: 'WJ8yWoTLsXo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          94: { id: 'QQSFDCCHwrU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          95: { id: 'ShP-OdATg8k', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          96: { id: 'hAImfPAltSs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          97: { id: 'oH82dYe4G7U', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          98: { id: 'tnhMPd4UNAc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          99: { id: '5i4a4Rnho9g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          100: { id: 'n4WRknIRBro', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          101: { id: 'n5qXJRe1gbU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          102: { id: 'abiprDZo6GY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          103: { id: 'VW9MP0XM1rc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          104: { id: 'CC56Zc5nlr4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          105: { id: 'NB1_3L9VA5w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          106: { id: 'YLrZaBN-8k4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          107: { id: 'C3KT9K0Hnds', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          108: { id: 'RmRzsYB4qns', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          109: { id: 'QhxU4BII3vM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          110: { id: 'jvV1vrbfgoA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          111: { id: 'Kap0UfaXT3w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          112: { id: '40_5u1reyLc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          113: { id: 'KbIbyVr-KEc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          114: { id: 'N2V7huVahEM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          115: { id: 'K7WF7VH8DJA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          116: { id: 'qY5sKF2AUlg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          117: { id: 'DHKUtWXQU4g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          118: { id: 'oHqaQjPcjp4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          119: { id: 'TdvAlkx9UaM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          120: { id: 'VeuVETcFD6U', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          121: { id: 'jucdUorzMwo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          122: { id: 'rGcW8TjS3Ng', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          123: { id: 'v8Fl7xTfJ5s', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          124: { id: 'dI3uXnCY7Hg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          125: { id: 'MtMywYUg_1g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          126: { id: 'ksXAtiXZBvk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          127: { id: 'lMpUorAO-hs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          128: { id: 'aIXd4XmRKtg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          129: { id: 'TaxhdM0Qy30', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          130: { id: 'g_VQf3ow_jM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          131: { id: 'QNVZY5xJsr4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          132: { id: 'xItn6bmxMic', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          133: { id: 'f9R861kVX2U', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          134: { id: '_811iL0-mQI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          135: { id: 'GhPTQnTZx7g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          136: { id: 'stPK0AYTFXI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          137: { id: '9u7pNHtdvao', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          138: { id: 'CMQSveJSktw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          139: { id: 'tYs7gmnw9wc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          140: { id: 'Ee5GIYdxrKg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          141: { id: 'mtjwFURm5vU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          142: { id: 'Ck6bydHqq1g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          143: { id: 'ASVYX3KeP3c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          144: { id: 'SRlg-Lxd09o', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          145: { id: 'hu8bHqaLiEE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          146: { id: 'EBwhvP9J8PI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          147: { id: 'zXiHbUeLO08', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          148: { id: '4Z-n0Fs5lQk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          149: { id: 'lO9fnaF3t7U', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          150: { id: 'sLJPx5PV0OQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          151: { id: 'rDtAFaG4xiQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          152: { id: 'fFY-W0518e4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          153: { id: 'Y-SNIVW_nHI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          154: { id: 'KJ46K2WBRrI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          155: { id: 'XVR7GCM79ug', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          156: { id: '1TBtAjLJFn0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          157: { id: 'SGmvZd-YUCA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          158: { id: 'cynKn3xvK2c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          159: { id: 'Q3Q5C7tJB6w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          160: { id: 'iRXYzIkU_ro', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          161: { id: 'J_bhIk3UKT0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          162: { id: 'dJpyATsOR_Y', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          163: { id: '7-owzAqX61M', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          164: { id: 'NiavQiTeUGE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          165: { id: 'lDIQ7JFmWx0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          166: { id: 'iLw7FhWSz60', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          167: { id: 'mLK6-uWIcew', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          168: { id: 'Z1_yx_LNpJo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          169: { id: 'JFf7OXjZt5U', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          170: { id: 'tYjZm5YEuqs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          171: { id: 'ocbp3SeiLcY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          172: { id: 'HK7X_2gOspc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          173: { id: '29Zo8qk06NE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          174: { id: 'OW0LPF-BL5Y', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          175: { id: 'Rq5vhXUDqTw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          176: { id: 'lDrUIdyu3gM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          177: { id: 'ViOgVmLK0IY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          178: { id: 'xtG02DdEYuw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          179: { id: 'PGR1dbFq2o0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          180: { id: 'knDjG5mP0us', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          181: { id: '1ekb-cZDJSk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          182: { id: 'qcifNvo8Zpo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          183: { id: 'E7H15otFfH0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          184: { id: 'HoHiOQUkPAc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          185: { id: 'uxGOqpMgHtw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          186: { id: 'pVfr15Kgct0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          187: { id: 'dnvr0WLSd9g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          188: { id: 'NUjK0potZKs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          189: { id: 'sKIPekhcZ58', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          190: { id: 'jIex68KsR-w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          191: { id: 'U4t90zqqMLI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          192: { id: 'P3lCm9im5dI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          193: { id: 'sTIkbOa8XLc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          194: { id: 'luMQ-hDpVAc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          195: { id: 'kj35hm0Lz8w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          196: { id: 'oFKGV9f0zEY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          197: { id: '_llt0GBPRjA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          198: { id: 'jmbqs14-nC8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          199: { id: '_ow3Yz2Epjk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          200: { id: 'xunMAFtLRQk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          201: { id: 'EsQurHhIDTk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          202: { id: 'CLm7khVwMcY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          203: { id: 'OC5ZFWLsmKA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          204: { id: 'K55fzRe3sqQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          205: { id: 'QIoDLExcqOo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          206: { id: 'ggsT2oRIWno', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          207: { id: 'nV3ZSvVfaSE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          208: { id: 'WmG3v6IfG1M', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          209: { id: 'v5LercuLgvk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          210: { id: 'VX64Tn7gY5I', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          211: { id: 'OaZAglEFiIE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          212: { id: 'l6dqbgbVGUw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          213: { id: 'bnni8sz-LYo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          214: { id: 'fW2BueHcopk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          215: { id: 'h3g5n7yXXk0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          216: { id: 'oddNagU4Fa0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          217: { id: 'koEh2W6PVvk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          218: { id: 'rzLzmkTouBw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+        },
+        // Black Rider (v35): all 188 episodes are official GMA Network full episodes, ENG SUB — verified from the official GMA EN-sub playlist PLGRhcC_vtOrbEd9y5x4LXF1im6Bnniu1E; EP64/65/75/78/90/185 come from GMA’s second official playlist PLGRhcC_vtOrb9sUAfbVPcvNW796sfRI2O (same channel).
+        'black-rider': {
+          1: { id: 'CIQIE0H379E', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          2: { id: 'q28TGYd6rjk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          3: { id: 'dvELp11IKr4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          4: { id: '8PQq1JkKBrM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          5: { id: 'ElLlH07JDjY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          6: { id: 'Kat9P1x6tUc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          7: { id: 'jFPEX-UGB5c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          8: { id: '08AYbu4Gt2g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          9: { id: 'i9muVb_IsJY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          10: { id: '21Rbcy-joww', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          11: { id: 'mRqAx61LLII', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          12: { id: 'Nf5JfjCfEgs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          13: { id: 'M2DevIak5V0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          14: { id: 'WsaBNg_V_Aw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          15: { id: 'vKHXdcIAc2k', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          16: { id: 'RIx-Dkt71zU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          17: { id: 'UzqCkMwTS84', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          18: { id: 'Asq-hJe-f-s', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          19: { id: 'kUmW3ImwkVk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          20: { id: 'VLJb-Aw8BK4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          21: { id: 'm0iZX90UceU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          22: { id: 'EhuT9K1zoB8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          23: { id: 'XT-UzE-i63E', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          24: { id: 'LBDHIZSsuA8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          25: { id: 'vSaJjpS5Uho', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          26: { id: 'aZjw7dcFHjs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          27: { id: 'KCzsn8ohhFU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          28: { id: 'hM3VrhSncGc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          29: { id: 'm5D38xmJo_g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          30: { id: 'KVoM49xFzqQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          31: { id: 'I89einIkNd0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          32: { id: 'aoNZ8Xcrwyw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          33: { id: 'EO0v3XyuQUQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          34: { id: 'Co7dVw6Y_TE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          35: { id: 'fKOYgw__25M', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          36: { id: 'V7k2Hv6avNk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          37: { id: 'AMvE3-ZACl0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          38: { id: 'scl-bFNffQg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          39: { id: 'NVZipdAzxpI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          40: { id: 'S7-7_J_qdY4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          41: { id: 'IX96XvEFFbQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          42: { id: 'Kz4YOQ_qyck', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          43: { id: '8DUmGC8Dlwk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          44: { id: 'NcjYvovpn2w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          45: { id: '_Pmt0GO-u0s', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          46: { id: 'chfM-9HEvAU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          47: { id: 'N2ohG0NfZp8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          48: { id: 'pC-aEruJEtg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          49: { id: 'RpVYys1Wdu8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          50: { id: 'rGLV2-oyYro', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          51: { id: 'UhLw9ztqcEk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          52: { id: 'DAWif3sJKnk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          53: { id: 'l3aDGTi__dg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          54: { id: 'vi89x0m4Hr8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          55: { id: 'Ryq6YTGpNkI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          56: { id: 'gsZ15HxJDdQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          57: { id: '5mHmnNGjQU4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          58: { id: 'BGmk4dOiN9c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          59: { id: 'ocEDA7_8LeU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          60: { id: 'ZLWaG90sa98', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          61: { id: 'fCpI_JKyoFI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          62: { id: 'rGXpbOhG6ac', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          63: { id: 'UuS3aWv7qV0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          64: { id: 'Z9slXKwRaCY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          65: { id: 'I-tA09WQPtI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          66: { id: 'PD055pFwM64', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          67: { id: 'kHSiQxvDq4s', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          68: { id: 'fLksXhdqGyI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          69: { id: 'xY9GiazRD8o', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          70: { id: '0Wo4SsglwfA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          71: { id: 'S1J0J36vTm8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          72: { id: 'jAacMxdi_8c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          73: { id: 'O4eqEal7sdE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          74: { id: '5DoLGSQGZ2E', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          75: { id: 'JhRhVtGCfFE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          76: { id: 'SRotseKiW0M', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          77: { id: 'UdZhGr0TYJc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          78: { id: 'u0ntYJGYUSI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          79: { id: 'm3k-0fvKblk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          80: { id: 'SJHqG7MqQVo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          81: { id: 'aAJeGqblRzo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          82: { id: 'DmlH6mPi4FA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          83: { id: 'NMV21CPuqcU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          84: { id: 'ltWFh70HqJo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          85: { id: '_b3f-OiuCgs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          86: { id: 'oMUWF1hZguE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          87: { id: '6L5qynrFgjo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          88: { id: 'b6vNBv9pQjc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          89: { id: 'rJz7DCqBhdA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          90: { id: 'c3VsAlccFaE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          91: { id: 'UUQ5oDjI88E', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          92: { id: 'XjvQYB0XrsA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          93: { id: 'x6WWeBxX0go', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          94: { id: '78b6JCBnodM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          95: { id: 'SDvsFdnlQO0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          96: { id: 'qYwYrUBhzYY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          97: { id: 'wL7Ah8G81h4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          98: { id: 'ERQI2o3J0P8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          99: { id: 'zx33EpO-fxA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          100: { id: 'EkAqbQvTpNo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          101: { id: 'c3tF65Uqa1g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          102: { id: 'STcYpb_yP8Q', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          103: { id: 'WondomxI0X4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          104: { id: 'uMx2SxOL7TA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          105: { id: 'EWRoHPOT0II', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          106: { id: 'fCeWRm6aBUM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          107: { id: 'hstLl30Tnok', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          108: { id: 'gNqIBhfCebE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          109: { id: '_iZGOFNpH8g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          110: { id: '2cr8mphD5dk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          111: { id: 'gkaWYCLUEC4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          112: { id: 'IKXn_joRUR4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          113: { id: 'D9L42lIFqG4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          114: { id: 'Wh7hdPJ_AFU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          115: { id: 'ciXZd4QjIwA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          116: { id: 'cTi6_Jjars4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          117: { id: 'Roy-wS9ATP4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          118: { id: 'oLAx0rc-MdE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          119: { id: 'W3NGAt969ds', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          120: { id: '0kd11MJ96Qs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          121: { id: 'qziAVjkl820', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          122: { id: '-pKPUM7Wt70', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          123: { id: 'pmVeKCdakD4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          124: { id: 'LtiSvzXAfqY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          125: { id: 'dITB2Cgmm4I', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          126: { id: 'xMaMeDOUN3s', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          127: { id: 'sAMCaYccP5w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          128: { id: 'b-wmEIDZey8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          129: { id: 'qHqBsUpwAJI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          130: { id: 'ykx3JJbPou0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          131: { id: 'MoywHD0uipo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          132: { id: 'ysO8cJq2DbY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          133: { id: 'Bm8s0paL8RI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          134: { id: '47proYedN5M', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          135: { id: '38ZSGT-27qc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          136: { id: 'uAgaomlRaGc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          137: { id: '4L8332CXNxw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          138: { id: 'DA64WHE4w0I', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          139: { id: '1tahMq-0L1o', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          140: { id: 'N-0rgpTAp0k', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          141: { id: 'yUgrdG3Q-ZI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          142: { id: 'wsmvf5fiB00', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          143: { id: '3tpvyXRtdvI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          144: { id: 'sNKWy8lLv3g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          145: { id: 'SfBuNxhV6y8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          146: { id: 'UCeRWOOoUsE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          147: { id: 'mzE4fe1uaJ8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          148: { id: 'Er9knCziIwU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          149: { id: 'wBactNy_QNI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          150: { id: 'tRjLz8laOiU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          151: { id: 'pGJBkBbHtos', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          152: { id: 'vUAW2Pq5rxk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          153: { id: '2l9IvoESsjg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          154: { id: 'qGzSKbwf4Ms', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          155: { id: 'uRYBoT8FY7U', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          156: { id: 'H_g5HdVgje4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          157: { id: 'gF_ucm9Jn9o', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          158: { id: 'evxPTQJijNI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          159: { id: 'wI74SCL9tCE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          160: { id: 'u8-lz79xN-M', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          161: { id: 'LkVDibmrvM0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          162: { id: 'Y4qOgy7au1E', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          163: { id: 'Q_AN8ehZv7w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          164: { id: 'GRdPL0G5X4o', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          165: { id: 'sjNSPJWdh4Y', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          166: { id: 'q9AtBg_LBJE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          167: { id: 'OVpMHFttCbY', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          168: { id: 'WBgWOcgBKqQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          169: { id: 'tu4C0EhMwT4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          170: { id: 'p41i8H1uk0c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          171: { id: 'bqexm8iD0dU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          172: { id: 'DcnmYS1Z_Rk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          173: { id: '_pPYXGgZQIo', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          174: { id: 'yQIrErfWEy4', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          175: { id: 'I6gmo4cdP6E', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          176: { id: 'YGdUgpIIs3w', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          177: { id: '1owJAcAZ7wA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          178: { id: '-RALDMt05RE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          179: { id: 'OOqzKC_v8Sc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          180: { id: 'W-J6CXQ-gXA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          181: { id: 'SwIn5rK46Nw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          182: { id: 'zrUl01L2zUM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          183: { id: 'VDGxTeDPufI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          184: { id: '862yaYOj8Es', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          185: { id: 'f1YChgUBeks', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          186: { id: 'qpxW1IBetO8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          187: { id: 'koBX_SY0K5Y', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          188: { id: '_LFG7ek6HRI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+        },
+        // Voltes V: Legacy (v35): all 90 episodes are official full episodes with English subtitles — from Questor Worldwide, the show’s production company channel (playlist PLhgl-vQ7U1uOXp0Hk_O6Ixu7eLpOQdp38). GMA’s own playlist is Philippines-only geo-blocked and has no true full EP14, so Questor’s internationally playable uploads are used.
+        'voltes-v-legacy': {
+          1: { id: 'Z14rDbQfTgo', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          2: { id: 'EG-Fl3s8LIY', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          3: { id: 'sc-L5qxfF8Y', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          4: { id: 'RA4mzRCAxYE', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          5: { id: 'LE4ZEjh1o1Q', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          6: { id: 'xnmjmUTRhqY', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          7: { id: 'wO4lbXem7xk', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          8: { id: 'Tsu4xjH1xxk', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          9: { id: 'eKTsB3JEZwY', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          10: { id: 'ALgVdTg49ec', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          11: { id: 'wUhqiSUvV_g', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          12: { id: 'NcbGgEF4iII', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          13: { id: 'K1AEFSkaCYU', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          14: { id: 'WZlepF51KmU', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          15: { id: 'd0RjsFHJWbk', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          16: { id: 'b6g9rn-9Gfo', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          17: { id: 'ieSAwZSAzjU', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          18: { id: 'byJfahJl6OM', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          19: { id: 'lelR9DC4IPM', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          20: { id: 'BcS2m83fcps', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          21: { id: 'xGaD35FGWnU', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          22: { id: 'wjeo4deBO4k', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          23: { id: 'dZfepq7dBgw', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          24: { id: 'XNPXV_WrxXM', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          25: { id: 'YJpq49aYiQU', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          26: { id: 'FZ0nqgN9G3o', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          27: { id: 'xbE2Vn3DtvM', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          28: { id: 'szMILLUfNtQ', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          29: { id: 'oik8jm2QoIs', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          30: { id: 'SJjbr2PlrTo', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          31: { id: 'Htw0Ciwy5-8', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          32: { id: 'XbAf6ljF39s', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          33: { id: 'QAjjApsTtW4', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          34: { id: 'ohIUVPPqrBg', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          35: { id: '1rDW_dd8hXY', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          36: { id: 'GPrmRSkZkRA', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          37: { id: 'skAfIOvgq2k', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          38: { id: '3TS8n7Fv9Ec', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          39: { id: 'uhDLDYlVMgo', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          40: { id: '4ha4ndFMgAg', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          41: { id: '4pEMrkwW_TA', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          42: { id: 'upa5mjTsb9k', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          43: { id: 'UCc6UDgRbbk', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          44: { id: 'HdYs6QwciPM', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          45: { id: 's9JllRlcp7A', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          46: { id: 'iPn4uwXQxkI', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          47: { id: '74tCYtIg_Mg', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          48: { id: 'd7ldRpnaJZ8', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          49: { id: 'hfYrr1iBlPM', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          50: { id: 'q9XdhVJGzcw', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          51: { id: 'NPkCHsriRuA', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          52: { id: 'mTh-eY1pRw4', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          53: { id: '5h2_sUQ8JvI', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          54: { id: 'PtRM46LOxUI', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          55: { id: 'VyvYkoUomq0', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          56: { id: '5Mih74Iss4s', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          57: { id: 'G6MVAvh5pdM', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          58: { id: 'aIpQwJTd7pw', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          59: { id: 'AGttHFzA4-Y', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          60: { id: 'RdlvuXliWnM', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          61: { id: 'EXEsViPqwdE', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          62: { id: 'J2pYpoc6MnI', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          63: { id: 'paZB3AXB3mw', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          64: { id: '8yM75aCn-Z4', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          65: { id: 'JsjSmy5ACFw', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          66: { id: '1We4EypMsy0', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          67: { id: 'FknFzcIi-_I', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          68: { id: 'AujfCCr8A5U', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          69: { id: 'KbJHBBb42WU', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          70: { id: '5Suzurg7QhE', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          71: { id: 'RQH1twANX_w', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          72: { id: 'fHq5XlZDHVI', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          73: { id: 'Dsh9rSH9t3Y', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          74: { id: 'mG9ayyFgS1E', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          75: { id: '4LvpkMCksDw', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          76: { id: 'Bp9v2PeFdpM', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          77: { id: 'gEZHX65AzVk', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          78: { id: 'yu-oxYFh8I4', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          79: { id: 'Vx58wkKoB9U', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          80: { id: 'Oefnu4X95L8', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          81: { id: 'kyW7Nrl1pvo', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          82: { id: 'gSHHVrxgIY8', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          83: { id: 'ed_3q1BGaDI', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          84: { id: 'YzG9o4FVwhs', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          85: { id: 'xkstgox33HI', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          86: { id: 'y2_yJEnClDY', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          87: { id: 'pH6B2VOOitY', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          88: { id: 'oBUYonvXtHQ', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          89: { id: 'WgjjlE9WJ0o', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+          90: { id: 'vRuuKt5b4nA', kind: 'full', label: 'Questor Worldwide · Tagalog audio, English subtitles' },
+        },
+        // Widows’ War (v35): EP1–EP48 only — official GMA Network full episodes, ENG SUB, verified playable outside the Philippines. EP49–EP145 exist on GMA’s playlist but are geo-blocked outside the Philippines (checked EP49/50/60/70/75/130/144/145), so they are NOT mapped; the drama’s note says so honestly.
+        'widows-war': {
+          1: { id: 's19Lrbu_Tyk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          2: { id: 'gh_5erQcoiE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          3: { id: '3uMg3YlH16g', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          4: { id: 'TL5BVAw2Z8k', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          5: { id: 'ZF0IwquRVu0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          6: { id: '868numNOQrc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          7: { id: 'jBkGstd6xqA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          8: { id: 'ZPCs1ZaHoE0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          9: { id: 'Y6kCZWL6f08', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          10: { id: 'D-RLfp0J6j0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          11: { id: '5IZtHgYNWPI', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          12: { id: 'FB650FVP5Go', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          13: { id: 'C_4xCwdNR7U', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          14: { id: 'gSI7aLLo_2o', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          15: { id: 'jtcy6MNLjlA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          16: { id: 'GwQZWnComec', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          17: { id: 'PQHFeAKID6A', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          18: { id: 'O8-6iLHdpyA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          19: { id: '2DHBt61GIq8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          20: { id: 'Dm_zx2tUIE8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          21: { id: 'dZ9Z-UBHPes', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          22: { id: '_CXYDtK_f74', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          23: { id: 'JuTB6hQ3Y9c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          24: { id: '6qroaZsKUKM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          25: { id: 'GPit7YkKGQc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          26: { id: 'xQuBjOcmCUA', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          27: { id: 'lFVmYGrCBKw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          28: { id: 'vCVB0fbpzK8', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          29: { id: 'F-st9PWmtGs', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          30: { id: '1vhrQ1XdE1c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          31: { id: 'r4kFhQsePNk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          32: { id: 'yiAJFziU7KM', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          33: { id: '4_k7WaP8zRw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          34: { id: 'AoQFQGKAx74', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          35: { id: 'H4JyyTtFEFU', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          36: { id: 'QDon2E71H_c', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          37: { id: 'RD_9HjeKisE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          38: { id: 'uaP_8hRsVCE', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          39: { id: 'tgJs5a5qaDc', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          40: { id: '3n-a5wS4GT0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          41: { id: 'my6g5eRDDRw', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          42: { id: 'EAKrIcY4gik', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          43: { id: 'qOnAM7aeGgg', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          44: { id: 'Nuz9sVYhRs0', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          45: { id: 'X1o5W1zivKQ', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          46: { id: '6qVJBeHcS7I', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          47: { id: 'oLpgaop9ODk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+          48: { id: '4dR8FNI5EVk', kind: 'full', label: 'GMA Network · Tagalog audio, English subtitles' },
+        },
+        // Humsafar (v35): all 23 episodes are official HUM TV full episodes — verified from the official HUM TV playlist PLbVdwtmx18suCuPDLce5slcf8uCyJREBp (the playlist’s 24th video is a compilation, not an episode).
+        'humsafar': {
+          1: { id: 'iQYGN1_4p08', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          2: { id: 'H39iyu0SZJ0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          3: { id: 'gmUhW3dWpEo', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          4: { id: 'YW_TMyg0LKg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          5: { id: 'DpbeXdvKqTM', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          6: { id: 'M4IPEbK5Elw', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          7: { id: 'EjhpQfgaqtg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          8: { id: 'iLQv6kD_qFI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          9: { id: 'y9y9OdkujHg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          10: { id: '2uVnLxBYTIA', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          11: { id: 'Zd9KfE9XTXE', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          12: { id: 'cU95WwQ0rKY', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          13: { id: 'LFVD1boDAqc', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          14: { id: 'TV9__UYUHeM', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          15: { id: '2NZqe58ZaNg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          16: { id: 'BMMkpDEW9rI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          17: { id: 'K8GmCSzwy9E', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          18: { id: 'JgLBjS7b-rM', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          19: { id: 'wwOndVrTHC0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          20: { id: 'BVt1pQvjXmU', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          21: { id: 'psqrnDLGgTk', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          22: { id: 'VQAE_Qz6G48', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          23: { id: 'tvUUNNlDjj8', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+        },
+        // Ehd-e-Wafa (v35): all 25 episodes are official HUM TV full episodes, English subtitles — verified from the official HUM TV playlist PLbVdwtmx18svFpxCrk8hwA5iyCKBPx67_.
+        'ehd-e-wafa': {
+          1: { id: 'Gaxsb9Uvwt0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          2: { id: 'Oo-LW5HfH7w', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          3: { id: 'itcyZWols_Q', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          4: { id: 'YoFF7wkpLTY', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          5: { id: 'FcjQXNf_RO0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          6: { id: 'bIdMbSV5OZo', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          7: { id: 'q2V8OswrBrY', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          8: { id: 'WxFMaNnCeBs', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          9: { id: 'uDPuHxIRnJk', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          10: { id: 'lY0uBX08420', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          11: { id: 'mLTcw-is_kU', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          12: { id: 'XYmtOcS4s7Y', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          13: { id: '57j605955UQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          14: { id: 'jEkjPhZ7GXo', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          15: { id: 'IEdUyyzEmqo', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          16: { id: '9-UdZF47GpQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          17: { id: 'lmcirpqqY48', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          18: { id: 'Wg_OnBdF2E4', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          19: { id: 'Zn33eoQa2pg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          20: { id: 'PdvYRzHgMX0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          21: { id: '8Q_CFvrm3vI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          22: { id: 'va8MDFFeXV8', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          23: { id: 'Jvmgr8R7QGA', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          24: { id: 'r9GHXVoxRVs', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          25: { id: 'LGGN_HLJ2g0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+        },
+        // Zindagi Gulzar Hai (v35): all 26 episodes are official HUM TV full episodes — verified from the official HUM TV playlist PLbVdwtmx18st6T0etQZFfmCkD38xE6zxz. HUM TV uploaded several episodes twice; the playlist’s IDs are used (each oEmbed-verified).
+        'zindagi-gulzar-hai': {
+          1: { id: 'OrkuogQOKuQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          2: { id: 'dRMcj2K6Bhg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          3: { id: 'qxQz63LhBWs', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          4: { id: 'QkM-ivU3gmc', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          5: { id: 'en2A2niAGNU', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          6: { id: 'A3wmZnzRGM0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          7: { id: 'fYa3KT78IAE', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          8: { id: 'RysiDf5GzqU', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          9: { id: 'Or1q_uEVOjQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          10: { id: 'PLXvMHL_Ma8', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          11: { id: 'pxaecOWAPJo', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          12: { id: '6P812aieSg0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          13: { id: 'LfeYzGXBEZA', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          14: { id: 'ojVnD_Km1JU', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          15: { id: '_kLg5i_pJ8Y', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          16: { id: '3csXehNo9hA', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          17: { id: '5xR5uh8eW0o', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          18: { id: 'K__9X8ibZ_c', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          19: { id: 'fMj6X4sM5wE', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          20: { id: '1c_AzEbLplU', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          21: { id: 'Zet-jmHy4eA', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          22: { id: 'UsPzfquYJdw', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          23: { id: 'gaAXF5vmP4o', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          24: { id: '_lJuaJw7iQk', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          25: { id: 'zwqhPRe6MMc', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          26: { id: '6ldpYcSAxOg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+        },
+        // Parizaad (v35): all 30 episodes are official HUM TV full episodes, English subtitles — verified from the official HUM TV playlist PLbVdwtmx18stXNeBl2fTxbHUsP-HbIYth. EP29 is the Last Mega Ep Part 1 and EP30 is Part 2 (the playlist lists them in reverse order — mapped by title).
+        'parizaad': {
+          1: { id: 'fwZ6JNfXezg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          2: { id: 'AmTcKGfc6FY', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          3: { id: 'N-F4cqDvl98', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          4: { id: 'kMORXV6ZEds', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          5: { id: 'P0-FnGLeZ-s', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          6: { id: 'zK_OfxmGtLU', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          7: { id: 'M2IJ3Eq0VTo', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          8: { id: 'S1pA1-_x-X8', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          9: { id: '3jD_UuOfXeI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          10: { id: '0wXqNJZVayE', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          11: { id: 'lq8oPKgwGAE', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          12: { id: 'C4uIvUBdFH0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          13: { id: 'svpdc0isAdI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          14: { id: 'XPZEhCrRVvQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          15: { id: '0krwgueNwAc', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          16: { id: 'him0YP0vYwQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          17: { id: 'hK6diRwX9-M', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          18: { id: 'oHkn55LEFYs', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          19: { id: 'B4wS9EUIQa0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          20: { id: '87z-rpQY210', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          21: { id: 'eo2iD_wIOcE', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          22: { id: 'LDCrSRAcn04', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          23: { id: 'RDjtaYujOZQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          24: { id: 'vdun73dtG4I', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          25: { id: 'U9PZO6GT94s', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          26: { id: 'hvWBL0XH3zc', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          27: { id: 'ItJJFiDNDA8', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          28: { id: 'aIrvPC5iSvE', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          29: { id: 'K8sdFwsKllk', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          30: { id: 'zO6G6Jncj80', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+        },
+        // Suno Chanda Season 1 (v35): all 30 episodes are official HUM TV full episodes — verified from the official HUM TV playlist PLbVdwtmx18stFM_FE9VAoqlNSfA3QtFtD (OSTs, promos and behind-the-scenes videos in the same playlist are not episodes). Season 2 is a separate season and is not included.
+        'suno-chanda': {
+          1: { id: 'ODl-DYTyNyM', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          2: { id: 'wOLLUrf-ESI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          3: { id: '_awIUj6vXA4', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          4: { id: 'ZlFc9Pu9-00', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          5: { id: 'nY0FYp8y4Lo', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          6: { id: 'HLkbJRcFmL4', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          7: { id: 'cUKZJ4PPxOM', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          8: { id: 'OtHrg9FHZiI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          9: { id: 'COFNJPd1x1M', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          10: { id: '0E0E1gJeIFg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          11: { id: 'wgCTA204v5E', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          12: { id: '1apFC2-Dwb4', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          13: { id: 'XtxaTpmEuQU', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          14: { id: 'BAp43w2_2eI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          15: { id: 'R-O90t9VCSI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          16: { id: 'xEL1_mG8RxA', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          17: { id: 'ixnz-lcSB7A', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          18: { id: '2ZtyMBLF8rM', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          19: { id: 'afT3wJIY1CQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          20: { id: 'b3E2RTuA2Bg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          21: { id: 'IWpK1vvsO2s', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          22: { id: 'fzZXU59cmfs', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          23: { id: 'wF-5A2wS-lA', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          24: { id: '2lYJyMs3PlI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          25: { id: 'w6FCUjAHuRw', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          26: { id: 'xAAS4npEtQc', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          27: { id: 'i0BIKuZaBn0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          28: { id: 'NDN55JTkAUQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          29: { id: 'n3-kRENq-Rs', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          30: { id: 'seX5aev95gI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+        },
+        // Yakeen Ka Safar (v35): all 29 episodes are official HUM TV full episodes — verified from the official HUM TV playlist PLbVdwtmx18sufVJqxqhRpa27go9_a9ZH6. EP7/16/25/28 use HUM TV re-uploads verified by oEmbed; EP20/EP29 use the playlist’s HUM TV uploads — the similarly-titled videos on a channel literally named “Yakeen Ka Safar” are NOT HUM TV and are not used.
+        'yakeen-ka-safar': {
+          1: { id: '-k5fae_GbIw', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          2: { id: 'FOdv11Pn2gw', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          3: { id: 'AxKqLaIiXBg', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          4: { id: 'nd_hRbAd5SY', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          5: { id: 'ni1694r6oQ8', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          6: { id: '3COzrsBzj5s', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          7: { id: '5fQTXdF61x8', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          8: { id: 'xSFHUZykP9Q', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          9: { id: 'VNXi0l6FlUA', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          10: { id: 'aQkTCkEiW-w', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          11: { id: 'ZuYrY-ZvLxw', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          12: { id: '6T1vZFgnpTE', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          13: { id: 'aOWXDIPes00', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          14: { id: '_Dx9hTuWWic', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          15: { id: 'y9GJTm11-JQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          16: { id: 'NBVQtibuCqs', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          17: { id: 'I7QZA0KChvw', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          18: { id: '-llZKAgJw7k', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          19: { id: '8imSqJhTqG0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          20: { id: 'QSLlJpW4SpA', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          21: { id: 'pZRGL5lBsZw', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          22: { id: 'n7lj6fifq0U', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          23: { id: 'D7SAad0GW5M', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          24: { id: 'HYn_djAY4vI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          25: { id: 'VAsO4Pp4zg4', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          26: { id: 'pZdWPuqFq8c', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          27: { id: 'YAZPjEVKr_o', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          28: { id: 'L2I-oaY4Png', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          29: { id: 'SotTpgLZrn8', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+        },
+        // Chupke Chupke (v35): all 30 episodes are official HUM TV full episodes — verified from the official HUM TV playlist PLbVdwtmx18svHpKbKTFVQnyBoOzlroria. EP30 is the HUM TV Last Episode - Eid Special; the video on a channel literally named “Chupke Chupke” is NOT HUM TV and is not used.
+        'chupke-chupke': {
+          1: { id: 'b1fa-Krw48Y', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          2: { id: '4N_8U9Zrl_0', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          3: { id: 'd4HjUsRbMLY', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          4: { id: 'jLOeDMZU-ns', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          5: { id: 'sN_wPpUTCWw', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          6: { id: 'HGTh6VEec2Q', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          7: { id: '1foN2cX2Zcw', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          8: { id: 'lX20ZetFw14', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          9: { id: 'IkdGB04gBRk', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          10: { id: 'huJhYQnwluY', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          11: { id: 'j7JQzIpGFW8', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          12: { id: 'FCI0nrvZ64c', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          13: { id: '52NP4tlEW64', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          14: { id: 'Uq8Ecue93_o', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          15: { id: 'UnfOLHVGwKE', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          16: { id: 'rZ_YmPafhyE', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          17: { id: 'OPAJOiMmHHA', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          18: { id: 'kqSrqQwKyus', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          19: { id: '_zFi3JHlvfM', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          20: { id: 'kmRQF0oeoVI', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          21: { id: 'hst_60j_vzU', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          22: { id: 'VUYYLdKh-GM', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          23: { id: 'l3d9UUQTdq4', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          24: { id: 'OrjAOpvunHs', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          25: { id: 'lD8gzMNt8bQ', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          26: { id: 'AJZuPyQQvN8', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          27: { id: '_hBhDMPPHPk', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          28: { id: '0gUjEZGb1to', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          29: { id: 'jvuDyvaZs-Y', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+          30: { id: 'kf5dyNrdIBM', kind: 'full', label: 'HUM TV · Urdu audio, English subtitles' },
+        },
+        // Kabhi Main Kabhi Tum (v35): all 34 episodes are official ARY Digital full episodes, English subtitles — verified from the official ARY playlist PLb2aaNHUy_gHlSsv6128U9ZeoAPbZyBuj.
+        'kabhi-main-kabhi-tum': {
+          1: { id: 'MyLZnzEcnG8', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          2: { id: 'u6k5fE0QAp4', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          3: { id: 'SfV-PMI3UTg', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          4: { id: 'V3WOyOa20oQ', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          5: { id: 'f1FobBUfz1s', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          6: { id: 'av9BiY6pb7M', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          7: { id: 'yM9MHWkrXdw', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          8: { id: 'xmSkEX-SaiU', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          9: { id: 'Ntq96WdJl4w', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          10: { id: 'Krda9nJnaX0', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          11: { id: 'UADPQ5uHC30', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          12: { id: 'qeqRKbF4Cwk', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          13: { id: '1QSHG4Mw36w', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          14: { id: 'A_gA2bT7ukE', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          15: { id: 'Rv5mGPt5Fdc', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          16: { id: 'kJbSj113Zs8', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          17: { id: 'ASYV7uX1nV8', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          18: { id: 'C6eSmWvSFxM', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          19: { id: 'cXslaKL0Ltc', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          20: { id: 'hPF8twsmzsg', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          21: { id: '3HjQ0orl7So', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          22: { id: 'T6j2bi-Za9E', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          23: { id: 'KoIF6nNh51Y', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          24: { id: 'inqJ47uKqUk', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          25: { id: 'Tk1n_9mAkj4', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          26: { id: 'Lo3cR2NnKpc', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          27: { id: 'rUKxY6_eujE', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          28: { id: '_88D6l5OSDE', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          29: { id: 'lv5_uKvxfXo', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          30: { id: 'MH2-06CZZDc', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          31: { id: '4o79dvaA5Nk', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          32: { id: '-TVTW9AQvFY', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          33: { id: 'EiNlWJfXKlU', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          34: { id: 'SI3wRISW8jA', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+        },
+        // Mere Paas Tum Ho (v35): all 24 YouTube parts are official ARY Digital full episodes with English subtitles (CC) — each verified individually via oEmbed (no verified official ARY playlist URL exists; the circulating playlist PLHWkZlkvcf_d5Y5A9U0lhqams3gj6xgC2 is a fan playlist and was NOT used). 23 broadcast episodes; the finale is split into 2 parts (EP23 Part 1, EP24 Part 2).
+        'mere-paas-tum-ho': {
+          1: { id: 'KsI9py8Z0hM', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          2: { id: 'dWGq062EatA', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          3: { id: '52g98uigSsM', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          4: { id: 'N-JU_7oxswg', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          5: { id: 'MsJ9A9EyeSw', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          6: { id: 'lVfvuYr1PDs', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          7: { id: 'Oagh9tnaB9I', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          8: { id: 'XW3ilNy2mMc', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          9: { id: 'ayKCha2niaQ', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          10: { id: '27WfTthNe5E', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          11: { id: '4UW_dST3q3M', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          12: { id: '4wnFmJlWveA', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          13: { id: 'Dl8BuVUWA4U', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          14: { id: 'oWz45dD9dDI', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          15: { id: 'Ifj4NQKne0o', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          16: { id: 'cU6V-qih0Qo', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          17: { id: '20vFxx8Afcw', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          18: { id: 'fwTojMjZ2PM', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          19: { id: 'NQJggshaMLo', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          20: { id: 'TEZsU2AdAkI', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          21: { id: '_IM6jrRCTgM', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          22: { id: 'kV5F-L5BjZM', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          23: { id: 'Pk7PKGrQYhk', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+          24: { id: 'fucapzoaqLM', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -4170,6 +5241,11 @@
         // v17: Home view hides the era-filter row (filters/sort/count
         // live in single-section views only, in app mode).
         document.body.classList.toggle('home-view', isHomeRows);
+        // v35: the hero (and its carousel) only lives on Home — every
+        // other view hides it (body.section-view) so the section's
+        // grid starts at the top of the screen instead of below the
+        // full-screen hero.
+        document.body.classList.toggle('section-view', !isHomeRows);
         document.getElementById('resultCount').textContent = list.length + (list.length === 1 ? ' drama' : ' dramas');
         var statEl = document.getElementById('statTotal');
         if (statEl) statEl.textContent = DRAMAS.length + ' dramas';
@@ -4186,19 +5262,21 @@
           html += trendingSectionHTML();
           var my = list.filter(function(d){ return !!state.myList[d.id]; });
           if (my.length) html += sectionBlock('My List', my);
-          // Full Episode Free (v19, extended v22, v23): only dramas with a
-          // verified official full episode on YouTube. That is Go Ahead
-          // (all 40 episodes in full), The Untamed (EP1–EP3 in full),
-          // Hidden Love (EP1–EP2 in full), Nirvana in Fire (EP1 in
-          // full) and Love O2O (EP1–EP2 in full) — no K-drama, J-drama
-          // or World drama in the catalog has an official full episode
+          // Full Episode Free (v19, extended v22–v35): only dramas
+          // with a verified official full episode on YouTube — 43
+          // dramas in v35 (29 C-dramas, 5 Philippines, 9 Pakistan,
+          // plus the partial ones: Hidden Love EP1–EP2, You Are My
+          // Glory EP1–EP3, Ashes of Love EP1–EP21, Joy of Life
+          // EP1–EP29 + EP31–EP46, Widows' War EP1–EP48). No K-drama
+          // or J-drama in the catalog has an official full episode
           // on YouTube, so none is listed here.
           var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
-          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 50 episodes of The Untamed, all 54 of Nirvana in Fire, all 40 of Go Ahead, all 30 of Love O2O, all 41 of Go Go Squid!, all 36 of Word of Honor, all 24 of Put Your Head on My Shoulder, all 23 of A Love So Beautiful, all 29 of The Oath of Love, all 44 of The Brightest Star in the Sky, all 39 of The Legend of Anle, all 56 of Love Like the Galaxy, all 59 of Immortal Samsara and all 49 of The Long Ballad, all 73 of The Story of Ming Lan, all 70 of Story of Yanxi Palace, all 24 of The Romance of Tiger and Rose, all 58 of Princess Agents, all 24 of The Eternal Love, all 45 of The Sword and the Brocade, all 48 of The King’s Woman, all 76 of The Legend of Zhen Huan and all 87 of Ruyi’s Royal Love in the Palace play in full inside the app; EP1–EP2 of Hidden Love, EP1–EP3 of You Are My Glory, EP1–EP21 of Ashes of Love and EP1–EP29 + EP31–EP46 of Joy of Life are free too (EP3–EP6 of Hidden Love are official highlights; Joy of Life EP30 is not available).</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
+          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 50 episodes of The Untamed, all 54 of Nirvana in Fire, all 40 of Go Ahead, all 30 of Love O2O, all 41 of Go Go Squid!, all 36 of Word of Honor, all 24 of Put Your Head on My Shoulder, all 23 of A Love So Beautiful, all 29 of The Oath of Love, all 44 of The Brightest Star in the Sky, all 39 of The Legend of Anle, all 56 of Love Like the Galaxy, all 59 of Immortal Samsara and all 49 of The Long Ballad, all 73 of The Story of Ming Lan, all 70 of Story of Yanxi Palace, all 24 of The Romance of Tiger and Rose, all 58 of Princess Agents, all 24 of The Eternal Love, all 45 of The Sword and the Brocade, all 48 of The King’s Woman, all 76 of The Legend of Zhen Huan and all 87 of Ruyi’s Royal Love in the Palace, all 24 of When I Fly Towards You and all 40 of Gen Z, and all 105 of Maria Clara at Ibarra, all 218 of Encantadia, all 188 of Black Rider and all 90 of Voltes V: Legacy, and all 23 of Humsafar, all 25 of Ehd-e-Wafa, all 26 of Zindagi Gulzar Hai, all 30 of Parizaad, all 30 of Suno Chanda (Season 1), all 29 of Yakeen Ka Safar, all 24 parts of Mere Paas Tum Ho, all 30 of Chupke Chupke and all 34 of Kabhi Main Kabhi Tum play in full inside the app; EP1–EP48 of Widows’ War are free too (EP49–EP145 are geo-blocked outside the Philippines); EP1–EP2 of Hidden Love, EP1–EP3 of You Are My Glory, EP1–EP21 of Ashes of Love and EP1–EP29 + EP31–EP46 of Joy of Life are free too (EP3–EP6 of Hidden Love are official highlights; Joy of Life EP30 is not available).</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
           html += sectionBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
           html += sectionBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
           html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
-          html += sectionBlock('World', list.filter(function(d){ return d.section==='world'; }));
+          html += sectionBlock('Philippines', list.filter(function(d){ return d.section==='phdrama'; }));
+          html += sectionBlock('Pakistan', list.filter(function(d){ return d.section==='pkdrama'; }));
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -4237,9 +5315,92 @@
         if (!currentDrama) return;
         var on = !!state.myList[currentDrama.id];
         document.getElementById('detailListBtn').textContent = on ? '✓ In My List — tap to remove' : '+ My List';
-        document.getElementById('heroListBtn').textContent = state.myList['hidden-love'] ? '✓ In My List' : '+ My List';
+        document.getElementById('heroListBtn').textContent = state.myList[heroDrama().id] ? '✓ In My List' : '+ My List';
         document.getElementById('detailRemoveBtn').hidden = !currentDrama.custom;
       }
+
+      // ---------- Rotating hero carousel (v35) ----------
+      // Home no longer shows one fixed drama — 8 featured dramas take
+      // turns, one after another, every 6 seconds. Swiping left/right
+      // or tapping a dot moves between slides and pauses the
+      // auto-advance for 10 seconds before it resumes. The Play
+      // button opens that slide's drama (the same detail dialog the
+      // old static hero opened); the + My List button toggles that
+      // drama. Featured picks favour dramas whose full episodes play
+      // in the app, plus two top-rated K/J titles.
+      var HERO_FEATURED = ['hidden-love', 'the-untamed', 'go-go-squid', 'love-like-the-galaxy', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'squid-game', 'alice-in-borderland'];
+      var heroIndex = 0;
+      var heroTimer = null;
+      var heroResumeAt = 0;
+      function heroDrama() { return byId(HERO_FEATURED[heroIndex]) || byId('hidden-love'); }
+      function renderHero(i, instant) {
+        heroIndex = (i + HERO_FEATURED.length) % HERO_FEATURED.length;
+        var d = heroDrama(); if (!d) return;
+        var hero = document.getElementById('heroCarousel');
+        var apply = function() {
+          var poster = document.getElementById('heroPoster');
+          if (!poster && hero) {
+            poster = document.createElement('img');
+            poster.id = 'heroPoster'; poster.className = 'hero-poster'; poster.alt = '';
+            poster.setAttribute('aria-hidden', 'true');
+            hero.insertBefore(poster, hero.firstChild);
+          }
+          if (poster) {
+            poster.style.display = '';
+            poster.onerror = function() { poster.style.display = 'none'; };
+            poster.src = 'assets/posters/' + d.id + '.jpg';
+          }
+          document.getElementById('heroKicker').textContent = 'Featured · ' + (SECTION_NAMES[d.section] || 'Drama');
+          document.getElementById('heroTitle').textContent = d.title;
+          document.getElementById('heroMeta').innerHTML =
+            '<span><span class="star">★</span> ' + d.rating.toFixed(1) + '</span><span>' + d.year + '</span><span>' + d.episodes + ' episodes</span><span>' + esc(d.genres.join(' · ')) + '</span>';
+          document.getElementById('heroDesc').textContent = d.syn;
+          document.getElementById('heroPlayBtn').setAttribute('data-open-drama', d.id);
+          document.getElementById('heroListBtn').textContent = state.myList[d.id] ? '✓ In My List' : '+ My List';
+          var dots = document.querySelectorAll('#heroDots .hero-dot');
+          for (var j = 0; j < dots.length; j++) dots[j].setAttribute('aria-selected', j === heroIndex ? 'true' : 'false');
+          if (hero) hero.classList.remove('changing');
+        };
+        if (instant || !hero) { apply(); return; }
+        hero.classList.add('changing');
+        setTimeout(apply, 250);
+      }
+      function heroPauseAuto() { heroResumeAt = Date.now() + 10000; }
+      function heroNext() { renderHero(heroIndex + 1); heroPauseAuto(); }
+      function heroPrev() { renderHero(heroIndex - 1); heroPauseAuto(); }
+      function startHeroCarousel() {
+        var dotsBox = document.getElementById('heroDots');
+        if (dotsBox) {
+          var html = '';
+          for (var k = 0; k < HERO_FEATURED.length; k++) {
+            html += '<button class="hero-dot" type="button" role="tab" aria-selected="' + (k === 0 ? 'true' : 'false') + '" aria-label="Featured drama ' + (k + 1) + ': ' + esc((byId(HERO_FEATURED[k]) || {}).title || '') + '" data-hero-dot="' + k + '"></button>';
+          }
+          dotsBox.innerHTML = html;
+          dotsBox.addEventListener('click', function(e) {
+            var dot = e.target.closest('[data-hero-dot]'); if (!dot) return;
+            renderHero(parseInt(dot.getAttribute('data-hero-dot'), 10));
+            heroPauseAuto();
+          });
+        }
+        var heroEl = document.getElementById('heroCarousel');
+        if (heroEl) {
+          var startX = null;
+          heroEl.addEventListener('touchstart', function(e) { if (e.touches.length) startX = e.touches[0].clientX; }, { passive: true });
+          heroEl.addEventListener('touchend', function(e) {
+            if (startX === null) return;
+            var dx = e.changedTouches[0].clientX - startX; startX = null;
+            if (Math.abs(dx) > 40) { if (dx < 0) heroNext(); else heroPrev(); }
+          }, { passive: true });
+        }
+        if (heroTimer) clearInterval(heroTimer);
+        heroTimer = setInterval(function() {
+          if (document.hidden) return;
+          if (Date.now() < heroResumeAt) return;
+          if (state.section !== 'home') return;
+          renderHero(heroIndex + 1);
+        }, 6000);
+      }
+      startHeroCarousel();
 
       // Section switching — the top tab row (wide screens) and the bottom
       // app nav (phones) both drive the same state and stay in sync.
@@ -4254,11 +5415,27 @@
         if (m) m.scrollTo({ top: 0, behavior: 'smooth' });
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+      function scrollCatalogIntoView() {
+        var c = document.getElementById('catalog');
+        if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       function goSection(sec, scrollTop) {
         state.section = sec;
         syncSectionUI();
         render();
-        if (scrollTop) scrollAppTop();
+        // v35: tapping a section must SHOW that section's dramas at
+        // once. Home scrolls to the top (hero + rows); any other
+        // section scrolls the grid itself into view — before this fix
+        // the full-screen hero stayed on screen after a tap and the
+        // new grid sat below the fold, so it looked like the button
+        // did nothing. The hero is also hidden in section views now
+        // (body.section-view), so the grid starts at the top.
+        if (sec === 'home') { if (scrollTop) scrollAppTop(); }
+        else scrollCatalogIntoView();
+        // Keep the selected pill visible in the sideways-scrolling
+        // pill row (there are 8 pills now).
+        var sel = document.querySelector('#tabs .tab[data-section="' + sec + '"]');
+        if (sel && sel.scrollIntoView) sel.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
       }
       document.getElementById('tabs').addEventListener('click', function(e) {
         var t = e.target.closest('[data-section]'); if (!t) return;
@@ -4268,6 +5445,24 @@
         var t = e.target.closest('[data-section]'); if (!t) return;
         goSection(t.getAttribute('data-section'), true);
       });
+      // v35: a direct click handler on every section button, as well
+      // as the delegated ones above. The delegated handlers pass in a
+      // DOM harness, but on Sami's phone a tap inside the sideways
+      // scrolling pill row / the fixed bottom bar was not reaching the
+      // section switch reliably — a handler on the button itself
+      // cannot be swallowed by an intermediate scroll container, and
+      // it stops the event so the section only switches once.
+      (function bindSectionButtons() {
+        var btns = document.querySelectorAll('[data-section]');
+        for (var i = 0; i < btns.length; i++) {
+          (function(b) {
+            b.addEventListener('click', function(e) {
+              e.stopPropagation();
+              goSection(b.getAttribute('data-section'), b.closest('#bottomNav') ? true : false);
+            });
+          })(btns[i]);
+        }
+      })();
       // Era filters
       document.getElementById('eraFilters').addEventListener('click', function(e) {
         var c = e.target.closest('[data-era]'); if (!c) return;
@@ -4383,8 +5578,9 @@
         updateListBtn(); render();
       });
       document.getElementById('heroListBtn').addEventListener('click', function() {
-        if (state.myList['hidden-love']) delete state.myList['hidden-love']; else state.myList['hidden-love'] = true;
-        currentDrama = byId('hidden-love'); updateListBtn(); render();
+        var hd = heroDrama(); if (!hd) return;
+        if (state.myList[hd.id]) delete state.myList[hd.id]; else state.myList[hd.id] = true;
+        currentDrama = hd; updateListBtn(); render();
       });
       // Dialog close buttons
       document.addEventListener('click', function(e) {
