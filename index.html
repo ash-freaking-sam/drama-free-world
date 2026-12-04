@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '19';
+      window.__APP_VERSION__ = '20';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1121,7 +1121,6 @@
         </div>
         <p class="player-label" id="playerLabel"></p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <a class="btn btn-accent" id="playerOpenYt" href="#" target="_blank" rel="noopener">Open on YouTube</a>
           <button class="btn" type="button" data-close>Close</button>
         </div>
       </div>
@@ -1370,17 +1369,14 @@
       var playerFrame = document.getElementById('playerFrame');
       function openPlayer(d, ep) {
         var v = (OFFICIAL_VIDEOS[d.id] || {})[ep];
-        var searchUrl = ytSearch(d, ep);
         document.getElementById('playerTitle').textContent = d.title + ' — Episode ' + ep;
         var labelEl = document.getElementById('playerLabel');
         if (v) {
           playerFrame.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&autoplay=1';
-          document.getElementById('playerOpenYt').href = 'https://www.youtube.com/watch?v=' + v.id;
           labelEl.innerHTML = '<b>✓ ' + (v.kind === 'full' ? 'Official full episode' : 'Official highlights') + '</b> — ' + esc(v.label);
         } else {
           var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
           playerFrame.src = 'https://www.youtube-nocookie.com/embed?listType=search&list=' + encodeURIComponent(q);
-          document.getElementById('playerOpenYt').href = searchUrl;
           labelEl.innerHTML = '<b>Top YouTube result for the official search</b> — please check it is the official upload. No verified official video for this episode yet.';
         }
         if (!playerDlg.open) playerDlg.showModal();
