@@ -1,0 +1,1759 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="theme-color" content="#100e18" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Drama Free World" />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <title>Drama Free World</title>
+    <script>
+      // Capture Android's native install offer the moment the browser makes
+      // it — the event fires once, early, and a used/dismissed offer cannot
+      // be reused. The Download App button fires it directly: one tap, the
+      // system install dialog, the app lands on the phone. No shortcut menu.
+      window.__bipEvent = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__bipEvent = e;
+      });
+      // Installed-app detection — runs on EVERY launch, before first paint:
+      // the 'appinstalled' event fires once, at install time only, so it
+      // cannot be what hides install UI on later launches. If this page is
+      // running as the installed app (standalone / fullscreen /
+      // minimal-ui, or iOS standalone), mark it installed NOW. The <html>
+      // class hides install UI from the very first paint; the same classes
+      // are added to <body> as soon as it exists. Nothing is stored at
+      // install time — this is live display-mode detection, every launch.
+      function dfwIsInstalled() {
+        try {
+          return window.matchMedia('(display-mode: standalone)').matches ||
+            window.matchMedia('(display-mode: fullscreen)').matches ||
+            window.matchMedia('(display-mode: minimal-ui)').matches ||
+            window.navigator.standalone === true;
+        } catch (e) { return false; }
+      }
+      function dfwMarkInstalled() {
+        document.documentElement.classList.add('is-installed', 'standalone-app');
+        if (document.body) document.body.classList.add('is-installed', 'standalone-app');
+      }
+      if (dfwIsInstalled()) dfwMarkInstalled();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () { if (dfwIsInstalled()) dfwMarkInstalled(); });
+      }
+      window.addEventListener('appinstalled', function () {
+        window.__bipEvent = null;
+        dfwMarkInstalled();
+        var btns = document.querySelectorAll('.download-btn');
+        for (var i = 0; i < btns.length; i++) btns[i].textContent = '✓ App Downloaded';
+      });
+      // ---------- Always the latest version ----------
+      // This web page IS the app: the home-screen shortcut opens this same
+      // page, so an update published here must show up there
+      // by itself — there is no separate app version to update. The page checks
+      // assets/version.json (never from cache) against the version baked
+      // into this build; if the server has a newer one, it reloads once so
+      // the fresh page replaces the stale cached copy.
+      window.__APP_VERSION__ = '17';
+      function dfwVersionCheck() {
+        if (!window.fetch) return;
+        fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !data.version || String(data.version) === window.__APP_VERSION__) return;
+            // Reload guard: remember how many times this session already
+            // reloaded for this server version. One reload is normally
+            // enough (cached v12 → server v13 → reload once → v13). A
+            // second attempt is allowed in case the first reload still
+            // served stale cached HTML; after that it stops, so the page
+            // can never reload in a loop. The guard is per session, so a
+            // fresh app launch checks again from scratch.
+            var key = 'dfwReloadedFor';
+            var attempts = 0;
+            try {
+              var rec = JSON.parse(sessionStorage.getItem(key) || 'null');
+              if (rec && rec.v === String(data.version)) attempts = rec.n || 0;
+              if (attempts >= 2) return;
+              sessionStorage.setItem(key, JSON.stringify({ v: String(data.version), n: attempts + 1 }));
+            } catch (e) { /* storage unavailable: still reload once per load */ }
+            window.location.reload();
+          })
+          .catch(function () { /* offline or blocked: keep showing this copy */ });
+      }
+      dfwVersionCheck();
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') dfwVersionCheck();
+      });
+      window.addEventListener('focus', dfwVersionCheck);
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #100e18;
+        --bg2: #17141f;
+        --card: #1d1929;
+        --card2: #262033;
+        --line: #332b47;
+        --ink: #f4f1fa;
+        --muted: #b3aac4;
+        --faint: #8b819e;
+        --accent: #ff4d5e;
+        --accent-ink: #ffffff;
+        --gold: #ffb340;
+        --good: #3ecf8e;
+        --radius: 14px;
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .display { font-family: "Bricolage Grotesque", "Manrope", sans-serif; }
+      a { color: var(--accent); }
+      button { font: inherit; cursor: pointer; }
+      :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+      /* ---------- toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 40;
+        background: rgba(16, 14, 24, .92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 16px;
+        display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+        max-width: 1200px; margin: 0 auto;
+      }
+      .search-wrap { display: flex; gap: 8px; flex: 1 1 320px; min-width: 0; }
+      .search-wrap input {
+        flex: 1; min-width: 0;
+        background: var(--card); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 10px 18px; font-size: 1rem;
+      }
+      .search-wrap input::placeholder { color: var(--faint); }
+      .btn {
+        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 999px; padding: 9px 20px; font-weight: 700;
+      }
+      .btn:hover { background: var(--card2); }
+      .btn-accent {
+        background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+      }
+      .btn-accent:hover { background: #ff6472; }
+      @media (max-width: 640px) {
+        .search-wrap { flex: 1 1 100%; }
+      }
+
+      main { max-width: 1200px; margin: 0 auto; padding: 0 16px 64px; }
+
+      /* ---------- hero ---------- */
+      .hero {
+        margin-top: 18px; border-radius: 20px; overflow: hidden; position: relative;
+        background: linear-gradient(100deg, #2b1030 0%, #571d3d 45%, #8c2b3f 100%);
+        min-height: 340px; display: flex; align-items: flex-end;
+      }
+      .hero::after {
+        content: "Hidden Love"; position: absolute; right: -10px; top: 8px;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: clamp(4rem, 14vw, 10rem); line-height: .95; text-align: right;
+        color: rgba(255,255,255,.13); pointer-events: none; max-width: 70%;
+      }
+      .hero-body { position: relative; z-index: 1; padding: 28px; max-width: 620px; }
+      .hero-kicker { color: #ffd9dd; font-weight: 800; letter-spacing: .14em; font-size: .78rem; text-transform: uppercase; }
+      .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); margin: 8px 0 6px; line-height: 1.02; }
+      .hero-meta { color: #ffe9eb; font-weight: 600; display: flex; gap: 14px; flex-wrap: wrap; }
+      .hero-meta .star { color: var(--gold); }
+      .hero p { color: #f6dfe2; line-height: 1.55; margin: 12px 0 20px; }
+      .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+      .hero-actions .btn { padding: 12px 26px; font-size: 1.02rem; }
+      .btn-ghost { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.35); color: #fff; }
+      .btn-ghost:hover { background: rgba(255,255,255,.22); }
+
+      /* ---------- nav tabs ---------- */
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; padding: 22px 2px 4px; }
+      .tab {
+        flex: 0 0 auto; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--card); color: var(--ink); padding: 9px 20px; font-weight: 700;
+      }
+      .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 2px 4px; }
+      .chip {
+        border-radius: 999px; border: 1px solid var(--line); background: var(--bg2);
+        color: var(--muted); padding: 7px 16px; font-weight: 600; font-size: .92rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .filters .spacer { flex: 1; }
+
+      /* ---------- sections & grid ---------- */
+      .section-head { display: flex; align-items: baseline; gap: 14px; margin: 30px 0 6px; flex-wrap: wrap; }
+      .section-head h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0; }
+      .section-head p { color: var(--muted); margin: 0; }
+      .grid {
+        display: grid; gap: 18px; margin-top: 16px;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      }
+      @media (min-width: 760px) { .grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
+      .poster-card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; text-align: left; padding: 0; color: var(--ink); width: 100%;
+        display: flex; flex-direction: column;
+      }
+      .poster {
+        aspect-ratio: 2 / 3; position: relative; display: flex; align-items: flex-end;
+        padding: 14px; overflow: hidden;
+      }
+      .poster-img {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center 22%;
+      }
+      /* The poster art carries its own title, so the big overlay title is
+         only for dramas without a poster image (e.g. ones added by Sami). */
+      .poster.has-img .poster-title { display: none; }
+      .hero-poster {
+        position: absolute; top: 0; right: 0; height: 100%;
+        width: min(44%, 360px); object-fit: cover; object-position: center 18%;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%);
+        mask-image: linear-gradient(90deg, transparent, #000 42%);
+        pointer-events: none;
+      }
+      .detail-poster {
+        width: 100%; height: 190px; object-fit: cover; object-position: center 20%;
+        border-radius: 14px; margin-bottom: 16px; display: block;
+        border: 1px solid var(--line);
+      }
+      .poster::before {
+        content: attr(data-initials); position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: 4.2rem; color: rgba(255,255,255,.16);
+      }
+      .poster-title {
+        position: relative; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: 1.28rem; line-height: 1.12; color: #fff;
+        text-shadow: 0 2px 10px rgba(0,0,0,.45);
+      }
+      .poster-badge {
+        position: absolute; top: 10px; left: 10px; z-index: 1;
+        background: rgba(10, 8, 16, .72); color: #fff; font-size: .72rem; font-weight: 800;
+        letter-spacing: .08em; padding: 5px 9px; border-radius: 999px; text-transform: uppercase;
+      }
+      .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+      .card-body h3 { margin: 0; font-size: 1.02rem; line-height: 1.3; }
+      .card-meta { color: var(--muted); font-size: .88rem; font-weight: 600; }
+      .card-meta .star { color: var(--gold); }
+      .card-genre { color: var(--faint); font-size: .85rem; }
+      .empty { color: var(--muted); padding: 34px 6px; font-size: 1.02rem; }
+
+      footer { color: var(--faint); font-size: .9rem; line-height: 1.6; margin-top: 48px; border-top: 1px solid var(--line); padding-top: 20px; }
+
+      /* ---------- dialogs ---------- */
+      dialog {
+        background: var(--bg2); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 20px; padding: 0; max-width: min(680px, calc(100vw - 28px));
+        width: 100%; max-height: 88vh;
+      }
+      dialog::backdrop { background: rgba(5, 4, 10, .72); }
+      .dialog-body { padding: 24px; overflow-y: auto; max-height: 88vh; }
+      .dialog-body h2 { margin: 0 40px 8px 0; font-size: 1.6rem; line-height: 1.15; }
+      .dialog-close {
+        position: sticky; top: 0; float: right; margin: 14px 14px 0 0;
+        width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--card); color: var(--ink); font-size: 1.1rem; z-index: 2;
+      }
+      .detail-meta { color: var(--muted); font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 10px; }
+      .detail-meta .star { color: var(--gold); }
+      .dialog-body p.syn { color: var(--muted); line-height: 1.6; }
+      .ep-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+      .ep-row {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+      }
+      .ep-row .ep-no { font-weight: 800; min-width: 74px; }
+      .ep-row .ep-dur { color: var(--faint); font-size: .9rem; flex: 1; }
+      .ep-row a {
+        text-decoration: none; background: var(--accent); color: #fff; font-weight: 800;
+        padding: 8px 16px; border-radius: 999px; font-size: .92rem; white-space: nowrap;
+        display: inline-flex; align-items: center; min-height: 2.25rem;
+      }
+      /* ---------- polish pass ---------- */
+      ::selection { background: var(--accent); color: #fff; }
+      body {
+        background:
+          radial-gradient(900px 480px at 85% -80px, rgba(255, 77, 94, .10), transparent 60%),
+          radial-gradient(700px 420px at -120px 30%, rgba(255, 179, 64, .05), transparent 60%),
+          var(--bg);
+      }
+      .toolbar { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+      .btn { transition: background .18s ease, transform .18s ease, border-color .18s ease; }
+      .btn:active { transform: scale(.97); }
+      .btn-add {
+        background: var(--gold); border-color: var(--gold); color: #2a1a00; font-weight: 800;
+      }
+      .btn-add:hover { background: #ffc25e; border-color: #ffc25e; }
+      .btn-danger {
+        background: transparent; border-color: #6e2b33; color: #ff8a94;
+      }
+      .btn-danger:hover { background: rgba(255, 77, 94, .12); }
+      @media (max-width: 640px) {
+        .add-btn { flex: 1 1 100%; padding: 12px 10px; font-size: .98rem; }
+      }
+
+      .hero { border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      .hero-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+      .hero-stats span {
+        background: rgba(10, 8, 16, .45); border: 1px solid rgba(255,255,255,.22);
+        color: #fff; font-weight: 700; font-size: .86rem; padding: 6px 12px; border-radius: 999px;
+      }
+
+      .tab, .chip { transition: background .18s ease, color .18s ease, border-color .18s ease; }
+      .tab:hover, .chip:hover { border-color: var(--faint); }
+      .sort-select {
+        background: var(--bg2); color: var(--ink); border: 1px solid var(--line);
+        border-radius: 999px; padding: 7px 12px; font: inherit; font-size: .92rem; font-weight: 600;
+      }
+
+      .section-head h2 { position: relative; padding-left: 14px; }
+      .section-head h2::before {
+        content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 4px;
+        border-radius: 4px; background: var(--accent);
+      }
+
+      .poster-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+      .poster-card:hover {
+        transform: translateY(-5px); border-color: #574a78;
+        box-shadow: 0 18px 38px rgba(0,0,0,.5);
+      }
+      .poster::after {
+        content: ""; position: absolute; inset: 0;
+        background: linear-gradient(180deg, transparent 52%, rgba(5, 3, 10, .55) 100%);
+      }
+      .poster-custom {
+        position: absolute; top: 10px; right: 10px; z-index: 1;
+        background: var(--gold); color: #2a1a00; font-size: .72rem; font-weight: 800;
+        padding: 5px 9px; border-radius: 999px; letter-spacing: .04em;
+      }
+
+      /* ---------- add-drama form ---------- */
+      .form-grid { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin-top: 14px; }
+      .form-grid .full { grid-column: 1 / -1; }
+      @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+      .field label { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+      .field label .req { color: var(--accent); }
+      .field input, .field select, .field textarea {
+        width: 100%; background: var(--card); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 12px;
+        padding: 10px 14px; font: inherit; font-size: .98rem;
+      }
+      .field textarea { resize: vertical; min-height: 76px; }
+      .field .hint { color: var(--faint); font-size: .84rem; margin-top: 5px; line-height: 1.45; }
+      .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+      .swatch {
+        width: 46px; height: 46px; border-radius: 12px; border: 2px solid transparent;
+        padding: 0; min-height: 46px;
+      }
+      .swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--gold); }
+      .form-error { color: #ff8a94; font-weight: 700; margin: 12px 0 0; }
+      .form-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .form-actions .btn { flex: 1; padding: 12px; }
+
+      /* ---------- toast ---------- */
+      .toast {
+        position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+        background: #262033; color: var(--ink); border: 1px solid var(--line);
+        border-radius: 999px; padding: 12px 22px; font-weight: 700; z-index: 90;
+        box-shadow: 0 16px 40px rgba(0,0,0,.55); opacity: 0; pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease; max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      /* ---------- credit ---------- */
+      .credit {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 700;
+        letter-spacing: .06em; color: var(--gold);
+      }
+      .credit::before, .credit::after {
+        content: ""; width: 26px; height: 1px;
+        background: linear-gradient(90deg, transparent, var(--gold));
+      }
+      .credit::after { background: linear-gradient(90deg, var(--gold), transparent); }
+      .hero-credit { margin-top: 18px; font-size: .92rem; color: #ffd98a; }
+      .hero-credit::before, .hero-credit::after { width: 18px; }
+      footer .credit { font-size: 1.02rem; }
+      .footer-credit { text-align: center; margin-bottom: 14px; }
+
+      /* ---------- app shell ---------- */
+      /* This is an app, not a web page: on phones the screen is a fixed app
+         frame — toolbar on top, scrolling catalog in the middle, tab bar at
+         the bottom in the layout flow, so the bar can never cover content.
+         No rubber-band scroll out to a browser, no tap flash, and the frame
+         respects the phone's notch / gesture areas full-screen. */
+      html { overscroll-behavior-y: none; }
+      body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+      .toolbar { padding-top: calc(12px + env(safe-area-inset-top, 0px)); }
+      main { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+
+      /* Bottom app navigation — the sections live here on phones, like a
+         native app's tab bar. On wide screens the top tab row stays. */
+      .app-nav {
+        display: none;
+        background: rgba(18, 15, 27, .98);
+        border-top: 1px solid var(--line);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+      }
+      .app-nav button {
+        flex: 1 1 0; min-width: 0; background: none; border: none; color: var(--faint);
+        display: flex; flex-direction: column; align-items: center; gap: 3px;
+        padding: 7px 2px 5px; font-size: .68rem; font-weight: 700; letter-spacing: .02em;
+        border-radius: 12px; min-height: 52px;
+      }
+      .app-nav button .nav-glyph {
+        width: 34px; height: 24px; border-radius: 999px;
+        display: flex; align-items: center; justify-content: center;
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: .82rem;
+      }
+      .app-nav button .nav-glyph svg { width: 19px; height: 19px; fill: currentColor; }
+      .app-nav button[aria-selected="true"] { color: var(--ink); }
+      .app-nav button[aria-selected="true"] .nav-glyph { background: var(--accent); color: #fff; }
+      @media (max-width: 760px) {
+        html, body { height: 100%; }
+        body { display: flex; flex-direction: column; height: 100dvh; }
+        .toolbar { position: static; flex: 0 0 auto; }
+        main {
+          flex: 1 1 auto; min-height: 0; overflow-y: auto;
+          -webkit-overflow-scrolling: touch; width: 100%;
+          padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+        }
+        .app-nav { display: flex; flex: 0 0 auto; }
+        .tabs { display: none; }
+      }
+
+      /* ---------- download band ---------- */
+      .download-band {
+        margin-top: 18px; border: 1px solid var(--line); border-radius: 20px;
+        background: var(--bg2); padding: 22px;
+        display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+        box-shadow: 0 16px 40px rgba(0,0,0,.3);
+      }
+      .download-band .app-icon {
+        width: 76px; height: 76px; border-radius: 18px; flex: 0 0 auto; display: block;
+      }
+      .app-icon-ring {
+        flex: 0 0 auto; padding: 3px; border-radius: 21px;
+        background: conic-gradient(from 210deg, var(--accent), var(--gold), #3ecf8e, var(--accent));
+        box-shadow: 0 10px 28px rgba(255, 77, 94, .28);
+      }
+      .app-icon-ring .app-icon { border-radius: 18px; }
+      .download-band-text { flex: 1 1 300px; min-width: 0; }
+      .download-band-text h2 { margin: 0 0 6px; font-size: 1.5rem; }
+      .download-band-text p { margin: 0; color: var(--muted); line-height: 1.55; }
+      .download-band .download-btn { padding: 14px 28px; font-size: 1.05rem; }
+      /* Installed app: no install UI at all — the app is already
+         installed, so Download App must never show, in the toolbar or
+         in the band. Hidden from the very first paint via the <html>
+         class (set in <head> before the page renders) and via the body
+         class on every installed launch. Search, + Add Drama, TV Mode,
+         tabs and the catalog are app features and stay visible. */
+      html.is-installed .download-btn,
+      body.is-installed .download-btn,
+      html.is-installed .download-band,
+      body.is-installed .download-band { display: none !important; }
+      @media (max-width: 640px) {
+        .download-btn-top, .add-btn { flex: 1 1 calc(50% - 5px); }
+        .download-band .download-btn { flex: 1 1 100%; }
+      }
+
+      /* ---------- download dialog steps ---------- */
+      .steps-block { margin-top: 18px; }
+      .steps-block[hidden] { display: none; }
+      .steps-block h3 { margin: 0 0 6px; font-size: 1.08rem; }
+      .steps-block ol { margin: 6px 0 0; padding-left: 20px; color: var(--muted); line-height: 1.65; }
+      .steps-block ol b { color: var(--ink); }
+
+      /* ---------- install icon check ---------- */
+      /* The one check that decides what gets installed: the install box
+         should show this app's red play-button icon and the name
+         "Drama Free World". This callout shows the app's real icon so
+         the user can compare before tapping anything. */
+      .icon-check {
+        margin-top: 16px; display: flex; gap: 14px; align-items: center;
+        border: 1px solid var(--gold); border-radius: 14px;
+        background: rgba(255, 179, 64, .07); padding: 14px 16px;
+      }
+      .icon-check img { width: 52px; height: 52px; border-radius: 12px; flex: 0 0 auto; display: block; }
+      .icon-check p { margin: 0; color: var(--muted); line-height: 1.55; font-size: .95rem; }
+      .icon-check p b { color: var(--ink); }
+
+      /* ---------- TV mode ---------- */
+      /* Android TV / big-screen layout: everything scales up for sofa
+         viewing, posters get big, and the remote's focus ring is thick
+         and unmissable. D-pad arrows move the focus; OK/Enter opens
+         whatever is focused; Back/Escape closes a detail view.
+         Open with ?tv=1 in the URL to force TV mode on any TV browser. */
+      body.tv-mode { font-size: 22px; }
+      body.tv-mode main { max-width: 1760px; padding-bottom: 110px; }
+      body.tv-mode .toolbar { max-width: 1760px; position: static; }
+      body.tv-mode .toolbar .search-wrap input { font-size: 1.15rem; padding: 14px 22px; }
+      body.tv-mode .tabs { display: flex; }
+      body.tv-mode .app-nav { display: none !important; }
+      body.tv-mode .download-band { display: none !important; }
+      body.tv-mode .download-btn { display: none !important; }
+      body.tv-mode .hero { min-height: 520px; }
+      body.tv-mode .hero-body { max-width: 780px; padding: 36px; }
+      body.tv-mode .hero h1 { font-size: clamp(3rem, 7vw, 4.6rem); }
+      body.tv-mode .hero p { font-size: 1.15rem; }
+      body.tv-mode .hero-meta { font-size: 1.1rem; }
+      body.tv-mode .hero-actions .btn { padding: 16px 34px; font-size: 1.25rem; }
+      body.tv-mode .hero-stats { font-size: 1.05rem; }
+      body.tv-mode .grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px; }
+      body.tv-mode .card-body h3 { font-size: 1.5rem; }
+      body.tv-mode .card-meta { font-size: 1.15rem; }
+      body.tv-mode .card-genre { font-size: 1.1rem; }
+      body.tv-mode .section-head h2 { font-size: 1.9rem; }
+      body.tv-mode .tab, body.tv-mode .chip { font-size: 1.25rem; padding: 16px 32px; }
+      body.tv-mode .btn { font-size: 1.25rem; padding: 16px 34px; }
+      body.tv-mode .ep-row { padding: 20px 24px; font-size: 1.25rem; }
+      body.tv-mode .ep-row a { font-size: 1.2rem; }
+      body.tv-mode .dialog-body h2 { font-size: 2rem; }
+      body.tv-mode .dialog-body p.syn { font-size: 1.15rem; }
+      body.tv-mode :focus-visible {
+        outline: 6px solid var(--gold); outline-offset: 4px;
+        box-shadow: 0 0 0 10px rgba(255, 179, 64, .3);
+      }
+      body.tv-mode .poster-card:focus-visible { transform: translateY(-4px) scale(1.05); border-color: var(--gold); }
+      .tv-toggle[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      /* On-screen remote hint, TV mode only — small pill at the bottom. */
+      .tv-hint { display: none; }
+      body.tv-mode .tv-hint {
+        display: block; position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: 20px; z-index: 60; white-space: nowrap;
+        background: rgba(8, 6, 14, .78); color: #fff;
+        border: 1px solid var(--gold); border-radius: 999px;
+        padding: 12px 26px; font-size: 1.05rem; font-weight: 600;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, .5); pointer-events: none;
+      }
+
+      /* ---------- v15: installed app shell (wide-viewport fix) ---------- */
+      /* When the app runs installed on a phone it must feel like a
+         mobile app, not a web page in a browser tab: a clean header
+         with the app's own icon + name, search and + Add Drama, no
+         TV Mode button (that is for TV, and stays visible in browser
+         and TV contexts), and a tab bar pinned to the bottom like a
+         native app's. TV mode is untouched — its own rules below and
+         above still win there (body.tv-mode hides the tab bar). */
+      .app-brand { display: none; align-items: center; gap: 10px; flex: 1 1 100%; min-width: 0; }
+      .app-brand img { width: 30px; height: 30px; border-radius: 8px; display: block; flex: 0 0 auto; }
+      .app-brand span {
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: 1.18rem; line-height: 1.1; letter-spacing: .01em; white-space: nowrap;
+        overflow: hidden; text-overflow: ellipsis;
+      }
+      /* v15: the installed shell rules apply at ANY viewport width, not
+         only under 760px. The installed app can render wide (Chrome
+         "Desktop site" mode on a phone), and in v14 the brand row, the
+         hidden TV toggle and the pinned tab bar all sat inside a
+         max-width: 760px query, so on a wide viewport the app looked
+         like a plain web page even though it was installed. */
+      /* Brand row + hide the TV toggle, installed app only. */
+      html.is-installed body:not(.tv-mode) .app-brand { display: flex; }
+      html.is-installed body:not(.tv-mode) .tv-toggle { display: none !important; }
+      /* Tab bar: pinned to the bottom, always visible, above the
+         Android gesture bar thanks to safe-area padding. */
+      html.is-installed body:not(.tv-mode) .app-nav {
+        display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, .45);
+        padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+      }
+      html.is-installed body:not(.tv-mode) .app-nav button { min-height: 56px; }
+      /* Keep the last poster row and the footer clear of the pinned bar. */
+      html.is-installed body:not(.tv-mode) main {
+        padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+      }
+      /* Toast floats above the pinned tab bar instead of behind it. */
+      html.is-installed body:not(.tv-mode) .toast {
+        bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+      }
+      /* No sideways scroll in the installed app, at any width. */
+      html.is-installed body:not(.tv-mode) { overflow-x: hidden; }
+      html.is-installed body:not(.tv-mode) main { overflow-x: hidden; }
+      @media (max-width: 760px) {
+        /* App-like phone layout: roomy touch targets, no sideways scroll. */
+        html.is-installed body:not(.tv-mode) main { padding-left: 14px; padding-right: 14px; }
+        html.is-installed body:not(.tv-mode) .search-wrap input { min-height: 48px; }
+        html.is-installed body:not(.tv-mode) .tab,
+        html.is-installed body:not(.tv-mode) .chip { min-height: 44px; }
+        html.is-installed body:not(.tv-mode) .ep-row a { min-height: 44px; }
+      }
+      @media (max-width: 480px) {
+        html.is-installed body:not(.tv-mode) .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+        }
+      }
+
+      /* ---------- app splash (standalone launch) ---------- */
+      /* When the installed app opens, the first thing on screen is Drama
+         Free World's own launch screen — its play-button icon and name —
+         never a host page. Shown only in standalone/installed mode, and
+         it fades out as soon as the catalog has rendered. */
+      .splash {
+        display: none;
+        position: fixed; inset: 0; z-index: 200;
+        background:
+          radial-gradient(700px 420px at 85% -60px, rgba(255, 77, 94, .16), transparent 60%),
+          radial-gradient(560px 380px at -100px 70%, rgba(255, 179, 64, .08), transparent 60%),
+          var(--bg);
+        flex-direction: column; align-items: center; justify-content: center;
+        gap: 18px; padding: 24px; text-align: center;
+        opacity: 1; transition: opacity .45s ease;
+      }
+      body.standalone-app .splash { display: flex; }
+      .splash.gone { opacity: 0; pointer-events: none; }
+      .splash img { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 18px 44px rgba(255, 77, 94, .30); }
+      .splash .splash-name {
+        font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+        font-size: 1.9rem; line-height: 1.1; margin: 0;
+      }
+      .splash .splash-sub { color: var(--muted); font-weight: 600; margin: 0; }
+      .splash .splash-credit { margin-top: 10px; font-size: .85rem; }
+
+      /* ---------- v16: Netflix-style app home ---------- */
+      /* Sami's note on the installed app: it still feels like a web page.
+         The Netflix Android app is the model — one big full-bleed hero,
+         category chips in a scrolling row, poster rows that scroll
+         sideways instead of a desktop grid, and a floating pill tab bar.
+         Like the v15 shell, these rules apply in installed mode at ANY
+         viewport width (the installed app can render wide on a phone),
+         and the same layout is used on narrow phone browsers
+         (max-width: 760px). TV mode is untouched: every selector below
+         excludes .tv-mode, and body.tv-mode still hides the tab bar. */
+      /* --- v16 installed app (any width) --- */
+      html.is-installed body:not(.tv-mode) main { padding-left: 16px; padding-right: 16px; }
+      /* Hero: full-bleed Netflix hero — tall poster, dark gradient, big
+         title, prominent white Play button. The giant outline title in
+         .hero::after becomes the gradient overlay instead. */
+      html.is-installed body:not(.tv-mode) .hero {
+        margin: 0 -16px 8px; border-radius: 0; border: 0;
+        min-height: clamp(480px, 72vh, 640px);
+      }
+      html.is-installed body:not(.tv-mode) .hero-poster {
+        left: 0; right: 0; width: 100%;
+        -webkit-mask-image: none; mask-image: none;
+      }
+      html.is-installed body:not(.tv-mode) .hero::after {
+        content: ""; left: 0; right: 0; top: 0; bottom: 0; max-width: none; font-size: 0;
+        background: linear-gradient(180deg, rgba(16,14,24,.32) 0%, rgba(16,14,24,0) 30%, rgba(16,14,24,.18) 55%, rgba(16,14,24,.88) 84%, var(--bg) 100%);
+      }
+      html.is-installed body:not(.tv-mode) .hero h1 { font-size: clamp(2.6rem, 9vw, 4.2rem); }
+      html.is-installed body:not(.tv-mode) .hero-stats { display: none; }
+      html.is-installed body:not(.tv-mode) .hero-actions .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 13px 30px; font-size: 1.05rem; min-height: 48px;
+      }
+      html.is-installed body:not(.tv-mode) .hero-actions .btn-accent {
+        background: #fff; border-color: #fff; color: #111; min-width: 150px;
+      }
+      html.is-installed body:not(.tv-mode) .hero-actions .btn-accent:hover { background: #e8e8e8; }
+      /* Category chips: Netflix-style scrolling pill row under the top bar. */
+      html.is-installed body:not(.tv-mode) .tabs {
+        display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px;
+        padding: 16px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      html.is-installed body:not(.tv-mode) .tabs::-webkit-scrollbar { display: none; }
+      html.is-installed body:not(.tv-mode) .tab {
+        background: rgba(255,255,255,.14); border-color: transparent; color: #fff;
+        padding: 9px 18px; white-space: nowrap;
+      }
+      html.is-installed body:not(.tv-mode) .tab[aria-selected="true"] {
+        background: #fff; border-color: #fff; color: #000;
+      }
+      /* Row headings: bold Netflix-style headings, no red bar. */
+      html.is-installed body:not(.tv-mode) .section-head { margin: 24px 0 2px; }
+      html.is-installed body:not(.tv-mode) .section-head h2 { font-size: 1.3rem; padding-left: 0; }
+      html.is-installed body:not(.tv-mode) .section-head h2::before { display: none; }
+      /* Home rows: sideways-scrolling poster strips, not a desktop grid. */
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .grid {
+        display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        gap: 12px; margin: 10px -16px 0; padding: 4px 16px 16px; scrollbar-width: none;
+      }
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .grid::-webkit-scrollbar { display: none; }
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card {
+        flex: 0 0 clamp(132px, 17vw, 168px); width: clamp(132px, 17vw, 168px);
+        scroll-snap-align: start;
+      }
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card .poster-badge { display: none; }
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card .card-body { padding: 10px 10px 12px; }
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card .card-body h3 { font-size: .95rem; }
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card .card-genre { display: none; }
+      /* Single-section views: a phone grid, never a desktop grid. */
+      html.is-installed body:not(.tv-mode) #catalog.single-grid .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+      }
+      @media (max-width: 480px) {
+        html.is-installed body:not(.tv-mode) #catalog.single-grid .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+        }
+      }
+      /* Floating pill tab bar, like Netflix's bottom pill. */
+      html.is-installed body:not(.tv-mode) .app-nav {
+        left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+        max-width: 560px; margin-left: auto; margin-right: auto;
+        background: rgba(30, 28, 40, .92); backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: 999px; box-shadow: 0 12px 32px rgba(0, 0, 0, .55);
+        padding: 6px 10px;
+      }
+      html.is-installed body:not(.tv-mode) .app-nav button[aria-selected="true"] { color: #fff; }
+      html.is-installed body:not(.tv-mode) .app-nav button[aria-selected="true"] .nav-glyph { background: #fff; color: #000; }
+      /* --- v16 narrow phone browsers (not installed): same Netflix layout --- */
+      @media (max-width: 760px) {
+        body:not(.tv-mode) main { padding-left: 16px; padding-right: 16px; padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+        body:not(.tv-mode) .hero {
+          margin: 0 -16px 8px; border-radius: 0; border: 0;
+          min-height: clamp(480px, 72vh, 640px);
+        }
+        body:not(.tv-mode) .hero-poster {
+          left: 0; right: 0; width: 100%;
+          -webkit-mask-image: none; mask-image: none;
+        }
+        body:not(.tv-mode) .hero::after {
+          content: ""; left: 0; right: 0; top: 0; bottom: 0; max-width: none; font-size: 0;
+          background: linear-gradient(180deg, rgba(16,14,24,.32) 0%, rgba(16,14,24,0) 30%, rgba(16,14,24,.18) 55%, rgba(16,14,24,.88) 84%, var(--bg) 100%);
+        }
+        body:not(.tv-mode) .hero h1 { font-size: clamp(2.6rem, 9vw, 4.2rem); }
+        body:not(.tv-mode) .hero-stats { display: none; }
+        body:not(.tv-mode) .hero-actions .btn {
+          display: inline-flex; align-items: center; justify-content: center;
+          padding: 13px 30px; font-size: 1.05rem; min-height: 48px;
+        }
+        body:not(.tv-mode) .hero-actions .btn-accent {
+          background: #fff; border-color: #fff; color: #111; min-width: 150px;
+        }
+        body:not(.tv-mode) .hero-actions .btn-accent:hover { background: #e8e8e8; }
+        body:not(.tv-mode) .tabs {
+          display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px;
+          padding: 16px 0 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        }
+        body:not(.tv-mode) .tabs::-webkit-scrollbar { display: none; }
+        body:not(.tv-mode) .tab {
+          background: rgba(255,255,255,.14); border-color: transparent; color: #fff;
+          padding: 9px 18px; white-space: nowrap;
+        }
+        body:not(.tv-mode) .tab[aria-selected="true"] {
+          background: #fff; border-color: #fff; color: #000;
+        }
+        body:not(.tv-mode) .section-head { margin: 24px 0 2px; }
+        body:not(.tv-mode) .section-head h2 { font-size: 1.3rem; padding-left: 0; }
+        body:not(.tv-mode) .section-head h2::before { display: none; }
+        body:not(.tv-mode) #catalog.home-rows .grid {
+          display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+          scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+          gap: 12px; margin: 10px -16px 0; padding: 4px 16px 16px; scrollbar-width: none;
+        }
+        body:not(.tv-mode) #catalog.home-rows .grid::-webkit-scrollbar { display: none; }
+        body:not(.tv-mode) #catalog.home-rows .poster-card {
+          flex: 0 0 clamp(132px, 17vw, 168px); width: clamp(132px, 17vw, 168px);
+          scroll-snap-align: start;
+        }
+        body:not(.tv-mode) #catalog.home-rows .poster-card .poster-badge { display: none; }
+        body:not(.tv-mode) #catalog.home-rows .poster-card .card-body { padding: 10px 10px 12px; }
+        body:not(.tv-mode) #catalog.home-rows .poster-card .card-body h3 { font-size: .95rem; }
+        body:not(.tv-mode) #catalog.home-rows .poster-card .card-genre { display: none; }
+        body:not(.tv-mode) #catalog.single-grid .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+        }
+        body:not(.tv-mode) .app-nav {
+          display: flex; position: fixed; left: 14px; right: 14px;
+          bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+          max-width: 560px; margin-left: auto; margin-right: auto;
+          background: rgba(30, 28, 40, .92); backdrop-filter: blur(14px);
+          -webkit-backdrop-filter: blur(14px);
+          border: 1px solid rgba(255, 255, 255, .14);
+          border-radius: 999px; box-shadow: 0 12px 32px rgba(0, 0, 0, .55);
+          padding: 6px 10px; z-index: 60;
+        }
+        body:not(.tv-mode) .app-nav button { min-height: 56px; }
+        body:not(.tv-mode) .app-nav button[aria-selected="true"] { color: #fff; }
+        body:not(.tv-mode) .app-nav button[aria-selected="true"] .nav-glyph { background: #fff; color: #000; }
+        body:not(.tv-mode) .toast { bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+      }
+
+      /* ---------- v17: native Android app, not a web page ---------- */
+      /* Sami's note: the top of the app and the whole app still feel like
+         a web page. What gave it away: a full search bar with a red
+         Search button and a gold + Add Drama button in the header; an
+         era-filter row with a Sort dropdown and a "32 dramas" count; a
+         long description paragraph in the hero; poster cards with dark
+         card backgrounds and title/rating text under every poster; and
+         5-6 small posters visible at once in each row, like a desktop
+         grid. So in app mode the header becomes a minimal native top
+         bar (brand + two icon buttons), search lives in its own
+         full-screen view, filters/sort/count only appear inside a
+         single section, the hero loses its paragraph, and rows show
+         poster images only, about three at a time. Like v15/v16, the
+         installed rules apply at ANY viewport width (the installed app
+         can render wide on a phone), and the same layout is duplicated
+         for narrow phone browsers. TV mode is untouched. */
+      /* Icon buttons: hidden everywhere except app mode (and narrow
+         phone browsers below), where they replace the search bar. */
+      .icon-btn {
+        display: none; width: 44px; height: 44px; padding: 0; flex: 0 0 auto;
+        border-radius: 999px; align-items: center; justify-content: center;
+        font-size: 1.3rem; line-height: 1;
+      }
+      .icon-btn svg { width: 20px; height: 20px; display: block; }
+      /* Full-screen search view (native-app style). */
+      .search-view {
+        position: fixed; inset: 0; z-index: 120; background: var(--bg);
+        display: flex; flex-direction: column; overflow: hidden;
+      }
+      .search-view[hidden] { display: none; }
+      .search-view-bar {
+        display: flex; gap: 10px; align-items: center;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+        border-bottom: 1px solid var(--line); flex: 0 0 auto;
+      }
+      .search-view-bar input {
+        flex: 1; min-width: 0; background: var(--card); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 12px 18px; font-size: 1.1rem; min-height: 48px;
+      }
+      .search-view-bar input::placeholder { color: var(--faint); }
+      .search-view-bar .search-clear { flex: 0 0 auto; }
+      .search-view-results {
+        flex: 1; overflow-y: auto; padding: 20px 16px calc(120px + env(safe-area-inset-bottom, 0px));
+      }
+      .search-view-results .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      @media (max-width: 480px) {
+        .search-view-results .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      }
+      .search-view-hint { color: var(--muted); padding: 26px 6px; font-size: 1.02rem; line-height: 1.6; }
+      /* --- v17 installed app (any width) --- */
+      html.is-installed body:not(.tv-mode) .toolbar { flex-wrap: nowrap; gap: 10px; padding: 10px 16px; }
+      html.is-installed body:not(.tv-mode) .app-brand { flex: 1 1 auto; min-width: 0; }
+      html.is-installed body:not(.tv-mode) .toolbar .search-wrap { display: none; }
+      html.is-installed body:not(.tv-mode) .toolbar .add-btn { display: none; }
+      html.is-installed body:not(.tv-mode) .toolbar .icon-btn { display: inline-flex; }
+      /* Home: no era filters, sort or count — they live in section views. */
+      html.is-installed body.home-view:not(.tv-mode) #eraFilters { display: none; }
+      /* Hero without its long paragraph in app mode. */
+      html.is-installed body:not(.tv-mode) .hero-desc { display: none; }
+      html.is-installed body:not(.tv-mode) .hero { min-height: clamp(420px, 62vh, 560px); }
+      /* Rows: poster images only, about three visible at a time. */
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card {
+        flex: 0 0 30vw; width: 30vw; min-width: 120px; max-width: 260px;
+        background: none; border: 0; border-radius: 14px;
+        scroll-snap-align: start;
+      }
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card .poster { padding: 0; border-radius: 14px; }
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card .card-body { display: none; }
+      /* --- v17 narrow phone browsers (not installed): same native layout --- */
+      @media (max-width: 760px) {
+        body:not(.tv-mode) .toolbar { flex-wrap: nowrap; gap: 10px; padding: 10px 16px; }
+        body:not(.tv-mode) .app-brand { display: flex; flex: 1 1 auto; min-width: 0; }
+        body:not(.tv-mode) .toolbar .search-wrap { display: none; }
+        body:not(.tv-mode) .toolbar .add-btn { display: none; }
+        body:not(.tv-mode) .toolbar .icon-btn { display: inline-flex; }
+        body.home-view:not(.tv-mode) #eraFilters { display: none; }
+        body:not(.tv-mode) .hero-desc { display: none; }
+        body:not(.tv-mode) .hero { min-height: clamp(420px, 62vh, 560px); }
+        body:not(.tv-mode) #catalog.home-rows .poster-card {
+          flex: 0 0 30vw; width: 30vw; min-width: 120px; max-width: 260px;
+          background: none; border: 0; border-radius: 14px;
+          scroll-snap-align: start;
+        }
+        body:not(.tv-mode) #catalog.home-rows .poster-card .poster { padding: 0; border-radius: 14px; }
+        body:not(.tv-mode) #catalog.home-rows .poster-card .card-body { display: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .poster-card, .btn, .toast { transition: none; }
+        .poster-card:hover { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Launch screen for the installed app: its own icon and name,
+         shown while the catalog loads in standalone mode. -->
+    <div class="splash" id="splash" aria-hidden="true">
+      <img src="assets/icon-512.png" alt="" width="104" height="104" />
+      <p class="splash-name">Drama Free World</p>
+      <p class="splash-sub">K-Drama · C-Drama · J-Drama · World</p>
+      <span class="credit splash-credit">Made By Ashrafi Islam Sami</span>
+    </div>
+    <script>
+      // Installed-app launch: if this page is running as the installed app
+      // (standalone / full-screen, not inside a browser tab or another
+      // app's viewer), show Drama Free World's own splash while it loads.
+      (function () {
+        var standalone = false;
+        try {
+          standalone =
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.matchMedia('(display-mode: fullscreen)').matches ||
+            window.matchMedia('(display-mode: minimal-ui)').matches ||
+            window.navigator.standalone === true;
+        } catch (e) { /* older browser: no splash */ }
+        if (standalone) document.body.classList.add('standalone-app', 'is-installed');
+        // Safety net: never leave the splash up if anything below stalls.
+        window.__splashTimer = setTimeout(function () {
+          var s = document.getElementById('splash');
+          if (s) s.classList.add('gone');
+        }, 4000);
+      })();
+    </script>
+
+    <div class="toolbar" role="search">
+      <!-- App brand — shown in the installed phone app so the header
+           reads as an app (icon + name), not a bare web search bar. -->
+      <div class="app-brand"><img src="assets/icon-192.png" alt="" width="30" height="30" /><span>Drama Free World</span></div>
+      <!-- Native-app header icons (app mode only): search opens a
+           full-screen search view, + opens the Add Drama form. The full
+           search bar and the + Add Drama button below stay for browser
+           and TV contexts. -->
+      <button class="btn icon-btn search-icon-btn" id="searchIconBtn" type="button" aria-label="Search dramas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></button>
+      <button class="btn icon-btn add-icon-btn add-drama-trigger" type="button" aria-label="Add a drama">＋</button>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search any drama — Squid Game, Hidden Love…" aria-label="Search dramas" />
+        <button class="btn btn-accent" id="searchBtn" type="button">Search</button>
+      </div>
+      <button class="btn btn-add add-btn add-drama-trigger" type="button">＋ Add Drama</button>
+      <button class="btn btn-accent download-btn download-btn-top" type="button">⬇ Download App</button>
+      <button class="btn tv-toggle" id="tvToggle" type="button" aria-pressed="false">TV Mode</button>
+    </div>
+
+    <div class="tv-hint" id="tvHint" aria-hidden="true">Remote: ← ↑ → ↓ diye ghuro &nbsp;·&nbsp; OK diye kholo &nbsp;·&nbsp; Back diye fire jao</div>
+
+    <main>
+      <!-- Featured -->
+      <section class="hero" aria-label="Featured drama">
+        <img class="hero-poster" src="assets/posters/hidden-love.jpg" alt="" aria-hidden="true" onerror="this.remove()" />
+        <div class="hero-body">
+          <div class="hero-kicker">Featured · C-Drama</div>
+          <h1>Hidden Love</h1>
+          <div class="hero-meta"><span><span class="star">★</span> 8.6</span><span>2023</span><span>25 episodes</span><span>Romance · Youth</span></div>
+          <p class="hero-desc">Sang Zhi falls for her brother's friend Duan Jiaxu, five years older — a secret crush that slowly turns into a sweet, grown-up love story. YOUKU's official YouTube channels carry the opening episodes in full, plus official highlights for later episodes — Mandarin audio with English subtitles.</p>
+          <div class="hero-actions">
+            <button class="btn btn-accent" type="button" data-open-drama="hidden-love">▶ Play</button>
+            <button class="btn btn-ghost" type="button" id="heroListBtn">+ My List</button>
+          </div>
+          <div class="hero-stats" aria-label="Catalog highlights">
+            <span id="statTotal">32 dramas</span>
+            <span>K · C · J · World</span>
+            <span>Classics to 2024</span>
+            <span>Official YouTube sources</span>
+          </div>
+          <div><span class="credit hero-credit">Made By Ashrafi Islam Sami</span></div>
+        </div>
+      </section>
+
+      <!-- Download the app -->
+      <section class="download-band" aria-label="Download the app">
+        <span class="app-icon-ring"><img class="app-icon" src="assets/icon-512.png" alt="" width="76" height="76" /></span>
+        <div class="download-band-text">
+          <h2>Download Drama Free World</h2>
+          <p>Save it on your phone as a real app — its own red play-button icon, full-screen, no browser bar. This button fires Android's own install box for this app on visits where Chrome offers one. Chrome's ⋮ menu → “Install app” works too — on this site it installs Drama Free World itself. On Android TV it opens in a big-screen TV layout automatically — or add ?tv=1 to the link for TV mode on any TV browser.</p>
+        </div>
+        <button class="btn btn-accent download-btn" type="button">⬇ Download App</button>
+      </section>
+
+      <!-- Catalog -->
+      <nav class="tabs" role="tablist" aria-label="Drama sections" id="tabs">
+        <button class="tab" role="tab" aria-selected="true" data-section="home" type="button">Home</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="kdrama" type="button">K-Drama</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="cdrama" type="button">C-Drama</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="jdrama" type="button">J-Drama</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="world" type="button">World</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
+      </nav>
+      <div class="filters" id="eraFilters" aria-label="Filter by era">
+        <button class="chip" type="button" data-era="all" aria-pressed="true">All eras</button>
+        <button class="chip" type="button" data-era="classic" aria-pressed="false">Classics · before 2010</button>
+        <button class="chip" type="button" data-era="2010s" aria-pressed="false">2010s</button>
+        <button class="chip" type="button" data-era="new" aria-pressed="false">New · 2020+</button>
+        <span class="spacer"></span>
+        <label class="sr-only" for="sortSelect" style="position:absolute;left:-9999px">Sort dramas</label>
+        <select class="sort-select" id="sortSelect" aria-label="Sort dramas">
+          <option value="featured">Sort: Featured</option>
+          <option value="rating">Top rated</option>
+          <option value="newest">Newest first</option>
+          <option value="az">A – Z</option>
+        </select>
+        <span id="resultCount" style="color:var(--faint);font-weight:600"></span>
+      </div>
+
+      <div id="catalog"></div>
+
+      <footer>
+        <div class="footer-credit"><span class="credit">Made By Ashrafi Islam Sami</span></div>
+        Drama Free World — a catalog of Korean, Chinese, Japanese and world dramas. Watch buttons open YouTube searches for each episode's official upload (YOUKU, WeTV, tvN, JTBC, Netflix and other official channels), so episodes play from the owners' own uploads where they have posted them. Missing a favourite? Tap <b>＋ Add Drama</b> at the top to put it into the catalog.
+      </footer>
+    </main>
+
+    <!-- Detail dialog -->
+    <dialog id="detailDialog" aria-labelledby="detailTitle">
+      <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
+      <div class="dialog-body">
+        <img class="detail-poster" id="detailPoster" alt="" hidden onerror="this.hidden=true" />
+        <div class="hero-kicker" id="detailSection" style="color:var(--accent)"></div>
+        <h2 id="detailTitle"></h2>
+        <div class="detail-meta" id="detailMeta"></div>
+        <p class="syn" id="detailSyn"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn" type="button" id="detailListBtn">+ My List</button>
+          <button class="btn btn-danger" type="button" id="detailRemoveBtn" hidden>Remove added drama</button>
+        </div>
+        <h3 style="margin:22px 0 4px">Episodes</h3>
+        <p style="color:var(--faint);margin:0;font-size:.92rem" id="detailFreeNote"></p>
+        <div class="ep-list" id="epList"></div>
+      </div>
+    </dialog>
+
+    <!-- Add drama dialog -->
+    <dialog id="addDialog" aria-labelledby="addTitle">
+      <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
+      <div class="dialog-body">
+        <h2 id="addTitle">Add a drama</h2>
+        <p style="color:var(--muted);line-height:1.6;margin:0">Add any drama you love and it appears in the catalog right away, with a full episode list and Watch buttons. Added dramas stay for this session.</p>
+        <form id="addForm" novalidate>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="fTitle">Drama name <span class="req">*</span></label>
+              <input id="fTitle" type="text" placeholder="e.g. My Mister" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="fSection">Section <span class="req">*</span></label>
+              <select id="fSection">
+                <option value="kdrama">K-Drama</option>
+                <option value="cdrama">C-Drama</option>
+                <option value="jdrama">J-Drama</option>
+                <option value="world">World</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fYear">Year</label>
+              <input id="fYear" type="number" min="1960" max="2030" placeholder="2023" />
+            </div>
+            <div class="field">
+              <label for="fRating">Rating (0–10)</label>
+              <input id="fRating" type="number" min="0" max="10" step="0.1" placeholder="8.5" />
+            </div>
+            <div class="field">
+              <label for="fEpisodes">Episodes</label>
+              <input id="fEpisodes" type="number" min="1" max="500" placeholder="16" />
+            </div>
+            <div class="field">
+              <label for="fRuntime">Episode length</label>
+              <input id="fRuntime" type="text" placeholder="60 min" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="fFree">Availability</label>
+              <select id="fFree">
+                <option value="">Official YouTube search</option>
+                <option value="free">Full episodes free on official YouTube</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="fGenres">Genres</label>
+              <input id="fGenres" type="text" placeholder="Romance, Drama" autocomplete="off" />
+              <div class="hint">Separate genres with commas.</div>
+            </div>
+            <div class="field full">
+              <label for="fSyn">Story in one or two lines</label>
+              <textarea id="fSyn" placeholder="What is this drama about?"></textarea>
+            </div>
+            <div class="field full">
+              <label>Poster colour</label>
+              <div class="swatches" id="swatches" role="group" aria-label="Poster colour"></div>
+            </div>
+          </div>
+          <p class="form-error" id="formError" hidden></p>
+          <div class="form-actions">
+            <button class="btn btn-accent" type="submit">＋ Add to catalog</button>
+            <button class="btn" type="button" data-close>Cancel</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Download dialog: shown only when the browser has not offered its
+         one-tap install yet, with the working path for that exact browser. -->
+    <dialog id="downloadDialog" aria-labelledby="downloadTitle">
+      <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
+      <div class="dialog-body">
+        <h2 id="downloadTitle">Download Drama Free World</h2>
+        <div class="icon-check">
+          <img src="assets/icon-192.png" alt="Drama Free World app icon — red with a white play button" width="52" height="52" />
+          <p><b>Check the icon before you tap Install.</b> This red play-button icon is Drama Free World. The install box for this app shows this icon and the name <b>Drama Free World</b>. If you ever see the <b>blue Muse icon</b> instead, that is the old Muse link — not this page. Close it without tapping Install.</p>
+        </div>
+        <div class="steps-block" id="stepsOpenChrome">
+          <p style="color:var(--muted);line-height:1.6;margin:0">You are viewing this inside an app's built-in browser, and pages viewed in there cannot save themselves to the phone — only a real browser can. One quick move fixes it:</p>
+          <ol>
+            <li>Tap the <b>link</b> for this app so it opens in <b>Chrome</b> (or open Chrome and paste the link there).</li>
+            <li>In Chrome, tap the big <b>⬇ Download App</b> button on this page.</li>
+            <li>Android's own install box pops up — check it shows the <b>red play-button icon</b> and the name <b>Drama Free World</b>, then tap <b>Install</b>. The app lands on your phone with that icon and opens full-screen.</li>
+          </ol>
+        </div>
+        <div class="steps-block" id="stepsChromeMenu">
+          <p style="color:var(--muted);line-height:1.6;margin:0">Chrome has not offered this app's own install prompt on this visit yet. Try Chrome's menu instead:</p>
+          <ol>
+            <li>In Chrome, tap the <b>⋮</b> menu → <b>Install app</b>. On this site that installs <b>Drama Free World</b> itself.</li>
+            <li>Check the install box shows the <b>red play-button icon</b> and the name <b>Drama Free World</b>, then tap <b>Install</b>.</li>
+            <li>If Chrome has not offered a prompt yet, use the page a little first (about 30 seconds), then try the <b>⬇ Download App</b> button again — it fires the app's own install box when Chrome offers it. Until then, the app runs right here in the browser, exactly as you see it now.</li>
+          </ol>
+        </div>
+        <div class="steps-block" id="stepsIosDl">
+          <p style="color:var(--muted);line-height:1.6;margin:0">On iPhone, Apple only allows saving apps from Safari:</p>
+          <ol>
+            <li>Open this page in <b>Safari</b>.</li>
+            <li>Tap the <b>Share</b> button, then <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+          </ol>
+        </div>
+        <div class="steps-block" id="stepsWrongApp" hidden>
+          <h3>Installed, but the icon opens Muse?</h3>
+          <p style="color:var(--muted);line-height:1.6;margin:0">That icon is the Muse website itself, saved by mistake from the old Muse link — it is not this app. Remove the wrong icon, then install again from this page:</p>
+          <ol>
+            <li>Long-press the <b>Muse</b> icon on your home screen / app drawer and tap <b>Uninstall</b> (or <b>Remove</b>).</li>
+            <li>Install again from <b>this page</b> — use the <b>⬇ Download App</b> button, or Chrome's <b>⋮</b> menu → <b>Install app</b> — and check the box shows the <b>red play-button icon</b> and the name <b>Drama Free World</b>.</li>
+            <li>The only install that puts <b>Drama Free World</b> on your phone is this app's own install box — <b>red play-button icon</b> (shown at the top of this dialog) and the name <b>Drama Free World</b>.</li>
+          </ol>
+        </div>
+        <button class="btn" type="button" id="wrongAppBtn" style="width:100%;margin-top:14px;padding:12px">Installed, but it opens Muse instead?</button>
+        <button class="btn btn-accent" type="button" data-close style="width:100%;margin-top:10px;padding:13px">Got it</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Bottom app navigation (phones): the app's tab bar -->
+    <nav class="app-nav" id="bottomNav" aria-label="App sections">
+      <button type="button" data-section="home" aria-selected="true"><span class="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9a1 1 0 0 1-1 1h-4v-6H11v6H7a1 1 0 0 1-1-1v-9H3z"/></svg></span>Home</button>
+      <button type="button" data-section="kdrama" aria-selected="false"><span class="nav-glyph">K</span>K-Drama</button>
+      <button type="button" data-section="cdrama" aria-selected="false"><span class="nav-glyph">C</span>C-Drama</button>
+      <button type="button" data-section="jdrama" aria-selected="false"><span class="nav-glyph">J</span>J-Drama</button>
+      <button type="button" data-section="world" aria-selected="false"><span class="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7.9 9h-3.2a15.6 15.6 0 0 0-1.2-5.3A8 8 0 0 1 19.9 11zM12 4.1c.9 1.2 2 3.4 2.3 6.9H9.7C10 7.5 11.1 5.3 12 4.1zM8.5 5.7A15.6 15.6 0 0 0 7.3 11H4.1a8 8 0 0 1 4.4-5.3zM4.1 13h3.2c.2 2 .6 3.8 1.2 5.3A8 8 0 0 1 4.1 13zm3.2 0h6.9c-.2 2.9-1.3 5.4-2.2 6.9C11.1 18.4 10 15.9 9.8 13H7.3zm9.4 0h3.2a8 8 0 0 1-4.4 5.3c.6-1.5 1-3.3 1.2-5.3z"/></svg></span>World</button>
+      <button type="button" data-section="mylist" aria-selected="false"><span class="nav-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.2L5 21V4a1 1 0 0 1 1-1z"/></svg></span>My List</button>
+    </nav>
+
+    <!-- Full-screen search view (native-app style): opened from the
+         magnifier icon in the top bar. Large input, results below,
+         back button to return. -->
+    <div class="search-view" id="searchView" hidden>
+      <div class="search-view-bar">
+        <button class="btn icon-btn" id="searchBackBtn" type="button" aria-label="Back" style="display:inline-flex">←</button>
+        <input id="searchViewInput" type="search" placeholder="Search dramas…" aria-label="Search dramas" autocomplete="off" />
+        <button class="btn search-clear" id="searchClearBtn" type="button">Clear</button>
+      </div>
+      <div class="search-view-results" id="searchViewResults"></div>
+    </div>
+
+    <script>
+      var DRAMAS = [
+        // ---------- K-Drama ----------
+        { id:'squid-game', title:'Squid Game', section:'kdrama', year:2021, rating:8.0, episodes:22, runtime:'55 min', genres:['Thriller','Drama'], grad:'linear-gradient(150deg,#3d0a2e,#8c1d5a 55%,#d6336c)', syn:'456 debt-ridden players risk their lives in childhood games for a ₩45.6 billion prize.' },
+        { id:'crash-landing-on-you', title:'Crash Landing on You', section:'kdrama', year:2019, rating:8.7, episodes:16, runtime:'85 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)', syn:'A South Korean heiress paraglides into North Korea — and into the life of an army captain who hides and protects her.' },
+        { id:'boys-over-flowers', title:'Boys Over Flowers', section:'kdrama', year:2009, rating:7.9, episodes:25, runtime:'65 min', genres:['Romance','School'], grad:'linear-gradient(150deg,#4a2b0d,#a05a15 55%,#d18c4f)', syn:'A poor girl stands up to the F4, the four richest boys at an elite school, and turns their leader\u2019s world upside down.' },
+        { id:'goblin', title:'Goblin', section:'kdrama', year:2016, rating:8.6, episodes:16, runtime:'70 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#14261c,#1e5c40 55%,#3f9e6e)', syn:'An immortal goblin searching for his bride to end his curse meets a cheerful high-school girl who can see ghosts.' },
+        { id:'itaewon-class', title:'Itaewon Class', section:'kdrama', year:2020, rating:8.2, episodes:16, runtime:'70 min', genres:['Drama','Youth'], grad:'linear-gradient(150deg,#231a3d,#4b3485 55%,#7a5fd0)', syn:'An ex-convict opens a bar in Itaewon and builds a team to take down the food empire that ruined his life.' },
+        { id:'vincenzo', title:'Vincenzo', section:'kdrama', year:2021, rating:8.4, episodes:20, runtime:'80 min', genres:['Crime','Dark Comedy'], grad:'linear-gradient(150deg,#101010,#3d3d3d 55%,#6e6259)', syn:'A Korean-Italian mafia consigliere returns to Seoul and uses villain methods to fight a corrupt conglomerate.' },
+        { id:'hometown-cha-cha-cha', title:'Hometown Cha-Cha-Cha', section:'kdrama', year:2021, rating:8.4, episodes:16, runtime:'70 min', genres:['Romance','Slice of Life'], grad:'linear-gradient(150deg,#0d3d3a,#12857c 55%,#3fc1b0)', syn:'A perfectionist dentist opens a clinic in a seaside village and clashes with its beloved jack-of-all-trades handyman.' },
+        { id:'business-proposal', title:'Business Proposal', section:'kdrama', year:2022, rating:8.1, episodes:12, runtime:'60 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#45122e,#96195c 55%,#e05299)', syn:'She goes on a blind date in place of her friend — and the date turns out to be her company\u2019s CEO.' },
+        { id:'extraordinary-attorney-woo', title:'Extraordinary Attorney Woo', section:'kdrama', year:2022, rating:8.6, episodes:16, runtime:'70 min', genres:['Law','Drama'], grad:'linear-gradient(150deg,#0d2f4a,#1668a0 55%,#52a8d8)', syn:'A rookie attorney on the autism spectrum with a genius memory wins cases with her unique way of seeing the law.' },
+        { id:'queen-of-tears', title:'Queen of Tears', section:'kdrama', year:2024, rating:8.2, episodes:16, runtime:'80 min', genres:['Romance','Drama'], grad:'linear-gradient(150deg,#33122b,#73255c 55%,#b04a92)', syn:'A married couple — a chaebol heiress and her small-town husband — fall in love again through a crisis.' },
+        { id:'my-demon', title:'My Demon', section:'kdrama', year:2023, rating:7.7, episodes:16, runtime:'65 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#26060d,#6e1220 55%,#b03040)', syn:'A cold heiress steals a demon\u2019s powers in an accident, forcing him into a contract marriage to get them back.' },
+        { id:'descendants-of-the-sun', title:'Descendants of the Sun', section:'kdrama', year:2016, rating:8.2, episodes:16, runtime:'60 min', genres:['Romance','Action'], grad:'linear-gradient(150deg,#3a3410,#857a1e 55%,#c4b552)', syn:'A special-forces captain and a doctor fall in love while serving together on a peacekeeping mission abroad.' },
+        // ---------- C-Drama ----------
+        { id:'hidden-love', title:'Hidden Love', section:'cdrama', year:2023, rating:8.6, episodes:25, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)', syn:'Sang Zhi\u2019s secret crush on her brother\u2019s friend Duan Jiaxu slowly becomes a sweet, grown-up love story.', note:'YOUKU\u2019s official YouTube channels have the opening episodes in full and official highlights for later episodes — Mandarin audio, English subtitles. Not every episode is posted in full.' },
+        { id:'the-untamed', title:'The Untamed', section:'cdrama', year:2019, rating:8.4, episodes:50, runtime:'45 min', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Two cultivators with opposite temperaments unravel a years-old mystery across the clan world.', free:'Full episodes free on WeTV\u2019s official YouTube channel.' },
+        { id:'nirvana-in-fire', title:'Nirvana in Fire', section:'cdrama', year:2015, rating:8.9, episodes:54, runtime:'45 min', genres:['History','Political'], grad:'linear-gradient(150deg,#241a10,#57401d 55%,#8f6f35)', syn:'A frail strategist returns to the capital under a new identity to clear the names of 70,000 wronged soldiers.' },
+        { id:'eternal-love', title:'Eternal Love', section:'cdrama', year:2017, rating:8.3, episodes:58, runtime:'45 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#2e1440,#5c2a85 55%,#945fd0)', syn:'A fox queen and the crown prince of heaven meet across three lives and three worlds.' },
+        { id:'go-ahead', title:'Go Ahead', section:'cdrama', year:2020, rating:8.5, episodes:40, runtime:'45 min', genres:['Family','Romance'], grad:'linear-gradient(150deg,#10331c,#1e6e3d 55%,#42a35e)', syn:'Three unrelated kids raised as siblings by two fathers grow up, drift apart, and find their way back.' },
+        { id:'falling-into-your-smile', title:'Falling Into Your Smile', section:'cdrama', year:2021, rating:8.2, episodes:31, runtime:'45 min', genres:['Esports','Romance'], grad:'linear-gradient(150deg,#0d2b3d,#155a80 55%,#3d9ec4)', syn:'The first female pro player in a top esports league proves herself — and falls for her team captain.', free:'Full episodes free on WeTV\u2019s official YouTube channel.' },
+        { id:'love-o2o', title:'Love O2O', section:'cdrama', year:2016, rating:7.9, episodes:30, runtime:'45 min', genres:['Romance','Gaming'], grad:'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)', syn:'A gaming goddess marries the top player in-game, then discovers he is her university\u2019s most admired senior.' },
+        { id:'till-the-end-of-the-moon', title:'Till the End of the Moon', section:'cdrama', year:2023, rating:8.1, episodes:40, runtime:'50 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#170d33,#37218a 55%,#5f47d6)', syn:'An immortal cultivator travels back in time to stop a frail hostage prince from becoming the Devil King.', free:'Official episodes free on YOUKU\u2019s official YouTube channels — availability varies by episode.' },
+        // ---------- J-Drama ----------
+        { id:'alice-in-borderland', title:'Alice in Borderland', section:'jdrama', year:2020, rating:7.7, episodes:16, runtime:'50 min', genres:['Thriller','Sci-Fi'], grad:'linear-gradient(150deg,#0a2e2e,#14666b 55%,#2fa3a8)', syn:'Three friends emerge from a Tokyo restroom to find the city empty — and deadly games waiting for them.' },
+        { id:'hana-yori-dango', title:'Hana Yori Dango', section:'jdrama', year:2005, rating:8.0, episodes:9, runtime:'45 min', genres:['Romance','School'], grad:'linear-gradient(150deg,#40260d,#8a5a1d 55%,#d19a3d)', syn:'The Japanese original: a scholarship girl defies the F4, the elite school\u2019s ruling clique.' },
+        { id:'good-morning-call', title:'Good Morning Call', section:'jdrama', year:2016, rating:7.4, episodes:17, runtime:'25 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#123a1e,#1f7040 55%,#45a35e)', syn:'A rental scam forces a high-school girl to secretly share an apartment with the school\u2019s most popular boy.' },
+        { id:'midnight-diner', title:'Midnight Diner: Tokyo Stories', section:'jdrama', year:2016, rating:8.6, episodes:20, runtime:'25 min', genres:['Slice of Life','Food'], grad:'linear-gradient(150deg,#2b1a08,#6b4514 55%,#a87c33)', syn:'A tiny late-night diner in Shinjuku serves whatever its night-owl customers ask for — and hears their stories.' },
+        { id:'first-love', title:'First Love', section:'jdrama', year:2022, rating:8.4, episodes:9, runtime:'55 min', genres:['Romance','Drama'], grad:'linear-gradient(150deg,#12283d,#245a85 55%,#4d90c2)', syn:'Two first loves from the 1990s meet again as adults, their lives shaped by the dreams they chased and lost.' },
+        { id:'silent', title:'Silent', section:'jdrama', year:2022, rating:8.3, episodes:11, runtime:'55 min', genres:['Romance','Drama'], grad:'linear-gradient(150deg,#1c2b33,#3d5a66 55%,#6d97a3)', syn:'Reunited with her high-school love, she learns he lost his hearing — and they rebuild their bond in sign language.' },
+        // ---------- World ----------
+        { id:'peaky-blinders', title:'Peaky Blinders', section:'world', year:2013, rating:8.8, episodes:36, runtime:'60 min', genres:['Crime','History'], grad:'linear-gradient(150deg,#14161c,#333a47 55%,#5d6a7d)', syn:'A notorious gang in 1920s Birmingham, led by the ambitious Tommy Shelby, climbs from street crime to power.' },
+        { id:'money-heist', title:'Money Heist', section:'world', year:2017, rating:8.2, episodes:41, runtime:'50 min', genres:['Crime','Thriller'], grad:'linear-gradient(150deg,#330d0d,#7a1a1a 55%,#b03030)', syn:'The Professor recruits eight thieves to pull off the most ambitious heists in recorded history — in Spain.' },
+        { id:'wednesday', title:'Wednesday', section:'world', year:2022, rating:8.5, episodes:16, runtime:'45 min', genres:['Comedy','Fantasy'], grad:'linear-gradient(150deg,#101010,#2e2e38 55%,#55556b)', syn:'Wednesday Addams investigates a monstrous mystery at Nevermore Academy while mastering her psychic ability.' },
+        { id:'stranger-things', title:'Stranger Things', section:'world', year:2016, rating:8.6, episodes:42, runtime:'50 min', genres:['Sci-Fi','Horror'], grad:'linear-gradient(150deg,#2b0d0d,#6e1d1d 55%,#a83d2b)', syn:'A boy vanishes in Hawkins, Indiana — and a girl with psychokinetic powers and a parallel dimension appear.' },
+        { id:'breaking-bad', title:'Breaking Bad', section:'world', year:2008, rating:9.5, episodes:62, runtime:'49 min', genres:['Crime','Drama'], grad:'linear-gradient(150deg,#0d2417,#175732 55%,#2b8a52)', syn:'A mild chemistry teacher with terminal cancer becomes a ruthless meth kingpin in New Mexico.' },
+        { id:'the-last-of-us', title:'The Last of Us', section:'world', year:2023, rating:8.8, episodes:16, runtime:'55 min', genres:['Drama','Horror'], grad:'linear-gradient(150deg,#1e2410,#4a571d 55%,#7d9440)', syn:'Twenty years after an outbreak, a smuggler escorts a teenage girl who may be humanity\u2019s last hope across America.' }
+      ];
+
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', world:'World' };
+      var GRADS = [
+        'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
+        'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
+        'linear-gradient(150deg,#14261c,#1e5c40 55%,#3f9e6e)',
+        'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)',
+        'linear-gradient(150deg,#4a2b0d,#a05a15 55%,#d18c4f)',
+        'linear-gradient(150deg,#0a2e2e,#14666b 55%,#2fa3a8)',
+        'linear-gradient(150deg,#26060d,#6e1220 55%,#b03040)',
+        'linear-gradient(150deg,#14161c,#333a47 55%,#5d6a7d)'
+      ];
+      var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
+      var currentDrama = null;
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function initials(title) {
+        return title.split(/\s+/).filter(function(w){ return /^[A-Za-z]/.test(w); }).slice(0,2).map(function(w){ return w[0]; }).join('').toUpperCase();
+      }
+      function eraOf(d) { return d.year < 2010 ? 'classic' : (d.year < 2020 ? '2010s' : 'new'); }
+      function byId(id) { for (var i=0;i<DRAMAS.length;i++) if (DRAMAS[i].id===id) return DRAMAS[i]; return null; }
+      function ytSearch(d, ep) {
+        var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
+        return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+      }
+
+      function cardHTML(d) {
+        return '<button class="poster-card" type="button" data-open-drama="' + d.id + '">' +
+          '<span class="poster' + (d.custom ? '' : ' has-img') + '" data-initials="' + initials(d.title) + '" style="background:' + d.grad + '">' +
+            (d.custom ? '' : '<img class="poster-img" src="assets/posters/' + d.id + '.jpg" alt="' + esc(d.title) + ' poster" loading="lazy" onerror="this.parentNode.classList.remove(\'has-img\');this.remove()" />') +
+            '<span class="poster-badge">' + SECTION_NAMES[d.section] + '</span>' +
+            (d.custom ? '<span class="poster-custom">ADDED BY YOU</span>' : '') +
+            '<span class="poster-title">' + esc(d.title) + '</span>' +
+          '</span>' +
+          '<span class="card-body">' +
+            '<h3>' + esc(d.title) + '</h3>' +
+            '<span class="card-meta"><span class="star">★</span> ' + d.rating.toFixed(1) + ' &nbsp;·&nbsp; ' + d.year + ' &nbsp;·&nbsp; ' + d.episodes + ' eps</span>' +
+            '<span class="card-genre">' + esc(d.genres.join(' · ')) + '</span>' +
+          '</span></button>';
+      }
+
+      function sectionBlock(name, list) {
+        if (!list.length) return '';
+        return '<section><div class="section-head"><h2>' + name + '</h2></div><div class="grid">' +
+          list.map(cardHTML).join('') + '</div></section>';
+      }
+
+      function render() {
+        var q = state.query.trim().toLowerCase();
+        var list = DRAMAS.filter(function(d) {
+          if (state.section === 'mylist' && !state.myList[d.id]) return false;
+          if (state.section !== 'home' && state.section !== 'mylist' && d.section !== state.section) return false;
+          if (state.era !== 'all' && eraOf(d) !== state.era) return false;
+          if (q && d.title.toLowerCase().indexOf(q) === -1 && d.genres.join(' ').toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        if (state.sort === 'rating') list.sort(function(a,b){ return b.rating - a.rating; });
+        else if (state.sort === 'newest') list.sort(function(a,b){ return b.year - a.year; });
+        else if (state.sort === 'az') list.sort(function(a,b){ return a.title.localeCompare(b.title); });
+        var el = document.getElementById('catalog');
+        // v16: Netflix-style home = sideways poster rows per section;
+        // any other view (single section, search results, My List) = grid.
+        var isHomeRows = (state.section === 'home' && !q && state.era === 'all');
+        el.classList.toggle('home-rows', isHomeRows);
+        el.classList.toggle('single-grid', !isHomeRows);
+        // v17: Home view hides the era-filter row (filters/sort/count
+        // live in single-section views only, in app mode).
+        document.body.classList.toggle('home-view', isHomeRows);
+        document.getElementById('resultCount').textContent = list.length + (list.length === 1 ? ' drama' : ' dramas');
+        var statEl = document.getElementById('statTotal');
+        if (statEl) statEl.textContent = DRAMAS.length + ' dramas';
+        if (!list.length) {
+          el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
+            ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
+            : 'No dramas match your search. Try another title, clear the filters — or add it yourself:') +
+            ' <button class="btn btn-add add-drama-trigger" type="button" style="margin-left:8px">＋ Add Drama</button></p>';
+          return;
+        }
+        if (state.section === 'home' && !q && state.era === 'all') {
+          var html = '';
+          var my = list.filter(function(d){ return !!state.myList[d.id]; });
+          if (my.length) html += sectionBlock('My List', my);
+          html += sectionBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
+          html += sectionBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
+          html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
+          html += sectionBlock('World', list.filter(function(d){ return d.section==='world'; }));
+          el.innerHTML = html;
+        } else {
+          var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
+          el.innerHTML = sectionBlock(name, list);
+        }
+      }
+
+      function openDrama(id) {
+        var d = byId(id); if (!d) return;
+        currentDrama = d;
+        document.getElementById('detailSection').textContent = SECTION_NAMES[d.section] + ' · ' + d.year;
+        var dp = document.getElementById('detailPoster');
+        if (d.custom) { dp.hidden = true; dp.removeAttribute('src'); }
+        else { dp.src = 'assets/posters/' + d.id + '.jpg'; dp.alt = d.title + ' poster'; dp.hidden = false; }
+        document.getElementById('detailTitle').textContent = d.title;
+        document.getElementById('detailMeta').innerHTML =
+          '<span><span class="star">★</span> ' + d.rating.toFixed(1) + '</span><span>' + d.episodes + ' episodes</span><span>' + esc(d.runtime) + ' each</span><span>' + esc(d.genres.join(' · ')) + '</span>';
+        document.getElementById('detailSyn').textContent = d.syn;
+        document.getElementById('detailFreeNote').textContent = d.free || d.note || 'Watch buttons open YouTube searches for the official upload of each episode.';
+        updateListBtn();
+        var eps = '';
+        for (var i = 1; i <= d.episodes; i++) {
+          eps += '<div class="ep-row"><span class="ep-no">Episode ' + i + '</span><span class="ep-dur">' + esc(d.runtime) + '</span>' +
+            '<a href="' + ytSearch(d, i) + '" target="_blank" rel="noopener">▶ Watch</a></div>';
+        }
+        document.getElementById('epList').innerHTML = eps;
+        document.getElementById('detailDialog').showModal();
+      }
+
+      function updateListBtn() {
+        if (!currentDrama) return;
+        var on = !!state.myList[currentDrama.id];
+        document.getElementById('detailListBtn').textContent = on ? '✓ In My List — tap to remove' : '+ My List';
+        document.getElementById('heroListBtn').textContent = state.myList['hidden-love'] ? '✓ In My List' : '+ My List';
+        document.getElementById('detailRemoveBtn').hidden = !currentDrama.custom;
+      }
+
+      // Section switching — the top tab row (wide screens) and the bottom
+      // app nav (phones) both drive the same state and stay in sync.
+      function syncSectionUI() {
+        var all = document.querySelectorAll('[data-section]');
+        for (var i = 0; i < all.length; i++) {
+          all[i].setAttribute('aria-selected', all[i].getAttribute('data-section') === state.section ? 'true' : 'false');
+        }
+      }
+      function scrollAppTop() {
+        var m = document.querySelector('main');
+        if (m) m.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      function goSection(sec, scrollTop) {
+        state.section = sec;
+        syncSectionUI();
+        render();
+        if (scrollTop) scrollAppTop();
+      }
+      document.getElementById('tabs').addEventListener('click', function(e) {
+        var t = e.target.closest('[data-section]'); if (!t) return;
+        goSection(t.getAttribute('data-section'), false);
+      });
+      document.getElementById('bottomNav').addEventListener('click', function(e) {
+        var t = e.target.closest('[data-section]'); if (!t) return;
+        goSection(t.getAttribute('data-section'), true);
+      });
+      // Era filters
+      document.getElementById('eraFilters').addEventListener('click', function(e) {
+        var c = e.target.closest('[data-era]'); if (!c) return;
+        state.era = c.getAttribute('data-era');
+        var chips = document.querySelectorAll('#eraFilters .chip');
+        for (var i=0;i<chips.length;i++) chips[i].setAttribute('aria-pressed', chips[i] === c ? 'true' : 'false');
+        render();
+      });
+      // Search
+      function doSearch() { state.query = document.getElementById('searchInput').value; render(); document.getElementById('catalog').scrollIntoView({ behavior:'smooth', block:'start' }); }
+      document.getElementById('searchBtn').addEventListener('click', doSearch);
+      document.getElementById('searchInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') doSearch(); });
+      document.getElementById('searchInput').addEventListener('input', function(e){ state.query = e.target.value; render(); });
+      // ---------- Full-screen search view (v17, native-app style) ----------
+      // The header search bar is hidden in app mode, so the magnifier
+      // icon opens this dedicated view instead: big input on top,
+      // matching posters below, back button to return. It reuses the
+      // same title/genre matching as the header search, and tapping a
+      // poster opens the same detail view.
+      var searchView = document.getElementById('searchView');
+      var searchViewInput = document.getElementById('searchViewInput');
+      function renderSearchResults() {
+        var raw = searchViewInput.value.trim();
+        var q = raw.toLowerCase();
+        var box = document.getElementById('searchViewResults');
+        if (!q) {
+          box.innerHTML = '<p class="search-view-hint">Search by title or genre — try “Squid Game” or “Romance”.</p>';
+          return;
+        }
+        var hits = DRAMAS.filter(function(d) {
+          return d.title.toLowerCase().indexOf(q) !== -1 || d.genres.join(' ').toLowerCase().indexOf(q) !== -1;
+        });
+        if (!hits.length) {
+          box.innerHTML = '<p class="search-view-hint">No dramas match “' + esc(raw) + '”. Try another title.</p>';
+          return;
+        }
+        box.innerHTML = '<div class="grid">' + hits.map(cardHTML).join('') + '</div>';
+      }
+      function openSearchView() {
+        searchViewInput.value = document.getElementById('searchInput').value;
+        searchView.hidden = false;
+        renderSearchResults();
+        searchViewInput.focus();
+      }
+      function closeSearchView() {
+        searchView.hidden = true;
+        state.query = '';
+        document.getElementById('searchInput').value = '';
+        searchViewInput.value = '';
+        render();
+      }
+      document.getElementById('searchIconBtn').addEventListener('click', openSearchView);
+      document.getElementById('searchBackBtn').addEventListener('click', closeSearchView);
+      document.getElementById('searchClearBtn').addEventListener('click', function() {
+        searchViewInput.value = '';
+        state.query = '';
+        document.getElementById('searchInput').value = '';
+        renderSearchResults();
+        searchViewInput.focus();
+      });
+      searchViewInput.addEventListener('input', function() {
+        state.query = searchViewInput.value;
+        document.getElementById('searchInput').value = searchViewInput.value;
+        renderSearchResults();
+      });
+      searchViewInput.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSearchView(); });
+      // Card / hero open (event delegation)
+      document.addEventListener('click', function(e) {
+        var c = e.target.closest('[data-open-drama]');
+        if (c) openDrama(c.getAttribute('data-open-drama'));
+      });
+      // My List toggles
+      document.getElementById('detailListBtn').addEventListener('click', function() {
+        if (!currentDrama) return;
+        if (state.myList[currentDrama.id]) delete state.myList[currentDrama.id]; else state.myList[currentDrama.id] = true;
+        updateListBtn(); render();
+      });
+      document.getElementById('heroListBtn').addEventListener('click', function() {
+        if (state.myList['hidden-love']) delete state.myList['hidden-love']; else state.myList['hidden-love'] = true;
+        currentDrama = byId('hidden-love'); updateListBtn(); render();
+      });
+      // Dialog close buttons
+      document.addEventListener('click', function(e) {
+        var x = e.target.closest('[data-close]');
+        if (x) { var dlg = x.closest('dialog'); if (dlg) dlg.close(); }
+      });
+      // Sort
+      document.getElementById('sortSelect').addEventListener('change', function(e) {
+        state.sort = e.target.value; render();
+      });
+      // Press "/" anywhere to jump to search (not in TV mode — on a TV
+      // the remote has no "/" key and the jump would steal focus)
+      document.addEventListener('keydown', function(e) {
+        if (document.body.classList.contains('tv-mode')) return;
+        if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          // In the app (installed, or a narrow phone browser) the header
+          // search bar is hidden, so "/" opens the full-screen search
+          // view instead of focusing a hidden input.
+          if (document.documentElement.classList.contains('is-installed') || window.matchMedia('(max-width: 760px)').matches) {
+            openSearchView();
+          } else {
+            document.getElementById('searchInput').focus();
+            scrollAppTop();
+          }
+        }
+      });
+
+      // ---------- Add a drama (session only) ----------
+      var toastTimer = null;
+      function toast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() { t.classList.remove('show'); }, 3200);
+      }
+      var selectedGrad = 0;
+      var swatchWrap = document.getElementById('swatches');
+      swatchWrap.innerHTML = GRADS.map(function(g, i) {
+        return '<button class="swatch" type="button" data-grad="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '" aria-label="Poster colour ' + (i + 1) + '" style="background:' + g + '"></button>';
+      }).join('');
+      swatchWrap.addEventListener('click', function(e) {
+        var s = e.target.closest('[data-grad]'); if (!s) return;
+        selectedGrad = parseInt(s.getAttribute('data-grad'), 10);
+        var all = swatchWrap.querySelectorAll('.swatch');
+        for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === s ? 'true' : 'false');
+      });
+      function openAddDrama() {
+        document.getElementById('addForm').reset();
+        document.getElementById('formError').hidden = true;
+        selectedGrad = 0;
+        var all = swatchWrap.querySelectorAll('.swatch');
+        for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+        document.getElementById('addDialog').showModal();
+        document.getElementById('fTitle').focus();
+      }
+      document.addEventListener('click', function(e) {
+        if (e.target.closest('.add-drama-trigger')) openAddDrama();
+      });
+      document.getElementById('addForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var err = document.getElementById('formError');
+        var title = document.getElementById('fTitle').value.trim();
+        if (!title) {
+          err.textContent = 'Please write the drama name first.';
+          err.hidden = false;
+          document.getElementById('fTitle').focus();
+          return;
+        }
+        var year = parseInt(document.getElementById('fYear').value, 10);
+        if (isNaN(year) || year < 1960 || year > 2030) year = new Date().getFullYear();
+        var rating = parseFloat(document.getElementById('fRating').value);
+        if (isNaN(rating)) rating = 8.0;
+        rating = Math.max(0, Math.min(10, rating));
+        var eps = parseInt(document.getElementById('fEpisodes').value, 10);
+        if (isNaN(eps) || eps < 1) eps = 16;
+        if (eps > 500) eps = 500;
+        var runtime = document.getElementById('fRuntime').value.trim() || '45 min';
+        var genresRaw = document.getElementById('fGenres').value.split(',').map(function(g){ return g.trim(); }).filter(Boolean);
+        var syn = document.getElementById('fSyn').value.trim() || 'Added by you to Drama Free World.';
+        var d = {
+          id: 'custom-' + Date.now(),
+          title: title,
+          section: document.getElementById('fSection').value,
+          year: year, rating: rating, episodes: eps, runtime: runtime,
+          genres: genresRaw.length ? genresRaw.slice(0, 4) : ['Drama'],
+          grad: GRADS[selectedGrad], syn: syn, custom: true
+        };
+        if (document.getElementById('fFree').value === 'free') d.free = 'Full episodes free on official YouTube — added by you.';
+        DRAMAS.unshift(d);
+        document.getElementById('addDialog').close();
+        // Jump to the new drama's section so it is right there on screen
+        state.section = d.section; state.era = 'all'; state.query = '';
+        document.getElementById('searchInput').value = '';
+        var eraChips = document.querySelectorAll('#eraFilters .chip');
+        for (var i = 0; i < eraChips.length; i++) eraChips[i].setAttribute('aria-pressed', eraChips[i].getAttribute('data-era') === 'all' ? 'true' : 'false');
+        syncSectionUI();
+        render();
+        toast('✓ “' + d.title + '” added to ' + SECTION_NAMES[d.section]);
+        openDrama(d.id);
+      });
+      // Remove a drama the user added
+      document.getElementById('detailRemoveBtn').addEventListener('click', function() {
+        if (!currentDrama || !currentDrama.custom) return;
+        var title = currentDrama.title;
+        for (var i = 0; i < DRAMAS.length; i++) {
+          if (DRAMAS[i].id === currentDrama.id) { DRAMAS.splice(i, 1); break; }
+        }
+        delete state.myList[currentDrama.id];
+        currentDrama = null;
+        document.getElementById('detailDialog').close();
+        render();
+        toast('Removed “' + title + '” from the catalog');
+      });
+
+      // ---------- Download the app ----------
+      // The button fires Android's own install dialog directly when the
+      // browser has offered one — captured at page load, single-use, fired
+      // inside the tap. No shortcut menu is involved anywhere. Only when
+      // the browser never offers one (in-app viewers, iPhone) does the
+      // button open the dialog with the working path for that browser.
+      function isStandalone() {
+        return window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          window.matchMedia('(display-mode: minimal-ui)').matches ||
+          window.navigator.standalone === true;
+      }
+      function isInAppView() {
+        var ua = navigator.userAgent || '';
+        return /;\s*wv\)/.test(ua) || /Muse/.test(ua);
+      }
+      var dlBtns = document.querySelectorAll('.download-btn');
+      var dlLabels = [];
+      for (var db = 0; db < dlBtns.length; db++) dlLabels.push(dlBtns[db].textContent);
+      function setDlBtns(label, disabled) {
+        for (var i = 0; i < dlBtns.length; i++) {
+          dlBtns[i].textContent = label === null ? dlLabels[i] : label;
+          dlBtns[i].disabled = disabled;
+        }
+      }
+      function openDownloadHelp() {
+        var ua = navigator.userAgent || '';
+        var showId = 'stepsChromeMenu';
+        if (/iPhone|iPad|iPod/.test(ua) || (ua.indexOf('Macintosh') !== -1 && navigator.maxTouchPoints > 1)) showId = 'stepsIosDl';
+        else if (isInAppView()) showId = 'stepsOpenChrome';
+        var blocks = ['stepsOpenChrome', 'stepsChromeMenu', 'stepsIosDl', 'stepsWrongApp'];
+        for (var i = 0; i < blocks.length; i++) {
+          var el = document.getElementById(blocks[i]);
+          if (el) el.hidden = blocks[i] !== showId;
+        }
+        document.getElementById('downloadDialog').showModal();
+      }
+      function fireNativeInstall(ev) {
+        var promptFn = ev.prompt;
+        try { promptFn.call(ev); } catch (err) { openDownloadHelp(); return; }
+        if (ev.userChoice) {
+          ev.userChoice.then(function(choice) {
+            if (choice && choice.outcome === 'accepted') {
+              document.body.classList.add('is-installed');
+              setDlBtns('✓ App Downloaded', false);
+              toast('✓ Drama Free World is on your phone');
+            } else {
+              openDownloadHelp();
+            }
+          }).catch(function() { openDownloadHelp(); });
+        }
+      }
+      var dlWaitTimer = null;
+      function handleDownload() {
+        if (isStandalone()) {
+          document.body.classList.add('is-installed');
+          toast('Already downloaded — you are using the app right now');
+          return;
+        }
+        var ev = window.__bipEvent;
+        if (ev) { window.__bipEvent = null; fireNativeInstall(ev); return; }
+        if (dlWaitTimer) return;
+        // Chrome often offers the install only after the first real tap —
+        // which can be this tap. Wait briefly (still inside the tap's
+        // activation, so the prompt stays allowed) before falling back.
+        setDlBtns('Preparing download…', true);
+        var waited = 0;
+        dlWaitTimer = setInterval(function() {
+          waited += 100;
+          var late = window.__bipEvent;
+          if (late) {
+            clearInterval(dlWaitTimer); dlWaitTimer = null;
+            window.__bipEvent = null;
+            setDlBtns(null, false);
+            fireNativeInstall(late);
+          } else if (waited >= 2500) {
+            clearInterval(dlWaitTimer); dlWaitTimer = null;
+            setDlBtns(null, false);
+            openDownloadHelp();
+          }
+        }, 100);
+      }
+      for (var di = 0; di < dlBtns.length; di++) dlBtns[di].addEventListener('click', handleDownload);
+      if (isStandalone()) document.body.classList.add('is-installed');
+      window.addEventListener('appinstalled', function() {
+        document.body.classList.add('is-installed');
+        setDlBtns('✓ App Downloaded', false);
+      });
+
+      // "It installed as Muse" — show the remove-and-reinstall steps.
+      document.getElementById('wrongAppBtn').addEventListener('click', function() {
+        var blocks = ['stepsOpenChrome', 'stepsChromeMenu', 'stepsIosDl'];
+        for (var i = 0; i < blocks.length; i++) {
+          var el = document.getElementById(blocks[i]);
+          if (el) el.hidden = true;
+        }
+        var w = document.getElementById('stepsWrongApp');
+        if (w) { w.hidden = false; w.scrollIntoView({ block: 'nearest' }); }
+      });
+
+      // ---------- TV mode (Android TV / big screen) ----------
+      // On when the device reports itself as a TV, or when the link ends
+      // with ?tv=1 — so the TV link always opens straight into the TV
+      // layout, even in a TV browser that does not call itself a TV.
+      // The TV Mode button toggles it anywhere else. In TV mode the
+      // D-pad arrows move a big gold focus ring between cards and
+      // buttons, OK/Enter opens the focused item, and Back/Escape
+      // closes an open detail view and returns to the grid.
+      var tvToggle = document.getElementById('tvToggle');
+      function tvParamOn() {
+        try {
+          var q = new URLSearchParams(window.location.search);
+          return q.get('tv') === '1' || q.get('tv') === 'true';
+        } catch (e) {
+          return /[?&]tv=1(?:&|$)/.test(window.location.search);
+        }
+      }
+      function setTvMode(on) {
+        document.body.classList.toggle('tv-mode', on);
+        tvToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (on) {
+          var first = document.querySelector('.poster-card');
+          if (first) first.focus();
+          toast('TV mode on — remote arrows to move, OK to open');
+        }
+      }
+      tvToggle.addEventListener('click', function() {
+        setTvMode(!document.body.classList.contains('tv-mode'));
+      });
+      if (tvParamOn() || /Android TV|SmartTV|SMART-TV|HbbTV|BRAVIA|AFT|Tizen|Web0S|NetCast/i.test(navigator.userAgent || '')) {
+        document.body.classList.add('tv-mode');
+        tvToggle.setAttribute('aria-pressed', 'true');
+      }
+      // Back / Escape in TV mode: close an open dialog first and return
+      // focus to the grid; leave the search box instead of closing
+      // anything. With nothing open, Back is left to the TV itself.
+      document.addEventListener('keydown', function(e) {
+        if (!document.body.classList.contains('tv-mode')) return;
+        var isBack = e.key === 'Escape' || e.key === 'BrowserBack' || e.keyCode === 10009 || e.keyCode === 461 || e.key === 'Backspace';
+        if (!isBack) return;
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') { document.activeElement.blur(); e.preventDefault(); return; }
+        var openDlg = document.querySelector('dialog[open]');
+        if (openDlg) {
+          e.preventDefault();
+          openDlg.close();
+          var first = document.querySelector('.poster-card');
+          if (first) first.focus();
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (!document.body.classList.contains('tv-mode')) return;
+        var dirs = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
+        var dir = dirs[e.key];
+        if (!dir) return;
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        e.preventDefault();
+        var els = Array.prototype.slice.call(document.querySelectorAll(
+          'button:not([disabled]), a[href], input, select, [tabindex="0"]'
+        )).filter(function(el) {
+          return el.offsetParent !== null && !el.closest('dialog:not([open])');
+        });
+        if (!els.length) return;
+        var cur = document.activeElement;
+        if (!cur || els.indexOf(cur) === -1) { els[0].focus(); return; }
+        var r = cur.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var best = null, bestScore = Infinity;
+        for (var i = 0; i < els.length; i++) {
+          if (els[i] === cur) continue;
+          var b = els[i].getBoundingClientRect();
+          var x = b.left + b.width / 2, y = b.top + b.height / 2;
+          var dx = x - cx, dy = y - cy;
+          var primary, cross;
+          if (dir === 'left') { if (dx >= -4) continue; primary = -dx; cross = Math.abs(dy); }
+          else if (dir === 'right') { if (dx <= 4) continue; primary = dx; cross = Math.abs(dy); }
+          else if (dir === 'up') { if (dy >= -4) continue; primary = -dy; cross = Math.abs(dx); }
+          else { if (dy <= 4) continue; primary = dy; cross = Math.abs(dx); }
+          var score = primary + cross * 2.2;
+          if (score < bestScore) { bestScore = score; best = els[i]; }
+        }
+        if (best) {
+          best.focus();
+          best.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      });
+
+      render();
+
+      // Catalog is on screen — fade the installed-app splash out.
+      if (window.__splashTimer) clearTimeout(window.__splashTimer);
+      var splashEl = document.getElementById('splash');
+      if (splashEl && document.body.classList.contains('standalone-app')) {
+        setTimeout(function() {
+          splashEl.classList.add('gone');
+          setTimeout(function() { splashEl.remove(); }, 600);
+        }, 500);
+      } else if (splashEl) {
+        splashEl.remove();
+      }
+    </script>
+  </body>
+</html>
