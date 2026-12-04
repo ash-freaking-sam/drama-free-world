@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '25';
+      window.__APP_VERSION__ = '26';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -293,7 +293,7 @@
          screen, so the video is as big as the phone or TV allows.
          Closing the dialog clears the iframe src so playback stops. */
       #playerDialog { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; background: #000; color: #fff; }
-      #playerDialog .dialog-body { height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; padding: 16px; display: flex; flex-direction: column; justify-content: flex-start; box-sizing: border-box; }
+      #playerDialog .dialog-body { height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; padding: 16px; display: flex; flex-direction: column; justify-content: flex-start; box-sizing: border-box; overflow-y: auto; }
       #playerDialog .dialog-body h2 { font-size: 1.25rem; color: #fff; }
       #playerDialog .dialog-close { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; }
       /* v23: our own player over a YouTube IFrame API player — no
@@ -367,6 +367,21 @@
       .player-quality-menu button.is-active { background: rgba(255,255,255,.18); font-weight: 700; }
       .player-quality-menu button:hover { background: rgba(255,255,255,.12); }
       .player-wrap.player-fallback #playerQualityBtn, .player-wrap.player-fallback .player-quality-menu { display: none; }
+      .player-wrap.player-fallback #playerSpeedBtn, .player-wrap.player-fallback .player-speed-menu { display: none; }
+      /* Double-tap seek (v26, YouTube-style): a brief "-10s" / "+10s"
+         flash over the side that was double-tapped. */
+      .player-seek-flash { position: absolute; top: 50%; z-index: 3; background: rgba(0,0,0,.62); color: #fff; font-weight: 800; font-size: 1.05rem; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(-50%) scale(.92); transition: opacity .2s ease, transform .2s ease; }
+      .player-seek-flash.show-left { left: 15%; opacity: 1; transform: translateY(-50%) scale(1); }
+      .player-seek-flash.show-right { right: 15%; opacity: 1; transform: translateY(-50%) scale(1); }
+      /* Playback speed (v26): same pill button and pop-up menu as
+         quality, sitting next to it in the bottom bar. */
+      .player-speed { width: auto; min-width: 54px; padding: 0 11px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+      .player-speed-menu { position: absolute; right: 12px; bottom: 84px; z-index: 5; display: none; flex-direction: column; background: rgba(0,0,0,.88); border: 1px solid rgba(255,255,255,.22); border-radius: 10px; overflow: hidden; min-width: 96px; }
+      .player-speed-menu.open { display: flex; }
+      .player-speed-menu button { background: none; border: 0; color: #fff; text-align: left; padding: 10px 14px; font-size: 14px; cursor: pointer; }
+      .player-speed-menu button.is-active { background: rgba(255,255,255,.18); font-weight: 700; }
+      .player-speed-menu button:hover { background: rgba(255,255,255,.12); }
+      body.tv-mode .player-speed { font-size: 1rem; }
       /* End screen (v24): when a video ends, the video area never
          sits black — a YouTube-style Next Episode screen takes its
          place, with the next episode featured and the rest in a
@@ -422,24 +437,68 @@
       .player-label { color: rgba(255,255,255,.72); line-height: 1.55; font-size: .95rem; margin: 12px 0 0; }
       .player-label b { color: #fff; }
       body.tv-mode .player-label { font-size: 1.15rem; }
-      /* Up Next row in small screen (v25): Sami asked that coming
+      /* Up Next row in small screen (v25, fixed in v26): Sami asked that coming
          back from fullscreen to the small screen never shows big
          empty black gaps — the next episodes sit in a one-line row
-         right under the video instead. The section grows to fill
-         the dialog, so the row area (not empty black) occupies the
-         lower space and the Close button sits at the bottom. It
-         lives outside the video frame, so true fullscreen hides it
-         automatically; the is-fs class hides it explicitly too. */
-      .player-upnext { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-top: 14px; }
+         right under the video instead. In v25 the row was vertically
+         centred inside a flex-grow area, which left a black gap
+         between the heading and the posters and another above Close.
+         In v26 the row sits directly under its heading (no flex-grow,
+         no vertical centring) and the All Episodes list, comments and
+         recommendations fill the rest, so there is no empty black
+         area left. The dialog scrolls if the content is taller than
+         the viewport. It lives outside the video frame, so true
+         fullscreen hides it automatically; the is-fs class hides it
+         explicitly too. */
+      .player-upnext { flex: 0 0 auto; display: flex; flex-direction: column; margin-top: 14px; }
       .player-upnext[hidden] { display: none; }
-      #playerDialog.is-fs .player-upnext { display: none; }
+      #playerDialog.is-fs .player-upnext, #playerDialog.is-fs .player-all-eps, #playerDialog.is-fs .player-comments, #playerDialog.is-fs .player-recs, #playerDialog.is-fs .player-channel, #playerDialog.is-fs .player-actions, #playerDialog.is-fs .player-title, #playerDialog.is-fs .player-label { display: none; }
       .player-upnext-label { font-weight: 700; color: rgba(255,255,255,.85); font-size: .95rem; margin-bottom: 8px; }
-      .player-upnext-row { flex: 1 1 auto; min-height: 0; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; align-items: center; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+      .player-upnext-row { flex: 0 0 auto; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
       .player-upnext-row .player-end-thumb { flex: 0 0 112px; width: 112px; }
       .player-upnext-row .player-end-thumb:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
       @media (max-width: 480px) { .player-upnext-row .player-end-thumb { flex: 0 0 96px; width: 96px; } }
       body.tv-mode .player-upnext-row .player-end-thumb { flex: 0 0 150px; width: 150px; }
       body.tv-mode .player-upnext-label { font-size: 1.2rem; }
+      /* YouTube-watch-page sections below the video (v26): channel
+         row, action row, All Episodes list, comments and "More like
+         this". They live in the small-screen dialog only — true
+         fullscreen shows the video alone. Everything here is local
+         to this device: follows, likes and comments never leave it. */
+      .player-channel { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+      .player-channel[hidden] { display: none; }
+      .player-channel-avatar { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.15rem; }
+      .player-channel-name { flex: 1 1 auto; min-width: 0; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .player-follow { flex: 0 0 auto; background: #fff; color: #000; border: 0; border-radius: 999px; padding: 9px 18px; font-weight: 800; font-size: .92rem; cursor: pointer; font-family: inherit; }
+      .player-follow.is-following { background: rgba(255,255,255,.16); color: #fff; }
+      .player-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+      .player-action-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); color: #fff; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: .95rem; cursor: pointer; font-family: inherit; }
+      .player-action-btn.is-active { background: #fff; color: #000; border-color: #fff; }
+      .player-all-eps { margin-top: 18px; }
+      .player-all-eps[hidden] { display: none; }
+      .player-ep-item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); color: #fff; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-family: inherit; margin-bottom: 8px; }
+      .player-ep-item.is-current { border-color: var(--gold); background: rgba(255,179,64,.14); }
+      .player-ep-no { font-weight: 800; min-width: 88px; }
+      .player-ep-dur { flex: 1 1 auto; color: rgba(255,255,255,.65); font-size: .9rem; }
+      .player-ep-play { color: var(--gold); font-weight: 800; white-space: nowrap; }
+      .player-comments { margin-top: 18px; }
+      .player-comments-note { color: rgba(255,255,255,.55); font-size: .85rem; margin: 2px 0 0; }
+      .player-comment-form { display: flex; gap: 8px; margin-top: 10px; }
+      .player-comment-form input { flex: 1 1 auto; min-width: 0; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18); color: #fff; border-radius: 999px; padding: 10px 14px; font-size: .95rem; font-family: inherit; outline: none; }
+      .player-comment-form input:focus { border-color: rgba(255,255,255,.55); }
+      .player-comment { display: flex; gap: 10px; margin-top: 14px; }
+      .player-comment-avatar { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+      .player-comment-body { flex: 1 1 auto; min-width: 0; }
+      .player-comment-name { display: block; font-weight: 700; color: #fff; font-size: .92rem; }
+      .player-comment-text { display: block; color: rgba(255,255,255,.85); line-height: 1.5; margin-top: 2px; overflow-wrap: anywhere; }
+      .player-comments-empty { color: rgba(255,255,255,.55); font-size: .92rem; margin: 12px 0 0; }
+      .player-recs { margin-top: 18px; }
+      .player-rec-item { display: flex; gap: 12px; align-items: center; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.1); color: #fff; padding: 10px 0; cursor: pointer; font-family: inherit; }
+      .player-rec-poster { flex: 0 0 64px; width: 64px; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden; background: #2a2140; }
+      .player-rec-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .player-rec-info { flex: 1 1 auto; min-width: 0; }
+      .player-rec-title { display: block; font-weight: 700; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .player-rec-meta { display: block; color: rgba(255,255,255,.65); font-size: .88rem; margin-top: 3px; }
       /* Note line under the "Full Episode Free" heading. */
       .section-head .section-note { flex: 1 1 100%; color: var(--faint); font-size: .92rem; line-height: 1.5; }
       .ep-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
@@ -1261,7 +1320,6 @@
     <dialog id="playerDialog" aria-labelledby="playerTitle">
       <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
       <div class="dialog-body">
-        <h2 id="playerTitle"></h2>
         <div class="player-wrap" id="playerWrap">
           <div class="player-api-host" id="playerApiHost"></div>
           <iframe id="playerFrame" title="Episode player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
@@ -1289,6 +1347,7 @@
               <span class="player-bar-spacer"></span>
               <button class="player-btn player-cc" id="playerCcBtn" type="button" aria-label="Subtitles" aria-pressed="false">CC</button>
               <button class="player-btn player-quality" id="playerQualityBtn" type="button" aria-label="Video quality"><span id="playerQualityLabel">Auto</span></button>
+              <button class="player-btn player-speed" id="playerSpeedBtn" type="button" aria-label="Playback speed"><span id="playerSpeedLabel">1x</span></button>
               <button class="player-btn" id="playerFsBtn" type="button" aria-label="Full screen">
                 <svg class="fs-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <svg class="fs-shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1302,6 +1361,15 @@
             <button type="button" data-q="large">480p</button>
             <button type="button" data-q="medium">360p</button>
           </div>
+          <div class="player-speed-menu" id="playerSpeedMenu" role="menu" aria-label="Playback speed">
+            <button type="button" data-rate="0.5">0.5x</button>
+            <button type="button" data-rate="0.75">0.75x</button>
+            <button type="button" data-rate="1" class="is-active">1x</button>
+            <button type="button" data-rate="1.25">1.25x</button>
+            <button type="button" data-rate="1.5">1.5x</button>
+            <button type="button" data-rate="2">2x</button>
+          </div>
+          <div class="player-seek-flash" id="playerSeekFlash" aria-hidden="true"></div>
           <div class="player-end" id="playerEnd" hidden>
             <div class="player-end-inner">
               <div class="player-end-head">
@@ -1322,10 +1390,37 @@
             </div>
           </div>
         </div>
+        <h2 id="playerTitle"></h2>
+        <div class="player-channel" id="playerChannel" hidden>
+          <span class="player-channel-avatar" id="playerChannelAvatar">D</span>
+          <span class="player-channel-name" id="playerChannelName"></span>
+          <button class="player-follow" id="playerFollowBtn" type="button">Follow</button>
+        </div>
+        <div class="player-actions" id="playerActions">
+          <button class="player-action-btn" id="playerLikeBtn" type="button" aria-pressed="false">👍 <span id="playerLikeLabel">Like</span></button>
+          <button class="player-action-btn" id="playerShareBtn" type="button">↗ Share</button>
+        </div>
         <p class="player-label" id="playerLabel"></p>
         <div class="player-upnext" id="playerUpNext" hidden>
           <div class="player-upnext-label" id="playerUpNextLabel">Up Next</div>
           <div class="player-upnext-row" id="playerUpNextRow"></div>
+        </div>
+        <div class="player-all-eps" id="playerAllEps" hidden>
+          <div class="player-upnext-label">All Episodes</div>
+          <div id="playerAllEpsList"></div>
+        </div>
+        <div class="player-comments" id="playerComments">
+          <div class="player-upnext-label" id="playerCommentsTitle">Comments (0)</div>
+          <p class="player-comments-note">Comments are saved on this device only.</p>
+          <div class="player-comment-form">
+            <input id="playerCommentInput" type="text" placeholder="Add a comment…" maxlength="500" aria-label="Add a comment" />
+            <button class="btn" id="playerCommentAdd" type="button">Add</button>
+          </div>
+          <div id="playerCommentsList"></div>
+        </div>
+        <div class="player-recs" id="playerRecs">
+          <div class="player-upnext-label">More like this</div>
+          <div id="playerRecsList"></div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
           <button class="btn" type="button" data-close>Close</button>
@@ -1701,6 +1796,27 @@
       var playerVolBtn = document.getElementById('playerVolBtn');
       var playerVol = document.getElementById('playerVol');
       var playerCcBtn = document.getElementById('playerCcBtn');
+      // Speed, double-tap seek flash (v26).
+      var playerSpeedBtn = document.getElementById('playerSpeedBtn');
+      var playerSpeedLabel = document.getElementById('playerSpeedLabel');
+      var playerSpeedMenu = document.getElementById('playerSpeedMenu');
+      var playerSeekFlash = document.getElementById('playerSeekFlash');
+      // YouTube-watch-page sections below the video (v26).
+      var playerChannel = document.getElementById('playerChannel');
+      var playerChannelAvatar = document.getElementById('playerChannelAvatar');
+      var playerChannelName = document.getElementById('playerChannelName');
+      var playerFollowBtn = document.getElementById('playerFollowBtn');
+      var playerLikeBtn = document.getElementById('playerLikeBtn');
+      var playerLikeLabel = document.getElementById('playerLikeLabel');
+      var playerShareBtn = document.getElementById('playerShareBtn');
+      var playerAllEps = document.getElementById('playerAllEps');
+      var playerAllEpsList = document.getElementById('playerAllEpsList');
+      var playerCommentsTitle = document.getElementById('playerCommentsTitle');
+      var playerCommentInput = document.getElementById('playerCommentInput');
+      var playerCommentAdd = document.getElementById('playerCommentAdd');
+      var playerCommentsList = document.getElementById('playerCommentsList');
+      var playerRecs = document.getElementById('playerRecs');
+      var playerRecsList = document.getElementById('playerRecsList');
       var ytPlayer = null;
       var ytPlayerReady = false;
       var ytApiPromise = null;
@@ -1779,6 +1895,204 @@
         markQualityMenu(q);
       }
 
+      // ---------- Playback speed (v26) ----------
+      // setPlaybackRate is honoured by the IFrame API player; the
+      // choice persists across episodes in the session, like the
+      // volume and subtitles the user picked.
+      var playerRate = 1;
+      function setPlayerRate(r) {
+        playerRate = r;
+        playerSpeedLabel.textContent = (r === 1 ? '1x' : r + 'x');
+        var btns = playerSpeedMenu.querySelectorAll('button');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('is-active', parseFloat(btns[i].getAttribute('data-rate')) === r);
+        if (playerMode === 'api' && ytPlayer && ytPlayerReady) { try { ytPlayer.setPlaybackRate(r); } catch (e) {} }
+      }
+      playerSpeedBtn.addEventListener('click', function() {
+        playerQualityMenu.classList.remove('open');
+        playerSpeedMenu.classList.toggle('open');
+        showPlayerControls();
+      });
+      playerSpeedMenu.addEventListener('click', function(e) {
+        var b = e.target.closest('[data-rate]');
+        if (!b) return;
+        setPlayerRate(parseFloat(b.getAttribute('data-rate')) || 1);
+        playerSpeedMenu.classList.remove('open');
+        showPlayerControls();
+      });
+
+      // ---------- Double-tap seek (v26, YouTube-style) ----------
+      // Double-tap the left half: back 10s; right half: forward 10s,
+      // with a brief "-10s" / "+10s" flash. A single tap toggles
+      // play/pause — but only after a short wait, so a double-tap
+      // never also fires two play/pause toggles.
+      var lastTapAt = 0, lastTapSide = null, tapTimer = null, flashTimer = null;
+      function flashSeek(delta) {
+        playerSeekFlash.textContent = delta < 0 ? '−10s' : '+10s';
+        playerSeekFlash.classList.remove('show-left', 'show-right');
+        void playerSeekFlash.offsetWidth;
+        playerSeekFlash.classList.add(delta < 0 ? 'show-left' : 'show-right');
+        if (flashTimer) clearTimeout(flashTimer);
+        flashTimer = setTimeout(function() { playerSeekFlash.classList.remove('show-left', 'show-right'); }, 650);
+      }
+      function seekBy(delta) {
+        if (playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        var dur = 0, cur = 0;
+        try { dur = ytPlayer.getDuration() || 0; cur = ytPlayer.getCurrentTime() || 0; } catch (e) {}
+        if (dur <= 0) return;
+        var next = Math.max(0, Math.min(dur, cur + delta));
+        try { ytPlayer.seekTo(next, true); } catch (e) {}
+        updateSeek();
+        showPlayerControls();
+      }
+      function handleVideoTap(clientX) {
+        var now = Date.now();
+        var rect = playerWrap.getBoundingClientRect();
+        var isLeft = clientX < rect.left + rect.width / 2;
+        if (now - lastTapAt < 300 && isLeft === lastTapSide) {
+          if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+          lastTapAt = 0; lastTapSide = null;
+          seekBy(isLeft ? -10 : 10);
+          flashSeek(isLeft ? -10 : 10);
+          return;
+        }
+        lastTapAt = now; lastTapSide = isLeft;
+        if (tapTimer) clearTimeout(tapTimer);
+        tapTimer = setTimeout(function() { tapTimer = null; togglePlay(); }, 300);
+      }
+
+      // ---------- Watch-page sections below the video (v26) ----------
+      // Channel row, Like/Share, All Episodes, comments and "More
+      // like this" — the small-screen player looks like a YouTube
+      // watch page. Follows, likes and comments are stored in
+      // localStorage on this device only; nothing opens YouTube and
+      // there is no sign-in anywhere.
+      var FOLLOW_KEY = 'dfwFollowV1';
+      var LIKES_KEY = 'dfwLikesV1';
+      var COMMENTS_KEY = 'dfwCommentsV1';
+      function loadJsonMap(key) { try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; } }
+      function saveJsonMap(key, map) { try { localStorage.setItem(key, JSON.stringify(map)); } catch (e) {} }
+      function channelName(v) { return (v && v.label ? v.label.split(' · ')[0] : '') || 'Official channel'; }
+      function buildChannelRow(v) {
+        if (!v) { playerChannel.hidden = true; return; }
+        var ch = channelName(v);
+        playerChannelAvatar.textContent = (ch.charAt(0) || 'D').toUpperCase();
+        playerChannelName.textContent = ch;
+        syncFollowBtn(ch);
+        playerChannel.hidden = false;
+      }
+      function syncFollowBtn(ch) {
+        var on = !!loadJsonMap(FOLLOW_KEY)[ch];
+        playerFollowBtn.textContent = on ? '✓ Following' : 'Follow';
+        playerFollowBtn.classList.toggle('is-following', on);
+      }
+      playerFollowBtn.addEventListener('click', function() {
+        if (!playerCurrent) return;
+        var v = (OFFICIAL_VIDEOS[playerCurrent.id] || {})[playerCurrent.ep];
+        var ch = channelName(v);
+        var map = loadJsonMap(FOLLOW_KEY);
+        if (map[ch]) delete map[ch]; else map[ch] = true;
+        saveJsonMap(FOLLOW_KEY, map);
+        syncFollowBtn(ch);
+      });
+      function buildActionRow() {
+        var key = playerCurrent ? playerCurrent.id + ':' + playerCurrent.ep : '';
+        var en = loadJsonMap(LIKES_KEY)[key] || { liked: false, count: 0 };
+        playerLikeBtn.classList.toggle('is-active', !!en.liked);
+        playerLikeBtn.setAttribute('aria-pressed', en.liked ? 'true' : 'false');
+        playerLikeLabel.textContent = en.count > 0 ? (en.liked ? 'Liked · ' + en.count : String(en.count)) : 'Like';
+      }
+      playerLikeBtn.addEventListener('click', function() {
+        if (!playerCurrent) return;
+        var key = playerCurrent.id + ':' + playerCurrent.ep;
+        var map = loadJsonMap(LIKES_KEY);
+        var en = map[key] || { liked: false, count: 0 };
+        en.liked = !en.liked;
+        en.count = Math.max(0, (en.count || 0) + (en.liked ? 1 : -1));
+        map[key] = en;
+        saveJsonMap(LIKES_KEY, map);
+        buildActionRow();
+      });
+      playerShareBtn.addEventListener('click', function() {
+        if (!playerCurrent) return;
+        var d = byId(playerCurrent.id);
+        if (!d) return;
+        var text = 'Watch ' + d.title + ' Episode ' + playerCurrent.ep + ' on Drama Free World';
+        var url = location.href.split('#')[0];
+        if (navigator.share) { navigator.share({ title: 'Drama Free World', text: text, url: url }).catch(function() {}); }
+        else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(function() { toast('Link copied'); }, function() { toast('Link: ' + url); }); }
+        else { toast('Link: ' + url); }
+      });
+      function buildAllEpisodes() {
+        var cur = playerCurrent;
+        if (!cur) { playerAllEps.hidden = true; return; }
+        var d = byId(cur.id);
+        if (!d) { playerAllEps.hidden = true; return; }
+        var total = d.episodes || 1;
+        var html = '';
+        for (var i = 1; i <= total; i++) {
+          html += '<button class="player-ep-item' + (i === cur.ep ? ' is-current' : '') + '" type="button" data-all-ep="' + i + '" aria-label="Play Episode ' + i + ' of ' + esc(d.title) + '">' +
+            '<span class="player-ep-no">Episode ' + i + '</span>' +
+            '<span class="player-ep-dur">' + esc(d.runtime || '') + '</span>' +
+            '<span class="player-ep-play">' + (i === cur.ep ? '▶ Playing' : '▶') + '</span></button>';
+        }
+        playerAllEpsList.innerHTML = html;
+        playerAllEps.hidden = false;
+      }
+      playerAllEpsList.addEventListener('click', function(e) {
+        var t = e.target.closest('[data-all-ep]');
+        if (!t || !playerCurrent) return;
+        var ep = parseInt(t.getAttribute('data-all-ep'), 10);
+        if (ep > 0) loadEpisode(byId(playerCurrent.id), ep, 0);
+      });
+      function buildComments() {
+        var key = playerCurrent ? playerCurrent.id + ':' + playerCurrent.ep : '';
+        var list = loadJsonMap(COMMENTS_KEY)[key] || [];
+        playerCommentsTitle.textContent = 'Comments (' + list.length + ')';
+        playerCommentInput.value = '';
+        playerCommentsList.innerHTML = list.length ? list.slice().reverse().map(function(c) {
+          return '<div class="player-comment"><span class="player-comment-avatar">S</span><span class="player-comment-body">' +
+            '<span class="player-comment-name">Sami</span>' +
+            '<span class="player-comment-text">' + esc(c.text) + '</span></span></div>';
+        }).join('') : '<p class="player-comments-empty">No comments yet — be the first to share what you thought.</p>';
+      }
+      function addComment() {
+        if (!playerCurrent) return;
+        var text = playerCommentInput.value.trim();
+        if (!text) return;
+        var key = playerCurrent.id + ':' + playerCurrent.ep;
+        var map = loadJsonMap(COMMENTS_KEY);
+        var list = map[key] || [];
+        list.push({ text: text.slice(0, 500), at: Date.now() });
+        map[key] = list;
+        saveJsonMap(COMMENTS_KEY, map);
+        buildComments();
+      }
+      playerCommentAdd.addEventListener('click', addComment);
+      playerCommentInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') addComment(); });
+      function buildRecs() {
+        var cur = playerCurrent;
+        if (!cur) { playerRecs.hidden = true; return; }
+        var d = byId(cur.id);
+        if (!d) { playerRecs.hidden = true; return; }
+        var list = DRAMAS.filter(function(x) { return x.section === d.section && x.id !== d.id; })
+          .sort(function(a, b) { return b.rating - a.rating; }).slice(0, 6);
+        if (!list.length) { playerRecs.hidden = true; return; }
+        playerRecsList.innerHTML = list.map(function(x) {
+          return '<button class="player-rec-item" type="button" data-rec="' + x.id + '" aria-label="Open ' + esc(x.title) + '">' +
+            '<span class="player-rec-poster" style="background:' + (x.grad || '#2a2140') + '">' +
+            (x.custom ? '' : '<img src="assets/posters/' + x.id + '.jpg" alt="" loading="lazy" onerror="this.remove()" />') + '</span>' +
+            '<span class="player-rec-info"><span class="player-rec-title">' + esc(x.title) + '</span>' +
+            '<span class="player-rec-meta">★ ' + x.rating.toFixed(1) + ' · ' + x.year + ' · ' + x.episodes + ' eps</span></span></button>';
+        }).join('');
+        playerRecs.hidden = false;
+      }
+      playerRecsList.addEventListener('click', function(e) {
+        var t = e.target.closest('[data-rec]');
+        if (!t) return;
+        playerDlg.close();
+        openDrama(t.getAttribute('data-rec'));
+      });
+
       function ensureYtApi() {
         if (ytApiPromise) return ytApiPromise;
         ytApiPromise = new Promise(function(resolve) {
@@ -1834,11 +2148,12 @@
         // Auto-hide only while playing (and never in the iframe
         // fallback, where the bar holds the only fullscreen button).
         if (playerPlaying && playerMode === 'api') {
-          playerHideTimer = setTimeout(function() { playerWrap.classList.add('controls-hidden'); playerQualityMenu.classList.remove('open'); }, 3000);
+          playerHideTimer = setTimeout(function() { playerWrap.classList.add('controls-hidden'); playerQualityMenu.classList.remove('open'); playerSpeedMenu.classList.remove('open'); }, 3000);
         }
       }
       function togglePlay() {
         playerQualityMenu.classList.remove('open');
+        playerSpeedMenu.classList.remove('open');
         if (playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
         try {
           if (ytPlayer.getPlayerState() === window.YT.PlayerState.PLAYING) ytPlayer.pauseVideo();
@@ -1892,12 +2207,34 @@
         if (document.fullscreenElement) exitTrueFullscreen();
         else enterTrueFullscreen();
       }
+      // Back-button flow (v26, YouTube-like): one Back press must
+      // never both exit fullscreen AND close the player. When the
+      // player is in true fullscreen, Back exits fullscreen only;
+      // a second Back in small screen closes the player. The
+      // browser normally exits fullscreen first, but on some phones
+      // the same press also reaches the dialog as a cancel — so a
+      // cancel that arrives while fullscreen is on, or within a
+      // short window after leaving it, is swallowed here.
+      var lastFsExitAt = 0;
+      playerDlg.addEventListener('cancel', function(e) {
+        if (document.fullscreenElement || (Date.now() - lastFsExitAt) < 300) e.preventDefault();
+      });
       document.addEventListener('fullscreenchange', function() {
         // A Back gesture that exits fullscreen lands here: the video
         // keeps playing, the player is back to its large normal size,
         // the orientation unlocks, and the button flips to "expand".
         if (!document.fullscreenElement) {
+          lastFsExitAt = Date.now();
           try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+          // The orientation lock may still have been pending when
+          // the first unlock ran — try once more shortly after, so
+          // the phone is never stuck in landscape.
+          setTimeout(function() { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e2) {} }, 300);
+          // Keep the video alive after coming back: wake the
+          // controls and restart the position ticker if it is still
+          // playing, so nothing sits frozen or black.
+          showPlayerControls();
+          if (playerPlaying) startSeekTimer();
         }
         syncFsButton();
       });
@@ -1923,8 +2260,9 @@
             // Resume from a saved Continue Watching position, if any.
             try { if (playerResumePending > 0) e.target.seekTo(playerResumePending, true); } catch (err) {}
             try { e.target.playVideo(); } catch (err) {}
-            // Keep the volume/mute and subtitles the user picked.
+            // Keep the volume/mute, speed and subtitles the user picked.
             try { e.target.setVolume(parseInt(playerVol.value, 10) || 100); if (playerMuted) e.target.mute(); } catch (err) {}
+            try { e.target.setPlaybackRate(playerRate); } catch (err) {}
             if (captionsOn) applyCaptions();
             setPlayIcons(true); startSeekTimer(); showPlayerControls();
           },
@@ -2154,8 +2492,16 @@
         lastProgressSave = 0;
         hideEndScreen();
         playerQualityMenu.classList.remove('open');
+        playerSpeedMenu.classList.remove('open');
         playerNextBtn.disabled = !(ep < (d.episodes || 1));
         buildUpNextRow();
+        buildChannelRow(v);
+        buildActionRow();
+        buildAllEpisodes();
+        buildComments();
+        buildRecs();
+        var pdb = playerDlg.querySelector('.dialog-body');
+        if (pdb) pdb.scrollTop = 0;
         document.getElementById('playerTitle').textContent = d.title + ' — Episode ' + ep;
         var labelEl = document.getElementById('playerLabel');
         if (v) {
@@ -2185,10 +2531,14 @@
         destroyApiPlayer();
         hideEndScreen();
         playerUpNext.hidden = true;
+        playerChannel.hidden = true;
         playerFrame.src = '';
         playerFrame.style.display = 'none';
         playerWrap.classList.remove('player-fallback', 'controls-hidden');
         playerQualityMenu.classList.remove('open');
+        playerSpeedMenu.classList.remove('open');
+        if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+        lastTapAt = 0;
         if (playerHideTimer) { clearTimeout(playerHideTimer); playerHideTimer = null; }
         exitTrueFullscreen();
         setPlayIcons(false);
@@ -2209,9 +2559,15 @@
       });
       // Our own controls: tap the video or the buttons to play/pause,
       // drag the seek bar, toggle fullscreen. Any pointer movement
-      // wakes the controls again.
-      playerTap.addEventListener('click', function() { togglePlay(); });
-      playerCenterBtn.addEventListener('click', function() { togglePlay(); });
+      // wakes the controls again. The video tap goes through the
+      // double-tap logic (v26): two quick taps on one side seek
+      // ∓10s, a single tap toggles play/pause after a short wait.
+      playerTap.addEventListener('click', function(e) { handleVideoTap(e.clientX); });
+      playerCenterBtn.addEventListener('click', function() {
+        if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+        lastTapAt = 0;
+        togglePlay();
+      });
       playerPlayBtn.addEventListener('click', function() { togglePlay(); });
       playerFsBtn.addEventListener('click', function() { toggleTrueFullscreen(); showPlayerControls(); });
       playerWrap.addEventListener('pointermove', function() { showPlayerControls(); });
@@ -2238,6 +2594,7 @@
       // Quality selector: tap the label to open the menu, tap an
       // option to request it. The menu closes on any other control.
       playerQualityBtn.addEventListener('click', function() {
+        playerSpeedMenu.classList.remove('open');
         playerQualityMenu.classList.toggle('open');
         showPlayerControls();
       });
@@ -2404,7 +2761,12 @@
             '<a href="' + ytSearch(d, i) + '" target="_blank" rel="noopener" data-play-episode="' + i + '">▶ Watch</a></div>';
         }
         document.getElementById('epList').innerHTML = eps;
-        document.getElementById('detailDialog').showModal();
+        var detailDlg = document.getElementById('detailDialog');
+        // v26: recommendations open a detail view from inside the
+        // player, while the detail dialog is already open underneath
+        // — showModal() on an open dialog throws, so only open it
+        // when it is not already open.
+        if (!detailDlg.open) detailDlg.showModal();
       }
 
       function updateListBtn() {
@@ -2780,6 +3142,10 @@
         if (!isBack) return;
         var tag = document.activeElement && document.activeElement.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') { document.activeElement.blur(); e.preventDefault(); return; }
+        // v26: in true fullscreen, TV Back exits fullscreen only —
+        // it must not close the player as well. The next Back, in
+        // small screen, closes the player as before.
+        if (document.fullscreenElement) { e.preventDefault(); exitTrueFullscreen(); return; }
         // Close the TOPMOST open dialog (the player sits above the
         // detail dialog when both are open), not the first in the DOM.
         var openDlgs = document.querySelectorAll('dialog[open]');
