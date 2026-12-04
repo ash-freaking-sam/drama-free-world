@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '37';
+      window.__APP_VERSION__ = '38';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -890,6 +890,26 @@
         box-shadow: 0 0 0 10px rgba(255, 179, 64, .3);
       }
       body.tv-mode .poster-card:focus-visible { transform: translateY(-4px) scale(1.05); border-color: var(--gold); }
+      /* v38: on a TV the remote's focus must ALWAYS be visible. Some
+         TV browsers never report :focus-visible for D-pad moves, so
+         the same gold ring applies to plain :focus too — the focused
+         poster, tab, button or player control can never hide. */
+      body.tv-mode :focus {
+        outline: 6px solid var(--gold); outline-offset: 4px;
+        box-shadow: 0 0 0 10px rgba(255, 179, 64, .3);
+      }
+      body.tv-mode .poster-card:focus { transform: translateY(-4px) scale(1.05); border-color: var(--gold); }
+      body.tv-mode .player-btn:focus, body.tv-mode .player-center:focus {
+        outline: 6px solid var(--gold); outline-offset: 3px;
+        box-shadow: 0 0 0 10px rgba(255, 179, 64, .35);
+      }
+      /* v38: carousel dots big enough to see and hit with a remote. */
+      body.tv-mode .hero-dots { gap: 14px; right: 24px; bottom: 20px; }
+      body.tv-mode .hero-dot { width: 20px; height: 20px; }
+      body.tv-mode .hero-dot[aria-selected="true"] { transform: scale(1.3); }
+      /* v38: the player bar never auto-hides in TV mode — the remote
+         user must always see the controls and where the focus is. */
+      body.tv-mode .player-wrap.controls-hidden .player-bar { opacity: 1; pointer-events: auto; }
       .tv-toggle[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
       /* On-screen remote hint, TV mode only — small pill at the bottom. */
       .tv-hint { display: none; }
@@ -1153,7 +1173,7 @@
       /* Sami's note: the top of the app and the whole app still feel like
          a web page. What gave it away: a full search bar with a red
          Search button and a gold + Add Drama button in the header; an
-         era-filter row with a Sort dropdown and a "81 dramas" count; a
+         era-filter row with a Sort dropdown and a "56 dramas" count; a
          long description paragraph in the hero; poster cards with dark
          card backgrounds and title/rating text under every poster; and
          5-6 small posters visible at once in each row, like a desktop
@@ -1353,7 +1373,7 @@
       <button class="btn icon-btn search-icon-btn" id="searchIconBtn" type="button" aria-label="Search dramas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></button>
       <button class="btn icon-btn add-icon-btn add-drama-trigger" type="button" aria-label="Add a drama">＋</button>
       <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="Search any drama — Squid Game, Hidden Love…" aria-label="Search dramas" />
+        <input id="searchInput" type="search" placeholder="Search any drama — Secret Garden, Hidden Love…" aria-label="Search dramas" />
         <button class="btn btn-accent" id="searchBtn" type="button">Search</button>
       </div>
       <button class="btn btn-add add-btn add-drama-trigger" type="button">＋ Add Drama</button>
@@ -1361,7 +1381,7 @@
       <button class="btn tv-toggle" id="tvToggle" type="button" aria-pressed="false">TV Mode</button>
     </div>
 
-    <div class="tv-hint" id="tvHint" aria-hidden="true">Remote: ← ↑ → ↓ diye ghuro &nbsp;·&nbsp; OK diye kholo &nbsp;·&nbsp; Back diye fire jao</div>
+    <div class="tv-hint" id="tvHint" aria-hidden="true">Remote: ← ↑ → ↓ diye ghuro &nbsp;·&nbsp; OK diye kholo / play-pause &nbsp;·&nbsp; player-e ← → diye 10s age-pore &nbsp;·&nbsp; Back diye fire jao</div>
 
     <main>
       <!-- Featured — rotating hero carousel (v35): one featured drama
@@ -1380,7 +1400,7 @@
             <button class="btn btn-ghost" type="button" id="heroListBtn">+ My List</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">81 dramas</span>
+            <span id="statTotal">56 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1730,32 +1750,7 @@
     <script>
       var DRAMAS = [
         // ---------- K-Drama ----------
-        { id:'squid-game', title:'Squid Game', section:'kdrama', year:2021, rating:8.0, episodes:22, runtime:'55 min', genres:['Thriller','Drama'], grad:'linear-gradient(150deg,#3d0a2e,#8c1d5a 55%,#d6336c)', syn:'456 debt-ridden players risk their lives in childhood games for a ₩45.6 billion prize.' },
-        { id:'crash-landing-on-you', title:'Crash Landing on You', section:'kdrama', year:2019, rating:8.7, episodes:16, runtime:'85 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)', syn:'A South Korean heiress paraglides into North Korea — and into the life of an army captain who hides and protects her.' },
-        { id:'boys-over-flowers', title:'Boys Over Flowers', section:'kdrama', year:2009, rating:7.9, episodes:25, runtime:'65 min', genres:['Romance','School'], grad:'linear-gradient(150deg,#4a2b0d,#a05a15 55%,#d18c4f)', syn:'A poor girl stands up to the F4, the four richest boys at an elite school, and turns their leader\u2019s world upside down.' },
-        { id:'goblin', title:'Goblin', section:'kdrama', year:2016, rating:8.6, episodes:16, runtime:'70 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#14261c,#1e5c40 55%,#3f9e6e)', syn:'An immortal goblin searching for his bride to end his curse meets a cheerful high-school girl who can see ghosts.' },
-        { id:'itaewon-class', title:'Itaewon Class', section:'kdrama', year:2020, rating:8.2, episodes:16, runtime:'70 min', genres:['Drama','Youth'], grad:'linear-gradient(150deg,#231a3d,#4b3485 55%,#7a5fd0)', syn:'An ex-convict opens a bar in Itaewon and builds a team to take down the food empire that ruined his life.' },
-        { id:'vincenzo', title:'Vincenzo', section:'kdrama', year:2021, rating:8.4, episodes:20, runtime:'80 min', genres:['Crime','Dark Comedy'], grad:'linear-gradient(150deg,#101010,#3d3d3d 55%,#6e6259)', syn:'A Korean-Italian mafia consigliere returns to Seoul and uses villain methods to fight a corrupt conglomerate.' },
-        { id:'hometown-cha-cha-cha', title:'Hometown Cha-Cha-Cha', section:'kdrama', year:2021, rating:8.4, episodes:16, runtime:'70 min', genres:['Romance','Slice of Life'], grad:'linear-gradient(150deg,#0d3d3a,#12857c 55%,#3fc1b0)', syn:'A perfectionist dentist opens a clinic in a seaside village and clashes with its beloved jack-of-all-trades handyman.' },
-        { id:'business-proposal', title:'Business Proposal', section:'kdrama', year:2022, rating:8.1, episodes:12, runtime:'60 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#45122e,#96195c 55%,#e05299)', syn:'She goes on a blind date in place of her friend — and the date turns out to be her company\u2019s CEO.' },
-        { id:'extraordinary-attorney-woo', title:'Extraordinary Attorney Woo', section:'kdrama', year:2022, rating:8.6, episodes:16, runtime:'70 min', genres:['Law','Drama'], grad:'linear-gradient(150deg,#0d2f4a,#1668a0 55%,#52a8d8)', syn:'A rookie attorney on the autism spectrum with a genius memory wins cases with her unique way of seeing the law.' },
-        { id:'queen-of-tears', title:'Queen of Tears', section:'kdrama', year:2024, rating:8.2, episodes:16, runtime:'80 min', genres:['Romance','Drama'], grad:'linear-gradient(150deg,#33122b,#73255c 55%,#b04a92)', syn:'A married couple — a chaebol heiress and her small-town husband — fall in love again through a crisis.' },
-        { id:'my-demon', title:'My Demon', section:'kdrama', year:2023, rating:7.7, episodes:16, runtime:'65 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#26060d,#6e1220 55%,#b03040)', syn:'A cold heiress steals a demon\u2019s powers in an accident, forcing him into a contract marriage to get them back.' },
-        { id:'descendants-of-the-sun', title:'Descendants of the Sun', section:'kdrama', year:2016, rating:8.2, episodes:16, runtime:'60 min', genres:['Romance','Action'], grad:'linear-gradient(150deg,#3a3410,#857a1e 55%,#c4b552)', syn:'A special-forces captain and a doctor fall in love while serving together on a peacekeeping mission abroad.' },
-        { id:'alchemy-of-souls', title:'Alchemy of Souls', section:'kdrama', year:2022, rating:9.1, episodes:30, runtime:'80 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#2b1a4a,#5a2e8c 55%,#9b6bd5)', syn:'A powerful sorceress\u2019s soul is trapped in a weak body, and she secretly becomes the master of a young nobleman from a powerful family in the kingdom of Daeho.' },
-        { id:'twenty-five-twenty-one', title:'Twenty-Five Twenty-One', section:'kdrama', year:2022, rating:8.8, episodes:16, runtime:'70 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#3d1a2b,#8c2e5a 55%,#d16b9b)', syn:'In the 1998 IMF crisis, a 22-year-old fencer and a 25-year-old man whose family lost everything chase their dreams — and each other.' },
-        { id:'hotel-del-luna', title:'Hotel del Luna', section:'kdrama', year:2019, rating:8.5, episodes:16, runtime:'75 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#0d0d2b,#2b2b6e 55%,#5a5ab0)', syn:'A cursed hotel owner runs a hotel for ghosts, and a human manager is forced to work for her under the moonlight.' },
-        { id:'the-glory', title:'The Glory', section:'kdrama', year:2022, rating:8.9, episodes:16, runtime:'55 min', genres:['Thriller','Revenge'], grad:'linear-gradient(150deg,#1c0d0d,#571d1d 55%,#8c2b2b)', syn:'Brutally bullied in high school, Moon Dong-eun spends 18 years building a revenge plan — starting as a teacher at her bully\u2019s child\u2019s school.' },
-        { id:'reply-1988', title:'Reply 1988', section:'kdrama', year:2015, rating:9.0, episodes:20, runtime:'90 min', genres:['Comedy','Romance','Life'], grad:'linear-gradient(150deg,#3d2a10,#8c6a2e 55%,#d1a24f)', syn:'Five childhood friends and their families share everyday joys, first loves and heartbreaks on one street in 1988 Seoul.' },
-        { id:'my-love-from-the-star', title:'My Love from the Star', section:'kdrama', year:2013, rating:8.4, episodes:21, runtime:'60 min', genres:['Comedy','Romance','Supernatural'], grad:'linear-gradient(150deg,#0d1a33,#1d3e6e 55%,#4f83c4)', syn:'An alien stranded on Earth for 400 years falls for Korea\u2019s biggest Hallyu star just as his three months left on Earth run out.' },
-        { id:'kingdom', title:'Kingdom', section:'kdrama', year:2019, rating:8.8, episodes:6, runtime:'55 min', genres:['Thriller','Historical','Horror'], grad:'linear-gradient(150deg,#101010,#3d1a1a 55%,#7a2b2b)', syn:'A Joseon crown prince branded a traitor investigates his father\u2019s death and uncovers a plague that raises the dead.' },
-        { id:'its-okay-to-not-be-okay', title:'It\u2019s Okay to Not Be Okay', section:'kdrama', year:2020, rating:8.8, episodes:16, runtime:'75 min', genres:['Psychological','Romance','Drama'], grad:'linear-gradient(150deg,#1a0d33,#4b2e8c 55%,#8c6bd5)', syn:'A psychiatric ward caretaker who denies love meets a children\u2019s book author with antisocial personality disorder, and they slowly heal each other\u2019s wounds.' },
-        { id:'lovely-runner', title:'Lovely Runner', section:'kdrama', year:2024, rating:8.9, episodes:16, runtime:'70 min', genres:['Music','Romance','Fantasy'], grad:'linear-gradient(150deg,#33122b,#8c2e6e 55%,#d16ba8)', syn:'After her idol\u2019s sudden death, a devoted fan time-slips back to 2008 to save him — and maybe find love along the way.' },
-        { id:'weightlifting-fairy-kim-bok-joo', title:'Weightlifting Fairy Kim Bok Joo', section:'kdrama', year:2016, rating:8.7, episodes:16, runtime:'60 min', genres:['Comedy','Romance','Sports'], grad:'linear-gradient(150deg,#3d2b0d,#8c6a15 55%,#d1b04f)', syn:'A weightlifter chasing her dream of winning the gold medal finds romance for the first time in her life, torn between her career and her first love.' },
-        { id:'strong-woman-do-bong-soon', title:'Strong Woman Do Bong Soon', section:'kdrama', year:2017, rating:8.7, episodes:16, runtime:'60 min', genres:['Action','Comedy','Romance'], grad:'linear-gradient(150deg,#3d0d2b,#8c1d5a 55%,#d6336c)', syn:'Petite, kind Do Bong Soon secretly has her family\u2019s inherited Herculean strength, and is hired as bodyguard to a gaming CEO while caught in a love triangle with him and her policeman crush.' },
-        { id:'whats-wrong-with-secretary-kim', title:'What\u2019s Wrong with Secretary Kim', section:'kdrama', year:2018, rating:8.5, episodes:16, runtime:'70 min', genres:['Business','Comedy','Romance'], grad:'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)', syn:'Narcissistic vice-chairman Lee Young Joon\u2019s world is shaken when his perfect secretary of nine years, Kim Mi So, announces she is quitting — and he will do anything to make her stay.' },
         { id:'secret-garden', title:'Secret Garden', section:'kdrama', year:2010, rating:8.2, episodes:20, runtime:'60 min', genres:['Comedy','Romance','Supernatural'], grad:'linear-gradient(150deg,#0d2b1a,#1d5c40 55%,#3f9e6e)', syn:'Arrogant department-store CEO Kim Joo Won and poor stuntwoman Gil Ra Im keep colliding until a mysterious drink makes them swap bodies.', free:'All 20 episodes free in full on SBS World\u2019s official YouTube channel — each episode in 3 parts, English subtitles (CC); the app plays all 3 parts one after another.' },
-        { id:'when-life-gives-you-tangerines', title:'When Life Gives You Tangerines', section:'kdrama', year:2025, rating:9.3, episodes:16, runtime:'60 min', genres:['Romance','Life','Drama'], grad:'linear-gradient(150deg,#3d1a2b,#8c2e5a 55%,#d16b9b)', syn:'On 1950s Jeju Island, rebellious Ae-sun dreams of becoming a poet while steadfast Gwan-sik loves only her, across four decades of hardship, family and endurance.' },
         // ---------- C-Drama ----------
         { id:'hidden-love', title:'Hidden Love', section:'cdrama', year:2023, rating:8.6, episodes:25, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)', syn:'Sang Zhi\u2019s secret crush on her brother\u2019s friend Duan Jiaxu slowly becomes a sweet, grown-up love story.', note:'YOUKU\u2019s official YouTube channels have the opening episodes in full and official highlights for later episodes — Mandarin audio, English subtitles. Not every episode is posted in full.' },
         { id:'the-untamed', title:'The Untamed', section:'cdrama', year:2019, rating:8.4, episodes:50, runtime:'45 min', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Two cultivators with opposite temperaments unravel a years-old mystery across the clan world.', free:'All 50 episodes free in full on WeTV English / Tencent Video\u2019s official YouTube channels — Mandarin audio, English subtitles.' },
@@ -4622,7 +4617,9 @@
         if (playerHideTimer) { clearTimeout(playerHideTimer); playerHideTimer = null; }
         // Auto-hide only while playing (and never in the iframe
         // fallback, where the bar holds the only fullscreen button).
-        if (playerPlaying && playerMode === 'api') {
+        // v38: never auto-hide in TV mode — the remote user must
+        // always see the bar and the focused control.
+        if (playerPlaying && playerMode === 'api' && !document.body.classList.contains('tv-mode')) {
           playerHideTimer = setTimeout(function() { playerWrap.classList.add('controls-hidden'); playerQualityMenu.classList.remove('open'); playerSpeedMenu.classList.remove('open'); }, 3000);
         }
       }
@@ -5135,7 +5132,13 @@
         // the player stays in the small-screen view (video pinned at
         // the top, episodes below). Fullscreen happens only when the
         // user taps the fullscreen button (toggleTrueFullscreen).
-        if (document.body.classList.contains('tv-mode')) playerCenterBtn.focus();
+        // v38: in TV mode focus the play/pause button in the control
+        // bar, not the big centre button — the centre button turns
+        // invisible (opacity 0) while the video plays, so the remote
+        // user would lose the visible focus. The bar never auto-hides
+        // on TV, so the play button is always a visible target and
+        // OK on it plays/pauses.
+        if (document.body.classList.contains('tv-mode')) playerPlayBtn.focus();
       }
       // Closing the player stops playback and destroys the player in
       // every case (close button, Escape, TV remote Back): the
@@ -5450,6 +5453,12 @@
         // — showModal() on an open dialog throws, so only open it
         // when it is not already open.
         if (!detailDlg.open) detailDlg.showModal();
+        // v38: in TV mode put the focus on the first episode's Watch
+        // link, so OK on the remote plays Episode 1 straight away.
+        if (document.body.classList.contains('tv-mode')) {
+          var firstWatch = document.querySelector('#epList [data-play-episode]');
+          if (firstWatch) firstWatch.focus();
+        }
       }
 
       function updateListBtn() {
@@ -5469,7 +5478,7 @@
       // old static hero opened); the + My List button toggles that
       // drama. Featured picks favour dramas whose full episodes play
       // in the app, plus two top-rated K/J titles.
-      var HERO_FEATURED = ['hidden-love', 'the-untamed', 'go-go-squid', 'love-like-the-galaxy', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'squid-game', 'alice-in-borderland'];
+      var HERO_FEATURED = ['hidden-love', 'the-untamed', 'go-go-squid', 'love-like-the-galaxy', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'secret-garden', 'nirvana-in-fire'];
       var heroIndex = 0;
       var heroTimer = null;
       var heroResumeAt = 0;
@@ -5630,7 +5639,7 @@
         var q = raw.toLowerCase();
         var box = document.getElementById('searchViewResults');
         if (!q) {
-          box.innerHTML = '<p class="search-view-hint">Search by title or genre — try “Squid Game” or “Romance”.</p>';
+          box.innerHTML = '<p class="search-view-hint">Search by title or genre — try “Secret Garden” or “Romance”.</p>';
           return;
         }
         var hits = DRAMAS.filter(function(d) {
@@ -5997,18 +6006,105 @@
           }
         }
       });
+      // v38: OK / Enter and the remote's media keys control playback
+      // while the player is open. Enter on a focused button or link
+      // still clicks it (native behaviour); Enter anywhere else in
+      // the player — the seek bar, the volume bar, the video area, or
+      // no focus at all — toggles play/pause, so OK always plays and
+      // pauses. On the end screen nothing is toggled: the user picks
+      // Replay or Next with the arrows instead.
+      document.addEventListener('keydown', function(e) {
+        if (!document.body.classList.contains('tv-mode')) return;
+        if (!playerDlg.open || !playerEnd.hidden) return;
+        var isMedia = e.key === 'MediaPlayPause' || e.key === 'MediaPlay' || e.key === 'MediaPause' ||
+          e.key === 'Play' || e.key === 'Pause' || e.keyCode === 179;
+        if (isMedia) {
+          e.preventDefault();
+          if (e.key === 'MediaPause' || e.key === 'Pause') {
+            try { if (ytPlayer && ytPlayerReady) ytPlayer.pauseVideo(); } catch (err) {}
+          } else {
+            togglePlay();
+          }
+          showPlayerControls();
+          return;
+        }
+        if (e.key !== 'Enter' && e.keyCode !== 13) return;
+        var tag = document.activeElement && document.activeElement.tagName;
+        if (tag === 'BUTTON' || tag === 'A' || tag === 'SELECT') return;
+        e.preventDefault();
+        togglePlay();
+      });
+      // v38: the big centre play button is invisible while the video
+      // plays (opacity 0), so keep it out of the remote's focus order
+      // entirely — the bar's play button is the visible target.
+      playerCenterBtn.tabIndex = -1;
+      // v38: wherever the remote closes a dialog from (Back or the ✕
+      // button), put the focus somewhere useful: back to the episode
+      // list when the player closes over an open detail view, else
+      // back to the first poster on the grid.
+      playerDlg.addEventListener('close', function() {
+        if (!document.body.classList.contains('tv-mode')) return;
+        setTimeout(function() {
+          var detailDlg = document.getElementById('detailDialog');
+          if (detailDlg.open) {
+            var w = document.querySelector('#epList [data-play-episode]');
+            if (w) { w.focus(); return; }
+          }
+          if (!document.querySelector('dialog[open]')) {
+            var first = document.querySelector('.poster-card');
+            if (first) first.focus();
+          }
+        }, 0);
+      });
+      document.getElementById('detailDialog').addEventListener('close', function() {
+        if (!document.body.classList.contains('tv-mode')) return;
+        setTimeout(function() {
+          if (!document.querySelector('dialog[open]')) {
+            var first = document.querySelector('.poster-card');
+            if (first) first.focus();
+          }
+        }, 0);
+      });
       document.addEventListener('keydown', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
         var dirs = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
         var dir = dirs[e.key];
         if (!dir) return;
         var tag = document.activeElement && document.activeElement.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        // v38: in the player, Left/Right ALWAYS seek ±10s — that is
+        // what Sami asked for ("play jeno chole tv remote diye").
+        // The only exception is the end screen: there the arrows
+        // move focus to Replay / Next instead of seeking a finished
+        // video. The seek flash (±10s) shows on screen, as on tap.
+        if (playerDlg.open && (dir === 'left' || dir === 'right') && playerEnd.hidden) {
+          e.preventDefault();
+          seekBy(dir === 'left' ? -10 : 10);
+          flashSeek(dir === 'left' ? -10 : 10);
+          return;
+        }
+        // Text fields keep their own arrow keys (caret, volume steps)
+        // — except inside the player, where Up/Down on a focused
+        // slider must still move the focus: a remote has no Tab key,
+        // so otherwise the user could never leave the slider.
+        if ((tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') && !playerDlg.open) return;
+        if (tag === 'TEXTAREA' || tag === 'SELECT') return;
         e.preventDefault();
-        var els = Array.prototype.slice.call(document.querySelectorAll(
+        // v38: when a dialog is open, the remote stays inside it —
+        // focus must never wander into the dialog underneath (the
+        // detail view sits open behind the player) or the page behind
+        // it. The full-screen search view scopes the same way.
+        var openDlgs = document.querySelectorAll('dialog[open]');
+        var scope = openDlgs.length ? openDlgs[openDlgs.length - 1] : null;
+        if (!scope && !document.getElementById('searchView').hidden) scope = document.getElementById('searchView');
+        var els = Array.prototype.slice.call((scope || document).querySelectorAll(
           'button:not([disabled]), a[href], input, select, [tabindex="0"]'
         )).filter(function(el) {
-          return el.offsetParent !== null && !el.closest('dialog:not([open])');
+          if (el.offsetParent === null) return false;
+          // v38: the big centre play button is invisible while the
+          // video plays, so it must never take the remote's focus.
+          if (el.id === 'playerCenterBtn') return false;
+          if (scope) return true;
+          return !el.closest('dialog:not([open])');
         });
         if (!els.length) return;
         var cur = document.activeElement;
@@ -6036,6 +6132,14 @@
       });
 
       render();
+
+      // v38: in TV mode start with the focus on the hero Play button,
+      // so the remote user sees the gold ring at once and OK opens
+      // the featured drama.
+      if (document.body.classList.contains('tv-mode')) {
+        var heroPlay = document.getElementById('heroPlayBtn');
+        if (heroPlay) heroPlay.focus({ preventScroll: true });
+      }
 
       // Catalog is on screen — fade the installed-app splash out.
       if (window.__splashTimer) clearTimeout(window.__splashTimer);
