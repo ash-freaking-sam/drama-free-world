@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '29';
+      window.__APP_VERSION__ = '30';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1105,7 +1105,7 @@
       /* Sami's note: the top of the app and the whole app still feel like
          a web page. What gave it away: a full search bar with a red
          Search button and a gold + Add Drama button in the header; an
-         era-filter row with a Sort dropdown and a "32 dramas" count; a
+         era-filter row with a Sort dropdown and a "43 dramas" count; a
          long description paragraph in the hero; poster cards with dark
          card backgrounds and title/rating text under every poster; and
          5-6 small posters visible at once in each row, like a desktop
@@ -1329,7 +1329,7 @@
             <button class="btn btn-ghost" type="button" id="heroListBtn">+ My List</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">32 dramas</span>
+            <span id="statTotal">43 dramas</span>
             <span>K · C · J · World</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1686,15 +1686,23 @@
         { id:'queen-of-tears', title:'Queen of Tears', section:'kdrama', year:2024, rating:8.2, episodes:16, runtime:'80 min', genres:['Romance','Drama'], grad:'linear-gradient(150deg,#33122b,#73255c 55%,#b04a92)', syn:'A married couple — a chaebol heiress and her small-town husband — fall in love again through a crisis.' },
         { id:'my-demon', title:'My Demon', section:'kdrama', year:2023, rating:7.7, episodes:16, runtime:'65 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#26060d,#6e1220 55%,#b03040)', syn:'A cold heiress steals a demon\u2019s powers in an accident, forcing him into a contract marriage to get them back.' },
         { id:'descendants-of-the-sun', title:'Descendants of the Sun', section:'kdrama', year:2016, rating:8.2, episodes:16, runtime:'60 min', genres:['Romance','Action'], grad:'linear-gradient(150deg,#3a3410,#857a1e 55%,#c4b552)', syn:'A special-forces captain and a doctor fall in love while serving together on a peacekeeping mission abroad.' },
+        { id:'alchemy-of-souls', title:'Alchemy of Souls', section:'kdrama', year:2022, rating:9.1, episodes:30, runtime:'80 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#2b1a4a,#5a2e8c 55%,#9b6bd5)', syn:'A powerful sorceress\u2019s soul is trapped in a weak body, and she secretly becomes the master of a young nobleman from a powerful family in the kingdom of Daeho.' },
+        { id:'twenty-five-twenty-one', title:'Twenty-Five Twenty-One', section:'kdrama', year:2022, rating:8.8, episodes:16, runtime:'70 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#3d1a2b,#8c2e5a 55%,#d16b9b)', syn:'In the 1998 IMF crisis, a 22-year-old fencer and a 25-year-old man whose family lost everything chase their dreams — and each other.' },
+        { id:'hotel-del-luna', title:'Hotel del Luna', section:'kdrama', year:2019, rating:8.5, episodes:16, runtime:'75 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#0d0d2b,#2b2b6e 55%,#5a5ab0)', syn:'A cursed hotel owner runs a hotel for ghosts, and a human manager is forced to work for her under the moonlight.' },
+        { id:'the-glory', title:'The Glory', section:'kdrama', year:2022, rating:8.9, episodes:16, runtime:'55 min', genres:['Thriller','Revenge'], grad:'linear-gradient(150deg,#1c0d0d,#571d1d 55%,#8c2b2b)', syn:'Brutally bullied in high school, Moon Dong-eun spends 18 years building a revenge plan — starting as a teacher at her bully\u2019s child\u2019s school.' },
         // ---------- C-Drama ----------
         { id:'hidden-love', title:'Hidden Love', section:'cdrama', year:2023, rating:8.6, episodes:25, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)', syn:'Sang Zhi\u2019s secret crush on her brother\u2019s friend Duan Jiaxu slowly becomes a sweet, grown-up love story.', note:'YOUKU\u2019s official YouTube channels have the opening episodes in full and official highlights for later episodes — Mandarin audio, English subtitles. Not every episode is posted in full.' },
-        { id:'the-untamed', title:'The Untamed', section:'cdrama', year:2019, rating:8.4, episodes:50, runtime:'45 min', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Two cultivators with opposite temperaments unravel a years-old mystery across the clan world.', free:'Episodes 1–3 free in full on WeTV / Tencent Video\u2019s official YouTube channels — other episodes open the official search inside the player.' },
-        { id:'nirvana-in-fire', title:'Nirvana in Fire', section:'cdrama', year:2015, rating:8.9, episodes:54, runtime:'45 min', genres:['History','Political'], grad:'linear-gradient(150deg,#241a10,#57401d 55%,#8f6f35)', syn:'A frail strategist returns to the capital under a new identity to clear the names of 70,000 wronged soldiers.' },
+        { id:'the-untamed', title:'The Untamed', section:'cdrama', year:2019, rating:8.4, episodes:50, runtime:'45 min', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Two cultivators with opposite temperaments unravel a years-old mystery across the clan world.', free:'All 50 episodes free in full on WeTV English / Tencent Video\u2019s official YouTube channels — Mandarin audio, English subtitles.' },
+        { id:'nirvana-in-fire', title:'Nirvana in Fire', section:'cdrama', year:2015, rating:8.9, episodes:54, runtime:'45 min', genres:['History','Political'], grad:'linear-gradient(150deg,#241a10,#57401d 55%,#8f6f35)', syn:'A frail strategist returns to the capital under a new identity to clear the names of 70,000 wronged soldiers.', free:'All 54 episodes free in full on China Zone\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'eternal-love', title:'Eternal Love', section:'cdrama', year:2017, rating:8.3, episodes:58, runtime:'45 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#2e1440,#5c2a85 55%,#945fd0)', syn:'A fox queen and the crown prince of heaven meet across three lives and three worlds.' },
         { id:'go-ahead', title:'Go Ahead', section:'cdrama', year:2020, rating:8.5, episodes:40, runtime:'45 min', genres:['Family','Romance'], grad:'linear-gradient(150deg,#10331c,#1e6e3d 55%,#42a35e)', syn:'Three unrelated kids raised as siblings by two fathers grow up, drift apart, and find their way back.' },
         { id:'falling-into-your-smile', title:'Falling Into Your Smile', section:'cdrama', year:2021, rating:8.2, episodes:31, runtime:'45 min', genres:['Esports','Romance'], grad:'linear-gradient(150deg,#0d2b3d,#155a80 55%,#3d9ec4)', syn:'The first female pro player in a top esports league proves herself — and falls for her team captain.', free:'Full episodes free on WeTV\u2019s official YouTube channel.' },
-        { id:'love-o2o', title:'Love O2O', section:'cdrama', year:2016, rating:7.9, episodes:30, runtime:'45 min', genres:['Romance','Gaming'], grad:'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)', syn:'A gaming goddess marries the top player in-game, then discovers he is her university\u2019s most admired senior.' },
+        { id:'love-o2o', title:'Love O2O', section:'cdrama', year:2016, rating:7.9, episodes:30, runtime:'45 min', genres:['Romance','Gaming'], grad:'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)', syn:'A gaming goddess marries the top player in-game, then discovers he is her university\u2019s most admired senior.', free:'All 30 episodes free in full on CROTON MEDIA English Official\u2019s YouTube channel — Mandarin audio, English subtitles.' },
         { id:'till-the-end-of-the-moon', title:'Till the End of the Moon', section:'cdrama', year:2023, rating:8.1, episodes:40, runtime:'50 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#170d33,#37218a 55%,#5f47d6)', syn:'An immortal cultivator travels back in time to stop a frail hostage prince from becoming the Devil King.', free:'Official episodes free on YOUKU\u2019s official YouTube channels — availability varies by episode.' },
+        { id:'you-are-my-glory', title:'You Are My Glory', section:'cdrama', year:2021, rating:8.6, episodes:32, runtime:'45 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'A famous actress who is terrible at gaming hires her former classmate, a handsome aerospace engineer, to teach her so she can keep an endorsement deal.' },
+        { id:'word-of-honor', title:'Word of Honor', section:'cdrama', year:2021, rating:8.5, episodes:36, runtime:'45 min', genres:['Wuxia','Adventure'], grad:'linear-gradient(150deg,#1a1a2b,#3d3d6e 55%,#6e6ea8)', syn:'The leader of an assassin organisation fakes his death to escape, and joins a mysterious wanderer to uncover a conspiracy over a legendary treasure.' },
+        { id:'ashes-of-love', title:'Ashes of Love', section:'cdrama', year:2018, rating:8.5, episodes:63, runtime:'45 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#3d0d1a,#801538 55%,#c43d6e)', syn:'The daughter of the Flower Deity, raised without feelings, falls in love with the Fire Deity — and their romance shakes the heavenly realm.' },
+        { id:'go-go-squid', title:'Go Go Squid!', section:'cdrama', year:2019, rating:8.4, episodes:41, runtime:'45 min', genres:['Romance','Esports'], grad:'linear-gradient(150deg,#0d3d2b,#157a4a 55%,#3dc488)', syn:'A brilliant computer science student and online singer falls for a retired esports legend building a championship team.' },
         // ---------- J-Drama ----------
         { id:'alice-in-borderland', title:'Alice in Borderland', section:'jdrama', year:2020, rating:7.7, episodes:16, runtime:'50 min', genres:['Thriller','Sci-Fi'], grad:'linear-gradient(150deg,#0a2e2e,#14666b 55%,#2fa3a8)', syn:'Three friends emerge from a Tokyo restroom to find the city empty — and deadly games waiting for them.' },
         { id:'hana-yori-dango', title:'Hana Yori Dango', section:'jdrama', year:2005, rating:8.0, episodes:9, runtime:'45 min', genres:['Romance','School'], grad:'linear-gradient(150deg,#40260d,#8a5a1d 55%,#d19a3d)', syn:'The Japanese original: a scholarship girl defies the F4, the elite school\u2019s ruling clique.' },
@@ -1702,6 +1710,9 @@
         { id:'midnight-diner', title:'Midnight Diner: Tokyo Stories', section:'jdrama', year:2016, rating:8.6, episodes:20, runtime:'25 min', genres:['Slice of Life','Food'], grad:'linear-gradient(150deg,#2b1a08,#6b4514 55%,#a87c33)', syn:'A tiny late-night diner in Shinjuku serves whatever its night-owl customers ask for — and hears their stories.' },
         { id:'first-love', title:'First Love', section:'jdrama', year:2022, rating:8.4, episodes:9, runtime:'55 min', genres:['Romance','Drama'], grad:'linear-gradient(150deg,#12283d,#245a85 55%,#4d90c2)', syn:'Two first loves from the 1990s meet again as adults, their lives shaped by the dreams they chased and lost.' },
         { id:'silent', title:'Silent', section:'jdrama', year:2022, rating:8.3, episodes:11, runtime:'55 min', genres:['Romance','Drama'], grad:'linear-gradient(150deg,#1c2b33,#3d5a66 55%,#6d97a3)', syn:'Reunited with her high-school love, she learns he lost his hearing — and they rebuild their bond in sign language.' },
+        { id:'one-liter-of-tears', title:'One Liter of Tears', section:'jdrama', year:2005, rating:8.9, episodes:11, runtime:'45 min', genres:['Drama','Melodrama'], grad:'linear-gradient(150deg,#2b2b33,#55556b 55%,#8c8ca8)', syn:'Based on the real diary of Aya Kito, a 15-year-old girl diagnosed with a degenerative disease, and her fight to live every day fully.' },
+        { id:'nodame-cantabile', title:'Nodame Cantabile', section:'jdrama', year:2006, rating:8.2, episodes:11, runtime:'50 min', genres:['Comedy','Music'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'A talented but messy pianist and a perfectionist conducting student fall in love through classical music.' },
+        { id:'legal-high', title:'Legal High', section:'jdrama', year:2012, rating:8.1, episodes:11, runtime:'55 min', genres:['Comedy','Law'], grad:'linear-gradient(150deg,#1a2b10,#3d6e1e 55%,#6ea83d)', syn:'A lawyer who will win at any cost takes on cases with a passionate rookie attorney who still believes in justice.' },
         // ---------- World ----------
         { id:'peaky-blinders', title:'Peaky Blinders', section:'world', year:2013, rating:8.8, episodes:36, runtime:'60 min', genres:['Crime','History'], grad:'linear-gradient(150deg,#14161c,#333a47 55%,#5d6a7d)', syn:'A notorious gang in 1920s Birmingham, led by the ambitious Tommy Shelby, climbs from street crime to power.' },
         { id:'money-heist', title:'Money Heist', section:'world', year:2017, rating:8.2, episodes:41, runtime:'50 min', genres:['Crime','Thriller'], grad:'linear-gradient(150deg,#330d0d,#7a1a1a 55%,#b03030)', syn:'The Professor recruits eight thieves to pull off the most ambitious heists in recorded history — in Spain.' },
@@ -1750,8 +1761,9 @@
       // full EP3-EP6 on YouTube. The Untamed: EP1 is WeTV English's
       // official full episode; EP2-EP3 are Tencent Video / WeTV's
       // official full episodes (verified v23 by opening the watch
-      // pages); EP4+ could not be confirmed, so they fall back to the
-      // official search. Go Ahead: all 40 episodes are official
+      // pages); EP4-EP50 are WeTV English's official full episodes
+      // (v30, each ID verified individually via oEmbed against the
+      // WeTV English channel). Go Ahead: all 40 episodes are official
       // Huace Croton TV English full episodes (v23, playlist-verified).
       // No K-drama in this catalog has an official full episode on
       // YouTube — all 12 were checked (Netflix/tvN/JTBC/SBS post only
@@ -1776,10 +1788,59 @@
           1: { id: 'MRc2oD6wweM', kind: 'full', label: 'WeTV English · English subtitles' },
           // v23: EP2–EP3 confirmed by opening the actual watch pages —
           // official Tencent Video / WeTV playlist, Mandarin audio,
-          // English subtitles. EP4+ could not be confirmed (the rest
-          // of the official playlist is hidden), so they stay unmapped.
+          // English subtitles. v30: EP4–EP50 confirmed one by one via
+          // oEmbed — all on WeTV English, original Mandarin audio,
+          // English subtitles (the playlist continuation could not be
+          // paged, so each ID was verified individually).
           2: { id: 'bohaJwUECcY', kind: 'full', label: 'Tencent Video / WeTV · Mandarin audio, English subtitles' },
-          3: { id: '3dL5SB8b2TQ', kind: 'full', label: 'Tencent Video / WeTV · Mandarin audio, English subtitles' }
+          3: { id: '3dL5SB8b2TQ', kind: 'full', label: 'Tencent Video / WeTV · Mandarin audio, English subtitles' },
+          4: { id: 'rAorTQCMIhY', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          5: { id: 'Fm3EwgSLW6M', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          6: { id: 'ZhtKg6p7CwY', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          7: { id: 'erBWSkBBWH4', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          8: { id: 'FO4gVYS_sC4', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          9: { id: 'oYOaSlxZD9M', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          10: { id: '0HnOe_thqfA', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          11: { id: 'R0j7El56oYU', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          12: { id: 'luJExXYdFJQ', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          13: { id: 'XWdp3kMCVTs', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          14: { id: 'oy3k36EzwzY', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          15: { id: '3U5Wxm3x8o8', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          16: { id: 'c0Odkv2qLJE', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          17: { id: 'DmcYZD_7iZ8', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          18: { id: 'n6JWi8CFtE0', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          19: { id: '2GkSlpcz318', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          20: { id: 'laDx__gdQ8I', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          21: { id: '8wYBmf0JQd8', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          22: { id: 'OK8hYhG3lEA', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          23: { id: 'prd3jD4G4O0', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          24: { id: '_aRHpgpNILk', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          25: { id: '0buHQG6A7MU', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          26: { id: '0CK4LsOGMBs', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          27: { id: 'rUUjRx-qZBY', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          28: { id: 'Oo6fd5UUCKY', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          29: { id: 'yLlQObIKBIg', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          30: { id: '-iD8OY1FAkg', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          31: { id: 'YYUr-vrfFLQ', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          32: { id: 'MMzdcesWKTQ', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          33: { id: 'Ufr78dkj_08', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          34: { id: '-ujYiJM2VLc', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          35: { id: 'WGhLSKZt7eU', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          36: { id: 'T6BXfWIyp2I', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          37: { id: 'TpxGgu9RgCA', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          38: { id: 'jT7gNSMLy1I', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          39: { id: 'iLpY_rY6CHA', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          40: { id: 'kTX5PXwGp6w', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          41: { id: 'zBioJc2JdpM', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          42: { id: 'tacv6sdhRSI', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          43: { id: 'USMEXDmGR4U', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          44: { id: 'iTAkfldKX3E', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          45: { id: '3gaOWJGEQgY', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          46: { id: 'ygTfScJLSaI', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          47: { id: '6mvZ5DG-1rQ', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          48: { id: '1xS6ShG4DUw', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          49: { id: 'i55ovoq9S4E', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' },
+          50: { id: 'xJOA1LKU-wU', kind: 'full', label: 'WeTV English · Mandarin audio, English subtitles' }
         },
         // v22: three more C-dramas with verified official full episodes.
         // Nirvana in Fire EP1 (China Zone) and Go Ahead EP1 (Huace
@@ -1792,13 +1853,68 @@
         // Croton TV English "Go Ahead ENG SUB | Full Eps" playlist
         // (PLiL-CuIBxVwMz9Zk9tUc2Q_lFUL_nBS8y) — every ID below was
         // read off that playlist page, original audio, English subs.
-        // Nirvana in Fire EP2+ and Love O2O EP3+ are still unmapped:
-        // no confirmable official playlist IDs were found for them
-        // (the Nirvana playlist link is a short URL that cannot be
-        // opened here). Hidden Love EP7+ has no official standalone
-        // full episode — YOUKU only posted EP1–EP2 in full.
+        // v30: Nirvana in Fire EP2–EP54 all confirmed from the
+        // official China Zone playlist
+        // (PLtt_YYUGi1gXRt2XVJZrHDBkZECcfmuAJ) — every ID verified
+        // individually via oEmbed against the China Zone channel.
+        // Love O2O EP3–EP30 all confirmed via oEmbed against CROTON
+        // MEDIA English Official. Hidden Love EP7+ has no official
+        // standalone full episode — YOUKU only posted EP1–EP2 in full.
         'nirvana-in-fire': {
-          1: { id: 'x-gVdZAVNUA', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' }
+          1: { id: 'x-gVdZAVNUA', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          2: { id: 'l1iheZ_mOdU', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          3: { id: 'q26eT1ZWIhs', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          4: { id: 'NKKO51Sg_jI', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          5: { id: 'ehzMTp_afsU', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          6: { id: '-xRsUXH4QjM', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          7: { id: 'NYFSa1mCxbo', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          8: { id: 's6QCGGYAn84', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          9: { id: 'luntCH07AXs', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          10: { id: '7V5-iYu3fYM', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          11: { id: 'FmSwrjbmacU', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          12: { id: 'h6tq6MbHMWE', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          13: { id: 'BwTHSPgGOxo', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          14: { id: 'CmsfoAArDZs', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          15: { id: 'K4s0ZmfAOkw', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          16: { id: 'wnk1PfNSeYY', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          17: { id: 'qyyWwBRo13s', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          18: { id: '56aeBrdyt-0', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          19: { id: 's-0VI96rJsg', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          20: { id: 'VzynXpdUheQ', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          21: { id: '31xCZSLbrqk', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          22: { id: 'qp3sBd_Qxvs', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          23: { id: 'srimi6FpqiY', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          24: { id: 'LnQR85FpK4c', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          25: { id: '2YZC_IAjx2U', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          26: { id: 'I8VW7V414hw', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          27: { id: 'Xc9bq0u6r20', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          28: { id: 'PTClnsEQljI', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          29: { id: 'JO1V0BRT8MA', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          30: { id: 'DuqVkKSMPOk', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          31: { id: 'ZfnGZZlulqw', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          32: { id: '6vPBeqBQ6Wk', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          33: { id: 'ILMmXzF0pFY', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          34: { id: 'jDvJdt04bEc', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          35: { id: 'xYUPblY-h3M', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          36: { id: 'Rzywd1Xsv48', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          37: { id: 'c6faGPAIU94', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          38: { id: 'xrEozETBEPE', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          39: { id: 'UxAx9ki8xug', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          40: { id: 'ZOuAxi0VeZ8', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          41: { id: 'ilTqFwWI1RQ', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          42: { id: 'TkaaNFekw4g', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          43: { id: 'SHOfq8UE-p8', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          44: { id: 'tMfCHAQiLFo', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          45: { id: 'bHCw28Qi38c', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          46: { id: 'Xky6inI2AZA', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          47: { id: '5Fvha64y-YI', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          48: { id: 'ZEJsE4Yyb94', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          49: { id: 'IEaBwH79XuI', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          50: { id: 'sWXd7uY6EFQ', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          51: { id: 'I9D_bUXCCx4', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          52: { id: 'acSttA3wFIU', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          53: { id: '7GAOmcKGM0g', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' },
+          54: { id: 'b5zx5fO02KM', kind: 'full', label: 'China Zone 剧乐部 · ENG SUB · Mandarin audio, English subtitles' }
         },
         'go-ahead': {
           1: { id: '6M6Mgksix1o', kind: 'full', label: 'Huace Croton TV English · 43:47 · Mandarin audio, English subtitles' },
@@ -1844,7 +1960,35 @@
         },
         'love-o2o': {
           1: { id: '5JoG7kjMjEs', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
-          2: { id: 'BWa-8j2tF1Q', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' }
+          2: { id: 'BWa-8j2tF1Q', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          3: { id: 'SI4UMq8cgws', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          4: { id: 'eW_wCjQhEOw', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          5: { id: 'GIfV-brMyH0', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          6: { id: 'Ju2Oiw396uk', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          7: { id: 'r6z2xP5XOxs', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          8: { id: 'gtgpHjawWNs', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          9: { id: '492XkiB4HmY', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          10: { id: 'cA2AOGoENpU', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          11: { id: 'MBA7YootDSw', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          12: { id: '2IvylHiJfck', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          13: { id: 'KHqTJPIMiXc', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          14: { id: '25zjqmD8oaA', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          15: { id: 'XPw3D8lOslU', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          16: { id: '76mPh4CcuUU', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          17: { id: 'HzXwyCW6BAk', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          18: { id: 'WnYQWvJd6M8', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          19: { id: 'JW5vIU9Fbk4', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          20: { id: '5nkJOJtWIJQ', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          21: { id: 'mIs7rrUcO7I', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          22: { id: 'f46jMUbj8II', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          23: { id: 'JZNKYuUJ93A', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          24: { id: 'aYTFM1aGv8c', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          25: { id: 'm1NVmjxDRas', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          26: { id: 'wFUZTt4dYc8', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          27: { id: 'F0A7zyN8ESY', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          28: { id: '6WnlK4fDTyE', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          29: { id: 'znlV54ciZok', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' },
+          30: { id: 'nzIIINrAGVo', kind: 'full', label: 'CROTON MEDIA English Official · 44 min · Mandarin audio, English subtitles' }
         }
       };
       // Dramas with at least one verified official full episode on
