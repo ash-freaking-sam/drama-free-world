@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '35';
+      window.__APP_VERSION__ = '36';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1139,7 +1139,7 @@
       /* Sami's note: the top of the app and the whole app still feel like
          a web page. What gave it away: a full search bar with a red
          Search button and a gold + Add Drama button in the header; an
-         era-filter row with a Sort dropdown and a "71 dramas" count; a
+         era-filter row with a Sort dropdown and a "81 dramas" count; a
          long description paragraph in the hero; poster cards with dark
          card backgrounds and title/rating text under every poster; and
          5-6 small posters visible at once in each row, like a desktop
@@ -1366,7 +1366,7 @@
             <button class="btn btn-ghost" type="button" id="heroListBtn">+ My List</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">71 dramas</span>
+            <span id="statTotal">81 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1731,6 +1731,16 @@
         { id:'twenty-five-twenty-one', title:'Twenty-Five Twenty-One', section:'kdrama', year:2022, rating:8.8, episodes:16, runtime:'70 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#3d1a2b,#8c2e5a 55%,#d16b9b)', syn:'In the 1998 IMF crisis, a 22-year-old fencer and a 25-year-old man whose family lost everything chase their dreams — and each other.' },
         { id:'hotel-del-luna', title:'Hotel del Luna', section:'kdrama', year:2019, rating:8.5, episodes:16, runtime:'75 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#0d0d2b,#2b2b6e 55%,#5a5ab0)', syn:'A cursed hotel owner runs a hotel for ghosts, and a human manager is forced to work for her under the moonlight.' },
         { id:'the-glory', title:'The Glory', section:'kdrama', year:2022, rating:8.9, episodes:16, runtime:'55 min', genres:['Thriller','Revenge'], grad:'linear-gradient(150deg,#1c0d0d,#571d1d 55%,#8c2b2b)', syn:'Brutally bullied in high school, Moon Dong-eun spends 18 years building a revenge plan — starting as a teacher at her bully\u2019s child\u2019s school.' },
+        { id:'reply-1988', title:'Reply 1988', section:'kdrama', year:2015, rating:9.0, episodes:20, runtime:'90 min', genres:['Comedy','Romance','Life'], grad:'linear-gradient(150deg,#3d2a10,#8c6a2e 55%,#d1a24f)', syn:'Five childhood friends and their families share everyday joys, first loves and heartbreaks on one street in 1988 Seoul.' },
+        { id:'my-love-from-the-star', title:'My Love from the Star', section:'kdrama', year:2013, rating:8.4, episodes:21, runtime:'60 min', genres:['Comedy','Romance','Supernatural'], grad:'linear-gradient(150deg,#0d1a33,#1d3e6e 55%,#4f83c4)', syn:'An alien stranded on Earth for 400 years falls for Korea\u2019s biggest Hallyu star just as his three months left on Earth run out.' },
+        { id:'kingdom', title:'Kingdom', section:'kdrama', year:2019, rating:8.8, episodes:6, runtime:'55 min', genres:['Thriller','Historical','Horror'], grad:'linear-gradient(150deg,#101010,#3d1a1a 55%,#7a2b2b)', syn:'A Joseon crown prince branded a traitor investigates his father\u2019s death and uncovers a plague that raises the dead.' },
+        { id:'its-okay-to-not-be-okay', title:'It\u2019s Okay to Not Be Okay', section:'kdrama', year:2020, rating:8.8, episodes:16, runtime:'75 min', genres:['Psychological','Romance','Drama'], grad:'linear-gradient(150deg,#1a0d33,#4b2e8c 55%,#8c6bd5)', syn:'A psychiatric ward caretaker who denies love meets a children\u2019s book author with antisocial personality disorder, and they slowly heal each other\u2019s wounds.' },
+        { id:'lovely-runner', title:'Lovely Runner', section:'kdrama', year:2024, rating:8.9, episodes:16, runtime:'70 min', genres:['Music','Romance','Fantasy'], grad:'linear-gradient(150deg,#33122b,#8c2e6e 55%,#d16ba8)', syn:'After her idol\u2019s sudden death, a devoted fan time-slips back to 2008 to save him — and maybe find love along the way.' },
+        { id:'weightlifting-fairy-kim-bok-joo', title:'Weightlifting Fairy Kim Bok Joo', section:'kdrama', year:2016, rating:8.7, episodes:16, runtime:'60 min', genres:['Comedy','Romance','Sports'], grad:'linear-gradient(150deg,#3d2b0d,#8c6a15 55%,#d1b04f)', syn:'A weightlifter chasing her dream of winning the gold medal finds romance for the first time in her life, torn between her career and her first love.' },
+        { id:'strong-woman-do-bong-soon', title:'Strong Woman Do Bong Soon', section:'kdrama', year:2017, rating:8.7, episodes:16, runtime:'60 min', genres:['Action','Comedy','Romance'], grad:'linear-gradient(150deg,#3d0d2b,#8c1d5a 55%,#d6336c)', syn:'Petite, kind Do Bong Soon secretly has her family\u2019s inherited Herculean strength, and is hired as bodyguard to a gaming CEO while caught in a love triangle with him and her policeman crush.' },
+        { id:'whats-wrong-with-secretary-kim', title:'What\u2019s Wrong with Secretary Kim', section:'kdrama', year:2018, rating:8.5, episodes:16, runtime:'70 min', genres:['Business','Comedy','Romance'], grad:'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)', syn:'Narcissistic vice-chairman Lee Young Joon\u2019s world is shaken when his perfect secretary of nine years, Kim Mi So, announces she is quitting — and he will do anything to make her stay.' },
+        { id:'secret-garden', title:'Secret Garden', section:'kdrama', year:2010, rating:8.2, episodes:20, runtime:'60 min', genres:['Comedy','Romance','Supernatural'], grad:'linear-gradient(150deg,#0d2b1a,#1d5c40 55%,#3f9e6e)', syn:'Arrogant department-store CEO Kim Joo Won and poor stuntwoman Gil Ra Im keep colliding until a mysterious drink makes them swap bodies.', free:'All 20 episodes free in full on SBS World\u2019s official YouTube channel — each episode in 3 parts, English subtitles (CC); the app plays all 3 parts one after another.' },
+        { id:'when-life-gives-you-tangerines', title:'When Life Gives You Tangerines', section:'kdrama', year:2025, rating:9.3, episodes:16, runtime:'60 min', genres:['Romance','Life','Drama'], grad:'linear-gradient(150deg,#3d1a2b,#8c2e5a 55%,#d16b9b)', syn:'On 1950s Jeju Island, rebellious Ae-sun dreams of becoming a poet while steadfast Gwan-sik loves only her, across four decades of hardship, family and endurance.' },
         // ---------- C-Drama ----------
         { id:'hidden-love', title:'Hidden Love', section:'cdrama', year:2023, rating:8.6, episodes:25, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)', syn:'Sang Zhi\u2019s secret crush on her brother\u2019s friend Duan Jiaxu slowly becomes a sweet, grown-up love story.', note:'YOUKU\u2019s official YouTube channels have the opening episodes in full and official highlights for later episodes — Mandarin audio, English subtitles. Not every episode is posted in full.' },
         { id:'the-untamed', title:'The Untamed', section:'cdrama', year:2019, rating:8.4, episodes:50, runtime:'45 min', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Two cultivators with opposite temperaments unravel a years-old mystery across the clan world.', free:'All 50 episodes free in full on WeTV English / Tencent Video\u2019s official YouTube channels — Mandarin audio, English subtitles.' },
@@ -1835,10 +1845,13 @@
       // (v30, each ID verified individually via oEmbed against the
       // WeTV English channel). Go Ahead: all 40 episodes are official
       // Huace Croton TV English full episodes (v23, playlist-verified).
-      // No K-drama in this catalog has an official full episode on
-      // YouTube — all 16 were checked (Netflix/tvN/JTBC/SBS post only
-      // clips, scenes and trailers; every "full episode" result is a
-      // fan upload or a dub, so none is mapped). The 9 J-dramas were
+      // No K-drama in this catalog had an official full episode on
+      // YouTube until v36 — all 16 were checked (Netflix/tvN/JTBC/SBS
+      // post only clips, scenes and trailers; every "full episode"
+      // result is a fan upload or a dub, so none is mapped). v36:
+      // Secret Garden IS the exception — SBS World hosts all 20
+      // episodes, each in 3 parts (see its entry below); the other 9
+      // new K-dramas were checked too and have none. The 9 J-dramas
       // checked too — none has an official full episode on YouTube
       // either (Netflix/Fuji TV post only clips and trailers, so none
       // is mapped). Never guess an ID:
@@ -1851,6 +1864,33 @@
           4: { id: 'HDRFx2rtQ8o', kind: 'highlights', label: 'YOUKU ROMANCE · EP03–04 · 19:38 · Mandarin audio, English subtitles — not the full 45-minute episode' },
           5: { id: '30isL6aisn4', kind: 'highlights', label: 'YOUKU ROMANCE · EP05–06 · 19:10 · Mandarin audio, English subtitles — not the full 45-minute episode' },
           6: { id: '30isL6aisn4', kind: 'highlights', label: 'YOUKU ROMANCE · EP05–06 · 19:10 · Mandarin audio, English subtitles — not the full 45-minute episode' }
+        },
+        'secret-garden': {
+          // v36: the first K-drama with official full episodes on YouTube —
+          // SBS World hosts all 20 episodes, each in 3 parts ([CC/FULL],
+          // English subtitles). 19 of the 60 IDs were oEmbed-verified
+          // individually (all SBS World); the rest come from the official
+          // playlist PLShqORWiDquPUuwMk_c1m_IZSvCuKKaFs enumeration.
+          1: { id: 'ic05V2NvIoQ', kind: 'full', parts: ['ic05V2NvIoQ', 'PqLE4j8dGl8', '-DzJKfnMzHc'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          2: { id: 'VsWgQuwK-II', kind: 'full', parts: ['VsWgQuwK-II', '5VlUXkBOb3Y', 'uDVjjWnr_Mo'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          3: { id: 'V1ZL8gCt2fE', kind: 'full', parts: ['V1ZL8gCt2fE', 'fdvxrYDKfuQ', 'inTqtP5DE00'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          4: { id: 'BaOe3vhfKQc', kind: 'full', parts: ['BaOe3vhfKQc', 'NUlnlqrqPqI', 'VPkCuCPS-YY'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          5: { id: 'YBvtWFLyK1w', kind: 'full', parts: ['YBvtWFLyK1w', 'qNen2ZJYXGk', 'JUXAhfL0Y00'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          6: { id: 'MJgM8GzV0x4', kind: 'full', parts: ['MJgM8GzV0x4', '59iz-advxgw', '9Mj6hfxlQY8'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          7: { id: '2dcMkPACAXA', kind: 'full', parts: ['2dcMkPACAXA', 'Li8xgU1CPog', '43zKzzbq7us'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          8: { id: '5PaVDT4kc2U', kind: 'full', parts: ['5PaVDT4kc2U', 'g2QcxnFOhHQ', '4Jy4hNTxXM8'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          9: { id: '8DFR_MtpXIY', kind: 'full', parts: ['8DFR_MtpXIY', 'jrEvGzzjnDE', 's_CoEv1-7ow'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          10: { id: 'dVY4KAS7R_o', kind: 'full', parts: ['dVY4KAS7R_o', '0GNRH3C7oRM', 'lOLT2Y-0NLM'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          11: { id: 'lkK8cX61EgE', kind: 'full', parts: ['lkK8cX61EgE', 'GtZ7khdyjmQ', 'd2w5bVnmdbw'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          12: { id: 'gSiW0vkbcjs', kind: 'full', parts: ['gSiW0vkbcjs', '46nZZZEJDlg', '7GzxHvU5k4A'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          13: { id: 'Tfe8FZYF7MU', kind: 'full', parts: ['Tfe8FZYF7MU', 'GwOqtZud09Y', 'iPFZcklvEgY'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          14: { id: 'NpwgokiWVdc', kind: 'full', parts: ['NpwgokiWVdc', '76OxKaK_3VU', 'NAw_DkLy6j8'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          15: { id: 'q17xriDMkXw', kind: 'full', parts: ['q17xriDMkXw', 'dJQXTjkXRyM', 'yCiuVz-oQ2U'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          16: { id: 'FRYp9GHDB1c', kind: 'full', parts: ['FRYp9GHDB1c', 'E68kDF04vYU', 'FN02do4Rh7c'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          17: { id: 'sq1-SMuv1-4', kind: 'full', parts: ['sq1-SMuv1-4', 'C_DXiN_sz6A', 'il-pqRxHLw0'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          18: { id: 'FnurkQw7bZs', kind: 'full', parts: ['FnurkQw7bZs', '5w2F9IWxpiw', 'HNUdQHy-VlM'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          19: { id: 'XXpoYCZSl0c', kind: 'full', parts: ['XXpoYCZSl0c', 'bnwnhUqq-XI', 'piuH43SlSf0'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' },
+          20: { id: 'M3RfYYilOB0', kind: 'full', parts: ['M3RfYYilOB0', 'g65Up-2qx4Q', 'pgKfHFwIX_U'], label: 'SBS World · English subtitles (CC) — episode in 3 parts' }
         },
         'the-untamed': {
           1: { id: 'MRc2oD6wweM', kind: 'full', label: 'WeTV English · English subtitles' },
@@ -4121,7 +4161,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -4212,6 +4252,7 @@
       // Continue Watching (v23): which drama/episode is playing now,
       // and where to resume from when a saved position exists.
       var playerCurrent = null; // { id, ep }
+      var playerPartIndex = 0; // v36: which part of a multi-part episode is playing (Secret Garden: 3 parts per episode).
       var playerResumePending = 0; // seconds, consumed on first PLAYING
       var lastProgressSave = 0;
 
@@ -4666,7 +4707,7 @@
               }
             }
             else if (e.data === window.YT.PlayerState.PAUSED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); }
-            else if (e.data === window.YT.PlayerState.ENDED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); if (loopOn && playerCurrent) { try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e) {} } else showEndScreen(); }
+            else if (e.data === window.YT.PlayerState.ENDED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); var pv = playerCurrent ? (OFFICIAL_VIDEOS[playerCurrent.id] || {})[playerCurrent.ep] : null; if (pv && pv.parts && playerPartIndex < pv.parts.length - 1) { playerPartIndex++; try { ytPlayer.loadVideoById(pv.parts[playerPartIndex]); } catch (e2) {} setPlayerLabel(pv); } else if (loopOn && playerCurrent) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); if (pv && pv.parts) { playerPartIndex = 0; try { ytPlayer.loadVideoById(pv.parts[0]); } catch (e2) {} setPlayerLabel(pv); } else { try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e2) {} } } else { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showEndScreen(); } }
             else if (e.data === window.YT.PlayerState.CUED) { setPlayIcons(false); showPlayerControls(); }
           },
           onPlaybackQualityChange: function(e) { setQualityLabel(e.data); },
@@ -4675,7 +4716,7 @@
             setPlayIcons(false); showPlayerControls();
           }
         } };
-        if (v) opts.videoId = v.id;
+        if (v) opts.videoId = (v.parts && v.parts.length) ? v.parts[0] : v.id;
         else { vars.listType = 'search'; vars.list = d.title + ' episode ' + ep + ' official full episode english subtitles'; }
         ytPlayer = new window.YT.Player(holder, opts);
         setPlayIcons(false);
@@ -4962,6 +5003,18 @@
         }
       });
 
+      // v36: label for the playing episode. Multi-part episodes
+      // (Secret Garden: 3 parts per episode on SBS World) show which
+      // part is playing; single-video entries are unchanged.
+      function setPlayerLabel(v) {
+        var el = document.getElementById('playerLabel');
+        if (!v) {
+          el.innerHTML = '<b>Top YouTube result for the official search</b> — please check it is the official upload. No verified official video for this episode yet.';
+          return;
+        }
+        var partTxt = (v.parts && v.parts.length > 1) ? ' · Part ' + (playerPartIndex + 1) + ' of ' + v.parts.length : '';
+        el.innerHTML = '<b>✓ ' + (v.kind === 'full' ? 'Official full episode' : 'Official highlights') + '</b> — ' + esc(v.label) + partTxt;
+      }
       function loadEpisode(d, ep, resumeAt) {
         var v = (OFFICIAL_VIDEOS[d.id] || {})[ep];
         playerCurrent = { id: d.id, ep: ep };
@@ -4981,12 +5034,8 @@
         var pdb = playerDlg.querySelector('.dialog-body');
         if (pdb) pdb.scrollTop = 0;
         document.getElementById('playerTitle').textContent = d.title + ' — Episode ' + ep;
-        var labelEl = document.getElementById('playerLabel');
-        if (v) {
-          labelEl.innerHTML = '<b>✓ ' + (v.kind === 'full' ? 'Official full episode' : 'Official highlights') + '</b> — ' + esc(v.label);
-        } else {
-          labelEl.innerHTML = '<b>Top YouTube result for the official search</b> — please check it is the official upload. No verified official video for this episode yet.';
-        }
+        playerPartIndex = 0;
+        setPlayerLabel(v);
         showPlayerControls();
         ensureYtApi().then(function(ok) {
           if (!playerDlg.open) return; // closed while the API was loading
@@ -5029,6 +5078,7 @@
         // (or cleared) position right away.
         var hadCurrent = !!playerCurrent;
         playerCurrent = null;
+        playerPartIndex = 0;
         playerResumePending = 0;
         if (hadCurrent) render();
       });
@@ -5263,15 +5313,15 @@
           var my = list.filter(function(d){ return !!state.myList[d.id]; });
           if (my.length) html += sectionBlock('My List', my);
           // Full Episode Free (v19, extended v22–v35): only dramas
-          // with a verified official full episode on YouTube — 43
-          // dramas in v35 (29 C-dramas, 5 Philippines, 9 Pakistan,
+          // with a verified official full episode on YouTube — 44
+          // dramas in v36 (29 C-dramas, 1 K-drama, 5 Philippines, 9 Pakistan,
           // plus the partial ones: Hidden Love EP1–EP2, You Are My
           // Glory EP1–EP3, Ashes of Love EP1–EP21, Joy of Life
-          // EP1–EP29 + EP31–EP46, Widows' War EP1–EP48). No K-drama
-          // or J-drama in the catalog has an official full episode
-          // on YouTube, so none is listed here.
+          // EP1–EP29 + EP31–EP46, Widows’ War EP1–EP48). Secret Garden is
+          // the first K-drama with official full episodes (v36, SBS World,
+          // each episode in 3 parts, played in order); no J-drama in the
           var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
-          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 50 episodes of The Untamed, all 54 of Nirvana in Fire, all 40 of Go Ahead, all 30 of Love O2O, all 41 of Go Go Squid!, all 36 of Word of Honor, all 24 of Put Your Head on My Shoulder, all 23 of A Love So Beautiful, all 29 of The Oath of Love, all 44 of The Brightest Star in the Sky, all 39 of The Legend of Anle, all 56 of Love Like the Galaxy, all 59 of Immortal Samsara and all 49 of The Long Ballad, all 73 of The Story of Ming Lan, all 70 of Story of Yanxi Palace, all 24 of The Romance of Tiger and Rose, all 58 of Princess Agents, all 24 of The Eternal Love, all 45 of The Sword and the Brocade, all 48 of The King’s Woman, all 76 of The Legend of Zhen Huan and all 87 of Ruyi’s Royal Love in the Palace, all 24 of When I Fly Towards You and all 40 of Gen Z, and all 105 of Maria Clara at Ibarra, all 218 of Encantadia, all 188 of Black Rider and all 90 of Voltes V: Legacy, and all 23 of Humsafar, all 25 of Ehd-e-Wafa, all 26 of Zindagi Gulzar Hai, all 30 of Parizaad, all 30 of Suno Chanda (Season 1), all 29 of Yakeen Ka Safar, all 24 parts of Mere Paas Tum Ho, all 30 of Chupke Chupke and all 34 of Kabhi Main Kabhi Tum play in full inside the app; EP1–EP48 of Widows’ War are free too (EP49–EP145 are geo-blocked outside the Philippines); EP1–EP2 of Hidden Love, EP1–EP3 of You Are My Glory, EP1–EP21 of Ashes of Love and EP1–EP29 + EP31–EP46 of Joy of Life are free too (EP3–EP6 of Hidden Love are official highlights; Joy of Life EP30 is not available).</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
+          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 50 episodes of The Untamed, all 54 of Nirvana in Fire, all 40 of Go Ahead, all 30 of Love O2O, all 41 of Go Go Squid!, all 36 of Word of Honor, all 24 of Put Your Head on My Shoulder, all 23 of A Love So Beautiful, all 29 of The Oath of Love, all 44 of The Brightest Star in the Sky, all 39 of The Legend of Anle, all 56 of Love Like the Galaxy, all 59 of Immortal Samsara and all 49 of The Long Ballad, all 73 of The Story of Ming Lan, all 70 of Story of Yanxi Palace, all 24 of The Romance of Tiger and Rose, all 58 of Princess Agents, all 24 of The Eternal Love, all 45 of The Sword and the Brocade, all 48 of The King’s Woman, all 76 of The Legend of Zhen Huan and all 87 of Ruyi’s Royal Love in the Palace, all 24 of When I Fly Towards You and all 40 of Gen Z, and all 105 of Maria Clara at Ibarra, all 218 of Encantadia, all 188 of Black Rider and all 90 of Voltes V: Legacy, and all 23 of Humsafar, all 25 of Ehd-e-Wafa, all 26 of Zindagi Gulzar Hai, all 30 of Parizaad, all 30 of Suno Chanda (Season 1), all 29 of Yakeen Ka Safar, all 24 parts of Mere Paas Tum Ho, all 30 of Chupke Chupke and all 34 of Kabhi Main Kabhi Tum, and all 20 episodes of Secret Garden play in full inside the app; EP1–EP48 of Widows’ War are free too (EP49–EP145 are geo-blocked outside the Philippines); EP1–EP2 of Hidden Love, EP1–EP3 of You Are My Glory, EP1–EP21 of Ashes of Love and EP1–EP29 + EP31–EP46 of Joy of Life are free too (EP3–EP6 of Hidden Love are official highlights; Joy of Life EP30 is not available).</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
           html += sectionBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
           html += sectionBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
           html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
