@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '36';
+      window.__APP_VERSION__ = '37';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -331,7 +331,10 @@
          fixed header and only the body below it scrolls. The [open]
          qualifier matters: a plain "display: flex" would beat the
          browser rule that hides a closed dialog. */
-      #playerDialog[open] { display: flex; flex-direction: column; }
+      /* v37: the dialog fades in instead of popping over a black
+         video area. */
+      #playerDialog[open] { display: flex; flex-direction: column; animation: playerDialogIn .22s ease-out; }
+      @keyframes playerDialogIn { from { opacity: 0; } to { opacity: 1; } }
       /* The video wrap is a direct child of the dialog (v28): a
          fixed, non-scrolling header, full-width 16:9, edge to edge
          so it is as large as the phone allows. */
@@ -388,7 +391,7 @@
       .player-btn .fs-shrink { display: none; }
       .player-btn.is-fs .fs-shrink { display: block; }
       .player-btn.is-fs .fs-expand { display: none; }
-      .player-seek { -webkit-appearance: none; appearance: none; width: 100%; flex: 1 1 auto; min-width: 0; height: 6px; border-radius: 999px; background: rgba(255,255,255,.35); outline: none; cursor: pointer; padding: 0; margin: 0; }
+      .player-seek { -webkit-appearance: none; appearance: none; width: 100%; flex: 1 1 auto; min-width: 0; height: 6px; border-radius: 999px; background: linear-gradient(to right, #fff 0%, #fff var(--seek-fill, 0%), rgba(255,255,255,.35) var(--seek-fill, 0%), rgba(255,255,255,.35) 100%); outline: none; cursor: pointer; padding: 0; margin: 0; }
       .player-seek::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 1px 4px rgba(0,0,0,.5); }
       .player-seek::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: none; }
       .player-time { flex: 0 0 auto; color: #fff; font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -449,6 +452,17 @@
       .player-seek-flash { position: absolute; top: 50%; z-index: 3; background: rgba(0,0,0,.62); color: #fff; font-weight: 800; font-size: 1.05rem; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transform: translateY(-50%) scale(.92); transition: opacity .2s ease, transform .2s ease; }
       .player-seek-flash.show-left { left: 15%; opacity: 1; transform: translateY(-50%) scale(1); }
       .player-seek-flash.show-right { right: 15%; opacity: 1; transform: translateY(-50%) scale(1); }
+      /* Loading spinner (v37): the video area never sits on a bare
+         black frame while the player starts — a spinner shows until
+         the first frame actually plays. It sits below the tap layer
+         and the buttons, so nothing about tapping changes. */
+      .player-loading { position: absolute; inset: 0; z-index: 1; display: none; align-items: center; justify-content: center; pointer-events: none; }
+      .player-wrap.is-loading .player-loading { display: flex; }
+      .player-spinner { width: 52px; height: 52px; border-radius: 50%; border: 4px solid rgba(255,255,255,.25); border-top-color: #fff; animation: playerSpin .8s linear infinite; }
+      @keyframes playerSpin { to { transform: rotate(360deg); } }
+      /* End screen (v37): fades in instead of popping over the video. */
+      .player-end { animation: playerEndIn .25s ease; }
+      @keyframes playerEndIn { from { opacity: 0; } to { opacity: 1; } }
       /* Playback speed (v26): same pill button and pop-up menu as
          quality, sitting next to it in the bottom bar. */
       .player-speed { width: auto; min-width: 54px; padding: 0 11px; border-radius: 999px; font-size: 13px; font-weight: 700; }
@@ -1449,6 +1463,7 @@
       <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
       <div class="player-wrap" id="playerWrap">
         <div class="player-api-host" id="playerApiHost"></div>
+        <div class="player-loading" id="playerLoading" aria-hidden="true"><span class="player-spinner"></span></div>
         <iframe id="playerFrame" title="Episode player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
         <div class="player-tap" id="playerTap" aria-hidden="true"></div>
         <button class="player-center" id="playerCenterBtn" type="button" aria-label="Play">
@@ -1456,7 +1471,7 @@
           <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
         </button>
         <div class="player-bar" id="playerBar">
-          <input class="player-seek" id="playerSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" />
+          <input class="player-seek" id="playerSeek" type="range" min="0" max="100" step="0.01" value="0" aria-label="Seek" />
           <div class="player-bar-row">
             <button class="player-btn" id="playerPlayBtn" type="button" aria-label="Play or pause">
               <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
@@ -4218,6 +4233,7 @@
       var playerSpeedLabel = document.getElementById('playerSpeedLabel');
       var playerSpeedMenu = document.getElementById('playerSpeedMenu');
       var playerSeekFlash = document.getElementById('playerSeekFlash');
+      var playerLoading = document.getElementById('playerLoading');
       // YouTube-watch-page sections below the video (v26).
       var playerChannel = document.getElementById('playerChannel');
       var playerChannelAvatar = document.getElementById('playerChannelAvatar');
@@ -4245,7 +4261,6 @@
       var ytPlayerReady = false;
       var ytApiPromise = null;
       var playerMode = 'api'; // 'api' | 'iframe'
-      var playerSeekTimer = null;
       var playerHideTimer = null;
       var playerSeeking = false;
       var playerPlaying = false;
@@ -4366,6 +4381,11 @@
         if (dur <= 0) return;
         var next = Math.max(0, Math.min(dur, cur + delta));
         try { ytPlayer.seekTo(next, true); } catch (e) {}
+        // v37: paint the target at once and let it settle — the
+        // slider must not snap back while YouTube catches up.
+        playerSeek.value = next / dur * 100; paintSeek(next / dur * 100);
+        lastSeekPct = next / dur * 100;
+        seekSettleUntil = Date.now() + 700;
         updateSeek();
         showPlayerControls();
       }
@@ -4534,6 +4554,12 @@
         });
         return ytApiPromise;
       }
+      // v37: pre-warm the API once the page is idle, so the first
+      // Watch tap is fast even if no drama detail was opened first.
+      // The script itself is small; it loads no video until a
+      // player is created.
+      if (window.requestIdleCallback) requestIdleCallback(function() { ensureYtApi(); }, { timeout: 4000 });
+      else setTimeout(function() { ensureYtApi(); }, 2500);
 
       function fmtTime(sec) {
         sec = Math.max(0, Math.floor(sec || 0));
@@ -4541,8 +4567,13 @@
       }
       function paintSeek(pct) {
         pct = Math.max(0, Math.min(100, pct));
-        playerSeek.style.background = 'linear-gradient(to right, #fff 0%, #fff ' + pct + '%, rgba(255,255,255,.35) ' + pct + '%, rgba(255,255,255,.35) 100%)';
+        // v37: the fill is a CSS variable, not a rebuilt gradient
+        // string — updating it is a cheap custom-property write
+        // instead of a full background repaint every tick.
+        playerSeek.style.setProperty('--seek-fill', pct + '%');
       }
+      function showPlayerLoading() { playerWrap.classList.add('is-loading'); }
+      function hidePlayerLoading() { playerWrap.classList.remove('is-loading'); }
       function setPlayIcons(playing) {
         playerPlaying = playing;
         playerWrap.classList.toggle('is-playing', playing);
@@ -4553,20 +4584,39 @@
           btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
         });
       }
+      // v37: the seek slider glides on requestAnimationFrame instead
+      // of a 500ms interval, so it moves smoothly instead of jumping
+      // twice a second. The DOM is only written when something
+      // actually changed (slider by >= 0.01, time text by the
+      // second) — no per-frame layout work. A short "settling"
+      // window after a programmatic seek stops the slider snapping
+      // back to the old position before YouTube reports the new one.
+      // The loop runs only while playing; it stops on pause, end and
+      // close, and restarts on the next PLAYING event.
+      var playerSeekRaf = null;
+      var lastSeekPct = -1, lastSeekTxt = '';
+      var seekSettleUntil = 0;
       function updateSeek() {
         if (!ytPlayer || !ytPlayerReady || playerSeeking) return;
+        if (Date.now() < seekSettleUntil) return;
         var dur = 0, cur = 0;
         try { dur = ytPlayer.getDuration() || 0; cur = ytPlayer.getCurrentTime() || 0; } catch (e) {}
         if (dur > 0) {
           var pct = cur / dur * 100;
-          playerSeek.value = pct;
-          paintSeek(pct);
-          playerTime.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+          if (Math.abs(pct - lastSeekPct) >= 0.01) { playerSeek.value = pct; paintSeek(pct); lastSeekPct = pct; }
+          var txt = fmtTime(cur) + ' / ' + fmtTime(dur);
+          if (txt !== lastSeekTxt) { playerTime.textContent = txt; lastSeekTxt = txt; }
           recordProgressThrottled(cur, dur);
         }
       }
-      function startSeekTimer() { stopSeekTimer(); playerSeekTimer = setInterval(updateSeek, 500); }
-      function stopSeekTimer() { if (playerSeekTimer) { clearInterval(playerSeekTimer); playerSeekTimer = null; } }
+      function seekLoop() {
+        playerSeekRaf = null;
+        if (!ytPlayer || !ytPlayerReady || !playerPlaying) return;
+        updateSeek();
+        playerSeekRaf = requestAnimationFrame(seekLoop);
+      }
+      function startSeekTimer() { stopSeekTimer(); if (playerPlaying) playerSeekRaf = requestAnimationFrame(seekLoop); }
+      function stopSeekTimer() { if (playerSeekRaf) { cancelAnimationFrame(playerSeekRaf); playerSeekRaf = null; } }
       function showPlayerControls() {
         playerWrap.classList.remove('controls-hidden');
         if (playerHideTimer) { clearTimeout(playerHideTimer); playerHideTimer = null; }
@@ -4677,6 +4727,29 @@
         playerWrap.classList.remove('player-fallback');
         playerFrame.style.display = 'none';
         playerFrame.src = '';
+        showPlayerLoading();
+        var vid = v ? ((v.parts && v.parts.length) ? v.parts[0] : v.id) : null;
+        // v37: reuse the ready player instead of tearing the iframe
+        // down and building a new one for every episode — the
+        // teardown + rebuild was the black gap and stutter on every
+        // episode change. loadVideoById swaps the video in place on
+        // the live player, and the user's quality choice stays put
+        // instead of resetting to Auto. The player is only created
+        // from scratch the first time (or after a close).
+        if (ytPlayer && ytPlayerReady) {
+          try {
+            if (vid) ytPlayer.loadVideoById(vid);
+            else ytPlayer.loadPlaylist({ listType: 'search', list: d.title + ' episode ' + ep + ' official full episode english subtitles' });
+          } catch (e2) {}
+          try { ytPlayer.setVolume(parseInt(playerVol.value, 10) || 100); if (playerMuted) ytPlayer.mute(); } catch (e3) {}
+          try { ytPlayer.setPlaybackRate(playerRate); } catch (e3) {}
+          if (captionsOn) applyCaptions();
+          playerSeek.value = 0; paintSeek(0); playerTime.textContent = '0:00 / 0:00';
+          lastSeekPct = -1; lastSeekTxt = '';
+          seekSettleUntil = Date.now() + 500;
+          setPlayIcons(true); startSeekTimer(); showPlayerControls();
+          return;
+        }
         destroyApiPlayer();
         var holder = document.createElement('div');
         playerApiHost.appendChild(holder);
@@ -4685,7 +4758,7 @@
           onReady: function(e) {
             ytPlayerReady = true;
             // Resume from a saved Continue Watching position, if any.
-            try { if (playerResumePending > 0) e.target.seekTo(playerResumePending, true); } catch (err) {}
+            try { if (playerResumePending > 0) { e.target.seekTo(playerResumePending, true); seekSettleUntil = Date.now() + 700; } } catch (err) {}
             try { e.target.playVideo(); } catch (err) {}
             // Keep the volume/mute, speed and subtitles the user picked.
             try { e.target.setVolume(parseInt(playerVol.value, 10) || 100); if (playerMuted) e.target.mute(); } catch (err) {}
@@ -4696,22 +4769,24 @@
           onStateChange: function(e) {
             if (e.data === window.YT.PlayerState.PLAYING) {
               hideEndScreen();
+              hidePlayerLoading();
               setPlayIcons(true); startSeekTimer(); showPlayerControls();
               // If the onReady seek did not take (video had not cued
               // yet), seek once now from the saved position.
               if (playerResumePending > 0) {
                 var cur = 0;
                 try { cur = ytPlayer.getCurrentTime() || 0; } catch (err) {}
-                if (cur < playerResumePending - 5) { try { ytPlayer.seekTo(playerResumePending, true); } catch (err) {} }
+                if (cur < playerResumePending - 5) { try { ytPlayer.seekTo(playerResumePending, true); seekSettleUntil = Date.now() + 700; } catch (err) {} }
                 playerResumePending = 0;
               }
             }
-            else if (e.data === window.YT.PlayerState.PAUSED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); }
+            else if (e.data === window.YT.PlayerState.PAUSED) { hidePlayerLoading(); setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); }
             else if (e.data === window.YT.PlayerState.ENDED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); var pv = playerCurrent ? (OFFICIAL_VIDEOS[playerCurrent.id] || {})[playerCurrent.ep] : null; if (pv && pv.parts && playerPartIndex < pv.parts.length - 1) { playerPartIndex++; try { ytPlayer.loadVideoById(pv.parts[playerPartIndex]); } catch (e2) {} setPlayerLabel(pv); } else if (loopOn && playerCurrent) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); if (pv && pv.parts) { playerPartIndex = 0; try { ytPlayer.loadVideoById(pv.parts[0]); } catch (e2) {} setPlayerLabel(pv); } else { try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e2) {} } } else { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showEndScreen(); } }
-            else if (e.data === window.YT.PlayerState.CUED) { setPlayIcons(false); showPlayerControls(); }
+            else if (e.data === window.YT.PlayerState.CUED) { hidePlayerLoading(); setPlayIcons(false); showPlayerControls(); }
           },
           onPlaybackQualityChange: function(e) { setQualityLabel(e.data); },
           onError: function() {
+            hidePlayerLoading();
             document.getElementById('playerLabel').innerHTML = '<b>This video could not play here.</b> — try another episode.';
             setPlayIcons(false); showPlayerControls();
           }
@@ -4734,6 +4809,7 @@
         if (v) playerFrame.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&autoplay=1' + (playerResumePending > 0 ? '&start=' + Math.floor(playerResumePending) : '');
         else playerFrame.src = 'https://www.youtube-nocookie.com/embed?listType=search&list=' + encodeURIComponent(d.title + ' episode ' + ep + ' official full episode english subtitles');
         playerFrame.style.display = 'block';
+        hidePlayerLoading(); // the embed shows its own loading state
         setPlayIcons(false);
         showPlayerControls();
       }
@@ -5025,22 +5101,32 @@
         playerSpeedMenu.classList.remove('open');
         playerSleepMenu.classList.remove('open');
         playerNextBtn.disabled = !(ep < (d.episodes || 1));
-        buildUpNextRow();
-        buildChannelRow(v);
-        buildActionRow();
-        buildAllEpisodes();
-        buildComments();
-        buildRecs();
         var pdb = playerDlg.querySelector('.dialog-body');
         if (pdb) pdb.scrollTop = 0;
         document.getElementById('playerTitle').textContent = d.title + ' — Episode ' + ep;
         playerPartIndex = 0;
         setPlayerLabel(v);
         showPlayerControls();
+        showPlayerLoading();
         ensureYtApi().then(function(ok) {
           if (!playerDlg.open) return; // closed while the API was loading
           if (ok) startApiPlayer(v, d, ep); else startIframePlayer(v, d, ep);
         });
+        // v37: the video starts first — the lists below the pinned
+        // video (Up Next, channel, All Episodes, comments, recs)
+        // build on the next frame, so a 200+ row episode list never
+        // blocks playback from starting.
+        var buildBelow = function() {
+          if (!playerCurrent || playerCurrent.id !== d.id || playerCurrent.ep !== ep) return;
+          buildUpNextRow();
+          buildChannelRow(v);
+          buildActionRow();
+          buildAllEpisodes();
+          buildComments();
+          buildRecs();
+        };
+        if (window.requestAnimationFrame) requestAnimationFrame(buildBelow);
+        else setTimeout(buildBelow, 0);
       }
       function openPlayer(d, ep, resumeAt) {
         loadEpisode(d, ep, resumeAt);
@@ -5063,6 +5149,7 @@
         playerChannel.hidden = true;
         playerFrame.src = '';
         playerFrame.style.display = 'none';
+        hidePlayerLoading();
         playerWrap.classList.remove('player-fallback', 'controls-hidden');
         playerQualityMenu.classList.remove('open');
         playerSpeedMenu.classList.remove('open');
@@ -5119,7 +5206,7 @@
         if (ytPlayer && ytPlayerReady) {
           var dur = 0;
           try { dur = ytPlayer.getDuration() || 0; } catch (e) {}
-          try { ytPlayer.seekTo(dur * (parseFloat(playerSeek.value) || 0) / 100, true); } catch (e) {}
+          try { ytPlayer.seekTo(dur * (parseFloat(playerSeek.value) || 0) / 100, true); seekSettleUntil = Date.now() + 700; } catch (e) {}
         }
         showPlayerControls();
       });
@@ -5354,6 +5441,10 @@
         }
         document.getElementById('epList').innerHTML = eps;
         var detailDlg = document.getElementById('detailDialog');
+        // v37: warm up the YouTube IFrame API while the user browses
+        // episodes, so the first Watch tap does not wait on the
+        // script download.
+        ensureYtApi();
         // v26: recommendations open a detail view from inside the
         // player, while the detail dialog is already open underneath
         // — showModal() on an open dialog throws, so only open it
