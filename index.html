@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '20';
+      window.__APP_VERSION__ = '21';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -282,18 +282,21 @@
       /* ---------- episode player (v19) ---------- */
       /* The player works in every context — installed app, browser tab
          and TV — so none of these rules is scoped to app mode. The
-         16:9 frame holds a youtube-nocookie embed; closing the dialog
-         clears the iframe src so playback stops. */
-      #playerDialog { width: min(880px, calc(100vw - 28px)); }
-      #playerDialog .dialog-body h2 { font-size: 1.25rem; }
+         player opens full-screen: the dialog fills the whole viewport
+         on a black background and the 16:9 frame is as wide as the
+         screen, so the video is as big as the phone or TV allows.
+         Closing the dialog clears the iframe src so playback stops. */
+      #playerDialog { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; background: #000; color: #fff; }
+      #playerDialog .dialog-body { height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; padding: 16px; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; }
+      #playerDialog .dialog-body h2 { font-size: 1.25rem; color: #fff; }
+      #playerDialog .dialog-close { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; }
       .player-wrap {
         position: relative; width: 100%; aspect-ratio: 16 / 9;
         background: #000; border-radius: 12px; overflow: hidden; margin-top: 12px;
       }
       .player-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
-      .player-label { color: var(--muted); line-height: 1.55; font-size: .95rem; margin: 12px 0 0; }
-      .player-label b { color: var(--ink); }
-      body.tv-mode #playerDialog { width: min(1200px, calc(100vw - 60px)); }
+      .player-label { color: rgba(255,255,255,.72); line-height: 1.55; font-size: .95rem; margin: 12px 0 0; }
+      .player-label b { color: #fff; }
       body.tv-mode .player-label { font-size: 1.15rem; }
       /* Note line under the "Full Episode Free" heading. */
       .section-head .section-note { flex: 1 1 100%; color: var(--faint); font-size: .92rem; line-height: 1.5; }
