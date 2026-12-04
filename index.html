@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '18';
+      window.__APP_VERSION__ = '19';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -279,6 +279,24 @@
       .detail-meta { color: var(--muted); font-weight: 600; display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 10px; }
       .detail-meta .star { color: var(--gold); }
       .dialog-body p.syn { color: var(--muted); line-height: 1.6; }
+      /* ---------- episode player (v19) ---------- */
+      /* The player works in every context — installed app, browser tab
+         and TV — so none of these rules is scoped to app mode. The
+         16:9 frame holds a youtube-nocookie embed; closing the dialog
+         clears the iframe src so playback stops. */
+      #playerDialog { width: min(880px, calc(100vw - 28px)); }
+      #playerDialog .dialog-body h2 { font-size: 1.25rem; }
+      .player-wrap {
+        position: relative; width: 100%; aspect-ratio: 16 / 9;
+        background: #000; border-radius: 12px; overflow: hidden; margin-top: 12px;
+      }
+      .player-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+      .player-label { color: var(--muted); line-height: 1.55; font-size: .95rem; margin: 12px 0 0; }
+      .player-label b { color: var(--ink); }
+      body.tv-mode #playerDialog { width: min(1200px, calc(100vw - 60px)); }
+      body.tv-mode .player-label { font-size: 1.15rem; }
+      /* Note line under the "Full Episode Free" heading. */
+      .section-head .section-note { flex: 1 1 100%; color: var(--faint); font-size: .92rem; line-height: 1.5; }
       .ep-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
       .ep-row {
         display: flex; align-items: center; gap: 12px;
@@ -1066,7 +1084,7 @@
 
       <footer>
         <div class="footer-credit"><span class="credit">Made By Ashrafi Islam Sami</span></div>
-        Drama Free World — a catalog of Korean, Chinese, Japanese and world dramas. Watch buttons open YouTube searches for each episode's official upload (YOUKU, WeTV, tvN, JTBC, Netflix and other official channels), so episodes play from the owners' own uploads where they have posted them. Missing a favourite? Tap <b>＋ Add Drama</b> at the top to put it into the catalog.
+        Drama Free World — a catalog of Korean, Chinese, Japanese and world dramas. Episode ▶ Watch buttons play video inside the app — official full episodes where the owners have posted them on YouTube (YOUKU, WeTV and others), otherwise the top result of an official search, labelled honestly. Missing a favourite? Tap <b>＋ Add Drama</b> at the top to put it into the catalog.
       </footer>
     </main>
 
@@ -1086,6 +1104,26 @@
         <h3 style="margin:22px 0 4px">Episodes</h3>
         <p style="color:var(--faint);margin:0;font-size:.92rem" id="detailFreeNote"></p>
         <div class="ep-list" id="epList"></div>
+      </div>
+    </dialog>
+
+    <!-- Episode player (v19): tapping an episode Watch button plays
+         the video inside the app instead of leaving it. Verified
+         official videos play directly; anything else plays the top
+         result of the official-targeted YouTube search, labelled
+         honestly as a search result, never as a verified episode. -->
+    <dialog id="playerDialog" aria-labelledby="playerTitle">
+      <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
+      <div class="dialog-body">
+        <h2 id="playerTitle"></h2>
+        <div class="player-wrap">
+          <iframe id="playerFrame" title="Episode player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <p class="player-label" id="playerLabel"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <a class="btn btn-accent" id="playerOpenYt" href="#" target="_blank" rel="noopener">Open on YouTube</a>
+          <button class="btn" type="button" data-close>Close</button>
+        </div>
       </div>
     </dialog>
 
@@ -1244,7 +1282,7 @@
         { id:'descendants-of-the-sun', title:'Descendants of the Sun', section:'kdrama', year:2016, rating:8.2, episodes:16, runtime:'60 min', genres:['Romance','Action'], grad:'linear-gradient(150deg,#3a3410,#857a1e 55%,#c4b552)', syn:'A special-forces captain and a doctor fall in love while serving together on a peacekeeping mission abroad.' },
         // ---------- C-Drama ----------
         { id:'hidden-love', title:'Hidden Love', section:'cdrama', year:2023, rating:8.6, episodes:25, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)', syn:'Sang Zhi\u2019s secret crush on her brother\u2019s friend Duan Jiaxu slowly becomes a sweet, grown-up love story.', note:'YOUKU\u2019s official YouTube channels have the opening episodes in full and official highlights for later episodes — Mandarin audio, English subtitles. Not every episode is posted in full.' },
-        { id:'the-untamed', title:'The Untamed', section:'cdrama', year:2019, rating:8.4, episodes:50, runtime:'45 min', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Two cultivators with opposite temperaments unravel a years-old mystery across the clan world.', free:'Full episodes free on WeTV\u2019s official YouTube channel.' },
+        { id:'the-untamed', title:'The Untamed', section:'cdrama', year:2019, rating:8.4, episodes:50, runtime:'45 min', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Two cultivators with opposite temperaments unravel a years-old mystery across the clan world.', free:'Episode 1 free in full on WeTV\u2019s official YouTube channel — other episodes open the official search inside the player.' },
         { id:'nirvana-in-fire', title:'Nirvana in Fire', section:'cdrama', year:2015, rating:8.9, episodes:54, runtime:'45 min', genres:['History','Political'], grad:'linear-gradient(150deg,#241a10,#57401d 55%,#8f6f35)', syn:'A frail strategist returns to the capital under a new identity to clear the names of 70,000 wronged soldiers.' },
         { id:'eternal-love', title:'Eternal Love', section:'cdrama', year:2017, rating:8.3, episodes:58, runtime:'45 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#2e1440,#5c2a85 55%,#945fd0)', syn:'A fox queen and the crown prince of heaven meet across three lives and three worlds.' },
         { id:'go-ahead', title:'Go Ahead', section:'cdrama', year:2020, rating:8.5, episodes:40, runtime:'45 min', genres:['Family','Romance'], grad:'linear-gradient(150deg,#10331c,#1e6e3d 55%,#42a35e)', syn:'Three unrelated kids raised as siblings by two fathers grow up, drift apart, and find their way back.' },
@@ -1293,6 +1331,71 @@
         var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
         return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
       }
+
+      // ---------- In-app episode player (v19): verified official videos ----------
+      // Only official-channel, original-audio uploads, verified on
+      // YouTube on 2026-12-04. Key: drama id -> episode number ->
+      // { id, kind, label }. kind 'full' is a real official full
+      // episode (20+ min); kind 'highlights' is an official combined /
+      // highlights upload, NOT a full episode, and is labelled so.
+      // Hidden Love: EP1/EP2 are YOUKU ROMANCE full episodes; EP3-EP6
+      // only exist officially as the combined EP03-04 (19:38) and
+      // EP05-06 (19:10) highlights — YOUKU never posted standalone
+      // full EP3-EP6 on YouTube. The Untamed: EP1 is WeTV English's
+      // official full episode; no other episode ID was verified, so
+      // the rest fall back to the official search.
+      // No K-drama in this catalog has an official full episode on
+      // YouTube — all 12 were checked (Netflix/tvN/JTBC/SBS post only
+      // clips, scenes and trailers; every "full episode" result is a
+      // fan upload or a dub, so none is mapped). Never guess an ID:
+      // unmapped episodes use the search embed with an honest label.
+      var OFFICIAL_VIDEOS = {
+        'hidden-love': {
+          1: { id: 'voCcuTGDqhk', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          2: { id: 'o0sjewBCfp8', kind: 'full', label: 'YOUKU ROMANCE · 44:45 · Mandarin audio, English subtitles' },
+          3: { id: 'HDRFx2rtQ8o', kind: 'highlights', label: 'YOUKU ROMANCE · EP03–04 · 19:38 · Mandarin audio, English subtitles — not the full 45-minute episode' },
+          4: { id: 'HDRFx2rtQ8o', kind: 'highlights', label: 'YOUKU ROMANCE · EP03–04 · 19:38 · Mandarin audio, English subtitles — not the full 45-minute episode' },
+          5: { id: '30isL6aisn4', kind: 'highlights', label: 'YOUKU ROMANCE · EP05–06 · 19:10 · Mandarin audio, English subtitles — not the full 45-minute episode' },
+          6: { id: '30isL6aisn4', kind: 'highlights', label: 'YOUKU ROMANCE · EP05–06 · 19:10 · Mandarin audio, English subtitles — not the full 45-minute episode' }
+        },
+        'the-untamed': {
+          1: { id: 'MRc2oD6wweM', kind: 'full', label: 'WeTV English · English subtitles' }
+        }
+      };
+      // Dramas with at least one verified official full episode on
+      // YouTube — shown in the "Full Episode Free" row on Home.
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed'];
+
+      var playerDlg = document.getElementById('playerDialog');
+      var playerFrame = document.getElementById('playerFrame');
+      function openPlayer(d, ep) {
+        var v = (OFFICIAL_VIDEOS[d.id] || {})[ep];
+        var searchUrl = ytSearch(d, ep);
+        document.getElementById('playerTitle').textContent = d.title + ' — Episode ' + ep;
+        var labelEl = document.getElementById('playerLabel');
+        if (v) {
+          playerFrame.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?rel=0&autoplay=1';
+          document.getElementById('playerOpenYt').href = 'https://www.youtube.com/watch?v=' + v.id;
+          labelEl.innerHTML = '<b>✓ ' + (v.kind === 'full' ? 'Official full episode' : 'Official highlights') + '</b> — ' + esc(v.label);
+        } else {
+          var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
+          playerFrame.src = 'https://www.youtube-nocookie.com/embed?listType=search&list=' + encodeURIComponent(q);
+          document.getElementById('playerOpenYt').href = searchUrl;
+          labelEl.innerHTML = '<b>Top YouTube result for the official search</b> — please check it is the official upload. No verified official video for this episode yet.';
+        }
+        if (!playerDlg.open) playerDlg.showModal();
+      }
+      // Closing the player stops playback in every case (close button,
+      // Escape, TV remote Back): the dialog's close event clears the
+      // iframe src.
+      playerDlg.addEventListener('close', function() { playerFrame.src = ''; });
+      // Episode Watch buttons open the player instead of leaving the app.
+      document.addEventListener('click', function(e) {
+        var w = e.target.closest('[data-play-episode]');
+        if (!w || !currentDrama) return;
+        e.preventDefault();
+        openPlayer(currentDrama, parseInt(w.getAttribute('data-play-episode'), 10));
+      });
 
       function cardHTML(d) {
         return '<button class="poster-card" type="button" data-open-drama="' + d.id + '">' +
@@ -1350,6 +1453,13 @@
           var html = '';
           var my = list.filter(function(d){ return !!state.myList[d.id]; });
           if (my.length) html += sectionBlock('My List', my);
+          // Full Episode Free (v19): only dramas with a verified
+          // official full episode on YouTube. Right now that is
+          // Hidden Love (EP1–EP2 in full) and The Untamed (EP1 in
+          // full) — no K-drama in the catalog has an official full
+          // episode on YouTube, so none is listed here.
+          var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
+          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — EP1 and EP2 of Hidden Love and EP1 of The Untamed play in full inside the app.</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
           html += sectionBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
           html += sectionBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
           html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
@@ -1372,12 +1482,12 @@
         document.getElementById('detailMeta').innerHTML =
           '<span><span class="star">★</span> ' + d.rating.toFixed(1) + '</span><span>' + d.episodes + ' episodes</span><span>' + esc(d.runtime) + ' each</span><span>' + esc(d.genres.join(' · ')) + '</span>';
         document.getElementById('detailSyn').textContent = d.syn;
-        document.getElementById('detailFreeNote').textContent = d.free || d.note || 'Watch buttons open YouTube searches for the official upload of each episode.';
+        document.getElementById('detailFreeNote').textContent = d.free || d.note || 'Tap ▶ Watch to play the episode inside the app — official uploads only. Where the owner hasn’t posted a full episode, the player shows the top result of the official search.';
         updateListBtn();
         var eps = '';
         for (var i = 1; i <= d.episodes; i++) {
           eps += '<div class="ep-row"><span class="ep-no">Episode ' + i + '</span><span class="ep-dur">' + esc(d.runtime) + '</span>' +
-            '<a href="' + ytSearch(d, i) + '" target="_blank" rel="noopener">▶ Watch</a></div>';
+            '<a href="' + ytSearch(d, i) + '" target="_blank" rel="noopener" data-play-episode="' + i + '">▶ Watch</a></div>';
         }
         document.getElementById('epList').innerHTML = eps;
         document.getElementById('detailDialog').showModal();
@@ -1756,12 +1866,17 @@
         if (!isBack) return;
         var tag = document.activeElement && document.activeElement.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') { document.activeElement.blur(); e.preventDefault(); return; }
-        var openDlg = document.querySelector('dialog[open]');
-        if (openDlg) {
+        // Close the TOPMOST open dialog (the player sits above the
+        // detail dialog when both are open), not the first in the DOM.
+        var openDlgs = document.querySelectorAll('dialog[open]');
+        if (openDlgs.length) {
           e.preventDefault();
-          openDlg.close();
-          var first = document.querySelector('.poster-card');
-          if (first) first.focus();
+          openDlgs[openDlgs.length - 1].close();
+          // Only return focus to the grid once every dialog is closed.
+          if (openDlgs.length === 1) {
+            var first = document.querySelector('.poster-card');
+            if (first) first.focus();
+          }
         }
       });
       document.addEventListener('keydown', function(e) {
