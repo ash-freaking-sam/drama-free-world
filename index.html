@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '17';
+      window.__APP_VERSION__ = '18';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -882,6 +882,67 @@
         }
         body:not(.tv-mode) #catalog.home-rows .poster-card .poster { padding: 0; border-radius: 14px; }
         body:not(.tv-mode) #catalog.home-rows .poster-card .card-body { display: none; }
+      }
+
+      /* --- v18 installed app (any width) --- */
+      /* Sami's v17 screenshot still felt like a web page, and he asked
+         for the drama name under each poster. In app mode the header is
+         now an explicit sticky native app bar (translucent + blur, with
+         safe-area top padding), the hero eyebrow label is hidden, section
+         headings are bigger and bolder, and poster cards show only the
+         drama name under the poster — no rating or genre line. Custom
+         dramas keep their overlay title on the poster itself. */
+      html.is-installed body:not(.tv-mode) .toolbar {
+        position: sticky; top: 0; z-index: 90;
+        background: rgba(16, 14, 24, .88);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, .08);
+        padding-top: calc(10px + env(safe-area-inset-top, 0px));
+      }
+      /* Hero: hide the "FEATURED · C-DRAMA" eyebrow in app mode. Scoped
+         to .hero so the detail dialog's own kicker stays visible. */
+      html.is-installed body:not(.tv-mode) .hero .hero-kicker { display: none; }
+      /* Section headings: bigger and bolder in app mode. */
+      html.is-installed body:not(.tv-mode) .section-head h2 { font-size: 1.35rem; font-weight: 700; }
+      /* Names under posters in home rows: show only the title, hide the
+         rating and genre lines. Overrides the v17 rule that hid the
+         whole card-body in rows (same specificity, later in the file). */
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card .card-body { display: flex; padding: 8px 2px 0; }
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card .card-body h3,
+      html.is-installed body:not(.tv-mode) #catalog.single-grid .poster-card .card-body h3 {
+        font-size: 13px; font-weight: 600; color: #fff; text-align: left;
+        line-height: 1.35; margin: 0;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card .card-meta,
+      html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card .card-genre,
+      html.is-installed body:not(.tv-mode) #catalog.single-grid .poster-card .card-meta,
+      html.is-installed body:not(.tv-mode) #catalog.single-grid .poster-card .card-genre { display: none; }
+      /* Names under posters in single-section grids in app mode. */
+      html.is-installed body:not(.tv-mode) #catalog.single-grid .poster-card .card-body { display: flex; padding: 10px 12px 12px; }
+      /* --- v18 narrow phone browsers (not installed): same native layout --- */
+      @media (max-width: 760px) {
+        body:not(.tv-mode) .toolbar {
+          position: sticky; top: 0; z-index: 90;
+          background: rgba(16, 14, 24, .88);
+          backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+          border-bottom: 1px solid rgba(255, 255, 255, .08);
+          padding-top: calc(10px + env(safe-area-inset-top, 0px));
+        }
+        body:not(.tv-mode) .hero .hero-kicker { display: none; }
+        body:not(.tv-mode) .section-head h2 { font-size: 1.35rem; font-weight: 700; }
+        body:not(.tv-mode) #catalog.home-rows .poster-card .card-body { display: flex; padding: 8px 2px 0; }
+        body:not(.tv-mode) #catalog.home-rows .poster-card .card-body h3,
+        body:not(.tv-mode) #catalog.single-grid .poster-card .card-body h3 {
+          font-size: 13px; font-weight: 600; color: #fff; text-align: left;
+          line-height: 1.35; margin: 0;
+          display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        body:not(.tv-mode) #catalog.home-rows .poster-card .card-meta,
+        body:not(.tv-mode) #catalog.home-rows .poster-card .card-genre,
+        body:not(.tv-mode) #catalog.single-grid .poster-card .card-meta,
+        body:not(.tv-mode) #catalog.single-grid .poster-card .card-genre { display: none; }
+        body:not(.tv-mode) #catalog.single-grid .poster-card .card-body { display: flex; padding: 10px 12px 12px; }
       }
 
       @media (prefers-reduced-motion: reduce) {
