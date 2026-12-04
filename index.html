@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '27';
+      window.__APP_VERSION__ = '28';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -293,9 +293,22 @@
          screen, so the video is as big as the phone or TV allows.
          Closing the dialog clears the iframe src so playback stops. */
       #playerDialog { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; background: #000; color: #fff; }
-      #playerDialog .dialog-body { height: 100vh; height: 100dvh; max-height: 100vh; max-height: 100dvh; padding: 16px; display: flex; flex-direction: column; justify-content: flex-start; box-sizing: border-box; overflow-y: auto; }
+      /* v28: the dialog itself is a flex column — the video is a
+         fixed header and only the body below it scrolls. The [open]
+         qualifier matters: a plain "display: flex" would beat the
+         browser rule that hides a closed dialog. */
+      #playerDialog[open] { display: flex; flex-direction: column; }
+      /* The video wrap is a direct child of the dialog (v28): a
+         fixed, non-scrolling header, full-width 16:9, edge to edge
+         so it is as large as the phone allows. */
+      #playerDialog > .player-wrap { flex: 0 0 auto; margin-top: 0; border-radius: 0; }
+      #playerDialog .dialog-body { flex: 1 1 auto; min-height: 0; padding: 16px; display: flex; flex-direction: column; justify-content: flex-start; box-sizing: border-box; overflow-y: auto; }
       #playerDialog .dialog-body h2 { font-size: 1.25rem; color: #fff; }
-      #playerDialog .dialog-close { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; z-index: 40; }
+      /* The close button is absolutely positioned over the video's
+         top-right corner (the base .dialog-close is a sticky float,
+         which does nothing on a flex container's child, so it is
+         overridden here). It stays above the video and tappable. */
+      #playerDialog .dialog-close { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.25); color: #fff; z-index: 40; position: absolute; top: 12px; right: 12px; margin: 0; float: none; }
       /* v23: our own player over a YouTube IFrame API player — no
          YouTube control bar or branding. The "small screen" state IS
          this large full-width 16:9 view; true fullscreen (landscape,
@@ -305,17 +318,16 @@
         background: #000; border-radius: 12px; overflow: hidden; margin-top: 12px;
       }
       .player-wrap:fullscreen, .player-wrap:-webkit-full-screen { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; margin: 0; }
-      /* Sticky video (v27): YouTube on mobile keeps the video pinned
-         at the top while the title, episodes, comments and
-         recommendations scroll below it. In v26 the whole dialog
-         scrolled, so the video scrolled away out of view. The wrap
-         is sticky at the top of the dialog-body scroll container in
-         small screen only (:not(.is-fs) leaves true fullscreen
-         untouched). top: -12px compensates the wrap's 12px
-         margin-top so the stuck video sits flush with the top edge.
-         The close button keeps a higher z-index so it stays above
-         the stuck video and stays tappable. */
-      #playerDialog:not(.is-fs) .dialog-body .player-wrap { position: sticky; top: -12px; z-index: 30; }
+      /* Fixed video (v28): the video must never scroll away. v27
+         tried position: sticky on the wrap inside the scrolling
+         dialog-body, but that does not stick reliably in the
+         Chrome/Android WebView on Sami's phone, so the video
+         scrolled away again. The fix is structural, not sticky:
+         .player-wrap is a direct child of #playerDialog (a flex
+         column), a fixed header above the only scrolling part,
+         .dialog-body — so the video physically cannot scroll. No
+         rule anywhere in this file depends on position: sticky
+         for the player. */
       .player-api-host, .player-api-host iframe, .player-api-host div { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
       #playerFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: none; }
       .player-wrap.player-fallback #playerFrame { display: block; }
@@ -494,6 +506,11 @@
       .player-upnext { flex: 0 0 auto; display: flex; flex-direction: column; margin-top: 14px; }
       .player-upnext[hidden] { display: none; }
       #playerDialog.is-fs .player-upnext, #playerDialog.is-fs .player-all-eps, #playerDialog.is-fs .player-comments, #playerDialog.is-fs .player-recs, #playerDialog.is-fs .player-channel, #playerDialog.is-fs .player-actions, #playerDialog.is-fs .player-title, #playerDialog.is-fs .player-label { display: none; }
+      /* v28: in true fullscreen the video fills the screen and the
+         whole scrolling body is hidden (the fullscreen element is
+         the wrap itself, so the body is not shown anyway; this
+         hides it explicitly too). */
+      #playerDialog.is-fs .dialog-body { display: none; }
       .player-upnext-label { font-weight: 700; color: rgba(255,255,255,.85); font-size: .95rem; margin-bottom: 8px; }
       /* Autoplay toggle (v27): a small switch next to the Up Next
          heading. Off = the end screen still shows, but nothing
@@ -1391,79 +1408,79 @@
          honestly as a search result, never as a verified episode. -->
     <dialog id="playerDialog" aria-labelledby="playerTitle">
       <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
-      <div class="dialog-body">
-        <div class="player-wrap" id="playerWrap">
-          <div class="player-api-host" id="playerApiHost"></div>
-          <iframe id="playerFrame" title="Episode player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
-          <div class="player-tap" id="playerTap" aria-hidden="true"></div>
-          <button class="player-center" id="playerCenterBtn" type="button" aria-label="Play">
-            <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-            <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
-          </button>
-          <div class="player-bar" id="playerBar">
-            <input class="player-seek" id="playerSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" />
-            <div class="player-bar-row">
-              <button class="player-btn" id="playerPlayBtn" type="button" aria-label="Play or pause">
-                <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-                <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
-              </button>
-              <button class="player-btn" id="playerNextBtn" type="button" aria-label="Next episode">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l8-7z" fill="currentColor"/><path d="M16 5h2v14h-2z" fill="currentColor"/></svg>
-              </button>
-              <button class="player-btn player-loop" id="playerLoopBtn" type="button" aria-label="Repeat episode" aria-pressed="false"><span aria-hidden="true">↻</span></button>
-              <button class="player-btn" id="playerVolBtn" type="button" aria-label="Mute">
-                <svg class="ic-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-                <svg class="ic-mute" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-              </button>
-              <input class="player-vol" id="playerVol" type="range" min="0" max="100" step="1" value="100" aria-label="Volume" />
-              <span class="player-time" id="playerTime">0:00 / 0:00</span>
-              <span class="player-bar-spacer"></span>
-              <button class="player-btn player-cc" id="playerCcBtn" type="button" aria-label="Subtitles" aria-pressed="false">CC</button>
-              <button class="player-btn player-quality" id="playerQualityBtn" type="button" aria-label="Video quality"><span id="playerQualityLabel">Auto</span></button>
-              <button class="player-btn player-speed" id="playerSpeedBtn" type="button" aria-label="Playback speed"><span id="playerSpeedLabel">1x</span></button>
-              <button class="player-btn" id="playerFsBtn" type="button" aria-label="Full screen">
-                <svg class="fs-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <svg class="fs-shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="player-quality-menu" id="playerQualityMenu" role="menu" aria-label="Video quality">
-            <button type="button" data-q="auto" class="is-active">Auto</button>
-            <button type="button" data-q="hd1080">1080p</button>
-            <button type="button" data-q="hd720">720p</button>
-            <button type="button" data-q="large">480p</button>
-            <button type="button" data-q="medium">360p</button>
-          </div>
-          <div class="player-speed-menu" id="playerSpeedMenu" role="menu" aria-label="Playback speed">
-            <button type="button" data-rate="0.5">0.5x</button>
-            <button type="button" data-rate="0.75">0.75x</button>
-            <button type="button" data-rate="1" class="is-active">1x</button>
-            <button type="button" data-rate="1.25">1.25x</button>
-            <button type="button" data-rate="1.5">1.5x</button>
-            <button type="button" data-rate="2">2x</button>
-          </div>
-          <div class="player-seek-flash" id="playerSeekFlash" aria-hidden="true"></div>
-          <div class="player-sleep-chip" id="playerSleepChip" hidden></div>
-          <div class="player-end" id="playerEnd" hidden>
-            <div class="player-end-inner">
-              <div class="player-end-head">
-                <h3 id="playerEndTitle">Next Episode</h3>
-                <button class="btn btn-accent player-end-replay" id="playerEndReplay" type="button">↻ Replay</button>
-              </div>
-              <div class="player-end-count" id="playerEndCount" hidden>Next episode in <b id="playerEndCountNum">5</b>… <button type="button" id="playerEndCancel">Cancel</button></div>
-              <button class="player-end-feature" id="playerEndFeature" type="button" data-end-ep="0">
-                <span class="player-end-feature-poster" id="playerEndFeaturePoster"></span>
-                <span class="player-end-feature-info">
-                  <span class="player-end-feature-ep" id="playerEndFeatureEp"></span>
-                  <span class="player-end-feature-title" id="playerEndFeatureTitle"></span>
-                  <span class="player-end-feature-play" id="playerEndFeaturePlay">▶ Play</span>
-                </span>
-              </button>
-              <div class="player-end-row-label" id="playerEndRowLabel">Up Next</div>
-              <div class="player-end-row" id="playerEndRow"></div>
-            </div>
+      <div class="player-wrap" id="playerWrap">
+        <div class="player-api-host" id="playerApiHost"></div>
+        <iframe id="playerFrame" title="Episode player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <div class="player-tap" id="playerTap" aria-hidden="true"></div>
+        <button class="player-center" id="playerCenterBtn" type="button" aria-label="Play">
+          <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+        </button>
+        <div class="player-bar" id="playerBar">
+          <input class="player-seek" id="playerSeek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek" />
+          <div class="player-bar-row">
+            <button class="player-btn" id="playerPlayBtn" type="button" aria-label="Play or pause">
+              <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+            </button>
+            <button class="player-btn" id="playerNextBtn" type="button" aria-label="Next episode">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l8-7z" fill="currentColor"/><path d="M16 5h2v14h-2z" fill="currentColor"/></svg>
+            </button>
+            <button class="player-btn player-loop" id="playerLoopBtn" type="button" aria-label="Repeat episode" aria-pressed="false"><span aria-hidden="true">↻</span></button>
+            <button class="player-btn" id="playerVolBtn" type="button" aria-label="Mute">
+              <svg class="ic-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              <svg class="ic-mute" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </button>
+            <input class="player-vol" id="playerVol" type="range" min="0" max="100" step="1" value="100" aria-label="Volume" />
+            <span class="player-time" id="playerTime">0:00 / 0:00</span>
+            <span class="player-bar-spacer"></span>
+            <button class="player-btn player-cc" id="playerCcBtn" type="button" aria-label="Subtitles" aria-pressed="false">CC</button>
+            <button class="player-btn player-quality" id="playerQualityBtn" type="button" aria-label="Video quality"><span id="playerQualityLabel">Auto</span></button>
+            <button class="player-btn player-speed" id="playerSpeedBtn" type="button" aria-label="Playback speed"><span id="playerSpeedLabel">1x</span></button>
+            <button class="player-btn" id="playerFsBtn" type="button" aria-label="Full screen">
+              <svg class="fs-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="fs-shrink" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
           </div>
         </div>
+        <div class="player-quality-menu" id="playerQualityMenu" role="menu" aria-label="Video quality">
+          <button type="button" data-q="auto" class="is-active">Auto</button>
+          <button type="button" data-q="hd1080">1080p</button>
+          <button type="button" data-q="hd720">720p</button>
+          <button type="button" data-q="large">480p</button>
+          <button type="button" data-q="medium">360p</button>
+        </div>
+        <div class="player-speed-menu" id="playerSpeedMenu" role="menu" aria-label="Playback speed">
+          <button type="button" data-rate="0.5">0.5x</button>
+          <button type="button" data-rate="0.75">0.75x</button>
+          <button type="button" data-rate="1" class="is-active">1x</button>
+          <button type="button" data-rate="1.25">1.25x</button>
+          <button type="button" data-rate="1.5">1.5x</button>
+          <button type="button" data-rate="2">2x</button>
+        </div>
+        <div class="player-seek-flash" id="playerSeekFlash" aria-hidden="true"></div>
+        <div class="player-sleep-chip" id="playerSleepChip" hidden></div>
+        <div class="player-end" id="playerEnd" hidden>
+          <div class="player-end-inner">
+            <div class="player-end-head">
+              <h3 id="playerEndTitle">Next Episode</h3>
+              <button class="btn btn-accent player-end-replay" id="playerEndReplay" type="button">↻ Replay</button>
+            </div>
+            <div class="player-end-count" id="playerEndCount" hidden>Next episode in <b id="playerEndCountNum">5</b>… <button type="button" id="playerEndCancel">Cancel</button></div>
+            <button class="player-end-feature" id="playerEndFeature" type="button" data-end-ep="0">
+              <span class="player-end-feature-poster" id="playerEndFeaturePoster"></span>
+              <span class="player-end-feature-info">
+                <span class="player-end-feature-ep" id="playerEndFeatureEp"></span>
+                <span class="player-end-feature-title" id="playerEndFeatureTitle"></span>
+                <span class="player-end-feature-play" id="playerEndFeaturePlay">▶ Play</span>
+              </span>
+            </button>
+            <div class="player-end-row-label" id="playerEndRowLabel">Up Next</div>
+            <div class="player-end-row" id="playerEndRow"></div>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-body">
         <h2 id="playerTitle"></h2>
         <div class="player-channel" id="playerChannel" hidden>
           <span class="player-channel-avatar" id="playerChannelAvatar">D</span>
