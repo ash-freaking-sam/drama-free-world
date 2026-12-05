@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '38';
+      window.__APP_VERSION__ = '39';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1400,7 +1400,7 @@
             <button class="btn btn-ghost" type="button" id="heroListBtn">+ My List</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">56 dramas</span>
+            <span id="statTotal">58 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1799,6 +1799,7 @@
         { id:'mere-paas-tum-ho', title:'Mere Paas Tum Ho', section:'pkdrama', year:2019, rating:8.3, episodes:24, runtime:'40 min', genres:['Drama','Romance'], grad:'linear-gradient(150deg,#330d0d,#7a1a1a 55%,#b03030)', syn:'Danish, a simple honest officer, revolves his world around his wife Mehwish and son Roomi — until Mehwish is drawn to wealthy businessman Shehwaar. Stars Humayun Saeed and Ayeza Khan.', free:'All 24 YouTube parts (23 broadcast episodes — the finale is in 2 parts) free in full on ARY Digital\u2019s official YouTube channel — Urdu audio, English subtitles (CC).' },
         { id:'chupke-chupke', title:'Chupke Chupke', section:'pkdrama', year:2021, rating:8.4, episodes:30, runtime:'40 min', genres:['Comedy','Family','Drama'], grad:'linear-gradient(150deg,#1a2b10,#3d6e1e 55%,#6ea83d)', syn:'A Ramadan romantic comedy: after the Nawab\u2019s death, his two widows Naik Bakht and Naik Parwar clash on every occasion. Stars Osman Khalid Butt and Ayeza Khan.', free:'All 30 episodes free in full on HUM TV\u2019s official YouTube channel — Urdu audio, English subtitles.' },
         { id:'kabhi-main-kabhi-tum', title:'Kabhi Main Kabhi Tum', section:'pkdrama', year:2024, rating:8.9, episodes:34, runtime:'40 min', genres:['Drama','Romance'], grad:'linear-gradient(150deg,#2e1440,#5c2a85 55%,#945fd0)', syn:'When money-minded Adeel calls off his wedding to Sharjeena, she proposes instead to his younger brother Mustafa — and a face-saving arrangement slowly turns into something real. Stars Fahad Mustafa and Hania Aamir.', free:'All 34 episodes free in full on ARY Digital\u2019s official YouTube channel — Urdu audio, English subtitles.' },
+        { id:'tere-bin', title:'Tere Bin', section:'pkdrama', year:2022, rating:7.5, episodes:58, runtime:'40 min', genres:['Drama','Romance'], grad:'linear-gradient(150deg,#2b1a08,#6b4514 55%,#a87c33)', syn:'Meerab, a headstrong young woman who dreams of becoming a lawyer, is forced to marry Murtasim, a proud feudal lord — and their battles of ego slowly turn into love. Stars Wahaj Ali and Yumna Zaidi.', free:'All 58 episodes free in full on HAR PAL GEO\u2019s official YouTube channel — Urdu audio, English subtitles.' },
         { id:'when-i-fly-towards-you', title:'When I Fly Towards You', section:'cdrama', year:2023, rating:9.0, episodes:24, runtime:'35 min', genres:['Romance','Youth','Comedy'], grad:'linear-gradient(150deg,#1d3a5f,#3d7ab8 55%,#8fc3e8)', syn:'In the autumn of 2012, Su Zai Zai transfers to Yucai High School and immediately falls for the aloof top student Zhang Lu Rang — a sweet first love that grows up slowly.', free:'All 24 episodes free in full on YOUKU\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'gen-z', title:'Gen Z', section:'cdrama', year:2023, rating:8.2, episodes:40, runtime:'45 min', genres:['Medical','Life','Romance'], grad:'linear-gradient(150deg,#14261c,#1e5c40 55%,#3f9e6e)', syn:'Orphan Sun Tou Tou gets a fresh start when a traditional Chinese medicine professor takes her on as a student — herbs, healing and a slow-burn romance.', free:'All 40 episodes free in full on Youhug Media\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-story-of-ming-lan', title:'The Story of Ming Lan', section:'cdrama', year:2018, rating:8.7, episodes:73, runtime:'45 min', genres:['Historical','Family','Romance'], grad:'linear-gradient(150deg,#1a2b1a,#2e5c2e 55%,#5c9b4f)', syn:'A concubine-born daughter of the Sheng family survives court intrigue and family politics with wit and patience, rising to become the matriarch of the Gu household.', free:'All 73 episodes free in full on Daylight Entertainment\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
@@ -1806,6 +1807,7 @@
         { id:'the-romance-of-tiger-and-rose', title:'The Romance of Tiger and Rose', section:'cdrama', year:2020, rating:8.5, episodes:24, runtime:'45 min', genres:['Romance','Comedy','Fantasy'], grad:'linear-gradient(150deg,#2b0d2b,#5c155a 55%,#9b3d9e)', syn:'A screenwriter wakes up inside her own script as the villainous third princess, and must win over the male lead to survive her own story.', free:'All 24 episodes free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'princess-agents', title:'Princess Agents', section:'cdrama', year:2017, rating:8.2, episodes:58, runtime:'45 min', genres:['Action','Historical','Romance'], grad:'linear-gradient(150deg,#0d1a2b,#1d3d5c 55%,#3d6e9b)', syn:'Enslaved girl Chu Qiao escapes a deadly hunting game and rises through war and betrayal to become a legendary general.', free:'All 58 episodes free in full on China Zone\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-eternal-love', title:'The Eternal Love', section:'cdrama', year:2017, rating:8.1, episodes:24, runtime:'35 min', genres:['Romance','Comedy','Fantasy'], grad:'linear-gradient(150deg,#1a1426,#3d2b5c 55%,#6e4f9b)', syn:'After a drunken night, a modern woman\u2019s soul swaps into the body of a prince\u2019s concubine in an ancient kingdom, and the prince falls for both versions of her.', free:'All 24 episodes free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        { id:'eternal-love-of-dream', title:'Eternal Love of Dream', section:'cdrama', year:2020, rating:8.4, episodes:56, runtime:'45 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#1c0d33,#4b2a8c 55%,#8c6ed5)', syn:'Bai Fengjiu, the fox queen, repays her life debt to Dong Hua, the former emperor of heaven — and a love that spans three lives begins. The sequel to Eternal Love, starring Dilraba Dilmurat and Vengo Gao.', free:'All 56 episodes free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-sword-and-the-brocade', title:'The Sword and the Brocade', section:'cdrama', year:2021, rating:8.2, episodes:45, runtime:'45 min', genres:['Historical','Romance','Family'], grad:'linear-gradient(150deg,#1c2b33,#2e5c6e 55%,#4f8fa8)', syn:'Eleventh daughter Luo Shiyiniang marries the powerful general Xu Lingyi in a political match, and slowly turns a cold household into a real home.', free:'All 45 episodes free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-kings-woman', title:'The King\u2019s Woman', section:'cdrama', year:2017, rating:7.8, episodes:48, runtime:'45 min', genres:['Historical','Romance','Action'], grad:'linear-gradient(150deg,#2b0d1a,#5c1d33 55%,#8f3d55)', syn:'Swordswoman Gongsun Li is forced into the Qin palace as a concubine, torn between the king who loves her and the rebel she once loved.', free:'All 48 episodes free in full on HLBN\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-legend-of-zhen-huan', title:'The Legend of Zhen Huan', section:'cdrama', year:2011, rating:8.5, episodes:76, runtime:'45 min', genres:['Historical','Palace','Drama'], grad:'linear-gradient(150deg,#331a0d,#6e3d1d 55%,#a86e3d)', syn:'Teenager Zhen Huan enters the imperial harem as a low-ranking concubine and survives decades of schemes to become the most powerful woman in the empire.', free:'All 76 episodes free in full on LeTV Official Channel\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
@@ -1866,6 +1868,8 @@
       // either (Netflix/Fuji TV post only clips and trailers, so none
       // is mapped). Never guess an ID:
       // unmapped episodes use the search embed with an honest label.
+      // v39: Tere Bin 58/58 and Eternal Love of Dream 56/56 added — every ID
+      // oEmbed-verified against the official channel (see each entry’s comment).
       var OFFICIAL_VIDEOS = {
         'hidden-love': {
           1: { id: 'voCcuTGDqhk', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
@@ -2882,6 +2886,65 @@
           22: { id: 'armkqA3F2kI', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
           23: { id: 'ktb6vyWQdxc', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
           24: { id: 'IMB_wqGsN3c', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+        },
+        // v39: Eternal Love of Dream — all 56 episodes from Tencent Video’s official playlist PLMX26aiIvX5qfLxgmS0rCAP4pvXDciWEM (bit.ly/3amlwZb); every ID verified via oEmbed (author + EP number). The playlist’s 9 trailers/special were excluded.
+        'eternal-love-of-dream': {
+          1: { id: 'FES-5hBBXVU', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          2: { id: 'VukgmVs5gPc', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          3: { id: '1rvPkipDm7w', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          4: { id: 'JXeLA8ZY3Gg', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          5: { id: '6eJ5U7YNRn8', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          6: { id: 'uksY4mVYNMY', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          7: { id: '5YbrkI4b2gk', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          8: { id: '8yBm3QfCgjk', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          9: { id: 'AmckYVv6e68', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          10: { id: 'dNmM8dVJAvk', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          11: { id: 'OHHn6XbdSr8', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          12: { id: 's-CWTZFlg0g', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          13: { id: 'G_oEfiXCE48', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          14: { id: 'rCsNsbRUtyI', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          15: { id: 'DXYR2vzD6lQ', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          16: { id: 'DnAaI1r-LjU', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          17: { id: 'piUVWoBswKI', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          18: { id: 'V53w2erFaR0', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          19: { id: 'PG-Fx2CGss8', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          20: { id: 'Lu1_0Zy72As', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          21: { id: 'pXWURVyho_s', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          22: { id: 'R9Mxjh3Ze2s', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          23: { id: 'vyJm77YSjA0', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          24: { id: 'RahvqWWFIN8', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          25: { id: 'AI5KY673SL4', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          26: { id: '4Ai-uEklzqc', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          27: { id: 'AS9KvkLFujM', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          28: { id: 'UvUG9OYZqPo', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          29: { id: '1xPT9h88lQ4', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          30: { id: 'VYTPuKmUwrU', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          31: { id: 'X8f8wqpca-Y', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          32: { id: 'CRDm_PCmzh4', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          33: { id: '7ouRkikLzOs', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          34: { id: '0I421g0chGY', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          35: { id: 'tD6hx-eEhVk', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          36: { id: 'AQgAaR30r_I', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          37: { id: 'u3m5qM97hlk', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          38: { id: 'fHgmRW5j8Kw', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          39: { id: 'bHFAhuBDBGk', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          40: { id: 'Pq3kFRvX0XA', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          41: { id: 'Oc8IhHGNCgQ', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          42: { id: '4_0rxFVcC4A', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          43: { id: 'Y5jMnnsXnMQ', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          44: { id: 'qB5lmJQ8_2Q', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          45: { id: 'eKyUyonPPaQ', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          46: { id: '6lAjQFV6NQc', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          47: { id: '6ujt7mgikxc', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          48: { id: 'frfvU2LJuuw', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          49: { id: '4YlzxYhYNY8', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          50: { id: '2LTv4WF9kWU', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          51: { id: 'o5SKNrEdyOM', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          52: { id: 'MuIrLCeqsPc', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          53: { id: 'ZyqpiZlvxVE', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          54: { id: 'cm4_TFnAGUg', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          55: { id: 'hvZGlPBMuc0', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          56: { id: '8iJzh3D7sO4', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
         },
         'the-sword-and-the-brocade': {
           1: { id: 'qvBaCxrjbCQ', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
@@ -4141,6 +4204,67 @@
           33: { id: 'EiNlWJfXKlU', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
           34: { id: 'SI3wRISW8jA', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
         },
+        // v39: Tere Bin — all 58 episodes from HAR PAL GEO’s official playlist PLAXqx3NJnhHrSqQ2Ir0-81-AGeMF-i66T; every ID verified via oEmbed (author + EP number). EP58 (Last Ep, 51:40) confirms the 58-episode run — directories listing 57 missed it.
+        'tere-bin': {
+          1: { id: 'wykbxHM2Ch4', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          2: { id: 'hmZlUfGtbJo', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          3: { id: 'GzYVAZaJ71M', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          4: { id: 'zmFygS2oGkw', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          5: { id: 'vbtPhGeShQQ', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          6: { id: '-HiIVL0EOS4', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          7: { id: 'ufdD9nZtgbw', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          8: { id: 'RilczE2ToBc', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          9: { id: 'FOayEzY3C3o', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          10: { id: 'qJ-OBntrIqc', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          11: { id: 'ui3ApOB2jfI', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          12: { id: 'YDmxNgXvSW8', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          13: { id: 'wDOvlUC3i-g', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          14: { id: 'Jo9iTnvkiy8', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          15: { id: 'PAJY1rrFC-s', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          16: { id: '_QcYRTPexTU', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          17: { id: 'EtuJ1V_QpDA', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          18: { id: 'l56fUioPRBg', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          19: { id: 'Hco4Ppiu6y8', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          20: { id: 'YapYNk3ISpU', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          21: { id: 'AOw92IxcsxI', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          22: { id: 'J-txOd_LCQw', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          23: { id: 'yPb5ZCcBxms', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          24: { id: 'nmpRP7CrXZw', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          25: { id: 'mYvacuJk_bQ', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          26: { id: 'Vc-bWGaiBNM', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          27: { id: 'lYliVCDbdew', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          28: { id: 'K_Xmi5_ClCc', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          29: { id: 'NZ4nfGH43qM', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          30: { id: 'popcIryh8LI', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          31: { id: 'xXLSyiRppcs', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          32: { id: 'VLxgkvCA02U', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          33: { id: 'R5bjgrfYYko', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          34: { id: 'ckMUvGh_Bdo', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          35: { id: '-1sm2hvTTg8', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          36: { id: 'yswxzpqE4QE', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          37: { id: '9rdXO6wXrlg', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          38: { id: 'GgInEo8OYfo', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          39: { id: 'J9SKgMsC2z0', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          40: { id: 'h9L2QAbO9P8', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          41: { id: 'UBRYh3taTT8', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          42: { id: 'CHA1VOepTRc', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          43: { id: 'j6kIEzhN1H0', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          44: { id: 'g20pMJrClds', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          45: { id: 'QM5fXif4X6o', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          46: { id: 'I9_C9C8aUfc', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          47: { id: '1BX8dYmyKqU', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          48: { id: '_iCpyMa8_yg', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          49: { id: 'iRavPecahzs', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          50: { id: 'diJ8HdWDUhk', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          51: { id: 'Tc8ixUzxKdg', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          52: { id: '79bb4N9U7iY', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          53: { id: '216nH_n1E2w', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          54: { id: 'HqFYhtVuY2I', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          55: { id: 'JX1Uc3fMk68', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          56: { id: 'y8_EOv0We10', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          57: { id: '5L72m71en8k', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+          58: { id: 'DQRz8reIU8c', kind: 'full', label: 'HAR PAL GEO · Urdu audio, English subtitles' },
+        },
         // Mere Paas Tum Ho (v35): all 24 YouTube parts are official ARY Digital full episodes with English subtitles (CC) — each verified individually via oEmbed (no verified official ARY playlist URL exists; the circulating playlist PLHWkZlkvcf_d5Y5A9U0lhqams3gj6xgC2 is a fan playlist and was NOT used). 23 broadcast episodes; the finale is split into 2 parts (EP23 Part 1, EP24 Part 2).
         'mere-paas-tum-ho': {
           1: { id: 'KsI9py8Z0hM', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
@@ -4171,7 +4295,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -5411,7 +5535,7 @@
           // the first K-drama with official full episodes (v36, SBS World,
           // each episode in 3 parts, played in order); no J-drama in the
           var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
-          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 50 episodes of The Untamed, all 54 of Nirvana in Fire, all 40 of Go Ahead, all 30 of Love O2O, all 41 of Go Go Squid!, all 36 of Word of Honor, all 24 of Put Your Head on My Shoulder, all 23 of A Love So Beautiful, all 29 of The Oath of Love, all 44 of The Brightest Star in the Sky, all 39 of The Legend of Anle, all 56 of Love Like the Galaxy, all 59 of Immortal Samsara and all 49 of The Long Ballad, all 73 of The Story of Ming Lan, all 70 of Story of Yanxi Palace, all 24 of The Romance of Tiger and Rose, all 58 of Princess Agents, all 24 of The Eternal Love, all 45 of The Sword and the Brocade, all 48 of The King’s Woman, all 76 of The Legend of Zhen Huan and all 87 of Ruyi’s Royal Love in the Palace, all 24 of When I Fly Towards You and all 40 of Gen Z, and all 105 of Maria Clara at Ibarra, all 218 of Encantadia, all 188 of Black Rider and all 90 of Voltes V: Legacy, and all 23 of Humsafar, all 25 of Ehd-e-Wafa, all 26 of Zindagi Gulzar Hai, all 30 of Parizaad, all 30 of Suno Chanda (Season 1), all 29 of Yakeen Ka Safar, all 24 parts of Mere Paas Tum Ho, all 30 of Chupke Chupke and all 34 of Kabhi Main Kabhi Tum, and all 20 episodes of Secret Garden play in full inside the app; EP1–EP48 of Widows’ War are free too (EP49–EP145 are geo-blocked outside the Philippines); EP1–EP2 of Hidden Love, EP1–EP3 of You Are My Glory, EP1–EP21 of Ashes of Love and EP1–EP29 + EP31–EP46 of Joy of Life are free too (EP3–EP6 of Hidden Love are official highlights; Joy of Life EP30 is not available).</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
+          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 50 episodes of The Untamed, all 54 of Nirvana in Fire, all 40 of Go Ahead, all 30 of Love O2O, all 41 of Go Go Squid!, all 36 of Word of Honor, all 24 of Put Your Head on My Shoulder, all 23 of A Love So Beautiful, all 29 of The Oath of Love, all 44 of The Brightest Star in the Sky, all 39 of The Legend of Anle, all 56 of Love Like the Galaxy, all 59 of Immortal Samsara and all 49 of The Long Ballad, all 73 of The Story of Ming Lan, all 70 of Story of Yanxi Palace, all 24 of The Romance of Tiger and Rose, all 58 of Princess Agents, all 24 of The Eternal Love, all 45 of The Sword and the Brocade, all 48 of The King’s Woman, all 76 of The Legend of Zhen Huan and all 87 of Ruyi’s Royal Love in the Palace, all 24 of When I Fly Towards You and all 40 of Gen Z, and all 105 of Maria Clara at Ibarra, all 218 of Encantadia, all 188 of Black Rider and all 90 of Voltes V: Legacy, and all 23 of Humsafar, all 25 of Ehd-e-Wafa, all 26 of Zindagi Gulzar Hai, all 30 of Parizaad, all 30 of Suno Chanda (Season 1), all 29 of Yakeen Ka Safar, all 24 parts of Mere Paas Tum Ho, all 30 of Chupke Chupke and all 34 of Kabhi Main Kabhi Tum, and all 20 episodes of Secret Garden, all 58 episodes of Tere Bin and all 56 episodes of Eternal Love of Dream play in full inside the app; EP1–EP48 of Widows’ War are free too (EP49–EP145 are geo-blocked outside the Philippines); EP1–EP2 of Hidden Love, EP1–EP3 of You Are My Glory, EP1–EP21 of Ashes of Love and EP1–EP29 + EP31–EP46 of Joy of Life are free too (EP3–EP6 of Hidden Love are official highlights; Joy of Life EP30 is not available).</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
           html += sectionBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
           html += sectionBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
           html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
