@@ -63,13 +63,40 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '73';
+      window.__APP_VERSION__ = '74';
+      // v74: never interrupt playback for an update — if a video is
+      // playing (player dialog open or mini-player showing), skip the
+      // reload; the next check picks it up once playback stops.
+      function dfwPlayingNow() {
+        try {
+          var pd = document.getElementById('playerDialog');
+          if (pd && pd.open) return true;
+          var mp = document.getElementById('miniPlayer');
+          if (mp && !mp.hidden) return true;
+        } catch (e) {}
+        return false;
+      }
+      // v74: cache-busted reload — the new URL (same page + v=<server>)
+      // cannot be served from the old cache entry, so one reload is
+      // enough even in a WebView that keeps serving stale HTML.
+      // ?tv=1 and every other param are preserved.
+      function dfwBustedUrl(v) {
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set('v', String(v));
+          return u.toString();
+        } catch (e) {
+          var h = window.location.href;
+          return h + (h.indexOf('?') === -1 ? '?v=' : '&v=') + encodeURIComponent(String(v));
+        }
+      }
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (data) {
             if (!data || !data.version || String(data.version) === window.__APP_VERSION__) return;
+            if (dfwPlayingNow()) return;
             // Reload guard: remember how many times this session already
             // reloaded for this server version. One reload is normally
             // enough (cached v12 → server v13 → reload once → v13). A
@@ -85,7 +112,7 @@
               if (attempts >= 2) return;
               sessionStorage.setItem(key, JSON.stringify({ v: String(data.version), n: attempts + 1 }));
             } catch (e) { /* storage unavailable: still reload once per load */ }
-            window.location.reload();
+            window.location.replace(dfwBustedUrl(data.version));
           })
           .catch(function () { /* offline or blocked: keep showing this copy */ });
       }
@@ -93,6 +120,14 @@
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'visible') dfwVersionCheck();
       });
+      // v74: check every 5 minutes while the app stays open — the
+      // visibilitychange check never fires if the TV app is left open
+      // for hours, so a new version would never reach it otherwise.
+      // (The playback guard above means a video in progress is never
+      // interrupted; the update lands once playback stops.)
+      setInterval(function () {
+        if (document.visibilityState === 'visible') dfwVersionCheck();
+      }, 5 * 60 * 1000);
       window.addEventListener('focus', dfwVersionCheck);
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -904,7 +939,18 @@
       body.tv-mode .hero-meta { font-size: 1.1rem; }
       body.tv-mode .hero-actions .btn { padding: 16px 34px; font-size: 1.25rem; }
       body.tv-mode .hero-stats { font-size: 1.05rem; }
-      body.tv-mode .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+      /* v74: perfect-size TV cards (Sami's photos, 2026-12-06) — the
+         old width-only column min made giant cards on his TV: the
+         panel lays out at ~960x540 CSS px, so 2 columns of ~446px
+         gave 2:3 posters ~669px tall in a 540px viewport, cut off
+         top and bottom and impossible to ever see whole. The column
+         min is now capped by viewport HEIGHT too (36vh), so a poster
+         can never grow taller than the screen at any TV viewport. */
+      body.tv-mode .grid { grid-template-columns: repeat(auto-fill, minmax(min(250px, 36vh), 1fr)); gap: 24px; }
+      /* v74 safety net: even if a card ever grows wider than the grid
+         allows, its poster can never exceed the viewport height
+         (worst-case card body is ~190px, hence the 200px reserve). */
+      body.tv-mode .poster { max-height: calc(100vh - 200px); }
       body.tv-mode .card-body h3 { font-size: 1.5rem; }
       body.tv-mode .card-meta { font-size: 1.15rem; }
       body.tv-mode .card-genre { font-size: 1.1rem; }
@@ -1583,7 +1629,7 @@
          that toolbar + hero + tab row fit in ~520px, with the first
          poster row peeking below. Phone rules are untouched: every
          rule here is under body.tv-mode or a min-width:761px query. */
-      body.tv-mode .hero { min-height: clamp(280px, 52vh, 420px); }
+      body.tv-mode .hero { min-height: clamp(200px, 46vh, 420px); }
       body.tv-mode .hero-body { max-width: 860px; padding: 20px 28px 24px; }
       body.tv-mode .hero h1 { font-size: clamp(2.2rem, 5vw, 3rem); }
       body.tv-mode .hero-desc {
@@ -1595,8 +1641,12 @@
       body.tv-mode .hero-poster { width: min(46%, 520px); }
       body.tv-mode .tabs { padding: 14px 2px 4px; }
       body.tv-mode .tab, body.tv-mode .chip { font-size: 1.15rem; padding: 12px 26px; }
-      /* Bigger posters on TV: 4 across instead of 5, each ~400px wide. */
-      body.tv-mode .grid { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 36px; }
+      /* v74: the 400px min above was the bug in Sami's photos — this
+         later rule overrode the 250px grid min, so on his 960x540 TV
+         viewport it made 2 giant columns (~446px cards, ~669px-tall
+         posters in a 540px screen). Same vh-capped min as the main
+         TV grid rule, so both rules now agree. */
+      body.tv-mode .grid { grid-template-columns: repeat(auto-fill, minmax(min(250px, 36vh), 1fr)); gap: 36px; }
       body.tv-mode .card-body { padding: 16px 18px 18px; }
       body.tv-mode .card-body h3 { font-size: 1.65rem; }
       body.tv-mode .card-meta { font-size: 1.25rem; }
