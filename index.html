@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '57';
+      window.__APP_VERSION__ = '58';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1780,6 +1780,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="prangers" type="button">Power Rangers</button>
         <button class="tab" role="tab" aria-selected="false" data-section="monsuno" type="button">Monsuno</button>
         <button class="tab" role="tab" aria-selected="false" data-section="beyblade" type="button">Beyblade</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="doraemon" type="button">Doraemon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
@@ -2005,6 +2006,7 @@
                 <option value="prangers">Power Rangers</option>
                 <option value="monsuno">Monsuno</option>
                 <option value="beyblade">Beyblade</option>
+                <option value="doraemon">Doraemon</option>
                 <option value="phdrama">Philippines</option>
                 <option value="pkdrama">Pakistan</option>
               </select>
@@ -2255,7 +2257,10 @@
         { id:'gachi-boy', title:'Gachi Boy', section:'jpmovies', year:2008, episodes:1, movie:true, runtime:'1h 56m', genres:['Comedy','Drama'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'A young man whose memory resets every day takes up wrestling — and tries to hold on to the people he loves. Directed by Naoto Kumazawa.', free:'Full movie free on GEM: Cinema Collection\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
         { id:'nuiguruma-z', title:'Nuigurumâ Z', section:'jpmovies', year:2013, episodes:1, movie:true, runtime:'1h 35m', genres:['Action','Comedy','Fantasy'], grad:'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)', syn:'A girl who lost her parents fights back with a homemade teddy-bear robot in this wild action-comedy fantasy. Directed by Noboru Iguchi.', free:'Full movie free on GEM: Cinema Collection\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
         // v57: Beyblade movie (Sami's link) — Hindi fan dub from "A-FANS STUDIO", NOT official; fanKind 'Fan upload', NOT in FULL_EPISODE_DRAMAS.
-        { id:'beyblade-metal-fight-movie', title:'Beyblade: Metal Fight \u2014 The Movie', section:'beyblade', year:2010, rating:6.3, episodes:1, movie:true, runtime:'1h 16m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0b2a4a,#1e6fb8 55%,#e8a33d)', syn:'It\u2019s summer vacation! Gingka and his friends enter a Beyblade tournament \u2014 until Helios, a mysterious youth with the legendary Sol Blaze, stands in their way. As Gingka vs. Helios unfolds, extreme weather develops across the world. Also known as Metal Fight Beyblade vs the Sun: Sol Blaze, the Scorching-Hot Invader. Directed by Kunihisa Sugishima and Yoshinori Odaka.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' }
+        { id:'beyblade-metal-fight-movie', title:'Beyblade: Metal Fight \u2014 The Movie', section:'beyblade', year:2010, rating:6.3, episodes:1, movie:true, runtime:'1h 16m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0b2a4a,#1e6fb8 55%,#e8a33d)', syn:'It\u2019s summer vacation! Gingka and his friends enter a Beyblade tournament \u2014 until Helios, a mysterious youth with the legendary Sol Blaze, stands in their way. As Gingka vs. Helios unfolds, extreme weather develops across the world. Also known as Metal Fight Beyblade vs the Sun: Sol Blaze, the Scorching-Hot Invader. Directed by Kunihisa Sugishima and Yoshinori Odaka.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' },
+        // v58: Doraemon movies (Sami asked for Doraemon) — Hindi fan dubs, NOT official; fanKind 'Fan upload', NOT in FULL_EPISODE_DRAMAS. Hindi EPISODES were NOT added (scattered across ~50 tiny fan channels, mostly 11-min half-episodes, deletion-prone).
+        { id:'doraemon-antarctica', title:'Doraemon the Movie 2017: Great Adventure in the Antarctic Kachi Kochi', section:'doraemon', year:2017, rating:6.5, episodes:1, movie:true, runtime:'1h 41m', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0b2a4a,#1e6fb8 55%,#7cc4e8)', syn:'Unable to stand the summer heat, Doraemon takes Nobita and friends to a huge iceberg — where they find a strange ring frozen in the ice, leading them to a frozen city buried under Antarctica. The 37th Doraemon feature film. Directed by Atsushi Takahashi.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' },
+        { id:'doraemon-2112', title:'2112: The Birth of Doraemon', section:'doraemon', year:1995, rating:8.1, episodes:1, movie:true, runtime:'31m', genres:['Animation','Family'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'The origin story of Doraemon: how the blue robotic cat was born in the year 2112, lost his ears, and decided to travel back in time to help Nobita. A 30-minute short film \u2014 not a feature.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -2281,7 +2286,10 @@
         'yagyu-code-3': { id:'78SxLDF4UWw', kind:'full', label:'SAMURAI VS NINJA · The Yagyu Code 3: Conspiracy in Kyoto' },
         'gachi-boy': { id:'IcSnRiZA-38', kind:'full', label:'GEM: Cinema Collection · Gachi Boy' },
         'nuiguruma-z': { id:'3_8VlzOv3RQ', kind:'full', label:'GEM: Cinema Collection · Nuigurumâ Z' },
-        'beyblade-metal-fight-movie': { id:'M7pIua00dXw', kind:'full', fan:true, fanKind:'Fan upload', label:'A-FANS STUDIO · Hindi dubbed' }
+        'beyblade-metal-fight-movie': { id:'M7pIua00dXw', kind:'full', fan:true, fanKind:'Fan upload', label:'A-FANS STUDIO · Hindi dubbed' },
+        // v58: Doraemon movies — both re-verified at build time via oEmbed (author + title) and duration (Antarctica 6054s, 2112 1838s). Backups for Antarctica (same film, other fan channels): KC5-O-GB8OA (Ibrar juni vlogs), DTVjVDTbCE0 (Doremon reels pk official), 0i_0Lc6cxc4 (xoqt).
+        'doraemon-antarctica': { id:'WnDfoSwoL9M', kind:'full', fan:true, fanKind:'Fan upload', label:'Magic Box TV · Hindi dubbed' },
+        'doraemon-2112': { id:'Px941QNVRls', kind:'full', fan:true, fanKind:'Fan upload', label:'Anime_hub · Hindi dubbed' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -2291,7 +2299,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -7030,15 +7038,23 @@
             if (mq0.length) {
               var mq0jp = mq0.filter(function(m){ return m.section==='jpmovies'; });
               var mq0bey = mq0.filter(function(m){ return m.section==='beyblade'; });
+              var mq0dor = mq0.filter(function(m){ return m.section==='doraemon'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
+              if (mq0dor.length) mhtml0 += movieSectionBlock('Doraemon', mq0dor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
           if (state.section === 'beyblade') {
             var bm0 = MOVIES.filter(function(m){ return m.section==='beyblade' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (bm0.length) { el.innerHTML = movieSectionBlock('Beyblade Movie', bm0, 'full film on YouTube — Hindi dubbed by fans, not an official upload.'); return; }
+          }
+          // v58: Doraemon is a movie-only section (no DRAMAS entries),
+          // so its tab renders here, mirroring the Beyblade branch.
+          if (state.section === 'doraemon') {
+            var dm0 = MOVIES.filter(function(m){ return m.section==='doraemon' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (dm0.length) { document.getElementById('resultCount').textContent = dm0.length + (dm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Doraemon', dm0, 'full films on YouTube — Hindi dubbed by fans, not official uploads.'); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -7072,6 +7088,7 @@
           html += sectionBlock('Beyblade', list.filter(function(d){ return d.section==='beyblade'; }));
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }));
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
+          html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -7086,8 +7103,10 @@
             if (mq.length) {
               var mqjp = mq.filter(function(m){ return m.section==='jpmovies'; });
               var mqbey = mq.filter(function(m){ return m.section==='beyblade'; });
+              var mqdor = mq.filter(function(m){ return m.section==='doraemon'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
+              if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
             }
           }
         }
