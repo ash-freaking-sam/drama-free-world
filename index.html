@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '56';
+      window.__APP_VERSION__ = '57';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -2253,7 +2253,9 @@
         { id:'phantom-traveler', title:'The Phantom Traveler', section:'jpmovies', year:2006, episodes:1, movie:true, runtime:'1h 41m', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Japanese girl Shaodea lives in Taipei — until a quarrel sends her tumbling back to feudal Taiwan, where she meets thief Haishon and their adventure across time begins. Also known as Tripping. Stars Rena Tanaka, Bo-Lin Chen and Ren Osugi.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
         { id:'yagyu-code-3', title:'The Yagyu Code 3: Conspiracy in Kyoto', section:'jpmovies', year:1991, episodes:1, movie:true, runtime:'1h 57m', genres:['Jidaigeki','Action'], grad:'linear-gradient(150deg,#170d33,#37218a 55%,#5f47d6)', syn:'The third Yagyu Bugeicho film: when a ronin confesses to murdering Prince Takahito, Jubei Yagyu hunts the missing martial-arts scroll — and the truth behind the prince\u2019s death. Stars Hiroki Matsukata and Keiko Oginome.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
         { id:'gachi-boy', title:'Gachi Boy', section:'jpmovies', year:2008, episodes:1, movie:true, runtime:'1h 56m', genres:['Comedy','Drama'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'A young man whose memory resets every day takes up wrestling — and tries to hold on to the people he loves. Directed by Naoto Kumazawa.', free:'Full movie free on GEM: Cinema Collection\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
-        { id:'nuiguruma-z', title:'Nuigurumâ Z', section:'jpmovies', year:2013, episodes:1, movie:true, runtime:'1h 35m', genres:['Action','Comedy','Fantasy'], grad:'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)', syn:'A girl who lost her parents fights back with a homemade teddy-bear robot in this wild action-comedy fantasy. Directed by Noboru Iguchi.', free:'Full movie free on GEM: Cinema Collection\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' }
+        { id:'nuiguruma-z', title:'Nuigurumâ Z', section:'jpmovies', year:2013, episodes:1, movie:true, runtime:'1h 35m', genres:['Action','Comedy','Fantasy'], grad:'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)', syn:'A girl who lost her parents fights back with a homemade teddy-bear robot in this wild action-comedy fantasy. Directed by Noboru Iguchi.', free:'Full movie free on GEM: Cinema Collection\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        // v57: Beyblade movie (Sami's link) — Hindi fan dub from "A-FANS STUDIO", NOT official; fanKind 'Fan upload', NOT in FULL_EPISODE_DRAMAS.
+        { id:'beyblade-metal-fight-movie', title:'Beyblade: Metal Fight \u2014 The Movie', section:'beyblade', year:2010, rating:6.3, episodes:1, movie:true, runtime:'1h 16m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0b2a4a,#1e6fb8 55%,#e8a33d)', syn:'It\u2019s summer vacation! Gingka and his friends enter a Beyblade tournament \u2014 until Helios, a mysterious youth with the legendary Sol Blaze, stands in their way. As Gingka vs. Helios unfolds, extreme weather develops across the world. Also known as Metal Fight Beyblade vs the Sun: Sol Blaze, the Scorching-Hot Invader. Directed by Kunihisa Sugishima and Yoshinori Odaka.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -2278,7 +2280,8 @@
         'phantom-traveler': { id:'HW1emK__-OY', kind:'full', label:'SAMURAI VS NINJA · The Phantom Traveler' },
         'yagyu-code-3': { id:'78SxLDF4UWw', kind:'full', label:'SAMURAI VS NINJA · The Yagyu Code 3: Conspiracy in Kyoto' },
         'gachi-boy': { id:'IcSnRiZA-38', kind:'full', label:'GEM: Cinema Collection · Gachi Boy' },
-        'nuiguruma-z': { id:'3_8VlzOv3RQ', kind:'full', label:'GEM: Cinema Collection · Nuigurumâ Z' }
+        'nuiguruma-z': { id:'3_8VlzOv3RQ', kind:'full', label:'GEM: Cinema Collection · Nuigurumâ Z' },
+        'beyblade-metal-fight-movie': { id:'M7pIua00dXw', kind:'full', fan:true, fanKind:'Fan upload', label:'A-FANS STUDIO · Hindi dubbed' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -6529,7 +6532,7 @@
         }
         var partTxt = (v.parts && v.parts.length > 1) ? ' · Part ' + (playerPartIndex + 1) + ' of ' + v.parts.length : '';
         var isMovie = !!(playerCurrent && MOVIE_VIDEOS[playerCurrent.id]);
-        var kindTxt = isMovie ? 'Official full movie' : (v.fan ? (v.fanKind || 'Fan-subtitled episode') : (v.kind === 'full' ? 'Official full episode' : 'Official highlights'));
+        var kindTxt = isMovie ? (v.fan ? (v.fanKind || 'Fan upload') : 'Official full movie') : (v.fan ? (v.fanKind || 'Fan-subtitled episode') : (v.kind === 'full' ? 'Official full episode' : 'Official highlights'));
         el.innerHTML = '<b>' + (v.fan ? '' : '✓ ') + kindTxt + '</b> — ' + esc(v.label) + partTxt;
         // v47: a part change (Secret Garden) or a new episode also
         // refreshes the Now Playing bar's text when it is showing.
@@ -6851,7 +6854,7 @@
         return '<button class="poster-card" type="button" data-open-movie="' + m.id + '">' +
           '<span class="poster has-img" data-initials="' + initials(m.title) + '" style="background:' + m.grad + '">' +
             '<img class="poster-img" src="assets/posters/' + m.id + '.jpg" alt="' + esc(m.title) + ' poster" loading="lazy" onerror="this.parentNode.classList.remove(\'has-img\');this.remove()" />' +
-            '<span class="poster-badge">Japanese Movie</span>' +
+            '<span class="poster-badge">' + (m.section === 'jpmovies' ? 'Japanese Movie' : (SECTION_NAMES[m.section] || 'Movie') + ' Movie') + '</span>' +
             '<span class="poster-title">' + esc(m.title) + '</span>' +
           '</span>' +
           '<span class="card-body">' +
@@ -6860,9 +6863,9 @@
             '<span class="card-genre">' + esc(m.genres.join(' · ')) + '</span>' +
           '</span></button>';
       }
-      function movieSectionBlock(name, list) {
+      function movieSectionBlock(name, list, note) {
         if (!list.length) return '';
-        return '<section><div class="section-head"><h2>' + name + '</h2><p class="section-note">' + list.length + (list.length === 1 ? ' movie' : ' movies') + ' — full films free on YouTube, Japanese audio with English subtitles.</p></div><div class="grid">' +
+        return '<section><div class="section-head"><h2>' + name + '</h2><p class="section-note">' + list.length + (list.length === 1 ? ' movie' : ' movies') + ' — ' + (note || 'full films free on YouTube, Japanese audio with English subtitles.') + '</p></div><div class="grid">' +
           list.map(movieCardHTML).join('') + '</div></section>';
       }
 
@@ -6988,6 +6991,7 @@
           document.body.classList.remove('home-view');
           document.body.classList.add('section-view');
           var mlist = MOVIES.filter(function(m) {
+            if (m.section !== 'jpmovies') return false;
             if (state.era !== 'all' && eraOf(m) !== state.era) return false;
             if (q && norm(m.title).indexOf(nq) === -1 && norm(m.genres.join(' ')).indexOf(nq) === -1) return false;
             return true;
@@ -7023,7 +7027,18 @@
           // v48: a home search that matches only movies still shows them.
           if (q && state.section === 'home') {
             var mq0 = MOVIES.filter(function(m) { return norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1; });
-            if (mq0.length) { document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Japanese Movies', mq0); return; }
+            if (mq0.length) {
+              var mq0jp = mq0.filter(function(m){ return m.section==='jpmovies'; });
+              var mq0bey = mq0.filter(function(m){ return m.section==='beyblade'; });
+              var mhtml0 = '';
+              if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
+              if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
+              document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
+            }
+          }
+          if (state.section === 'beyblade') {
+            var bm0 = MOVIES.filter(function(m){ return m.section==='beyblade' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (bm0.length) { el.innerHTML = movieSectionBlock('Beyblade Movie', bm0, 'full film on YouTube — Hindi dubbed by fans, not an official upload.'); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -7055,15 +7070,25 @@
           html += sectionBlock('Power Rangers', list.filter(function(d){ return d.section==='prangers'; }));
           html += sectionBlock('Monsuno', list.filter(function(d){ return d.section==='monsuno'; }));
           html += sectionBlock('Beyblade', list.filter(function(d){ return d.section==='beyblade'; }));
-          html += movieSectionBlock('Japanese Movies', MOVIES);
+          html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }));
+          html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
           el.innerHTML = sectionBlock(name, list);
+          if (state.section === 'beyblade') {
+            var bm = MOVIES.filter(function(m){ return m.section==='beyblade' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (bm.length) el.innerHTML += movieSectionBlock('Beyblade Movie', bm, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
+          }
           // v48: a home search also matches Japanese Movies.
           if (q && state.section === 'home') {
             var mq = MOVIES.filter(function(m) { return norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1; });
-            if (mq.length) el.innerHTML += movieSectionBlock('Japanese Movies', mq);
+            if (mq.length) {
+              var mqjp = mq.filter(function(m){ return m.section==='jpmovies'; });
+              var mqbey = mq.filter(function(m){ return m.section==='beyblade'; });
+              if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
+              if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
+            }
           }
         }
       }
@@ -7127,7 +7152,7 @@
       function openMovie(id) {
         var m = byMovie(id); if (!m) return;
         currentMovie = m;
-        document.getElementById('detailSection').textContent = 'Japanese Movie · ' + m.year;
+        document.getElementById('detailSection').textContent = (m.section === 'jpmovies' ? 'Japanese Movie' : (SECTION_NAMES[m.section] || 'Movie') + ' Movie') + ' · ' + m.year;
         var dp = document.getElementById('detailPoster');
         dp.src = 'assets/posters/' + m.id + '.jpg'; dp.alt = m.title + ' poster'; dp.hidden = false;
         document.getElementById('detailTitle').textContent = m.title;
@@ -7141,7 +7166,7 @@
         document.getElementById('detailEpHeading').textContent = 'Watch';
         document.getElementById('epList').innerHTML =
           '<div class="movie-box"><button class="movie-watch-btn" type="button" data-play-movie="' + m.id + '">▶ Watch Movie</button>' +
-          '<p class="movie-note">Full movie · ' + esc(m.runtime) + ' · Japanese audio, English subtitles (CC)</p></div>';
+          '<p class="movie-note">Full movie · ' + esc(m.runtime) + ' · ' + esc(m.watchNote || 'Japanese audio, English subtitles (CC)') + '</p></div>';
         var detailDlg = document.getElementById('detailDialog');
         ensureYtApi();
         if (!detailDlg.open) detailDlg.showModal();
