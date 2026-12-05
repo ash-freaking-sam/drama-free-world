@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '61';
+      window.__APP_VERSION__ = '62';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -2146,7 +2146,7 @@
         { id:'ashes-of-love', title:'Ashes of Love', section:'cdrama', year:2018, rating:8.5, episodes:63, runtime:'45 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#3d0d1a,#801538 55%,#c43d6e)', syn:'The daughter of the Flower Deity, raised without feelings, falls in love with the Fire Deity — and their romance shakes the heavenly realm.', note:'EP1–EP21 free in full on SENTV English - C-Drama\u2019s official YouTube channel — Mandarin audio, English subtitles. EP22–EP63 are not posted on YouTube.' },
         { id:'go-go-squid', title:'Go Go Squid!', section:'cdrama', year:2019, rating:8.4, episodes:41, runtime:'45 min', genres:['Romance','Esports'], grad:'linear-gradient(150deg,#0d3d2b,#157a4a 55%,#3dc488)', syn:'A brilliant computer science student and online singer falls for a retired esports legend building a championship team.', free:'All 41 episodes free in full on CROTON MEDIA English Official\u2019s YouTube channel — Mandarin audio, English subtitles.' },
         { id:'put-your-head-on-my-shoulder', title:'Put Your Head on My Shoulder', section:'cdrama', year:2019, rating:8.3, episodes:24, runtime:'45 min', genres:['Romance','Comedy','Youth'], grad:'linear-gradient(150deg,#2b1a4a,#5a2e8c 55%,#9b6bd5)', syn:'Accounting student Situ Mo, facing graduation with no plan, ends up sharing a home with genius physics student Gu Weiyi after their schools merge, and the two slowly fall in love.', free:'All 24 episodes free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
-        { id:'a-love-so-beautiful', title:'A Love So Beautiful', section:'cdrama', year:2017, rating:8.2, episodes:23, runtime:'45 min', genres:['Romance','Comedy','Youth'], grad:'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)', syn:'High-school classmates and neighbours Chen Xiaoxi and Jiang Chen grow from childhood friends into first love as she openly chases the aloof top student.', free:'All 23 episodes free in full on HUACE GLOBAL FUN\u2019s official YouTube channel — Mandarin audio, English subtitles. (The playlist\u2019s 24th video is a bonus special.)' },
+        { id:'a-love-so-beautiful', title:'A Love So Beautiful', section:'cdrama', year:2017, rating:8.2, episodes:23, runtime:'45 min', genres:['Romance','Comedy','Youth'], grad:'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)', syn:'High-school classmates and neighbours Chen Xiaoxi and Jiang Chen grow from childhood friends into first love as she openly chases the aloof top student.', free:'All 23 episodes free in full on HUACE GLOBAL FUN\u2019s official YouTube channel — Mandarin audio, English subtitles. (The playlist\u2019s 24th video is a bonus special — now included below as Special.)' },
         { id:'the-oath-of-love', title:'The Oath of Love', section:'cdrama', year:2022, rating:8.3, episodes:29, runtime:'45 min', genres:['Romance','Life','Youth'], grad:'linear-gradient(150deg,#14261c,#1e5c40 55%,#3f9e6e)', syn:'Budding cellist Lin Zhixiao\u2019s life is upended when her father falls ill, and she finds unexpected support — and love — in his warm-hearted doctor, Gu Wei.', free:'All 29 episodes (online cut) free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-brightest-star-in-the-sky', title:'The Brightest Star in the Sky', section:'cdrama', year:2019, rating:8.2, episodes:44, runtime:'45 min', genres:['Music','Romance','Comedy'], grad:'linear-gradient(150deg,#231a3d,#4b3485 55%,#7a5fd0)', syn:'Aspiring music lover Yang Zhenzhen becomes assistant to arrogant idol Zheng Boxu and helps turn him into a true artist while she grows into a skilled manager.', free:'All 44 episodes free in full on Huace Croton TV English\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-legend-of-anle', title:'The Legend of Anle', section:'cdrama', year:2023, rating:7.7, episodes:39, runtime:'45 min', genres:['Historical','Romance','Political'], grad:'linear-gradient(150deg,#1c0d0d,#571d1d 55%,#8c2b2b)', syn:'Di Ziyuan, sole survivor of a family falsely accused of treason, reinvents herself as pirate Ren Anle and schemes her way into court, where she falls for Crown Prince Han Ye.', free:'All 39 episodes free in full on YOUKU ROMANCE\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
@@ -2346,6 +2346,7 @@
       // seasons (keys 1-21 = S1, 22-42 = S2), so its episodes read
       // "S1 EP01" .. "S2 EP21"; every other drama keeps "Episode N".
       function epLabel(d, ep) {
+        if (d && d.id === 'a-love-so-beautiful' && ep === 24) return 'Special';
         if (d && d.id === 'oh-my-emperor') {
           var s = ep <= 21 ? 'S1' : 'S2';
           var n = ep <= 21 ? ep : ep - 21;
@@ -2354,9 +2355,15 @@
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
+        if (d && d.id === 'a-love-so-beautiful' && ep === 24) return 'Special';
         if (d && d.id === 'oh-my-emperor') return epLabel(d, ep);
         return 'EP ' + ep;
       }
+      // v62: A Love So Beautiful has a 26-min bonus special (the
+      // playlist's 24th video) mapped as key 24 — it is not a real
+      // episode, so d.episodes stays 23, but navigation treats the
+      // drama as having 24 playable items.
+      function epTotal(d) { return (d.episodes || 1) + (d && d.id === 'a-love-so-beautiful' ? 1 : 0); }
       function ytSearch(d, ep) {
         var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
         return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
@@ -2833,6 +2840,7 @@
           21: { id: 'pGKzq6j7c2M', kind: 'full', label: 'HUACE GLOBAL FUN · Mandarin audio, English subtitles' },
           22: { id: 'B3ETfO21AfI', kind: 'full', label: 'HUACE GLOBAL FUN · Mandarin audio, English subtitles' },
           23: { id: 'BEEceP3Vv5c', kind: 'full', label: 'HUACE GLOBAL FUN · Mandarin audio, English subtitles' },
+          24: { id: 'GBsoKbzNyu0', kind: 'full', label: 'HUACE GLOBAL FUN · Bonus special (26 min) · Mandarin audio, English subtitles' },
         },
         'the-oath-of-love': {
           1: { id: 'U2vB-duma4c', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
@@ -6161,7 +6169,7 @@
         if (!cur) { playerAllEps.hidden = true; return; }
         var d = byId(cur.id);
         if (!d) { playerAllEps.hidden = true; return; }
-        var total = d.episodes || 1;
+        var total = epTotal(d);
         var html = '';
         for (var i = 1; i <= total; i++) {
           html += '<button class="player-ep-item' + (i === cur.ep ? ' is-current' : '') + '" type="button" data-all-ep="' + i + '" aria-label="Play ' + epLabel(d, i) + ' of ' + esc(d.title) + '">' +
@@ -6548,7 +6556,7 @@
         if (!cur) return;
         var d = byAny(cur.id);
         if (!d) return;
-        var total = d.episodes || 1;
+        var total = epTotal(d);
         var next = cur.ep + 1;
         var hasNext = next <= total;
         var target = hasNext ? next : cur.ep;
@@ -6629,7 +6637,7 @@
         if (!cur) { playerUpNext.hidden = true; return; }
         var d = byId(cur.id);
         if (!d) { playerUpNext.hidden = true; return; }
-        var total = d.episodes || 1;
+        var total = epTotal(d);
         var list = [];
         var label = 'Up Next';
         if (cur.ep < total) { for (var e = cur.ep + 1; e <= total; e++) list.push(e); }
@@ -6657,7 +6665,7 @@
         var cur = playerCurrent;
         if (!cur) return;
         var d = byId(cur.id);
-        if (!d || cur.ep >= (d.episodes || 1)) return;
+        if (!d || cur.ep >= epTotal(d)) return;
         loadEpisode(d, cur.ep + 1, 0);
       }
       playerNextBtn.addEventListener('click', function() { playNextEpisode(); showPlayerControls(); });
@@ -6791,7 +6799,7 @@
         else if (!playerEnd.hidden && playerCurrent) {
           var d = byId(playerCurrent.id);
           var next = playerCurrent.ep + 1;
-          if (d && next <= (d.episodes || 1)) startEndCountdown(next);
+          if (d && next <= epTotal(d)) startEndCountdown(next);
         }
       });
 
@@ -6828,7 +6836,7 @@
         playerQualityMenu.classList.remove('open');
         playerSpeedMenu.classList.remove('open');
         playerSleepMenu.classList.remove('open');
-        playerNextBtn.disabled = !(ep < (d.episodes || 1));
+        playerNextBtn.disabled = !(ep < epTotal(d));
         var pdb = playerDlg.querySelector('.dialog-body');
         if (pdb) pdb.scrollTop = 0;
         document.getElementById('playerTitle').textContent = d.movie ? d.title + ' — Full Movie' : d.title + ' — ' + epLabel(d, ep);
@@ -7405,6 +7413,12 @@
           for (var i = 1; i <= d.episodes; i++) {
             eps += '<div class="ep-row"><span class="ep-no">' + epLabel(d, i) + '</span><span class="ep-dur">' + esc(d.runtime) + '</span>' +
               '<a href="' + ytSearch(d, i) + '" target="_blank" rel="noopener" data-play-episode="' + i + '">▶ Watch</a></div>';
+          }
+          // v62: A Love So Beautiful bonus special (26 min) — the
+          // playlist's 24th video, mapped as key 24; not Episode 24.
+          if (d.id === 'a-love-so-beautiful') {
+            eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">26 min</span>' +
+              '<a href="' + ytSearch(d, 24) + '" target="_blank" rel="noopener" data-play-episode="24">▶ Watch</a></div>';
           }
         }
         document.getElementById('epList').innerHTML = eps;
