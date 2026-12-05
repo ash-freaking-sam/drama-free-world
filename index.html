@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '68';
+      window.__APP_VERSION__ = '69';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">99 dramas</span>
+            <span id="statTotal">104 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1786,6 +1786,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="supastrikas" type="button">Supa Strikas</button>
         <button class="tab" role="tab" aria-selected="false" data-section="artattack" type="button">Art Attack</button>
         <button class="tab" role="tab" aria-selected="false" data-section="wowp" type="button">Wizards of Waverly Place</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
@@ -2017,6 +2018,7 @@
                 <option value="supastrikas">Supa Strikas</option>
                 <option value="artattack">Art Attack</option>
                 <option value="wowp">Wizards of Waverly Place</option>
+                <option value="paddlepop">Paddle Pop</option>
                 <option value="phdrama">Philippines</option>
                 <option value="pkdrama">Pakistan</option>
               </select>
@@ -2271,6 +2273,11 @@
         { id:'supa-strikas-s7', title:'Supa Strikas: Season 7', section:'supastrikas', year:2021, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
         { id:'art-attack', title:'Art Attack', section:'artattack', year:2011, rating:7.5, episodes:30, runtime:'23 min', genres:['Kids','Art & Craft','Family'], grad:'linear-gradient(150deg,#4a148c,#d81b60 55%,#ff8f00)', syn:'Gaurav Juyal hosts Disney India\u2019s Art Attack - fun art and craft projects, big makes and clever ideas for kids, all in Hindi.', free:'Hindi audio - Indian version, no subtitles. Only 30 of 50 episodes are public on Disney India\u2019s channel: Season 1 has 8 of 26 (the rest are private) and Season 2 has 22 of 24 (EP30-31 are private). The 62-min "Dive into the World of Imagination" special is also included below as Special.' },
         { id:'wizards-of-waverly-place', title:'Wizards of Waverly Place', section:'wowp', year:2007, rating:7.8, episodes:21, runtime:'22 min', genres:['Comedy','Family','Fantasy'], grad:'linear-gradient(150deg,#311b92,#7b1fa2 55%,#e91e63)', syn:'Alex, Justin and Max Russo juggle school, family life and secret wizard training — with spells that usually go wrong. Selena Gomez stars in Disney Channel\u2019s hit family comedy.', free:'All 21 episodes free in full on Disney Channel\u2019s official YouTube channel — English audio.' },
+        { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
+        { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
+        { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
+        { id:'paddle-pop-dinoterra', title:'Paddle Pop DinoTerra', section:'paddlepop', year:2013, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1b5e20,#43a047 55%,#ffca28)', syn:'Max and his friends travel back to the age of dinosaurs to protect the Dino Crystals from the Shadow Master.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
+        { id:'paddle-pop-magilika', title:'Paddle Pop Magilika', section:'paddlepop', year:2014, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#4a148c,#7b1fa2 55%,#00e5ff)', syn:'Max enters the magical world of Magilika, where wizards, elves and dragons guard the power of the Magic Beans.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -2346,7 +2353,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', paddlepop:'Paddle Pop', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -6248,10 +6255,84 @@
           20: { id: 'AVS20MjvXFo', kind: 'full', label: 'Disney Channel · Full Episode · Quinceanera' },
           21: { id: 'gP7AlgRKqTA', kind: 'full', label: 'Disney Channel · Full Episode · Art Museum Piece' }
         },
+        'paddle-pop-kombatei': {
+          // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
+          1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
+          2: { id: 'PNRCW8qNlOw', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 2' },
+          3: { id: 'o_UU3JuxRYg', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 3' },
+          4: { id: 'heqi8PLxq4Q', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 4' },
+          5: { id: 'iuFJdUjI4Sc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 5' },
+          6: { id: 'LTSHOjpk2g8', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 6' },
+          7: { id: 'K6xXuEpPwSI', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 7' },
+          8: { id: 'Zc-3f_OjRdg', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 8' },
+          9: { id: 'mawpJITbmu8', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 9' },
+          10: { id: '7KE6IphyDF8', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 10' },
+          11: { id: 'R4Dn6TOw7iQ', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 11' },
+          12: { id: 'z5teoMFMixQ', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 12' },
+          13: { id: 'rvJE6t-MB7c', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 13' }
+        },
+        'paddle-pop-elemagika': {
+          // v69: Paddle Pop Elemagika (2010) — 13/13 official, Paddle Pop Philippines ("Paddle Pop Elemagika Episode N (English)"). Titles are just "Episode N" — labels are "Episode N". ~8 min each.
+          1: { id: 'Q18wL97uLkk', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
+          2: { id: '3g4TqXFHh_4', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 2' },
+          3: { id: 'zdjrZ4vpsmk', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 3' },
+          4: { id: '09k_byEO8bI', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 4' },
+          5: { id: 'TNO6KNh7Qgc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 5' },
+          6: { id: 'lEhb6Bi4d1M', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 6' },
+          7: { id: 'orq957Rzkgg', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 7' },
+          8: { id: 'pSzIVLRu9hE', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 8' },
+          9: { id: 'sNGqmQeBQU8', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 9' },
+          10: { id: 'KFXlwlnVQlY', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 10' },
+          11: { id: 'kZxz6vGDXYs', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 11' },
+          12: { id: 'J8GDeKw7iRg', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 12' },
+          13: { id: 'WokQ1xTHUqA', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 13' }
+        },
+        'paddle-pop-begins': {
+          // v69: Paddle Pop Begins (2011) — 11/11 official, Paddlepop SG. The 11-episode serial IS Begins + Begins 2 (Wikipedia: "Originally released as 11 twenty-minute episodes tied with Paddle Pop: Begins 2") — do NOT build a separate "Begins 2" entry, and do NOT use ANZ's duplicated uploads.
+          1: { id: 'q8FjeL8Nf7k', kind: 'full', label: 'Paddlepop SG · Full Episode · The Ultimate Champion' },
+          2: { id: 'zSqpH5rRxMI', kind: 'full', label: 'Paddlepop SG · Full Episode · The Prophecy' },
+          3: { id: 'j-0ZbuvVCJE', kind: 'full', label: 'Paddlepop SG · Full Episode · The Journey Begins' },
+          4: { id: '5n6s6o3b-jg', kind: 'full', label: 'Paddlepop SG · Full Episode · Adventure in the Pyramid' },
+          5: { id: 'kMzzbz4tHRE', kind: 'full', label: 'Paddlepop SG · Full Episode · The Elephant Kingdom' },
+          6: { id: '-8S8OjPiwr0', kind: 'full', label: 'Paddlepop SG · Full Episode · The Sacred Valley of the Elephants' },
+          7: { id: 'RsZy5SF3Ilo', kind: 'full', label: 'Paddlepop SG · Full Episode · Lena\'s Story' },
+          8: { id: 'F6BV94eBP-M', kind: 'full', label: 'Paddlepop SG · Full Episode · The Rise of the Phoenix' },
+          9: { id: 'glol85z8j-Y', kind: 'full', label: 'Paddlepop SG · Full Episode · Into the Legendary Forbidden Forest' },
+          10: { id: 'Yt6sAjlQdms', kind: 'full', label: 'Paddlepop SG · Full Episode · The 8-legged Beast' },
+          11: { id: 'MU_tc8qVBVw', kind: 'full', label: 'Paddlepop SG · Full Episode · The Floating Rocks' }
+        },
+        'paddle-pop-dinoterra': {
+          // v69: Paddle Pop DinoTerra (2013) — 11/11 official, Paddlepop SG. TRAP: EP3-EP8 are ALL titled "Mastering the King" on the channel — mapped by episode number, not title (labels carry the episode number for those six).
+          1: { id: 'fXrxNZ7y4t0', kind: 'full', label: 'Paddlepop SG · Full Episode · The Power' },
+          2: { id: '7LXCZzfJW_o', kind: 'full', label: 'Paddlepop SG · Full Episode · The Alliance' },
+          3: { id: '5SV6ma7X6Gc', kind: 'full', label: 'Paddlepop SG · Full Episode · Mastering the King (Episode 3)' },
+          4: { id: 'h92_mjAFzhk', kind: 'full', label: 'Paddlepop SG · Full Episode · Mastering the King (Episode 4)' },
+          5: { id: 'cTm1R_Y5f7M', kind: 'full', label: 'Paddlepop SG · Full Episode · Mastering the King (Episode 5)' },
+          6: { id: 'lAOh403mQRY', kind: 'full', label: 'Paddlepop SG · Full Episode · Mastering the King (Episode 6)' },
+          7: { id: 'VdnCL1aUsyk', kind: 'full', label: 'Paddlepop SG · Full Episode · Mastering the King (Episode 7)' },
+          8: { id: 'URYcyOoM38M', kind: 'full', label: 'Paddlepop SG · Full Episode · Mastering the King (Episode 8)' },
+          9: { id: 'GB7TZ9Jinwc', kind: 'full', label: 'Paddlepop SG · Full Episode · A Friend Indeed' },
+          10: { id: 'm2dHk_HzKSE', kind: 'full', label: 'Paddlepop SG · Full Episode · Return In Time' },
+          11: { id: 'yqjgnF4bkAg', kind: 'full', label: 'Paddlepop SG · Full Episode · The Final Struggle' }
+        },
+        'paddle-pop-magilika': {
+          // v69: Paddle Pop Magilika (2014) — 11/11 official, Paddlepop SG (SG numbered list — NOT the ANZ variant titles).
+          1: { id: 'OotBnqiZYQA', kind: 'full', label: 'Paddlepop SG · Full Episode · The Magic Beans' },
+          2: { id: 'CianamRKfAQ', kind: 'full', label: 'Paddlepop SG · Full Episode · Owl Library' },
+          3: { id: 'TAzfHYkWcHY', kind: 'full', label: 'Paddlepop SG · Full Episode · Lightning Wizard' },
+          4: { id: 'u036FADbrZU', kind: 'full', label: 'Paddlepop SG · Full Episode · Elves' },
+          5: { id: 'nlDxRSzrpbw', kind: 'full', label: 'Paddlepop SG · Full Episode · Snakella' },
+          6: { id: 'Jz2A3z5Ah7M', kind: 'full', label: 'Paddlepop SG · Full Episode · Blind Mice' },
+          7: { id: 'TqtfREqZLSE', kind: 'full', label: 'Paddlepop SG · Full Episode · Sheep Village' },
+          8: { id: 'eXFeuxRvJzY', kind: 'full', label: 'Paddlepop SG · Full Episode · Dragons' },
+          9: { id: 'p5_Dx2BO-r0', kind: 'full', label: 'Paddlepop SG · Full Episode · Troll Mines' },
+          10: { id: 'hxcr_5Ab6Ag', kind: 'full', label: 'Paddlepop SG · Full Episode · Sun Temple' },
+          11: { id: '6daMCNdUWiM', kind: 'full', label: 'Paddlepop SG · Full Episode · End of Darkness' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -7752,6 +7833,7 @@
           html += sectionBlock('Supa Strikas', list.filter(function(d){ return d.section==='supastrikas'; }));
           html += sectionBlock('Art Attack', list.filter(function(d){ return d.section==='artattack'; }));
           html += sectionBlock('Wizards of Waverly Place', list.filter(function(d){ return d.section==='wowp'; }));
+          html += sectionBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }));
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }));
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
