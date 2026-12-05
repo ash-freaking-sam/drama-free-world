@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '75';
+      window.__APP_VERSION__ = '76';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -1829,7 +1829,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">107 dramas</span>
+            <span id="statTotal">108 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2364,6 +2364,7 @@
         { id:'kamen-rider-dragon-knight', title:'Kamen Rider Dragon Knight', section:'kamenrider', year:2009, rating:6.3, episodes:40, runtime:'23 min', genres:['Tokusatsu','Action','Sci-Fi'], grad:'linear-gradient(150deg,#1a1a1a,#b71c1c 55%,#ff8f00)', syn:'Kit Taylor becomes Kamen Rider Dragon Knight, fighting the evil General Xaviax and his mirror-world Riders in the American adaptation of Kamen Rider Ryuki.', note:'Episodes are fan uploads — not official. (Full episodes are not on Toei\u2019s official YouTube channel; from Douglas Stewart\u2019s fan playlist.)' },
         { id:'hayat-murat', title:'Hayat Murat', section:'turkish', year:2016, rating:7.9, episodes:110, runtime:'43 min', genres:['Romance','Comedy','Drama'], grad:'linear-gradient(150deg,#880e4f,#d81b60 55%,#ffab91)', syn:'Hayat, a young woman from a village, takes a job in Istanbul under a false identity and falls for her boss Murat — the Turkish hit A\u015fk Laftan Anlamaz (Love Doesn\u2019t Understand Words), dubbed in Hindi.', note:'Episodes are Hindi-dubbed fan uploads — not official. (No full Bangla-dubbed episodes are on YouTube; from the \u201cPyaar Lafzon Mein Kahan\u201d Hindi-dub playlist.)' },
         { id:'feriha', title:'Feriha', section:'turkish', year:2011, rating:7.5, episodes:103, runtime:'38 min', genres:['Drama','Romance'], grad:'linear-gradient(150deg,#1a237e,#3949ab 55%,#90caf9)', syn:'Feriha, a poor girl on a scholarship at an elite university, hides her background and falls for playboy Emir — the Turkish hit Ad\u0131n\u0131 Feriha Koydum, dubbed in Hindi.', note:'Episodes are Hindi-dubbed fan uploads — not official. (No full Bangla-dubbed episodes are on YouTube; from the \u201cFeriha (Hindi Dubbed)\u201d playlist.)' },
+        { id:'ezel', title:'Ezel', section:'turkish', year:2009, rating:7.5, episodes:60, runtime:'90 min', genres:['Drama','Crime','Thriller'], grad:'linear-gradient(150deg,#263238,#455a64 55%,#b0bec5)', syn:'Ezel, a young man betrayed by his closest friends and framed for a crime he did not commit, returns years later under a new identity to take his revenge — the Turkish hit Ezel, dubbed in Bangla.', note:'Episodes are Bangla-dubbed fan uploads — not official. (EP61–71 of the 71-episode series have no Bangla dub on YouTube; from the \u201cEzel Bangla\u201d channel.)' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -6704,6 +6705,79 @@
           101: { id: 'hbHtObnTbQY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
           102: { id: 'ScG9j_9jZvY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
           103: { id: 'TMmMa_XUXH0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' }
+        },
+        'ezel': {
+          // v76: Ezel (2009-2011) — 60/71 Bangla-dubbed episodes from the
+          // "Ezel Bangla" channel (UCe0hDQDLZutWovooar9PHLw). Fan/aggregator,
+          // NOT official (Deepto TV's Bangla dub re-uploaded; no full Ezel
+          // episodes on Deepto TV/DeeptoPlay YouTube). All 60 IDs
+          // oEmbed-verified at build time (author "Ezel Bangla"); EP1
+          // (1j8owxvaoLQ, 4719s) is the video Sami sent. EP61-71 have no
+          // Bangla dub on YouTube anywhere; the channel stalled at EP60
+          // (2025-08-18). EP4 is only ~38 min (likely cut); EP13-15 also
+          // shorter than typical. Do NOT use the channel playlist
+          // PLJCRFt8CnlXFq_moaDRrXFChYd8y5TaVY (only 55 entries) or the
+          // 3 scene clips (not episodes).
+          1: { id: '1j8owxvaoLQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          2: { id: '0TS3avDo2c0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          3: { id: 'PdV6bFhLfsw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          4: { id: '9SQOb8rwkkc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          5: { id: 'qIYPC-ZjTKc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          6: { id: '3G15ZBb65Wk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          7: { id: 'F7QGmZcg_zQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          8: { id: 'S3_1RVCmAVg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          9: { id: 'XfYx_ScNmVc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          10: { id: 'PjCNhhyrLnI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          11: { id: 'DrSi3Ui9I4I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          12: { id: 'GgnrT2_ilws', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          13: { id: 'mUxOLRw-vQc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          14: { id: 'u-zksjqVSyc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          15: { id: '5Lac_QgfVMM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          16: { id: '5RaHxZqEDUo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          17: { id: '2hFT3N6soN4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          18: { id: 'G0HcKP1D2tM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          19: { id: 'Dx4OygrqzIA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          20: { id: 'Ykc8PNj0_Ws', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          21: { id: 'zKvNFUEL_yY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          22: { id: 'L6nSk2Yyapk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          23: { id: 'K4HdQ97jRPs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          24: { id: 'AJUUE1Pau-s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          25: { id: 'GUj0ELvBhPs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          26: { id: 'UwD-fGOaX3k', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          27: { id: 'jDCmAoizY-g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          28: { id: 'Z1tQVmBgxuQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          29: { id: 'i7wfNy3Xzrk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          30: { id: 'CiWsZPA2s3s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          31: { id: 'zf8wkeeG7kU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          32: { id: 'MdXaUs9W3rs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          33: { id: '_HIRXzKOB6Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          34: { id: 'QsPEJTAZiLw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          35: { id: 'EPYEpRmVz68', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          36: { id: 'EPs6TUPwV6Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          37: { id: 'GzgdRWnTRnk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          38: { id: 'dLI3YZhSIMo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          39: { id: 'bdX2GOf68Ww', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          40: { id: 'TuFwrWBQk9k', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          41: { id: 'sVXC3FuEF3I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          42: { id: 'kRkmuhqJtmQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          43: { id: 'bmh2w14b-F0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          44: { id: 'z0BW1uLoC7I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          45: { id: '-g7A32amnqI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          46: { id: 'IG03yH1R1Nw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          47: { id: '_pTI9fjvg7M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          48: { id: 'V1vYd8PJeaA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          49: { id: 'zV6wAY8dWQ0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          50: { id: 'AM0TOr1x08M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          51: { id: 'tacpl1_AyBI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          52: { id: 'OsEEqpAvkiA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          53: { id: 'wzjpA-tvXIk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          54: { id: 'gpLrbeXmI2c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          55: { id: 'NfD7NUmvLCg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          56: { id: 'ynhFoHGyyIc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          57: { id: '2EbF_baqZsc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          58: { id: 'w09FdfjiTr0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          59: { id: 'B9LAILLg2yc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' },
+          60: { id: 'TdvoxiNDQu0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ezel Bangla Dubbed · Fan upload' }
         },
       };
       // Dramas with at least one verified official full episode on
