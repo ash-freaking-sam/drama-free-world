@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '54';
+      window.__APP_VERSION__ = '55';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">77 dramas</span>
+            <span id="statTotal">78 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1779,6 +1779,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="jpmovies" type="button">Japanese Movies</button>
         <button class="tab" role="tab" aria-selected="false" data-section="prangers" type="button">Power Rangers</button>
         <button class="tab" role="tab" aria-selected="false" data-section="monsuno" type="button">Monsuno</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="beyblade" type="button">Beyblade</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
@@ -2003,6 +2004,7 @@
                 <option value="jdrama">J-Drama</option>
                 <option value="prangers">Power Rangers</option>
                 <option value="monsuno">Monsuno</option>
+                <option value="beyblade">Beyblade</option>
                 <option value="phdrama">Philippines</option>
                 <option value="pkdrama">Pakistan</option>
               </select>
@@ -2218,6 +2220,7 @@
         // source, so the note says so honestly (Widows' War pattern).
         { id:'monsuno-s1', title:'Monsuno: World Master', section:'monsuno', year:2012, rating:6.8, episodes:26, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0a1a3d,#123a7a 55%,#3d7bd1)', syn:'Teenager Chase Suno discovers Monsuno — giant monsters controlled by cores — and joins his friends Beyal, Bren and Jinja to battle the evil organisation S.T.O.R.M.', note:'All 26 episodes free in full on FamilyTime\u2019s licensed YouTube channel — original English audio. Seasons 1–2 only — Season 3 is not officially available on YouTube.' },
         { id:'monsuno-s2', title:'Monsuno: Combat Chaos', section:'monsuno', year:2013, rating:6.8, episodes:26, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0d2b1a,#1d6e3d 55%,#4fae5f)', syn:'Chase and his team face new enemies — the Hand of Destiny and Dr. Klipse — as the battle over Monsuno cores rages on.', note:'All 26 episodes free in full on FamilyTime\u2019s licensed YouTube channel — original English audio. Seasons 1–2 only — Season 3 is not officially available on YouTube.' },
+        { id:'beyblade-metal-masters', title:'Beyblade Metal Masters', section:'beyblade', year:2010, rating:8.5, episodes:51, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0b1e3a,#1c4e9c 55%,#4fa3d1)', syn:'Gingka Hagane and his friends travel the world for the Beyblade World Championships, battling rival teams — and the mysterious Spiral Force.', note:'EP1\u201337 official on BEYBLADE English\u2019s YouTube channel — EP38\u201351 are fan uploads, not official.' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -2225,7 +2228,7 @@
       // YouTube channels (SAMURAI VS NINJA, GEM: Cinema Collection,
       // Best Drama Movies) — Japanese audio, manual English subtitles
       // (CC). Movies are NOT dramas: they live outside DRAMAS (the
-      // drama count stays 77, Full Episode Free is dramas only) and
+      // drama count stays 78, Full Episode Free is dramas only) and
       // have no episode list — one video each, played in the same
       // in-app player. Each entry: episodes:1 + movie:true so the
       // player treats it as a single video (no Next, no Up Next).
@@ -2284,7 +2287,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -2337,6 +2340,12 @@
       // English-sub episodes from the "Ryukendo Uploads" fan channel.
       // Its entries carry fan: true, it is NOT in FULL_EPISODE_DRAMAS,
       // and the player labels it "Fan-subtitled episode", never official.
+      // v55 exception — Beyblade Metal Masters (Sami changed the rule
+      // for this title only, same pattern): EP1-37 are official, but
+      // EP38-51 are fan uploads from "Brian Leon 2001" (Sami's
+      // playlist). Those entries carry fan: true + fanKind 'Fan upload',
+      // are NOT in FULL_EPISODE_DRAMAS, and the player labels them
+      // "Fan upload", never official.
       // Hidden Love: EP1/EP2 are YOUKU ROMANCE full episodes; EP3-EP6
       // only exist officially as the combined EP03-04 (19:38) and
       // EP05-06 (19:10) highlights — YOUKU never posted standalone
@@ -5440,6 +5449,68 @@
           25: { id: '1u5QZVSjL5Q', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
           26: { id: 'L79yjyTiJiM', kind: 'full', label: 'FamilyTime · Full Episode · English audio' }
         },
+        'beyblade-metal-masters': {
+          // v55: EP1-37 official (BEYBLADE English, all oEmbed-verified
+          // at build time, author + Ep. number). EP38-51 are fan uploads
+          // from "Brian Leon 2001" (Sami's playlist PLHNXWeCfzpr2G_Pwvmj7UEdr_pinwRjHK),
+          // oEmbed-verified at build time (author + Episode number) —
+          // Ryukendo-style exception for this title only: fan: true,
+          // fanKind 'Fan upload', NOT in FULL_EPISODE_DRAMAS.
+          // NOTE: the research table had EP8/EP17/EP18 and EP36/EP37
+          // IDs shifted/duplicated — all 51 IDs below were re-derived
+          // from the two playlists and individually oEmbed-verified.
+          1: { id: 'dH0rb40Cca4', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          2: { id: 'XZlhwc07mHE', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          3: { id: 'AvHElnOrk1k', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          4: { id: 'EVbydcHCtNg', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          5: { id: 'rzrdI-pOI54', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          6: { id: 'Dmz68ANxlkQ', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          7: { id: 'Lsm_9aoRHos', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          8: { id: 'RCfe-Q7tl3k', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          9: { id: '2e2MhldguWI', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          10: { id: 'CbwUNBP2kyQ', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          11: { id: 'GVP6ZAx0NmY', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          12: { id: 'TbvkMiUQwQA', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          13: { id: '5ytkMdAsdeo', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          14: { id: 'zoy5j8eB3bA', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          15: { id: 'OvuRewj0QxQ', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          16: { id: 'W15H9HYuE5Y', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          17: { id: '1Kkg2uiJOZI', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          18: { id: 'Ja7kQg6P9ZI', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          19: { id: 'qtBX1GmB9Ow', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          20: { id: 'gJh5-iJ2lFg', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          21: { id: 'N_R_EDohyr4', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          22: { id: 'euluhlKf-ck', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          23: { id: 'qFNCV_2VPzM', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          24: { id: 'DH1B-UTTMfs', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          25: { id: 'LjjKYhlr6eY', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          26: { id: 'mQYr1-fYVU4', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          27: { id: '7Zf_UDQtk-A', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          28: { id: 'FrJIsDvbKvw', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          29: { id: '4EB80yXsj9M', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          30: { id: '6w1lJ62UsP8', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          31: { id: 'dPJJ1vGl0zE', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          32: { id: 'PmzQtZXc0ZY', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          33: { id: 'IZHJEJlGNJc', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          34: { id: 'PPQHQvoFN9E', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          35: { id: 'ckvfL4Y1_aw', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          36: { id: 'Pc4T_W_kSZc', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          37: { id: '7LJQLf9DcLY', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
+          38: { id: 'Xa-K9VLyBeI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          39: { id: '3a51vMwShws', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          40: { id: '-dYqFWpuozY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          41: { id: '_8s31Qh8UVQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          42: { id: 'prWHevqRNSg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          43: { id: '_gjEcC5uBAQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          44: { id: 'OxMpPfoaE6I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          45: { id: 'vZtmohaSPVY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          46: { id: 'FVVE_b-R9S4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          47: { id: '186QKPcduH4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          48: { id: 'T1oxxuhvqlc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          49: { id: 'd2oAcoHAMHI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          50: { id: 'gAWpuidY0wA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' },
+          51: { id: 'aFF4zlTHTKc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 · Fan upload' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -6393,7 +6464,7 @@
         }
         var partTxt = (v.parts && v.parts.length > 1) ? ' · Part ' + (playerPartIndex + 1) + ' of ' + v.parts.length : '';
         var isMovie = !!(playerCurrent && MOVIE_VIDEOS[playerCurrent.id]);
-        var kindTxt = isMovie ? 'Official full movie' : (v.fan ? 'Fan-subtitled episode' : (v.kind === 'full' ? 'Official full episode' : 'Official highlights'));
+        var kindTxt = isMovie ? 'Official full movie' : (v.fan ? (v.fanKind || 'Fan-subtitled episode') : (v.kind === 'full' ? 'Official full episode' : 'Official highlights'));
         el.innerHTML = '<b>' + (v.fan ? '' : '✓ ') + kindTxt + '</b> — ' + esc(v.label) + partTxt;
         // v47: a part change (Secret Garden) or a new episode also
         // refreshes the Now Playing bar's text when it is showing.
@@ -6918,6 +6989,7 @@
           html += sectionBlock('Pakistan', list.filter(function(d){ return d.section==='pkdrama'; }));
           html += sectionBlock('Power Rangers', list.filter(function(d){ return d.section==='prangers'; }));
           html += sectionBlock('Monsuno', list.filter(function(d){ return d.section==='monsuno'; }));
+          html += sectionBlock('Beyblade', list.filter(function(d){ return d.section==='beyblade'; }));
           html += movieSectionBlock('Japanese Movies', MOVIES);
           el.innerHTML = html;
         } else {
