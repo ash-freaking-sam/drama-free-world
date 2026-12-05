@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '64';
+      window.__APP_VERSION__ = '65';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">88 dramas</span>
+            <span id="statTotal">90 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2225,6 +2225,8 @@
         { id:'power-rangers-mystic-force', title:'Power Rangers Mystic Force', section:'prangers', year:2006, rating:7.1, episodes:32, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#1a0d2b,#5b2a8c 55%,#9b6fd1)', syn:'Five teens in Briarwood are chosen as the Mystic Force Rangers, wielding ancient magic and the power of the Mystic Titans to hold back the armies of the Underworld.', free:'All 32 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
         { id:'power-rangers-megaforce', title:'Power Rangers Megaforce', section:'prangers', year:2013, rating:7.1, episodes:20, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#1a0d1a,#7a1d5e 55%,#c94f9b)', syn:'Five teens — Troy, Noah, Jake, Emma and Gia — are chosen by the guardian Gosei to become the Megaforce Rangers and defend Earth from the invading Warstar aliens, with help from the mysterious Robo Knight.', free:'All 20 episodes plus 2 specials free in full on Power Rangers\u2019 official YouTube channel — original English audio. (The two specials are included below as Special.)' },
         { id:'power-rangers-super-megaforce', title:'Power Rangers Super Megaforce', section:'prangers', year:2014, rating:7.1, episodes:20, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#0d2b28,#1d7a6e 55%,#4fc9b8)', syn:'The Megaforce Rangers unlock the legendary Super Megaforce powers — the keys of every Ranger team before them — to face Prince Vekar and the Armada fleet in the final battle for Earth.', free:'All 20 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
+        { id:'power-rangers-dino-fury', title:'Power Rangers Dino Fury', section:'prangers', year:2021, rating:7.1, episodes:21, runtime:'22 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#0d2b1a,#1d7a3e 55%,#8fd14f)', syn:'After a 65-million-year sleep, the Sporix beasts awaken — and five new Rangers with dinosaur powers rise to stop the evil Void Knight.', note:'Episodes are fan uploads — not official. (Full episodes are not on Power Rangers\u2019 official YouTube channel.)' },
+        { id:'power-rangers-cosmic-fury', title:'Power Rangers Cosmic Fury', section:'prangers', year:2023, rating:7.1, episodes:10, runtime:'26 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#120d2b,#3b1d7a 55%,#7a4fd1)', syn:'The Dino Fury Rangers take the fight into space as the Cosmic Fury team, facing the Squid and the return of Lord Zedd.', note:'Episodes are fan uploads — not official. (Cosmic Fury streams on Netflix; full episodes are not on Power Rangers\u2019 official YouTube channel.)' },
         // v54: Monsuno S1+S2 — full episodes on FamilyTime's licensed
         // YouTube channel (Questar AVOD; Amazon lists Monsuno's Studio
         // as "familytime"). Season 3 (13 eps) has no official YouTube
@@ -2357,6 +2359,7 @@
         if (d && d.id === 'a-love-so-beautiful' && ep === 24) return 'Special';
         if (d && d.id === 'mr-bean' && ep === 15) return 'Special';
         if (d && d.id === 'power-rangers-megaforce' && (ep === 21 || ep === 22)) return 'Special';
+        if (d && d.id === 'power-rangers-dino-fury' && (ep === 22 || ep === 23)) return 'Special';
         if (d && d.id === 'oh-my-emperor') {
           var s = ep <= 21 ? 'S1' : 'S2';
           var n = ep <= 21 ? ep : ep - 21;
@@ -2368,6 +2371,7 @@
         if (d && d.id === 'a-love-so-beautiful' && ep === 24) return 'Special';
         if (d && d.id === 'mr-bean' && ep === 15) return 'Special';
         if (d && d.id === 'power-rangers-megaforce' && (ep === 21 || ep === 22)) return 'Special';
+        if (d && d.id === 'power-rangers-dino-fury' && (ep === 22 || ep === 23)) return 'Special';
         if (d && d.id === 'oh-my-emperor') return epLabel(d, ep);
         return 'EP ' + ep;
       }
@@ -2380,7 +2384,9 @@
       // v64: same pattern for Megaforce — the two specials (Raising
       // Spirits, Robo Knight Before Christmas) are mapped as keys 21
       // and 22; d.episodes stays 20.
-      function epTotal(d) { return (d.episodes || 1) + (d && d.id === 'a-love-so-beautiful' ? 1 : 0) + (d && d.id === 'mr-bean' ? 1 : 0) + (d && d.id === 'power-rangers-megaforce' ? 2 : 0); }
+      // v65: same pattern for Dino Fury — the two specials (Old Foes,
+      // Secret Santa) are mapped as keys 22 and 23; d.episodes stays 21.
+      function epTotal(d) { return (d.episodes || 1) + (d && d.id === 'a-love-so-beautiful' ? 1 : 0) + (d && d.id === 'mr-bean' ? 1 : 0) + (d && d.id === 'power-rangers-megaforce' ? 2 : 0) + (d && d.id === 'power-rangers-dino-fury' ? 2 : 0); }
       function ytSearch(d, ep) {
         var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
         return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
@@ -2408,6 +2414,15 @@
       // (Sami's playlist). Those entries carry fan: true + fanKind
       // 'Fan upload', are NOT in FULL_EPISODE_DRAMAS, and the player
       // labels them "Fan upload", never official.
+      // v65 exception — Power Rangers Dino Fury + Cosmic Fury (Sami
+      // changed the rule for these two seasons only, same pattern):
+      // 0 official full episodes on YouTube for either season, so all
+      // episodes are fan uploads (Dino Fury from "Power Rangers Clips",
+      // Cosmic Fury from "wizmedia"/"Morphin Madness"). Entries carry
+      // fan: true + fanKind 'Fan upload', are NOT in
+      // FULL_EPISODE_DRAMAS, and the player labels them "Fan upload".
+      // The Hindi Cosmic Fury compilation CIJTDaXM6SI was NOT used —
+      // Sami chose the English episodes.
       // Hidden Love: EP1/EP2 are YOUKU ROMANCE full episodes; EP3-EP6
       // only exist officially as the combined EP03-04 (19:38) and
       // EP05-06 (19:10) highlights — YOUKU never posted standalone
@@ -5512,6 +5527,60 @@
           19: { id: '9SMSjaqwHTM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
           20: { id: 'eHvhzRKbop4', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
         },
+        'power-rangers-dino-fury': {
+          // v65: fan uploads (Sami changed the rule for this season
+          // only) — 0 official full episodes on YouTube. 21 regular
+          // episodes + 2 specials from the "Power Rangers Clips" fan
+          // channel (playlist PLX1G7f3nKlgbTWHz-KKCDoJljYbpk_e6T),
+          // except EP14 from "Dheeran Cartoons" (the playlist jumps
+          // EP13 to EP15; EP14 title is generic but its 22:32 runtime
+          // matches a full episode). Specials mapped as keys 22-23.
+          // All 23 IDs oEmbed-verified at build time (EP18's ID was
+          // corrected at build time: the research table had an extra
+          // 'w' — ZKwwQqctDusg is dead, the real ID is ZKwQqctDusg).
+          // NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: 'pG9Mh0iWD-k', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          2: { id: 'GRMbit5Qows', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          3: { id: 'ArFcQ6pEvMQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          4: { id: 'SxBiwFFEX3c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          5: { id: 'OHT9lymxSws', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          6: { id: 'MbtXJzbrQ_Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          7: { id: 'yj5HjfXh814', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          8: { id: 'm0QPG1MRADc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          9: { id: '15A93TChdRE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          10: { id: 'JegP9GTaTs8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          11: { id: 'wBChr1z4YjU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          12: { id: 'K61N5MzzxYc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          13: { id: '0uBrgjKfzTo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          14: { id: 'QlnTbK-ZYlw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dheeran Cartoons · Fan upload' },
+          15: { id: 'nmjU0p07pBA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          16: { id: 'DSYOTkhgdp4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          17: { id: 'fA2jyFjNWS8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          18: { id: 'ZKwQqctDusg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          19: { id: 'gS33OwIqhF4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          20: { id: 'WQp6vLX34VI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          21: { id: 'xedPtQYXx-g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload' },
+          22: { id: 'DvaAaolpDxY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload · Halloween Special' },
+          23: { id: 'GDkQyAANtII', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Power Rangers Clips · Fan upload · Christmas Special' },
+        },
+        'power-rangers-cosmic-fury': {
+          // v65: fan uploads (Sami changed the rule for this season
+          // only) — 0 official full episodes on YouTube (Netflix
+          // exclusive). All 10 IDs oEmbed-verified at build time.
+          // EP4 uses Morphin Madness (full 25:57) — wizmedia's EP4
+          // copy is only 20:33, likely cut. NOT in
+          // FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: 'LfIGpC3-B9g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
+          2: { id: 'pySPC-mgg7o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
+          3: { id: 'bb90HS9CcDo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
+          4: { id: 'olUtYxQO7zI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Morphin Madness · Fan upload' },
+          5: { id: 'kYfgZIlLtyI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
+          6: { id: 'v7caGOiucAA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
+          7: { id: 'F9q3w47dp0c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
+          8: { id: 'TVLTL0ljpyk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
+          9: { id: 'iFXkpFYDaRI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
+          10: { id: 'Q_TUgP8cj_s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
+        },
         'ryukendo': {
           // v50: the ONE non-official show in the app — fan-subtitled
           // English-sub episodes from the "Ryukendo Uploads" fan channel
@@ -7553,6 +7622,15 @@
               '<a href="' + ytSearch(d, 21) + '" target="_blank" rel="noopener" data-play-episode="21">▶ Watch</a></div>' +
               '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">23 min</span>' +
               '<a href="' + ytSearch(d, 22) + '" target="_blank" rel="noopener" data-play-episode="22">▶ Watch</a></div>';
+          }
+          // v65: Dino Fury specials — Old Foes (Halloween, 22 min)
+          // and Secret Santa (Christmas, 22 min), mapped as keys 22
+          // and 23; not Episodes 22/23.
+          if (d.id === 'power-rangers-dino-fury') {
+            eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">22 min</span>' +
+              '<a href="' + ytSearch(d, 22) + '" target="_blank" rel="noopener" data-play-episode="22">▶ Watch</a></div>' +
+              '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">22 min</span>' +
+              '<a href="' + ytSearch(d, 23) + '" target="_blank" rel="noopener" data-play-episode="23">▶ Watch</a></div>';
           }
         }
         document.getElementById('epList').innerHTML = eps;
