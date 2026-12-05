@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '71';
+      window.__APP_VERSION__ = '72';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -883,7 +883,7 @@
          and unmissable. D-pad arrows move the focus; OK/Enter opens
          whatever is focused; Back/Escape closes a detail view.
          Open with ?tv=1 in the URL to force TV mode on any TV browser. */
-      body.tv-mode { font-size: 22px; }
+      body.tv-mode { font-size: 22px; overflow-x: hidden; }
       body.tv-mode main { max-width: 1760px; padding-bottom: 110px; }
       body.tv-mode .toolbar { max-width: 1760px; position: static; }
       body.tv-mode .toolbar .search-wrap input { font-size: 1.15rem; padding: 14px 22px; }
@@ -891,14 +891,14 @@
       body.tv-mode .app-nav { display: none !important; }
       body.tv-mode .download-band { display: none !important; }
       body.tv-mode .download-btn { display: none !important; }
-      body.tv-mode .hero { min-height: 520px; }
+      body.tv-mode .hero { min-height: 400px; }
       body.tv-mode .hero-body { max-width: 780px; padding: 36px; }
       body.tv-mode .hero h1 { font-size: clamp(3rem, 7vw, 4.6rem); }
       body.tv-mode .hero p { font-size: 1.15rem; }
       body.tv-mode .hero-meta { font-size: 1.1rem; }
       body.tv-mode .hero-actions .btn { padding: 16px 34px; font-size: 1.25rem; }
       body.tv-mode .hero-stats { font-size: 1.05rem; }
-      body.tv-mode .grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px; }
+      body.tv-mode .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
       body.tv-mode .card-body h3 { font-size: 1.5rem; }
       body.tv-mode .card-meta { font-size: 1.15rem; }
       body.tv-mode .card-genre { font-size: 1.1rem; }
@@ -939,7 +939,7 @@
       .tv-hint { display: none; }
       body.tv-mode .tv-hint {
         display: block; position: fixed; left: 50%; transform: translateX(-50%);
-        bottom: 20px; z-index: 60; white-space: nowrap;
+        bottom: 20px; z-index: 60; white-space: normal; max-width: 92vw; text-align: center;
         background: rgba(8, 6, 14, .78); color: #fff;
         border: 1px solid var(--gold); border-radius: 999px;
         padding: 12px 26px; font-size: 1.05rem; font-weight: 600;
@@ -8679,19 +8679,27 @@
         // instead of leaving the TV with audio and no visible UI.
         if (miniPlayerShown()) { e.preventDefault(); stopMiniPlayback(); }
       });
-      // v38: OK / Enter and the remote's media keys control playback
-      // while the player is open. Enter on a focused button or link
-      // still clicks it (native behaviour); Enter anywhere else in
-      // the player — the seek bar, the volume bar, the video area, or
-      // no focus at all — toggles play/pause, so OK always plays and
-      // pauses. On the end screen nothing is toggled: the user picks
-      // Replay or Next with the arrows instead.
+// v72: OK / Enter and the remote's media keys on TV — rewritten
+      // for Sami's report that OK-pause, subtitles and skip "don't
+      // work" in the TV player. Two root causes: (1) the old handler
+      // only accepted e.key === 'Enter' or keyCode 13, but some TV
+      // browsers report the remote OK as keyCode 23 (DPAD_CENTER,
+      // or 66) with key 'Unidentified'; (2) on a focused button it
+      // relied on the browser synthesising a click from OK, which a
+      // TV WebView does not always do — so OK did nothing at all.
+      // Now OK is recognised by key AND code, and the focused
+      // control is activated explicitly (with preventDefault, so a
+      // browser that does synthesise a click cannot double-fire).
+      function tvIsOk(e) {
+        return e.key === 'Enter' || e.key === 'NumpadEnter' ||
+          e.keyCode === 13 || e.keyCode === 23 || e.keyCode === 66;
+      }
       document.addEventListener('keydown', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
-        if (!playerDlg.open || !playerEnd.hidden) return;
         var isMedia = e.key === 'MediaPlayPause' || e.key === 'MediaPlay' || e.key === 'MediaPause' ||
           e.key === 'Play' || e.key === 'Pause' || e.keyCode === 179;
         if (isMedia) {
+          if (!playerDlg.open || !playerEnd.hidden) return;
           e.preventDefault();
           if (e.key === 'MediaPause' || e.key === 'Pause') {
             try { if (ytPlayer && ytPlayerReady) ytPlayer.pauseVideo(); } catch (err) {}
@@ -8701,11 +8709,26 @@
           showPlayerControls();
           return;
         }
-        if (e.key !== 'Enter' && e.keyCode !== 13) return;
-        var tag = document.activeElement && document.activeElement.tagName;
-        if (tag === 'BUTTON' || tag === 'A' || tag === 'SELECT') return;
+        if (!tvIsOk(e)) return;
+        var ae = document.activeElement;
+        var tag = ae && ae.tagName;
+        // Text fields keep Enter for their own handlers (search,
+        // comments) — except the player sliders, where Enter has no
+        // native action and toggles play/pause instead.
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+          if (playerDlg.open && (ae === playerSeek || ae === playerVol)) {
+            e.preventDefault();
+            togglePlay();
+          }
+          return;
+        }
         e.preventDefault();
-        togglePlay();
+        // Activate the focused control explicitly — never rely on
+        // the TV browser to turn OK into a click.
+        if (tag === 'BUTTON' || tag === 'A') { ae.click(); return; }
+        // Nothing focusable under the finger: in the player OK
+        // toggles play/pause (the video area, or no focus at all).
+        if (playerDlg.open && playerEnd.hidden) togglePlay();
       });
       // v38: the big centre play button is invisible while the video
       // plays (opacity 0), so keep it out of the remote's focus order
@@ -8741,29 +8764,200 @@
           }
         }, 0);
       });
+      // v72: TV D-pad navigation — rewritten for Sami's report:
+      // (1) Right/Left at the end of a poster row did NOTHING (the
+      // geometric search found no card further right, so the "side"
+      // dramas never appeared and the user had to press Down first);
+      // now the row WRAPS to the next/previous row. (2) Every focus
+      // move ran scrollIntoView({behavior:'smooth'}), which queued
+      // behind rapid presses on the slow TV WebView and made the
+      // remote feel sluggish — scrolling is INSTANT on TV now.
+      // (3) Arrow keys are recognised by keyCode too (19/20/21/22),
+      // for TV browsers that report them with key 'Unidentified'.
+      // (4) In the player, Left/Right no longer always seek: on a
+      // bar control they walk the bar buttons, so the skip buttons
+      // and CC are finally reachable by remote; seeking stays on
+      // the seek slider (Up from any bar button) and on the
+      // −10s/+30s buttons themselves.
+      function tvKeyDir(e) {
+        var k = e.key;
+        if (k === 'ArrowLeft' || e.keyCode === 21) return 'left';
+        if (k === 'ArrowRight' || e.keyCode === 22) return 'right';
+        if (k === 'ArrowUp' || e.keyCode === 19) return 'up';
+        if (k === 'ArrowDown' || e.keyCode === 20) return 'down';
+        return null;
+      }
+      // Player bar controls, left to right — the remote walks this
+      // order with Left/Right (see tvPlayerArrow).
+      var TV_BAR_ORDER = ['playerPlayBtn', 'playerBack10Btn', 'playerFwd30Btn', 'playerNextBtn', 'playerLoopBtn', 'playerVolBtn', 'playerVol', 'playerCcBtn', 'playerQualityBtn', 'playerSpeedBtn', 'playerFsBtn'];
+      function tvBarIndex(el) {
+        if (!el || !el.id) return -1;
+        return TV_BAR_ORDER.indexOf(el.id);
+      }
+      function tvReveal(el) {
+        // Instant on TV: a smooth scroll queues behind every rapid
+        // press and the view lags behind the focus ring.
+        try { el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' }); }
+        catch (err) { try { el.scrollIntoView(); } catch (e2) {} }
+      }
+      function tvFocusables(scope) {
+        var els = Array.prototype.slice.call((scope || document).querySelectorAll(
+          'button:not([disabled]), a[href], input, select, [tabindex="0"]'
+        )).filter(function(el) {
+          if (el.offsetParent === null) return false;
+          // v38: the big centre play button is invisible while the
+          // video plays, so it must never take the remote's focus.
+          if (el.id === 'playerCenterBtn') return false;
+          // v72: while the end screen covers the player, the bar
+          // underneath must not take focus — its buttons are hidden
+          // behind the overlay.
+          if (playerDlg.open && !playerEnd.hidden && el.closest('#playerBar')) return false;
+          if (scope) return true;
+          return !el.closest('dialog:not([open])');
+        });
+        return els;
+      }
+      function tvGeometric(cur, els, dir) {
+        var r = cur.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        // v72: first pass stays in the same row (Left/Right) or the
+        // same column (Up/Down). Without the band, a far-away
+        // element diagonally up-right (e.g. the dialog x from an
+        // episode row) beat the next row, and the remote jumped to
+        // the top of the dialog instead of the next episode.
+        var band = (dir === 'left' || dir === 'right') ? 40 : 120;
+        var best = null, bestScore = Infinity;
+        var i, b, x, y, dx, dy, primary, cross, score;
+        for (i = 0; i < els.length; i++) {
+          if (els[i] === cur) continue;
+          b = els[i].getBoundingClientRect();
+          x = b.left + b.width / 2; y = b.top + b.height / 2;
+          dx = x - cx; dy = y - cy;
+          if (dir === 'left') { if (dx >= -4) continue; primary = -dx; cross = Math.abs(dy); }
+          else if (dir === 'right') { if (dx <= 4) continue; primary = dx; cross = Math.abs(dy); }
+          else if (dir === 'up') { if (dy >= -4) continue; primary = -dy; cross = Math.abs(dx); }
+          else { if (dy <= 4) continue; primary = dy; cross = Math.abs(dx); }
+          if (cross > band) continue;
+          score = primary + cross * 2.2;
+          if (score < bestScore) { bestScore = score; best = els[i]; }
+        }
+        if (best) return best;
+        if (dir === 'left' || dir === 'right') return null; // caller tries the row wrap
+        // Up/Down: no same-column candidate - fall back to the
+        // nearest element in that direction, any column.
+        bestScore = Infinity;
+        for (i = 0; i < els.length; i++) {
+          if (els[i] === cur) continue;
+          b = els[i].getBoundingClientRect();
+          x = b.left + b.width / 2; y = b.top + b.height / 2;
+          dx = x - cx; dy = y - cy;
+          if (dir === 'up') { if (dy >= -4) continue; primary = -dy; cross = Math.abs(dx); }
+          else { if (dy <= 4) continue; primary = dy; cross = Math.abs(dx); }
+          score = primary + cross * 2.2;
+          if (score < bestScore) { bestScore = score; best = els[i]; }
+        }
+        return best;
+      }
+      function tvWrap(cur, els, dir) {
+        // Row wrap: Right past the last card of a row goes to the
+        // first card of the next row down; Left before the first
+        // card goes to the last card of the row above. Without this
+        // the remote hit a dead end at every row edge.
+        var r = cur.getBoundingClientRect();
+        var cy = r.top + r.height / 2;
+        var rowY = null, best = null, bestX = null;
+        for (var i = 0; i < els.length; i++) {
+          if (els[i] === cur) continue;
+          var b = els[i].getBoundingClientRect();
+          var x = b.left + b.width / 2, y = b.top + b.height / 2;
+          if (dir === 'right') {
+            if (y <= cy + 8) continue;
+            if (rowY === null || y < rowY - 8) { rowY = y; best = els[i]; bestX = x; }
+            else if (Math.abs(y - rowY) <= 8 && x < bestX) { best = els[i]; bestX = x; }
+          } else {
+            if (y >= cy - 8) continue;
+            if (rowY === null || y > rowY + 8) { rowY = y; best = els[i]; bestX = x; }
+            else if (Math.abs(y - rowY) <= 8 && x > bestX) { best = els[i]; bestX = x; }
+          }
+        }
+        return best;
+      }
+      // v72: arrow keys inside the player. Returns true when the key
+      // is handled here (the caller must not run the generic
+      // navigator afterwards).
+      function tvPlayerArrow(dir, ae) {
+        if (!playerDlg.open || !playerEnd.hidden) return false;
+        var isLR = dir === 'left' || dir === 'right';
+        // Seek slider: Left/Right seek ±10s (the v38 shortcut lives
+        // here now); Down drops to the play button.
+        if (ae === playerSeek) {
+          if (isLR) { seekBy(dir === 'left' ? -10 : 10); flashSeek(dir === 'left' ? -10 : 10); return true; }
+          if (dir === 'down') { playerPlayBtn.focus(); tvReveal(playerPlayBtn); return true; }
+          return true; // Up: top edge, nothing above the seek bar.
+        }
+        // A popup menu (quality / speed / sleep) is open and focus
+        // is on one of its options: Up/Down walk the options,
+        // Left/Right close the menu and focus the button that
+        // opened it.
+        var menu = ae && ae.closest ? ae.closest('.player-quality-menu, .player-speed-menu, .player-sleep-menu') : null;
+        if (menu) {
+          var items = Array.prototype.slice.call(menu.querySelectorAll('button:not([disabled])'));
+          var idx = items.indexOf(ae);
+          if (dir === 'up' || dir === 'down') {
+            var ni = dir === 'down' ? Math.min(items.length - 1, idx + 1) : Math.max(0, idx - 1);
+            if (items[ni]) { items[ni].focus(); tvReveal(items[ni]); }
+            return true;
+          }
+          var owner = menu.id === 'playerQualityMenu' ? playerQualityBtn :
+            menu.id === 'playerSpeedMenu' ? playerSpeedBtn : playerSleepBtn;
+          menu.classList.remove('open');
+          if (owner) { owner.focus(); tvReveal(owner); }
+          return true;
+        }
+        // Sleep button with its menu open: Down enters the menu.
+        if (ae === playerSleepBtn && playerSleepMenu.classList.contains('open') && dir === 'down') {
+          var sFirst = playerSleepMenu.querySelector('button:not([disabled])');
+          if (sFirst) { sFirst.focus(); tvReveal(sFirst); return true; }
+        }
+        // Bar controls: Left/Right walk the bar in order; Up goes
+        // to the seek slider. (Down falls through to the generic
+        // navigator, which reaches the Up Next / actions rows below
+        // the bar — except when this button's menu is open, when
+        // Down enters the menu instead.)
+        var bi = tvBarIndex(ae);
+        if (bi >= 0) {
+          if (isLR) {
+            playerQualityMenu.classList.remove('open');
+            playerSpeedMenu.classList.remove('open');
+            var ni2 = dir === 'right' ? Math.min(TV_BAR_ORDER.length - 1, bi + 1) : Math.max(0, bi - 1);
+            var next = document.getElementById(TV_BAR_ORDER[ni2]);
+            if (next) { next.focus(); tvReveal(next); }
+            return true;
+          }
+          if (dir === 'up') { playerSeek.focus(); tvReveal(playerSeek); return true; }
+          var ownedMenu = ae === playerQualityBtn ? playerQualityMenu : ae === playerSpeedBtn ? playerSpeedMenu : null;
+          if (ownedMenu && ownedMenu.classList.contains('open')) {
+            var mFirst = ownedMenu.querySelector('button:not([disabled])');
+            if (mFirst) { mFirst.focus(); tvReveal(mFirst); return true; }
+          }
+          return false;
+        }
+        return false; // anything else: generic geometric navigation.
+      }
       document.addEventListener('keydown', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
-        var dirs = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
-        var dir = dirs[e.key];
+        var dir = tvKeyDir(e);
         if (!dir) return;
-        var tag = document.activeElement && document.activeElement.tagName;
-        // v38: in the player, Left/Right ALWAYS seek ±10s — that is
-        // what Sami asked for ("play jeno chole tv remote diye").
-        // The only exception is the end screen: there the arrows
-        // move focus to Replay / Next instead of seeking a finished
-        // video. The seek flash (±10s) shows on screen, as on tap.
-        if (playerDlg.open && (dir === 'left' || dir === 'right') && playerEnd.hidden) {
-          e.preventDefault();
-          seekBy(dir === 'left' ? -10 : 10);
-          flashSeek(dir === 'left' ? -10 : 10);
-          return;
-        }
+        var ae = document.activeElement;
+        var tag = ae && ae.tagName;
         // Text fields keep their own arrow keys (caret, volume steps)
-        // — except inside the player, where Up/Down on a focused
-        // slider must still move the focus: a remote has no Tab key,
-        // so otherwise the user could never leave the slider.
-        if ((tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') && !playerDlg.open) return;
-        if (tag === 'TEXTAREA' || tag === 'SELECT') return;
+        // — except the player sliders, handled below.
+        if ((tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') && ae !== playerSeek && ae !== playerVol) return;
+        // Volume slider: Up/Down steps the volume natively (a range
+        // input steps on Up/Down too). Left/Right walks the bar -
+        // if Left/Right stepped the volume here, the bar walk would
+        // stall at the slider and CC could never be reached.
+        if (playerDlg.open && ae === playerVol && (dir === 'up' || dir === 'down')) return;
         e.preventDefault();
         // v38: when a dialog is open, the remote stays inside it —
         // focus must never wander into the dialog underneath (the
@@ -8772,39 +8966,16 @@
         var openDlgs = document.querySelectorAll('dialog[open]');
         var scope = openDlgs.length ? openDlgs[openDlgs.length - 1] : null;
         if (!scope && !document.getElementById('searchView').hidden) scope = document.getElementById('searchView');
-        var els = Array.prototype.slice.call((scope || document).querySelectorAll(
-          'button:not([disabled]), a[href], input, select, [tabindex="0"]'
-        )).filter(function(el) {
-          if (el.offsetParent === null) return false;
-          // v38: the big centre play button is invisible while the
-          // video plays, so it must never take the remote's focus.
-          if (el.id === 'playerCenterBtn') return false;
-          if (scope) return true;
-          return !el.closest('dialog:not([open])');
-        });
+        // Player-specific arrow handling (bar walk, seek slider,
+        // menus). True = handled, no generic navigation.
+        if (playerDlg.open && playerEnd.hidden && tvPlayerArrow(dir, ae)) return;
+        var els = tvFocusables(scope);
         if (!els.length) return;
-        var cur = document.activeElement;
-        if (!cur || els.indexOf(cur) === -1) { els[0].focus(); return; }
-        var r = cur.getBoundingClientRect();
-        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        var best = null, bestScore = Infinity;
-        for (var i = 0; i < els.length; i++) {
-          if (els[i] === cur) continue;
-          var b = els[i].getBoundingClientRect();
-          var x = b.left + b.width / 2, y = b.top + b.height / 2;
-          var dx = x - cx, dy = y - cy;
-          var primary, cross;
-          if (dir === 'left') { if (dx >= -4) continue; primary = -dx; cross = Math.abs(dy); }
-          else if (dir === 'right') { if (dx <= 4) continue; primary = dx; cross = Math.abs(dy); }
-          else if (dir === 'up') { if (dy >= -4) continue; primary = -dy; cross = Math.abs(dx); }
-          else { if (dy <= 4) continue; primary = dy; cross = Math.abs(dx); }
-          var score = primary + cross * 2.2;
-          if (score < bestScore) { bestScore = score; best = els[i]; }
-        }
-        if (best) {
-          best.focus();
-          best.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        }
+        var cur = ae;
+        if (!cur || els.indexOf(cur) === -1) { els[0].focus(); tvReveal(els[0]); return; }
+        var best = tvGeometric(cur, els, dir);
+        if (!best && (dir === 'right' || dir === 'left')) best = tvWrap(cur, els, dir);
+        if (best) { best.focus(); tvReveal(best); }
       });
 
       render();
