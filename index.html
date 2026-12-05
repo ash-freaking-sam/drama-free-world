@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '77';
+      window.__APP_VERSION__ = '78';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -1829,7 +1829,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">109 dramas</span>
+            <span id="statTotal">110 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1866,6 +1866,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="artattack" type="button">Art Attack</button>
         <button class="tab" role="tab" aria-selected="false" data-section="wowp" type="button">Wizards of Waverly Place</button>
         <button class="tab" role="tab" aria-selected="false" data-section="hannahmontana" type="button">Hannah Montana</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="bluelock" type="button">Blue Lock</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2101,6 +2102,7 @@
                 <option value="artattack">Art Attack</option>
                 <option value="wowp">Wizards of Waverly Place</option>
                 <option value="hannahmontana">Hannah Montana</option>
+                <option value="bluelock">Blue Lock</option>
                 <option value="paddlepop">Paddle Pop</option>
                 <option value="kamenrider">Kamen Rider Dragon Knight</option>
                 <option value="turkish">Turkish</option>
@@ -2359,6 +2361,7 @@
         { id:'art-attack', title:'Art Attack', section:'artattack', year:2011, rating:7.5, episodes:30, runtime:'23 min', genres:['Kids','Art & Craft','Family'], grad:'linear-gradient(150deg,#4a148c,#d81b60 55%,#ff8f00)', syn:'Gaurav Juyal hosts Disney India\u2019s Art Attack - fun art and craft projects, big makes and clever ideas for kids, all in Hindi.', free:'Hindi audio - Indian version, no subtitles. Only 30 of 50 episodes are public on Disney India\u2019s channel: Season 1 has 8 of 26 (the rest are private) and Season 2 has 22 of 24 (EP30-31 are private). The 62-min "Dive into the World of Imagination" special is also included below as Special.' },
         { id:'wizards-of-waverly-place', title:'Wizards of Waverly Place', section:'wowp', year:2007, rating:7.8, episodes:21, runtime:'22 min', genres:['Comedy','Family','Fantasy'], grad:'linear-gradient(150deg,#311b92,#7b1fa2 55%,#e91e63)', syn:'Alex, Justin and Max Russo juggle school, family life and secret wizard training — with spells that usually go wrong. Selena Gomez stars in Disney Channel\u2019s hit family comedy.', free:'All 21 episodes free in full on Disney Channel\u2019s official YouTube channel — English audio.' },
         { id:'hannah-montana', title:'Hannah Montana', section:'hannahmontana', year:2006, rating:6.6, episodes:20, runtime:'22 min', genres:['Comedy','Family','Music'], grad:'linear-gradient(150deg,#6a1b9a,#ab47bc 55%,#f06292)', syn:'Miley Stewart lives a double life — ordinary schoolgirl by day, pop superstar Hannah Montana by night — in Disney Channel\u2019s hit family comedy. Miley Cyrus stars.', free:'Hindi dubbed — official Disney India uploads. Only 20 of 99 episodes are public on YouTube (S1 14/26, S2 6/29); the rest are private or not uploaded.' },
+        { id:'blue-lock', title:'Blue Lock', section:'bluelock', year:2022, rating:7.2, episodes:24, runtime:'24 min', genres:['Animation','Sports','Action'], grad:'linear-gradient(150deg,#0d47a1,#1565c0 55%,#42a5f5)', syn:'After Japan crashes out of the World Cup, 300 young strikers are locked in the ruthless Blue Lock program to forge the ultimate egoist striker. Yoichi Isagi must fight to survive — or lose his football career forever.', free:'All 24 episodes free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2443,7 +2446,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -6378,6 +6381,33 @@
           19: { id: 'lYQxlVLtnRQ', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 15' },
           20: { id: 'i9w69SZYwVo', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 24' }
         },
+        'blue-lock': {
+          // v78: Blue Lock Season 1 — 24/24 official Hindi-dubbed full episodes on Ani-One India (playlist "HINDI DUB — BLUE LOCK" PLhpMvmtHsuqLAnGK-a9QsXamBuwWjPsmc), all oEmbed-verified at build time (author "Ani-One India"). Ani-One is Medialink Group's licensed Ani-One distributor (NOT Muse). Season 1 only — S2 (14 eps) has no official full episodes on YouTube (Crunchyroll India posts only clips); the "Blue Lock: Episode Nagi" movie has only an official Hindi trailer, NOT added. Hindi audio. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: '-7AD70jdntE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 1' },
+          2: { id: 'Awi09-pPhZI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 2' },
+          3: { id: 'f1joLQRXkUo', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 3' },
+          4: { id: 'GGeoCUekJqE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 4' },
+          5: { id: 'u7JJyXNUXTA', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 5' },
+          6: { id: '2ARaA3RoJ0I', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 6' },
+          7: { id: 'Ds3IcAy-6gE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 7' },
+          8: { id: 'igQn9aDWOO4', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 8' },
+          9: { id: 'cxGJ5pzOxvI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 9' },
+          10: { id: 'EzPfzo5Fuvs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 10' },
+          11: { id: 'Y_7YrTLQ7ko', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 11' },
+          12: { id: 'Rokg-nd3vVE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 12' },
+          13: { id: 'vmeSwdZM9nc', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 13' },
+          14: { id: '3QR21Tga-UM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 14' },
+          15: { id: 'Lk679OLhWKU', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 15' },
+          16: { id: 'w8OlGqJ5X3I', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 16' },
+          17: { id: 'yOJYmHCMiRM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 17' },
+          18: { id: 'U3-CjJCcHWk', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 18' },
+          19: { id: '3hEzAKmfu_Q', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 19' },
+          20: { id: 'aMhIb1lYzwY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 20' },
+          21: { id: '2FgMBm_E0jY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 21' },
+          22: { id: 'Y7UN2yGVFPs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 22' },
+          23: { id: 'OCuZAvbzYhk', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 23' },
+          24: { id: 'lg-jsAVcVXQ', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 24' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -6818,7 +6848,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -8359,6 +8389,7 @@
           html += sectionBlock('Art Attack', list.filter(function(d){ return d.section==='artattack'; }));
           html += sectionBlock('Wizards of Waverly Place', list.filter(function(d){ return d.section==='wowp'; }));
           html += sectionBlock('Hannah Montana', list.filter(function(d){ return d.section==='hannahmontana'; }));
+          html += sectionBlock('Blue Lock', list.filter(function(d){ return d.section==='bluelock'; }));
           html += sectionBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }));
           html += sectionBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }));
           html += sectionBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }));
