@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '62';
+      window.__APP_VERSION__ = '63';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">84 dramas</span>
+            <span id="statTotal">85 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1782,6 +1782,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="beyblade" type="button">Beyblade</button>
         <button class="tab" role="tab" aria-selected="false" data-section="doraemon" type="button">Doraemon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pokemon" type="button">Pokemon</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="mrbean" type="button">Mr. Bean</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
@@ -2009,6 +2010,7 @@
                 <option value="beyblade">Beyblade</option>
                 <option value="doraemon">Doraemon</option>
                 <option value="pokemon">Pokemon</option>
+                <option value="mrbean">Mr. Bean</option>
                 <option value="phdrama">Philippines</option>
                 <option value="pkdrama">Pakistan</option>
               </select>
@@ -2245,6 +2247,8 @@
         { id:'pokemon-ultimate-journeys', title:'Pokemon Ultimate Journeys', section:'pokemon', year:2022, rating:7.4, episodes:54, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0b2a4a,#1e6fb8 55%,#e8c33d)', syn:'Ash competes in the World Coronation Series, aiming to become the world\u2019s greatest Pok\u00e9mon Master, while Goh continues his quest to catch every Pok\u00e9mon.', free:'All 54 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
         // v61: Pokemon Diamond and Pearl S10 — 51/51 official, Pokémon Asia Official (Hindi), all oEmbed-verified at build time. Real count is 51, not 52 — TVMaze's 52nd S10 entry is the movie Pokémon: Rise of Darkrai (episode number None), not an episode. Battle Dimension (S11) NOT added (only 35/52).
         { id:'pokemon-diamond-and-pearl', title:'Pokemon Diamond and Pearl', section:'pokemon', year:2006, rating:7.4, episodes:51, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#1a2b3c,#4a7ba6 55%,#c8d8e8)', syn:'Ash, Dawn and Brock journey through the Sinnoh region, chasing Gym Badges and the Grand Festival — with Pikachu and Piplup by their side.', free:'All 51 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
+        // v63: Mr. Bean (1990, 14/14) — all episodes official full episodes on the official Mr Bean YouTube channel (playlist PLClBl87lvJ7k), every ID oEmbed-verified at build time. Numbering is the real broadcast/TVMaze order: the playlist labels Do-It-Yourself "E10" and Mind the Baby "E09" — swapped, ignored. The Best Bits (84 min) is a compilation special, mapped as key 15.
+        { id:'mr-bean', title:'Mr. Bean', section:'mrbean', year:1990, rating:8.1, episodes:14, runtime:'25 min', genres:['Comedy','Slapstick','Family'], grad:'linear-gradient(150deg,#3d1a05,#8a4b12 55%,#d18a3d)', syn:'Rowan Atkinson\u2019s bumbling Mr. Bean turns everyday situations into chaos — mostly silent slapstick comedy with almost no dialogue.', free:'All 14 episodes free in full on the official Mr Bean YouTube channel — mostly silent slapstick, minimal dialogue. (The Best Bits compilation special is also included below as Special.)' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -2320,7 +2324,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -2347,6 +2351,7 @@
       // "S1 EP01" .. "S2 EP21"; every other drama keeps "Episode N".
       function epLabel(d, ep) {
         if (d && d.id === 'a-love-so-beautiful' && ep === 24) return 'Special';
+        if (d && d.id === 'mr-bean' && ep === 15) return 'Special';
         if (d && d.id === 'oh-my-emperor') {
           var s = ep <= 21 ? 'S1' : 'S2';
           var n = ep <= 21 ? ep : ep - 21;
@@ -2356,6 +2361,7 @@
       }
       function epShort(d, ep) {
         if (d && d.id === 'a-love-so-beautiful' && ep === 24) return 'Special';
+        if (d && d.id === 'mr-bean' && ep === 15) return 'Special';
         if (d && d.id === 'oh-my-emperor') return epLabel(d, ep);
         return 'EP ' + ep;
       }
@@ -2363,7 +2369,9 @@
       // playlist's 24th video) mapped as key 24 — it is not a real
       // episode, so d.episodes stays 23, but navigation treats the
       // drama as having 24 playable items.
-      function epTotal(d) { return (d.episodes || 1) + (d && d.id === 'a-love-so-beautiful' ? 1 : 0); }
+      // v63: same pattern for Mr. Bean — the 84-min Best Bits
+      // compilation special is mapped as key 15; d.episodes stays 14.
+      function epTotal(d) { return (d.episodes || 1) + (d && d.id === 'a-love-so-beautiful' ? 1 : 0) + (d && d.id === 'mr-bean' ? 1 : 0); }
       function ytSearch(d, ep) {
         var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
         return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
@@ -5861,10 +5869,28 @@
           50: { id: 'fgzZJZB5lGs', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
           51: { id: 'DFhENa0vpFU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' }
         },
+        'mr-bean': {
+          // v63: Mr. Bean (1990) — 14/14 official full episodes on the official Mr Bean YouTube channel (playlist PLClBl87lvJ7k), all oEmbed-verified at build time (author "Mr Bean", titles "S01 E01..E14 - Full Episode HD"). Numbering is the REAL broadcast order: the playlist labels Do-It-Yourself "E10" and Mind the Baby "E09" — swapped, so EP9 = Do-It-Yourself (CG2si2c8oYM) and EP10 = Mind the Baby (J4Vcm8wF02g). Key 15 is the 84-min Best Bits compilation special (HRny9yAHwvA, "Best of the Best of Bean", yt-dlp duration 1:24:31) — NOT an episode.
+          1: { id: 'MxPvcpUI1cg', kind: 'full', label: 'Mr Bean · Full Episode · Mr. Bean' },
+          2: { id: 'U5yx197DtfI', kind: 'full', label: 'Mr Bean · Full Episode · The Return of Mr. Bean' },
+          3: { id: 'mcOsNvDbYqM', kind: 'full', label: 'Mr Bean · Full Episode · The Curse of Mr. Bean' },
+          4: { id: 'yT6_qOSN4TM', kind: 'full', label: 'Mr Bean · Full Episode · Mr. Bean Goes to Town' },
+          5: { id: 'yns_DhYrOpY', kind: 'full', label: 'Mr Bean · Full Episode · The Trouble with Mr. Bean' },
+          6: { id: 'NIKCVZro1SE', kind: 'full', label: 'Mr Bean · Full Episode · Mr. Bean Rides Again' },
+          7: { id: '78LuIOkGbVw', kind: 'full', label: 'Mr Bean · Full Episode · Merry Christmas, Mr. Bean' },
+          8: { id: '1WwuLyJo-co', kind: 'full', label: 'Mr Bean · Full Episode · Mr. Bean in Room 426' },
+          9: { id: 'CG2si2c8oYM', kind: 'full', label: 'Mr Bean · Full Episode · Do-It-Yourself Mr. Bean' },
+          10: { id: 'J4Vcm8wF02g', kind: 'full', label: 'Mr Bean · Full Episode · Mind the Baby, Mr. Bean' },
+          11: { id: 'jIg6samLRB8', kind: 'full', label: 'Mr Bean · Full Episode · Back to School Mr. Bean' },
+          12: { id: 'P4fKKxE_ddY', kind: 'full', label: 'Mr Bean · Full Episode · Tee Off, Mr. Bean' },
+          13: { id: 'D84tnjUzEIA', kind: 'full', label: 'Mr Bean · Full Episode · Goodnight Mr. Bean' },
+          14: { id: 'K7wbeFle2x0', kind: 'full', label: 'Mr Bean · Full Episode · Hair by Mr. Bean of London' },
+          15: { id: 'HRny9yAHwvA', kind: 'full', label: 'Mr Bean · Best Bits compilation special (84 min)' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -7361,6 +7387,7 @@
           html += sectionBlock('Monsuno', list.filter(function(d){ return d.section==='monsuno'; }));
           html += sectionBlock('Beyblade', list.filter(function(d){ return d.section==='beyblade'; }));
           html += sectionBlock('Pokemon', list.filter(function(d){ return d.section==='pokemon'; }));
+          html += sectionBlock('Mr. Bean', list.filter(function(d){ return d.section==='mrbean'; }));
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }));
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -7419,6 +7446,12 @@
           if (d.id === 'a-love-so-beautiful') {
             eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">26 min</span>' +
               '<a href="' + ytSearch(d, 24) + '" target="_blank" rel="noopener" data-play-episode="24">▶ Watch</a></div>';
+          }
+          // v63: Mr. Bean Best Bits compilation special (84 min) —
+          // mapped as key 15; not Episode 15.
+          if (d.id === 'mr-bean') {
+            eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">84 min</span>' +
+              '<a href="' + ytSearch(d, 15) + '" target="_blank" rel="noopener" data-play-episode="15">▶ Watch</a></div>';
           }
         }
         document.getElementById('epList').innerHTML = eps;
