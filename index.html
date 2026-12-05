@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '43';
+      window.__APP_VERSION__ = '44';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1518,6 +1518,50 @@
          deferred); poster cards are self-contained for the compositor. */
       #catalog section { content-visibility: auto; contain-intrinsic-size: 520px; }
       .poster-card { contain: content; }
+      /* ---------- v44: TV first screen must fit, posters bigger ---------- */
+      /* Sami's Singer TV opens the site in a ~540px-tall viewport
+         (1080p panel, Downloader/Chrome scale it to 960x540 CSS px).
+         v43's TV hero (520px min-height + long synopsis + big buttons)
+         filled the whole screen, so the section tab row sat half cut
+         off at the bottom edge — and in the installed shell the fixed
+         pill nav sat on top of it. The hero is now compact enough
+         that toolbar + hero + tab row fit in ~520px, with the first
+         poster row peeking below. Phone rules are untouched: every
+         rule here is under body.tv-mode or a min-width:761px query. */
+      body.tv-mode .hero { min-height: clamp(280px, 52vh, 420px); }
+      body.tv-mode .hero-body { max-width: 860px; padding: 20px 28px 24px; }
+      body.tv-mode .hero h1 { font-size: clamp(2.2rem, 5vw, 3rem); }
+      body.tv-mode .hero-desc {
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      body.tv-mode .hero-stats { display: none; }
+      body.tv-mode .hero-actions .btn { padding: 12px 28px; font-size: 1.1rem; }
+      body.tv-mode .hero-poster { width: min(46%, 520px); }
+      body.tv-mode .tabs { padding: 14px 2px 4px; }
+      body.tv-mode .tab, body.tv-mode .chip { font-size: 1.15rem; padding: 12px 26px; }
+      /* Bigger posters on TV: 4 across instead of 5, each ~400px wide. */
+      body.tv-mode .grid { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 36px; }
+      body.tv-mode .card-body { padding: 16px 18px 18px; }
+      body.tv-mode .card-body h3 { font-size: 1.65rem; }
+      body.tv-mode .card-meta { font-size: 1.25rem; }
+      body.tv-mode .card-genre { font-size: 1.2rem; }
+      body.tv-mode .section-head h2 { font-size: 2rem; }
+      /* The remote hint is a fixed pill at the bottom: on a short TV
+         viewport it covers the tab row. It is a hint, not a control —
+         show it for 9s after load, then fade it out of the way. */
+      body.tv-mode .tv-hint { animation: tvHintFade 1s ease 9s forwards; }
+      @keyframes tvHintFade { to { opacity: 0; visibility: hidden; } }
+      /* Installed shell on a wide screen (fallback if TV auto-detect
+         ever misses): same short hero so the tab row clears the fixed
+         pill nav, and bigger row posters (360px cap, was 260px).
+         Phones (<=760px) keep the v17/v35 hero and poster sizes. */
+      @media (min-width: 761px) {
+        html.is-installed body:not(.tv-mode) .hero { min-height: clamp(280px, 50vh, 460px); }
+        html.is-installed body:not(.tv-mode) #catalog.home-rows .poster-card {
+          flex: 0 0 clamp(260px, 30vw, 360px); width: clamp(260px, 30vw, 360px); max-width: 360px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -6341,7 +6385,30 @@
       tvToggle.addEventListener('click', function() {
         setTvMode(!document.body.classList.contains('tv-mode'));
       });
-      if (tvParamOn() || /Android TV|SmartTV|SMART-TV|HbbTV|BRAVIA|AFT|Tizen|Web0S|NetCast/i.test(navigator.userAgent || '')) {
+      // v44: a TV browser rarely says "Android TV" in its user agent —
+      // Downloader's WebView and Chrome on Sami's Singer Android TV
+      // report a plain Android UA, so the regex above missed his TV
+      // and he got the phone/web layout with its fixed pill nav
+      // overlapping the half-cut tab row. A TV is an Android device
+      // with no touchscreen (remote only) on a wide landscape screen;
+      // phones and tablets have touch, desktops are not Android, so
+      // this cannot fire on Sami's phone (touch, portrait) or on a
+      // desktop browser. Touch is judged by maxTouchPoints — the
+      // reliable signal (ontouchstart is defined even in some
+      // non-touch environments). If it ever misses, the v44 wide
+      // installed hero still fits the tab row above the pill nav.
+      function isTvScreen() {
+        try {
+          var ua = navigator.userAgent || '';
+          if (!/Android/i.test(ua)) return false;
+          var touchPoints = 0;
+          try { touchPoints = navigator.maxTouchPoints || 0; } catch (e) {}
+          if (touchPoints > 0) return false;
+          var w = window.innerWidth || 0, h = window.innerHeight || 0;
+          return w >= 800 && w > h;
+        } catch (e) { return false; }
+      }
+      if (tvParamOn() || isTvScreen() || /Android TV|SmartTV|SMART-TV|HbbTV|BRAVIA|AFT|Tizen|Web0S|NetCast/i.test(navigator.userAgent || '')) {
         document.body.classList.add('tv-mode');
         tvToggle.setAttribute('aria-pressed', 'true');
       }
