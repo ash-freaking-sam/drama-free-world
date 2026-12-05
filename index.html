@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '48';
+      window.__APP_VERSION__ = '49';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">59 dramas</span>
+            <span id="statTotal">67 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2187,6 +2187,19 @@
         // YouTube (0/24), so no episode mapping and no in-app Watch
         // buttons; the Netflix button below replaces the episode list.
         { id:'sunshine-through-the-rain', title:'Sunshine Through the Rain', section:'cdrama', year:2026, rating:8.6, episodes:24, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#0d2b3d,#14668c 55%,#2fa3a8)', syn:'Struggling with family debt, biology student Zheng Yu fights for a scholarship while developing an unexpected bond with academic rival Chen Yanzhou. From the director of When I Fly Towards You.', note:'Full episodes are on Netflix, not free on YouTube — tap Watch on Netflix below to open it in your Netflix app.', netflix:'https://www.netflix.com/title/83112498' },
+      // ---------- v49: 8 Zhao Lusi C-dramas ----------
+      // All 260 episodes verified individually via oEmbed against
+      // the official channels (YOUKU English, Tencent Video, Fresh
+      // Drama, Huashi TV, YOUKU ROMANCE). Oh! My Emperor is one
+      // entry with 42 episodes: keys 1-21 = Season 1, 22-42 = S2.
+        { id:'i-hear-you', title:'I Hear You', section:'cdrama', year:2019, rating:7.7, episodes:24, runtime:'45 min', genres:['Music','Comedy','Romance'], grad:'linear-gradient(150deg,#0e2a3d,#1d6e8c 55%,#57b8c9)', syn:'Aspiring voice actress Bei Er Duo dreams of studying in Japan — and a fateful meeting with Ye Shu Wei changes her plans.', free:'All 24 episodes free in full on YOUKU English\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        { id:'dating-in-the-kitchen', title:'Dating in the Kitchen', section:'cdrama', year:2020, rating:6.9, episodes:24, runtime:'45 min', genres:['Romance','Comedy','Food'], grad:'linear-gradient(150deg,#33150d,#8c3d1d 55%,#d18a4f)', syn:'Chef Gu Shengnan meets CEO Lu Jin, and their clashes in and out of the kitchen slowly turn into something more.', free:'All 24 episodes free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        { id:'the-last-immortal', title:'The Last Immortal', section:'cdrama', year:2023, rating:7.2, episodes:40, runtime:'45 min', genres:['Xianxia','Romance','Fantasy'], grad:'linear-gradient(150deg,#1a1a2e,#6e5a1d 55%,#d1b84f)', syn:'A Yin and Gu Jin — a xianxia romance of fate, gods and demons starring Zhao Lusi and Wang Anyu.', free:'All 40 episodes free in full on Fresh Drama\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        { id:'oh-my-emperor', title:'Oh! My Emperor', section:'cdrama', year:2018, rating:8.0, episodes:42, runtime:'25 min', genres:['Historical','Fantasy','Comedy'], grad:'linear-gradient(150deg,#0d2b26,#1d8c6e 55%,#6fc9a8)', syn:'Quirky girl Luo Feifei lands in a fantasy kingdom and sets out to save its cold-faced emperor — two seasons, 42 episodes.', free:'All 42 episodes (Season 1 + Season 2) free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        { id:'prodigy-healer', title:'Prodigy Healer', section:'cdrama', year:2019, rating:8.0, episodes:36, runtime:'40 min', genres:['Fantasy','Romance','Medical'], grad:'linear-gradient(150deg,#1c2b12,#4a7a2e 55%,#8fc97a)', syn:'Healer Mu Xingchen rescues young doctor Ye Yunshang, and the two flee a troubled world together — healing as they go.', free:'All 36 episodes free in full on Huashi TV\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        { id:'love-better-than-immortality', title:'Love Better Than Immortality', section:'cdrama', year:2019, rating:7.7, episodes:40, runtime:'45 min', genres:['Fantasy','Romance','Adventure'], grad:'linear-gradient(150deg,#22333d,#3d6e6e 55%,#7fb8a8)', syn:'Chun Hua arrives from the future in a fantasy world to experience love for the first time — and falls for two very different men.', free:'All 40 episodes free in full on YOUKU English\u2019s official YouTube channel — Mandarin audio, English subtitles. Note: EP26 may ask for YouTube sign-in (age check).' },
+        { id:'a-female-student-arrives-at-the-imperial-college', title:'A Female Student Arrives at the Imperial College', section:'cdrama', year:2021, rating:7.2, episodes:30, runtime:'45 min', genres:['Historical','Comedy','Romance'], grad:'linear-gradient(150deg,#3d0d0d,#8c1d1d 55%,#d14f4f)', syn:'Sang Qi, the Grand Marshal\u2019s daughter, becomes the only female student at the Imperial College — all because of a gamble.', free:'All 30 episodes free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        { id:'please-feel-at-ease-mr-ling', title:'Please Feel at Ease Mr. Ling', section:'cdrama', year:2021, rating:7.2, episodes:24, runtime:'45 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#2b0d33,#7a2e8c 55%,#c97ad1)', syn:'Gu Anxin brings home a stranger she found after an accident — hotshot CEO Ling Yue, the \u201cbig bad wolf\u201d.', free:'All 24 episodes free in full on YOUKU ROMANCE\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -2194,7 +2207,7 @@
       // YouTube channels (SAMURAI VS NINJA, GEM: Cinema Collection,
       // Best Drama Movies) — Japanese audio, manual English subtitles
       // (CC). Movies are NOT dramas: they live outside DRAMAS (the
-      // drama count stays 59, Full Episode Free is dramas only) and
+      // drama count stays 67, Full Episode Free is dramas only) and
       // have no episode list — one video each, played in the same
       // in-app player. Each entry: episodes:1 + movie:true so the
       // player treats it as a single video (no Next, no Up Next).
@@ -2275,6 +2288,21 @@
       }
       function eraOf(d) { return d.year < 2010 ? 'classic' : (d.year < 2020 ? '2010s' : 'new'); }
       function byId(id) { for (var i=0;i<DRAMAS.length;i++) if (DRAMAS[i].id===id) return DRAMAS[i]; return null; }
+      // v49: episode labels — Oh! My Emperor is one entry with two
+      // seasons (keys 1-21 = S1, 22-42 = S2), so its episodes read
+      // "S1 EP01" .. "S2 EP21"; every other drama keeps "Episode N".
+      function epLabel(d, ep) {
+        if (d && d.id === 'oh-my-emperor') {
+          var s = ep <= 21 ? 'S1' : 'S2';
+          var n = ep <= 21 ? ep : ep - 21;
+          return s + ' EP' + (n < 10 ? '0' + n : '' + n);
+        }
+        return 'Episode ' + ep;
+      }
+      function epShort(d, ep) {
+        if (d && d.id === 'oh-my-emperor') return epLabel(d, ep);
+        return 'EP ' + ep;
+      }
       function ytSearch(d, ep) {
         var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
         return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
@@ -4778,10 +4806,292 @@
           23: { id: 'Pk7PKGrQYhk', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
           24: { id: 'fucapzoaqLM', kind: 'full', label: 'ARY Digital · Urdu audio, English subtitles' },
         },
+        // v49: 8 Zhao Lusi dramas — 260 episodes, every ID oEmbed-
+        // verified (author + EP number) against the official
+        // channel. Oh! My Emperor: keys 1-21 = S1 EP01-21,
+        // 22-42 = S2 EP01-21. Love Better Than Immortality EP23
+        // and EP32 were not in the playlist — found as individual
+        // YOUKU English uploads; EP26 is age-gated (see note).
+        'i-hear-you': {
+          1: { id: '8SSxTz8qMTI', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          2: { id: 'T_sRzoezMIo', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          3: { id: 'ejy2K8EWRD8', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          4: { id: 'cZ8-eMgTmO4', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          5: { id: 'uhRVs14h9s0', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          6: { id: 'Z_Iknu4Y1XQ', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          7: { id: 'O5qvNaBxBpc', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          8: { id: 'F6j8aI33ZgY', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          9: { id: 'Ey3Vus-5QfI', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          10: { id: '-xVycuXTEiI', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          11: { id: 'RtRGl5LTMgA', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          12: { id: 'XJsBsiaYZ4A', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          13: { id: '7BrsbzAkk1w', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          14: { id: 'WayQcef5LQE', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          15: { id: 'SmzpVB1Fjp0', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          16: { id: 'soWN7umrkiw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          17: { id: 'v4J8-l6F5js', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          18: { id: 'ifqBVZxCZiI', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          19: { id: 'e0QGaAx9WPE', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          20: { id: 'powd23hRE2I', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          21: { id: 'sak2H-coCm0', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          22: { id: 'OmmqAtguA3o', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          23: { id: 'cUd15gc6jiY', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          24: { id: 'Jp35cg6JQvs', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+        },
+        'dating-in-the-kitchen': {
+          1: { id: 'aaC77C_jWp8', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          2: { id: '4DDG4RQdedc', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          3: { id: 'aQ2T9P0Ip50', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          4: { id: '_tM0quRZxZs', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          5: { id: 'BUZS2-8LkPU', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          6: { id: 'LIxLRvBipds', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          7: { id: 'kMRUyF9ToI4', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          8: { id: 'ZVhvZGmUJFM', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          9: { id: 'v4ILHRE8JIs', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          10: { id: 'qiIccrxNSPA', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          11: { id: 'Y6_wJE2fnMc', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          12: { id: '9Eagjcvkms8', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          13: { id: '7egImyga04k', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          14: { id: 'RSxv8G0GXPI', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          15: { id: 'Haad7zpmPFc', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          16: { id: '8RD_81dB_oo', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          17: { id: 'JIsSPpPVrWA', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          18: { id: 'vY72Umtzn-s', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          19: { id: 'sHxHkhfDt-o', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          20: { id: 'Cw3WGixmdFs', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          21: { id: 'unCmCY6kcKM', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          22: { id: 'BfMxyMvgwOM', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          23: { id: 's4zyYCw-ErU', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          24: { id: 'WfN5jnzLULk', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+        },
+        'the-last-immortal': {
+          1: { id: 'YC4M9CaI900', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          2: { id: 'E6ajcGlTRqk', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          3: { id: 'urfe-8FyRpk', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          4: { id: 'enUgpZthkfI', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          5: { id: 'ASPda-OcBbQ', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          6: { id: '3R2etAyyjEI', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          7: { id: 'Xw52AuhhW3U', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          8: { id: 'S5xvGmGng2I', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          9: { id: 'nsUpFM2hSUk', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          10: { id: 'tUz6-gaHvVs', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          11: { id: 'W9R82pbVP70', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          12: { id: 'jRYgRFavDJM', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          13: { id: '6V-03WJ56Bg', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          14: { id: 'UdSnGUYpy_0', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          15: { id: 'swBIRTejDGE', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          16: { id: 'kAZOiPUyzRo', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          17: { id: 'jXRhp4-a-G0', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          18: { id: 'lF97DVki8-U', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          19: { id: 'pnaLul51KLE', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          20: { id: 'dqzrC9dLQAw', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          21: { id: 'f_mcFGIexH4', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          22: { id: 'D-oOcPE7uWM', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          23: { id: '9GG9nqAYf7c', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          24: { id: '206fYpWsLIw', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          25: { id: 'Ium5Lygco88', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          26: { id: 'FX2OnZpValI', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          27: { id: 'Fp0agDShn3k', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          28: { id: 'oP3clSRseTc', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          29: { id: 'NY765oB4hbA', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          30: { id: 'Vb5AL9-rwuk', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          31: { id: 'CoG8CU_73nQ', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          32: { id: 'SiximjYMpBk', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          33: { id: '4e_2TA3ajhc', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          34: { id: 'MTwBoYOvHN0', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          35: { id: 'sumPGcpA7jk', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          36: { id: 'sbg4AFITh-0', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          37: { id: 'V3NqPLK8Jjo', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          38: { id: 'wBlxDYL0XMI', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          39: { id: 'AHlgLEe0zRQ', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+          40: { id: 'ugHTpahvgas', kind: 'full', label: 'Fresh Drama · Mandarin audio, English subtitles' },
+        },
+        'oh-my-emperor': {
+          1: { id: 'T3smGCd5LXI', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          2: { id: 'hDENEkGwgn4', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          3: { id: '6AtG6qIsfsI', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          4: { id: 'yh7pj6lfRUo', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          5: { id: 'Fq1zr5Ys_Ww', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          6: { id: 'IykfPcICIZg', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          7: { id: 'GmcAJQLGGaI', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          8: { id: 'vwcI0fYbx2U', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          9: { id: 'ADFpKYZ1Zbg', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          10: { id: 'Hewu1rHBUpw', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          11: { id: 'ENokYQJ8b2w', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          12: { id: 'zbuHFJhFETY', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          13: { id: 'mg3SR1JLxP8', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          14: { id: '_V0b6RVNsCA', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          15: { id: 'MIn_4hYNkO0', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          16: { id: 'Fvpj_Lv4w8o', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          17: { id: 'Va9ZFRfeeZ4', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          18: { id: 'TKLQxXOeIzM', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          19: { id: 'XWZazwxOzTM', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          20: { id: 'm_Meu4AJL7I', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          21: { id: 'UuEyAm-EGVc', kind: 'full', label: 'Tencent Video · S1 · Mandarin audio, English subtitles' },
+          22: { id: 'yAx7r7IX-qo', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          23: { id: '5MyUSHw7BEg', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          24: { id: 'MU4pjISyY_Q', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          25: { id: 'cHZR2WwkRmI', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          26: { id: 'cSyUtb-AYs0', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          27: { id: 'Ps7krhp8vtE', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          28: { id: 'N6rMdq9Uo8o', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          29: { id: '_0OP7js24kg', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          30: { id: 'JU5ByTW9gxs', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          31: { id: 'xuc7H9lnyHg', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          32: { id: 'sLEW6g00YVc', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          33: { id: 'dbnzGaaEvi8', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          34: { id: 'pafZEEnAw4k', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          35: { id: 'YjjQiE1hAqM', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          36: { id: 'OpZ5zYe8Rxs', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          37: { id: 'rOBwtiW8518', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          38: { id: 'GnKuIQPuwZg', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          39: { id: '9fZwZnqjm6s', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          40: { id: 'iaGo3fh2T-g', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          41: { id: '92V0zklw4sc', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+          42: { id: 'l7hNI3tvF4s', kind: 'full', label: 'Tencent Video · S2 · Mandarin audio, English subtitles' },
+        },
+        'prodigy-healer': {
+          1: { id: 'tRts7xh_r50', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          2: { id: '6WAlQIybvxg', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          3: { id: '4r0WapxmlGM', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          4: { id: 'GSimZysQCqA', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          5: { id: 'AuFTR0NVnZk', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          6: { id: 'j7HLNrMMJEc', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          7: { id: 'Y4yX1onlFUw', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          8: { id: '-FGw3oJPT6I', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          9: { id: 'i-XdeRGQsEU', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          10: { id: 'PsPmXJ1ok70', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          11: { id: 'OPqZ4--q7xQ', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          12: { id: '9ATUuNiqjTo', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          13: { id: 'omoKwCnkH38', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          14: { id: 'zL2yVmCtZME', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          15: { id: 'gNRlhqL2XLE', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          16: { id: 'z4xDdaQyZJ8', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          17: { id: 'Z6VLSPr0Kic', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          18: { id: 'up7x7RJnBTQ', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          19: { id: 'hCHcj05wGxE', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          20: { id: 'g3URRFwdiTg', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          21: { id: 'w8ZfYQWeluE', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          22: { id: 'jzJ6bywfpkM', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          23: { id: 'sP3sEKHseXs', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          24: { id: 'ngUgR6kUsso', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          25: { id: '0d8dIx0Lhxs', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          26: { id: 'Yev0hs_u3l4', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          27: { id: 'z44fm1sSjQM', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          28: { id: 'fYq1eF8aBVE', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          29: { id: 'xAotVgV_2MU', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          30: { id: '5WesdJen6os', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          31: { id: 'E0Rb9B5aZoE', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          32: { id: '-zaOirll91w', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          33: { id: '9FLYTZzkSd8', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          34: { id: 'exzLyhy8rkE', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          35: { id: 'zOucq_NpMdg', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+          36: { id: 'CDrfj1ju-Zo', kind: 'full', label: 'Huashi TV · Mandarin audio, English subtitles' },
+        },
+        'love-better-than-immortality': {
+          1: { id: 'i3rdgPimzTM', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          2: { id: '5CFlMSVzXb8', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          3: { id: 'ioNbTI-CdJo', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          4: { id: 'Mb26NLfnxUo', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          5: { id: 'NywCjfe-cx4', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          6: { id: 'cXVh5-Gn_7w', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          7: { id: '7Coep8vgkXk', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          8: { id: 'xY6M-LjQMTs', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          9: { id: '9dsPa2frQqM', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          10: { id: 'GqBmsW7sAaw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          11: { id: 'U2Ma7ifVQCs', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          12: { id: 'ENRCIsJs3qo', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          13: { id: 'U6IrmXtdHF0', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          14: { id: 'NKZiXs4sSEU', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          15: { id: 'XEiobAFuytU', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          16: { id: 'c4bVKTDWChg', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          17: { id: 'kPc3C5wJtHQ', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          18: { id: 'XZQIFqfdYvE', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          19: { id: 'B-7SBYKqsGw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          20: { id: '0cecOjGEnMs', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          21: { id: 'c4keaiZ1_Lc', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          22: { id: 'cl2ILE5OOws', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          23: { id: 't5mPVPvsAys', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          24: { id: 'gfMpw4EuWbM', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          25: { id: 'ln9ftZyoQFs', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          26: { id: 'ybHb57evyAE', kind: 'full', label: 'YOUKU English · EP26 may ask for YouTube sign-in (age check) · Mandarin audio, English subtitles' },
+          27: { id: 'IZzAnzEJ4VU', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          28: { id: 'ygUlkiNrpaU', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          29: { id: '4-JYjqquSyg', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          30: { id: '9FfiIxZ5L5A', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          31: { id: '7MFujVKFmyc', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          32: { id: 'TE0JaUHllA0', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          33: { id: 'COZH7qxGN-Q', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          34: { id: 'yei8w4ZZZ8g', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          35: { id: 'p34PpMUxNI8', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          36: { id: 'X3f3uRKjy2o', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          37: { id: '2w6w-N7R0sk', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          38: { id: 'vQHZEduiDGg', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          39: { id: 'vdZx0Cph1h0', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          40: { id: '35FDX4rZ8Jw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+        },
+        'a-female-student-arrives-at-the-imperial-college': {
+          1: { id: '5e-QYO4sCA0', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          2: { id: 'JqQzMAperMs', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          3: { id: 'g7Qe6eNdwRg', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          4: { id: 'MKoPM-te4fA', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          5: { id: 'RX_5QIo05fE', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          6: { id: 'W1F0EMlCH-k', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          7: { id: '0OrtZX_YswA', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          8: { id: 'TqZBZGzIZ1A', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          9: { id: 'a1XDFDZPgHk', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          10: { id: 'LexMZAx2lHU', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          11: { id: '6t58KYmGL2w', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          12: { id: 'sPQHsNyvnkQ', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          13: { id: 'PLk4mx7DTl4', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          14: { id: '4IMHqp5Sizo', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          15: { id: 'W52SALkxLVk', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          16: { id: 'ziE4IY9Wj6k', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          17: { id: '8-Fr7ohGkWg', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          18: { id: 'vOa30bghnek', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          19: { id: '-E0xQLys0HY', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          20: { id: 'h6vqNf7WovM', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          21: { id: 'OGpIjbvjrXo', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          22: { id: 'Ao9ZQYqaLRo', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          23: { id: 'bdEC6Ca2x48', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          24: { id: 'UUo6TL34prM', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          25: { id: 'wQw3ICmsdbY', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          26: { id: 'Sru6VuD9b28', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          27: { id: 'BFFC5sK-5ZY', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          28: { id: 'r0Kzsiyw_cA', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          29: { id: 'OeUhlOu4I4M', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+          30: { id: 'Kgd1LV1uU5A', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+        },
+        'please-feel-at-ease-mr-ling': {
+          1: { id: 'Ld8Oshg-qfQ', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          2: { id: 'VQg1J2fK-0w', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          3: { id: 'HyEJ3yZSZ9E', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          4: { id: 'rBcNhxAozjE', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          5: { id: 'P_KFTXSbQBM', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          6: { id: 'fEy9mZbku5A', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          7: { id: 'QnmkQ714KZ0', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          8: { id: 'OXKcr1P9Y6Y', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          9: { id: 'gojVIBimXJs', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          10: { id: 'aFLwkM4kIJw', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          11: { id: 'AzSfC0f9D8A', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          12: { id: 'gA9gHtTMnSA', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          13: { id: 'WQMK3hJvS1s', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          14: { id: '8g37xKe9zYw', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          15: { id: 'dlKKP2uTToA', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          16: { id: '3Vl_ATY5dpc', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          17: { id: 'Cs20GRTGVic', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          18: { id: 'LXLK7B6xCiU', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          19: { id: 'rzHtgCULH6U', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          20: { id: 'ipN8M5PGGy4', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          21: { id: 'BGHB5xhQZ3c', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          22: { id: 'JqCpSddBRxA', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          23: { id: 'J6ADVRbIkxk', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+          24: { id: 'lQOoOlv8r4E', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -5075,7 +5385,7 @@
         if (!playerCurrent) return;
         var d = byAny(playerCurrent.id);
         if (!d) return;
-        var text = d.movie ? 'Watch ' + d.title + ' (full movie) on Drama Free World' : 'Watch ' + d.title + ' Episode ' + playerCurrent.ep + ' on Drama Free World';
+        var text = d.movie ? 'Watch ' + d.title + ' (full movie) on Drama Free World' : 'Watch ' + d.title + ' ' + epLabel(d, playerCurrent.ep) + ' on Drama Free World';
         var url = location.href.split('#')[0];
         if (navigator.share) { navigator.share({ title: 'Drama Free World', text: text, url: url }).catch(function() {}); }
         else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(function() { toast('Link copied'); }, function() { toast('Link: ' + url); }); }
@@ -5089,8 +5399,8 @@
         var total = d.episodes || 1;
         var html = '';
         for (var i = 1; i <= total; i++) {
-          html += '<button class="player-ep-item' + (i === cur.ep ? ' is-current' : '') + '" type="button" data-all-ep="' + i + '" aria-label="Play Episode ' + i + ' of ' + esc(d.title) + '">' +
-            '<span class="player-ep-no">Episode ' + i + '</span>' +
+          html += '<button class="player-ep-item' + (i === cur.ep ? ' is-current' : '') + '" type="button" data-all-ep="' + i + '" aria-label="Play ' + epLabel(d, i) + ' of ' + esc(d.title) + '">' +
+            '<span class="player-ep-no">' + epLabel(d, i) + '</span>' +
             '<span class="player-ep-dur">' + esc(d.runtime || '') + '</span>' +
             '<span class="player-ep-play">' + (i === cur.ep ? '▶ Playing' : '▶') + '</span></button>';
         }
@@ -5478,13 +5788,13 @@
         var hasNext = next <= total;
         var target = hasNext ? next : cur.ep;
         playerEndTitle.textContent = hasNext ? 'Next Episode' : 'All Caught Up';
-        playerEndFeatureEp.textContent = hasNext ? 'Episode ' + next : 'Episode ' + cur.ep;
+        playerEndFeatureEp.textContent = hasNext ? epLabel(d, next) : epLabel(d, cur.ep);
         playerEndFeatureTitle.textContent = d.title;
         playerEndFeaturePoster.style.background = d.grad || '#2a2140';
         playerEndFeaturePoster.innerHTML = posterEndImg(d);
         playerEndFeaturePlay.textContent = hasNext ? '▶ Play' : '↻ Replay';
         playerEndFeature.setAttribute('data-end-ep', target);
-        playerEndFeature.setAttribute('aria-label', (hasNext ? 'Play Episode ' : 'Replay Episode ') + target + ' of ' + d.title);
+        playerEndFeature.setAttribute('aria-label', (hasNext ? 'Play ' : 'Replay ') + epLabel(d, target) + ' of ' + d.title);
         var list = [];
         if (hasNext) { for (var e = next + 1; e <= total; e++) list.push(e); }
         else { for (var e2 = 1; e2 < cur.ep; e2++) list.push(e2); }
@@ -5492,9 +5802,9 @@
         playerEndRowLabel.style.display = list.length ? '' : 'none';
         playerEndRow.style.display = list.length ? '' : 'none';
         playerEndRow.innerHTML = list.map(function(ep) {
-          return '<button class="player-end-thumb" type="button" data-end-ep="' + ep + '" aria-label="Play Episode ' + ep + ' of ' + esc(d.title) + '" style="background:' + (d.grad || '#2a2140') + '">' +
+          return '<button class="player-end-thumb" type="button" data-end-ep="' + ep + '" aria-label="Play ' + epLabel(d, ep) + ' of ' + esc(d.title) + '" style="background:' + (d.grad || '#2a2140') + '">' +
             posterEndImg(d) +
-            '<span class="player-end-thumb-ep">EP ' + ep + '</span></button>';
+            '<span class="player-end-thumb-ep">' + epShort(d, ep) + '</span></button>';
         }).join('');
         playerEnd.hidden = false;
         // Autoplay (v24): only when a next episode exists and the
@@ -5562,9 +5872,9 @@
         if (!list.length) { playerUpNext.hidden = true; return; }
         playerUpNextLabel.textContent = label;
         playerUpNextRow.innerHTML = list.map(function(ep) {
-          return '<button class="player-end-thumb" type="button" data-up-ep="' + ep + '" aria-label="Play Episode ' + ep + ' of ' + esc(d.title) + '" style="background:' + (d.grad || '#2a2140') + '">' +
+          return '<button class="player-end-thumb" type="button" data-up-ep="' + ep + '" aria-label="Play ' + epLabel(d, ep) + ' of ' + esc(d.title) + '" style="background:' + (d.grad || '#2a2140') + '">' +
             posterEndImg(d) +
-            '<span class="player-end-thumb-ep">EP ' + ep + '</span></button>';
+            '<span class="player-end-thumb-ep">' + epShort(d, ep) + '</span></button>';
         }).join('');
         playerUpNext.hidden = false;
       }
@@ -5755,7 +6065,7 @@
         playerNextBtn.disabled = !(ep < (d.episodes || 1));
         var pdb = playerDlg.querySelector('.dialog-body');
         if (pdb) pdb.scrollTop = 0;
-        document.getElementById('playerTitle').textContent = d.movie ? d.title + ' — Full Movie' : d.title + ' — Episode ' + ep;
+        document.getElementById('playerTitle').textContent = d.movie ? d.title + ' — Full Movie' : d.title + ' — ' + epLabel(d, ep);
         playerPartIndex = 0;
         setPlayerLabel(v);
         // v48: movies play with English subtitles (CC) on, as the
@@ -5876,7 +6186,7 @@
         var d = byAny(playerCurrent.id);
         if (!d) return;
         miniPlayerTitle.textContent = d.title;
-        miniPlayerEp.textContent = d.movie ? 'Full Movie' : 'Episode ' + playerCurrent.ep + (playerPartIndex > 0 ? ' · Part ' + (playerPartIndex + 1) : '');
+        miniPlayerEp.textContent = d.movie ? 'Full Movie' : epLabel(d, playerCurrent.ep) + (playerPartIndex > 0 ? ' · Part ' + (playerPartIndex + 1) : '');
       }
       function syncMiniPlayerPlayIcon() {
         if (!miniPlayerPlayBtn) return;
@@ -5890,7 +6200,7 @@
         var d = byAny(playerCurrent.id);
         if (!d) return;
         miniPlayerTitle.textContent = d.title;
-        miniPlayerEp.textContent = d.movie ? 'Full Movie' : 'Episode ' + playerCurrent.ep + (playerPartIndex > 0 ? ' · Part ' + (playerPartIndex + 1) : '');
+        miniPlayerEp.textContent = d.movie ? 'Full Movie' : epLabel(d, playerCurrent.ep) + (playerPartIndex > 0 ? ' · Part ' + (playerPartIndex + 1) : '');
         miniPlayerPosterImg.src = 'assets/posters/' + d.id + '.jpg';
         miniPlayerPosterImg.style.display = '';
         syncMiniPlayerPlayIcon();
@@ -6099,12 +6409,12 @@
             (d.custom ? '' : '<img class="poster-img" src="assets/posters/' + d.id + '.jpg" alt="' + esc(d.title) + ' poster" loading="lazy" onerror="this.parentNode.classList.remove(\'has-img\');this.remove()" />') +
             '<span class="poster-badge">' + SECTION_NAMES[d.section] + '</span>' +
             '<span class="poster-title">' + esc(d.title) + '</span>' +
-            '<span class="continue-ep-chip">EP ' + ep + ' · ' + leftTxt + '</span>' +
+            '<span class="continue-ep-chip">' + epShort(d, ep) + ' · ' + leftTxt + '</span>' +
             '<span class="continue-track"><span class="continue-fill" style="width:' + pct + '%"></span></span>' +
             '</span>' +
             '<span class="card-body">' +
             '<h3>' + esc(d.title) + '</h3>' +
-            '<span class="card-meta">Episode ' + ep + ' · ' + pct + '% watched · ' + leftTxt + '</span>' +
+            '<span class="card-meta">' + epLabel(d, ep) + ' · ' + pct + '% watched · ' + leftTxt + '</span>' +
             '</span></button>'
           );
         });
@@ -6135,7 +6445,7 @@
             (d.custom ? '' : '<img src="assets/posters/' + d.id + '.jpg" alt="" loading="lazy" onerror="this.remove()" />') +
             '</span>' +
             '<span class="history-info">' +
-            '<span class="history-title">' + esc(d.title) + ' — Episode ' + ep + '</span>' +
+            '<span class="history-title">' + esc(d.title) + ' — ' + epLabel(d, ep) + '</span>' +
             '<span class="history-meta">' + pct + '% watched · ' + esc(d.runtime || '') + '</span>' +
             '<span class="history-track"><span class="history-fill" style="width:' + pct + '%"></span></span>' +
             '</span></button>'
@@ -6287,7 +6597,7 @@
         } else {
           document.getElementById('detailEpHeading').textContent = 'Episodes';
           for (var i = 1; i <= d.episodes; i++) {
-            eps += '<div class="ep-row"><span class="ep-no">Episode ' + i + '</span><span class="ep-dur">' + esc(d.runtime) + '</span>' +
+            eps += '<div class="ep-row"><span class="ep-no">' + epLabel(d, i) + '</span><span class="ep-dur">' + esc(d.runtime) + '</span>' +
               '<a href="' + ytSearch(d, i) + '" target="_blank" rel="noopener" data-play-episode="' + i + '">▶ Watch</a></div>';
           }
         }
