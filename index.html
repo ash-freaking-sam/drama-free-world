@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '79';
+      window.__APP_VERSION__ = '80';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -7051,7 +7051,8 @@
       // Sami reported (2026-12-06) that on his Singer Android TV
       // videos stop mid-playback and buffer. Auto quality picks
       // 1080p and the TV's connection cannot always sustain it, so
-      // TV playback now starts capped at 720p and steps down
+      // TV playback now starts capped at 1080p (v80 — Sami asked
+      // for 1080p; v79 started at 720p) and steps down
       // automatically when buffering keeps happening. Phones are
       // untouched: no cap, no auto-downgrade.
       // setPlaybackQuality is only a suggestion — YouTube plays the
@@ -7064,7 +7065,7 @@
       var tvBufferStamps = []; // timestamps (ms) of mid-playback stalls, last 5 min only
       var tvBufferStart = 0; // ms when the current stall began, 0 = not stalling
       var tvStallTimer = null; // fires if one stall lasts more than ~10s
-      var tvCapPending = false; // fresh player on TV still needs the 720p cap (re-)applied
+      var tvCapPending = false; // fresh player on TV still needs the 1080p cap (re-)applied
       var playerPlayedOnce = false; // this video has played at least once (initial load buffering is not a stall)
       function tvIsOn() { return document.body.classList.contains('tv-mode'); }
       function tvResetStall() {
@@ -7073,9 +7074,9 @@
       }
       function tvApplyQualityCap() {
         if (!tvIsOn() || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
-        try { ytPlayer.setPlaybackQuality('hd720'); } catch (e) {}
-        tvQualityNow = 'hd720';
-        markQualityMenu('hd720');
+        try { ytPlayer.setPlaybackQuality('hd1080'); } catch (e) {}
+        tvQualityNow = 'hd1080';
+        markQualityMenu('hd1080');
       }
       function tvStepDownQuality() {
         if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
@@ -7594,10 +7595,11 @@
             // Keep the volume/mute, speed and subtitles the user picked.
             try { e.target.setVolume(parseInt(playerVol.value, 10) || 100); if (playerMuted) e.target.mute(); } catch (err) {}
             try { e.target.setPlaybackRate(playerRate); } catch (err) {}
-            // v79: on TV, cap the starting quality at 720p — Auto
-            // picks 1080p and the TV's connection cannot always
-            // sustain it, so videos stop mid-playback and buffer.
-            // The viewer can still raise it from the quality menu.
+            // v80: on TV, cap the starting quality at 1080p — Sami
+            // asked for 1080p (v79 started at 720p). If the TV's
+            // connection cannot sustain it, the v79 adaptive
+            // downgrade still steps quality down on buffering.
+            // The viewer can still change it from the quality menu.
             tvCapPending = true;
             tvApplyQualityCap();
             if (captionsOn) applyCaptions();
@@ -7608,7 +7610,7 @@
               hideEndScreen();
               hidePlayerLoading();
               setPlayIcons(true); startSeekTimer(); showPlayerControls();
-              // v79: TV adaptive quality — re-apply the 720p cap
+              // v80: TV adaptive quality — re-apply the 1080p cap
               // once playback actually starts (setPlaybackQuality
               // in onReady is only a suggestion and may not stick
               // until the video is playing), and close out any
