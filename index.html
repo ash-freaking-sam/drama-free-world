@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '49';
+      window.__APP_VERSION__ = '50';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">67 dramas</span>
+            <span id="statTotal">68 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2154,6 +2154,7 @@
         { id:'one-liter-of-tears', title:'One Liter of Tears', section:'jdrama', year:2005, rating:8.9, episodes:11, runtime:'45 min', genres:['Drama','Melodrama'], grad:'linear-gradient(150deg,#2b2b33,#55556b 55%,#8c8ca8)', syn:'Based on the real diary of Aya Kito, a 15-year-old girl diagnosed with a degenerative disease, and her fight to live every day fully.' },
         { id:'nodame-cantabile', title:'Nodame Cantabile', section:'jdrama', year:2006, rating:8.2, episodes:11, runtime:'50 min', genres:['Comedy','Music'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'A talented but messy pianist and a perfectionist conducting student fall in love through classical music.' },
         { id:'legal-high', title:'Legal High', section:'jdrama', year:2012, rating:8.1, episodes:11, runtime:'55 min', genres:['Comedy','Law'], grad:'linear-gradient(150deg,#1a2b10,#3d6e1e 55%,#6ea83d)', syn:'A lawyer who will win at any cost takes on cases with a passionate rookie attorney who still believes in justice.' },
+        { id:'ryukendo', title:'Ryukendo', section:'jdrama', year:2006, rating:8.4, episodes:52, runtime:'25 min', genres:['Tokusatsu','Action','Sci-Fi'], grad:'linear-gradient(150deg,#0d2b52,#1a5a9c 55%,#d9a441)', syn:'High-schooler Kenji Narukami becomes Ryukendo, a magic-bullet warrior fighting the demon army of Jamanga.', note:'English subtitles by fans — not an official upload.' },
         // ---------- Philippines (v35) ----------
         { id:'maria-clara-at-ibarra', title:'Maria Clara at Ibarra', section:'phdrama', year:2022, rating:8.2, episodes:105, runtime:'45 min', genres:['Historical','Fantasy','Romance'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'Klay, a Gen Z nursing student, wakes up inside the world of Jos\u00e9 Rizal\u2019s novels Noli Me Tangere and El Filibusterismo, where she meets Maria Clara and Crisostomo Ibarra.', free:'All 105 episodes free in full on GMA Network\u2019s official YouTube channel — Tagalog audio, English subtitles.' },
         { id:'encantadia', title:'Encantadia', section:'phdrama', year:2016, rating:7.9, episodes:218, runtime:'45 min', genres:['Fantasy','Adventure','Action'], grad:'linear-gradient(150deg,#0d2b1a,#1e6e3d 55%,#42a35e)', syn:'In the enchanted realm of Encantadia, four sisters — the Sang\u2019gres Pirena, Amihan, Alena and Danaya — guard the elemental gems against the dark kingdom of Hathoria.', free:'All 218 episodes free in full on GMA Network\u2019s official YouTube channel — Tagalog audio, English subtitles.' },
@@ -2314,6 +2315,11 @@
       // { id, kind, label }. kind 'full' is a real official full
       // episode (20+ min); kind 'highlights' is an official combined /
       // highlights upload, NOT a full episode, and is labelled so.
+      // v50 exception — Ryukendo is the ONE non-official show in the
+      // app (Sami changed the rule for this show only): fan-subtitled
+      // English-sub episodes from the "Ryukendo Uploads" fan channel.
+      // Its entries carry fan: true, it is NOT in FULL_EPISODE_DRAMAS,
+      // and the player labels it "Fan-subtitled episode", never official.
       // Hidden Love: EP1/EP2 are YOUKU ROMANCE full episodes; EP3-EP6
       // only exist officially as the combined EP03-04 (19:38) and
       // EP05-06 (19:10) highlights — YOUKU never posted standalone
@@ -5088,6 +5094,64 @@
           23: { id: 'J6ADVRbIkxk', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
           24: { id: 'lQOoOlv8r4E', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
         },
+        'ryukendo': {
+          // v50: the ONE non-official show in the app — fan-subtitled
+          // English-sub episodes from the "Ryukendo Uploads" fan channel
+          // (Sami's own link, rule changed for this show only). NOT in
+          // FULL_EPISODE_DRAMAS. All 52 IDs oEmbed-verified at build time.
+          1: { id: '9XWV_nxoeSQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          2: { id: 'YkYRM4O2z60', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          3: { id: 'B_L0CYxlWS4', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          4: { id: 'L6TGWUmDwn0', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          5: { id: '4A9Ysj00HeQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          6: { id: 'kwB5n8weg9o', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          7: { id: '6mum60iM5Mo', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          8: { id: 'Cus_Mggdyrs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          9: { id: 'kKvhP1_FaXs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          10: { id: 'zPieCl-XSCo', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          11: { id: 'tseIWu_LIcI', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          12: { id: 'QAGEx_ZU4Hs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          13: { id: 'gl6yYs1WZJQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          14: { id: 'MZBkaT2oNVo', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          15: { id: 'RaxH17qHB6A', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          16: { id: 'kxafeRuzLpw', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          17: { id: 'rDw4JbFG6UQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          18: { id: 'uMLTqsd-3ZI', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          19: { id: 'qiql9VqkUGM', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          20: { id: 'vDpFWxiLYPw', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          21: { id: 'DCD6vmgrmTI', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          22: { id: 'bqy6qFx6kFs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          23: { id: 'rE5evPAHpcQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          24: { id: '_aoFG4EXI0Q', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          25: { id: 'Av-CJPnn_EM', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          26: { id: 'D3obAA6g8xA', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          27: { id: '9Hr8aYfcvTA', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          28: { id: 'QFW5utedYDM', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          29: { id: '3PgDtuwWNd0', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          30: { id: '7zXjF5VMwXU', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          31: { id: 'rbC_iUN54bw', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          32: { id: '8yBoETaiiIg', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          33: { id: 'bA2Ex9oU-AY', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          34: { id: 'VG0PM55yW8A', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          35: { id: 'AKqUujMQ0Ps', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          36: { id: 'iFoE4dD6mFU', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          37: { id: '56PzGNbrJxY', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          38: { id: 'fnDER-lLUWU', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          39: { id: '3XYyYDJCkYc', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          40: { id: 'IVq-mJGHQT8', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          41: { id: 'QgkIigr3D9U', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          42: { id: 'fBl5i-K7cbQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          43: { id: 'udV7Cq-U0EA', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          44: { id: 'epGru-GWyQs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          45: { id: 'U1JR7PNepBo', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          46: { id: 'AQirizCJDUs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          47: { id: 'R0MkhtvEthA', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          48: { id: 'nIlU55yYtXY', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          49: { id: 'q4qyaQI49V0', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          50: { id: 'h7eC3k1AxLM', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          51: { id: 'cxRvqLbXAEY', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
+          52: { id: '7NftxuRj7o4', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -6041,7 +6105,8 @@
         }
         var partTxt = (v.parts && v.parts.length > 1) ? ' · Part ' + (playerPartIndex + 1) + ' of ' + v.parts.length : '';
         var isMovie = !!(playerCurrent && MOVIE_VIDEOS[playerCurrent.id]);
-        el.innerHTML = '<b>✓ ' + (isMovie ? 'Official full movie' : (v.kind === 'full' ? 'Official full episode' : 'Official highlights')) + '</b> — ' + esc(v.label) + partTxt;
+        var kindTxt = isMovie ? 'Official full movie' : (v.fan ? 'Fan-subtitled episode' : (v.kind === 'full' ? 'Official full episode' : 'Official highlights'));
+        el.innerHTML = '<b>' + (v.fan ? '' : '✓ ') + kindTxt + '</b> — ' + esc(v.label) + partTxt;
         // v47: a part change (Secret Garden) or a new episode also
         // refreshes the Now Playing bar's text when it is showing.
         syncMiniPlayerText();
