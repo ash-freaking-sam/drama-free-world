@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '76';
+      window.__APP_VERSION__ = '77';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -1829,7 +1829,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">108 dramas</span>
+            <span id="statTotal">109 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1865,6 +1865,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="supastrikas" type="button">Supa Strikas</button>
         <button class="tab" role="tab" aria-selected="false" data-section="artattack" type="button">Art Attack</button>
         <button class="tab" role="tab" aria-selected="false" data-section="wowp" type="button">Wizards of Waverly Place</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="hannahmontana" type="button">Hannah Montana</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2099,6 +2100,7 @@
                 <option value="supastrikas">Supa Strikas</option>
                 <option value="artattack">Art Attack</option>
                 <option value="wowp">Wizards of Waverly Place</option>
+                <option value="hannahmontana">Hannah Montana</option>
                 <option value="paddlepop">Paddle Pop</option>
                 <option value="kamenrider">Kamen Rider Dragon Knight</option>
                 <option value="turkish">Turkish</option>
@@ -2356,6 +2358,7 @@
         { id:'supa-strikas-s7', title:'Supa Strikas: Season 7', section:'supastrikas', year:2021, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
         { id:'art-attack', title:'Art Attack', section:'artattack', year:2011, rating:7.5, episodes:30, runtime:'23 min', genres:['Kids','Art & Craft','Family'], grad:'linear-gradient(150deg,#4a148c,#d81b60 55%,#ff8f00)', syn:'Gaurav Juyal hosts Disney India\u2019s Art Attack - fun art and craft projects, big makes and clever ideas for kids, all in Hindi.', free:'Hindi audio - Indian version, no subtitles. Only 30 of 50 episodes are public on Disney India\u2019s channel: Season 1 has 8 of 26 (the rest are private) and Season 2 has 22 of 24 (EP30-31 are private). The 62-min "Dive into the World of Imagination" special is also included below as Special.' },
         { id:'wizards-of-waverly-place', title:'Wizards of Waverly Place', section:'wowp', year:2007, rating:7.8, episodes:21, runtime:'22 min', genres:['Comedy','Family','Fantasy'], grad:'linear-gradient(150deg,#311b92,#7b1fa2 55%,#e91e63)', syn:'Alex, Justin and Max Russo juggle school, family life and secret wizard training — with spells that usually go wrong. Selena Gomez stars in Disney Channel\u2019s hit family comedy.', free:'All 21 episodes free in full on Disney Channel\u2019s official YouTube channel — English audio.' },
+        { id:'hannah-montana', title:'Hannah Montana', section:'hannahmontana', year:2006, rating:6.6, episodes:20, runtime:'22 min', genres:['Comedy','Family','Music'], grad:'linear-gradient(150deg,#6a1b9a,#ab47bc 55%,#f06292)', syn:'Miley Stewart lives a double life — ordinary schoolgirl by day, pop superstar Hannah Montana by night — in Disney Channel\u2019s hit family comedy. Miley Cyrus stars.', free:'Hindi dubbed — official Disney India uploads. Only 20 of 99 episodes are public on YouTube (S1 14/26, S2 6/29); the rest are private or not uploaded.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2440,7 +2443,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -2480,6 +2483,15 @@
           if (ep <= 8) return 'S1 EP' + (s1[ep-1] < 10 ? '0' + s1[ep-1] : '' + s1[ep-1]);
           return 'S2 EP' + s2[ep-9];
         }
+        // v77: Hannah Montana — keys are contiguous 1-20 but the real
+        // episode numbers are gapped (S1 only 14 of 26 are public,
+        // S2 only 6 of 29), so map keys to real S1/S2 numbers.
+        if (d && d.id === 'hannah-montana') {
+          var hm1 = [1,2,3,4,5,6,7,8,9,10,11,12,13,16];
+          var hm2 = [2,3,4,9,15,24];
+          if (ep <= 14) return 'S1 EP' + (hm1[ep-1] < 10 ? '0' + hm1[ep-1] : '' + hm1[ep-1]);
+          return 'S2 EP' + (hm2[ep-15] < 10 ? '0' + hm2[ep-15] : '' + hm2[ep-15]);
+        }
         if (d && d.id === 'oh-my-emperor') {
           var s = ep <= 21 ? 'S1' : 'S2';
           var n = ep <= 21 ? ep : ep - 21;
@@ -2494,6 +2506,7 @@
         if (d && d.id === 'power-rangers-dino-fury' && (ep === 22 || ep === 23)) return 'Special';
         if (d && d.id === 'oh-my-emperor') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
+        if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
       }
       // v62: A Love So Beautiful has a 26-min bonus special (the
@@ -6342,6 +6355,29 @@
           20: { id: 'AVS20MjvXFo', kind: 'full', label: 'Disney Channel · Full Episode · Quinceanera' },
           21: { id: 'gP7AlgRKqTA', kind: 'full', label: 'Disney Channel · Full Episode · Art Museum Piece' }
         },
+        'hannah-montana': {
+          // v77: Hannah Montana — 20/99 official Hindi-dubbed full episodes on Disney India (playlist "Hannah Montana | Full Episodes" PLnMNQ238a90J3bP0uuzo95tnVlX8aiysK), all oEmbed-verified at build time (author "Disney India"). Keys are contiguous 1-20 but map to the real gapped episode numbers (see epLabel): keys 1-14 = S1 EP1-13 + EP16; keys 15-20 = S2 EP2, EP3, EP4, EP9, EP15, EP24. The other 22 playlist entries are PRIVATE on Disney India's channel; S3-S4 have no full episodes on YouTube. Hindi audio. NOT in FULL_EPISODE_DRAMAS (incomplete seasons), so not in the Shuffle pool either. The US Disney Channel's 2 English full episodes (S1E1 rM5PVkQIB0M, S4E14 finale xvj-fNOVJbo) were NOT added.
+          1: { id: 'lB2clf9G0tE', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 1' },
+          2: { id: 'QhnHbsLS_-s', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 2' },
+          3: { id: '2j47SNXzRbU', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 3' },
+          4: { id: 'JbmQz6R_oc4', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 4' },
+          5: { id: 'J174dmj_c_E', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 5' },
+          6: { id: 'no81bFp1ZBQ', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 6' },
+          7: { id: 'V5LQpCiQfY8', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 7' },
+          8: { id: 'KFddCqz_EZQ', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 8' },
+          9: { id: 'Ne6r1E5D6Q0', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 9' },
+          10: { id: 'C7NfQiVXzCI', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 10' },
+          11: { id: 'AmoxfwTJiFc', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 11' },
+          12: { id: 'azT51dxmKuk', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 12' },
+          13: { id: 'hF9B7HPnL68', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 13' },
+          14: { id: 'nM1BBjovDMc', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 16' },
+          15: { id: '9lZV1IzGegE', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 2' },
+          16: { id: '6cK__LiDDec', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 3' },
+          17: { id: 'Ii8NOCCfOp0', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 4' },
+          18: { id: 'u63hp5Vlwco', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 9' },
+          19: { id: 'lYQxlVLtnRQ', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 15' },
+          20: { id: 'i9w69SZYwVo', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 24' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -8322,6 +8358,7 @@
           html += sectionBlock('Supa Strikas', list.filter(function(d){ return d.section==='supastrikas'; }));
           html += sectionBlock('Art Attack', list.filter(function(d){ return d.section==='artattack'; }));
           html += sectionBlock('Wizards of Waverly Place', list.filter(function(d){ return d.section==='wowp'; }));
+          html += sectionBlock('Hannah Montana', list.filter(function(d){ return d.section==='hannahmontana'; }));
           html += sectionBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }));
           html += sectionBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }));
           html += sectionBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }));
