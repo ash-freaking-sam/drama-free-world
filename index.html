@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '39';
+      window.__APP_VERSION__ = '40';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1759,7 +1759,7 @@
         { id:'go-ahead', title:'Go Ahead', section:'cdrama', year:2020, rating:8.5, episodes:40, runtime:'45 min', genres:['Family','Romance'], grad:'linear-gradient(150deg,#10331c,#1e6e3d 55%,#42a35e)', syn:'Three unrelated kids raised as siblings by two fathers grow up, drift apart, and find their way back.' },
         { id:'falling-into-your-smile', title:'Falling Into Your Smile', section:'cdrama', year:2021, rating:8.2, episodes:31, runtime:'45 min', genres:['Esports','Romance'], grad:'linear-gradient(150deg,#0d2b3d,#155a80 55%,#3d9ec4)', syn:'The first female pro player in a top esports league proves herself — and falls for her team captain.', free:'Full episodes free on WeTV\u2019s official YouTube channel.' },
         { id:'love-o2o', title:'Love O2O', section:'cdrama', year:2016, rating:7.9, episodes:30, runtime:'45 min', genres:['Romance','Gaming'], grad:'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)', syn:'A gaming goddess marries the top player in-game, then discovers he is her university\u2019s most admired senior.', free:'All 30 episodes free in full on CROTON MEDIA English Official\u2019s YouTube channel — Mandarin audio, English subtitles.' },
-        { id:'till-the-end-of-the-moon', title:'Till the End of the Moon', section:'cdrama', year:2023, rating:8.1, episodes:40, runtime:'50 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#170d33,#37218a 55%,#5f47d6)', syn:'An immortal cultivator travels back in time to stop a frail hostage prince from becoming the Devil King.', free:'Official episodes free on YOUKU\u2019s official YouTube channels — availability varies by episode.' },
+        { id:'till-the-end-of-the-moon', title:'Till the End of the Moon', section:'cdrama', year:2023, rating:8.2, episodes:40, runtime:'50 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#170d33,#37218a 55%,#5f47d6)', syn:'Immortal cultivator Li Susu travels back in time to stop the frail hostage prince Tantai Jin from becoming the Devil King — but living beside him, she starts to see the man beneath the monster. Stars Luo Yunxi and Bai Lu.', free:'All 40 episodes free in full on YOUKU English\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'you-are-my-glory', title:'You Are My Glory', section:'cdrama', year:2021, rating:8.6, episodes:32, runtime:'45 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'A famous actress who is terrible at gaming hires her former classmate, a handsome aerospace engineer, to teach her so she can keep an endorsement deal.', note:'EP1–EP3 free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles. EP4–EP32 are not posted in full on YouTube.' },
         { id:'word-of-honor', title:'Word of Honor', section:'cdrama', year:2021, rating:8.5, episodes:36, runtime:'45 min', genres:['Wuxia','Adventure'], grad:'linear-gradient(150deg,#1a1a2b,#3d3d6e 55%,#6e6ea8)', syn:'The leader of an assassin organisation fakes his death to escape, and joins a mysterious wanderer to uncover a conspiracy over a legendary treasure.', free:'All 36 episodes free in full on YOUKU\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'ashes-of-love', title:'Ashes of Love', section:'cdrama', year:2018, rating:8.5, episodes:63, runtime:'45 min', genres:['Fantasy','Romance'], grad:'linear-gradient(150deg,#3d0d1a,#801538 55%,#c43d6e)', syn:'The daughter of the Flower Deity, raised without feelings, falls in love with the Fire Deity — and their romance shakes the heavenly realm.', note:'EP1–EP21 free in full on SENTV English - C-Drama\u2019s official YouTube channel — Mandarin audio, English subtitles. EP22–EP63 are not posted on YouTube.' },
@@ -1870,6 +1870,10 @@
       // unmapped episodes use the search embed with an honest label.
       // v39: Tere Bin 58/58 and Eternal Love of Dream 56/56 added — every ID
       // oEmbed-verified against the official channel (see each entry’s comment).
+      // v40: Till The End of The Moon 40/40 added — every ID oEmbed-verified
+      // against YOUKU English (see its entry’s comment). The drama was already
+      // in the catalog (58 dramas) with an “availability varies” note, so the
+      // catalog count does not change; only Full Episode Free grows 46 → 47.
       var OFFICIAL_VIDEOS = {
         'hidden-love': {
           1: { id: 'voCcuTGDqhk', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
@@ -2945,6 +2949,49 @@
           54: { id: 'cm4_TFnAGUg', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
           55: { id: 'hvZGlPBMuc0', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
           56: { id: '8iJzh3D7sO4', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
+        },
+        // v40: Till The End of The Moon — all 40 episodes from YOUKU English’s official playlist PLIPiKkS-FpK8MdPQg72ceDNUGjf0mhENz; every ID verified via oEmbed (author + EP number). Supersedes the old note that the YOUKU upload was a clip only — the playlist carries full ~50-minute episodes.
+        'till-the-end-of-the-moon': {
+          1: { id: 'iEC4DBbzB-I', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          2: { id: '_dV3PiYrLvw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          3: { id: '4l4L7nu2K3I', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          4: { id: 'uFJtgrJ2MGw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          5: { id: 'u_QmsLPKbQM', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          6: { id: '9uAYvqICMRI', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          7: { id: 'yf7VW-sAbOU', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          8: { id: 'BAMzSmbLq8k', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          9: { id: 'S-F0QfbuHtQ', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          10: { id: 'yPcsflr-52s', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          11: { id: 'md0-4meyJlA', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          12: { id: 'qhC4rMRnx9g', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          13: { id: 'Iof4jeN6LG4', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          14: { id: 'KANOeQ_T_Bs', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          15: { id: '1gpz5F3bzaA', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          16: { id: 'MjAdj5neiQw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          17: { id: '-8_fjmZttLM', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          18: { id: 'xGSUjfLiPbc', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          19: { id: '14xeuhyn3Nc', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          20: { id: 'THuD4wvOZM4', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          21: { id: 'h6DsiVyFGm4', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          22: { id: 'B0PSx3WkWII', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          23: { id: 'Rn6n9rcbBfQ', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          24: { id: 'PlSrE6MZwbM', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          25: { id: 'k9O2slrsHxI', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          26: { id: '5onQ2sXK0HI', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          27: { id: '9s9Mourx02E', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          28: { id: 'mCvxq6HbQ5I', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          29: { id: 'vvEMiRNGYP8', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          30: { id: 'CCnli0HQ3IE', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          31: { id: '8-EXPB74Dyc', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          32: { id: '9493IPD_ofk', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          33: { id: 'Y3h_8OqnYeE', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          34: { id: '5CsOMGikwjM', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          35: { id: 'wVTgR1tlM6g', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          36: { id: 'UlTDWKinmrw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          37: { id: '2YzZ_PI9oyk', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          38: { id: '_7VWXbysF3o', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          39: { id: '0AQAVNYPEFg', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          40: { id: 'PmvRCI6EfXM', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' }
         },
         'the-sword-and-the-brocade': {
           1: { id: 'qvBaCxrjbCQ', kind: 'full', label: 'Tencent Video · Mandarin audio, English subtitles' },
@@ -4295,7 +4342,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -5535,7 +5582,7 @@
           // the first K-drama with official full episodes (v36, SBS World,
           // each episode in 3 parts, played in order); no J-drama in the
           var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
-          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 50 episodes of The Untamed, all 54 of Nirvana in Fire, all 40 of Go Ahead, all 30 of Love O2O, all 41 of Go Go Squid!, all 36 of Word of Honor, all 24 of Put Your Head on My Shoulder, all 23 of A Love So Beautiful, all 29 of The Oath of Love, all 44 of The Brightest Star in the Sky, all 39 of The Legend of Anle, all 56 of Love Like the Galaxy, all 59 of Immortal Samsara and all 49 of The Long Ballad, all 73 of The Story of Ming Lan, all 70 of Story of Yanxi Palace, all 24 of The Romance of Tiger and Rose, all 58 of Princess Agents, all 24 of The Eternal Love, all 45 of The Sword and the Brocade, all 48 of The King’s Woman, all 76 of The Legend of Zhen Huan and all 87 of Ruyi’s Royal Love in the Palace, all 24 of When I Fly Towards You and all 40 of Gen Z, and all 105 of Maria Clara at Ibarra, all 218 of Encantadia, all 188 of Black Rider and all 90 of Voltes V: Legacy, and all 23 of Humsafar, all 25 of Ehd-e-Wafa, all 26 of Zindagi Gulzar Hai, all 30 of Parizaad, all 30 of Suno Chanda (Season 1), all 29 of Yakeen Ka Safar, all 24 parts of Mere Paas Tum Ho, all 30 of Chupke Chupke and all 34 of Kabhi Main Kabhi Tum, and all 20 episodes of Secret Garden, all 58 episodes of Tere Bin and all 56 episodes of Eternal Love of Dream play in full inside the app; EP1–EP48 of Widows’ War are free too (EP49–EP145 are geo-blocked outside the Philippines); EP1–EP2 of Hidden Love, EP1–EP3 of You Are My Glory, EP1–EP21 of Ashes of Love and EP1–EP29 + EP31–EP46 of Joy of Life are free too (EP3–EP6 of Hidden Love are official highlights; Joy of Life EP30 is not available).</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
+          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube, free from the owners’ own channels. Tap a drama, then ▶ Watch — all 50 episodes of The Untamed, all 54 of Nirvana in Fire, all 40 of Go Ahead, all 30 of Love O2O, all 41 of Go Go Squid!, all 36 of Word of Honor, all 24 of Put Your Head on My Shoulder, all 23 of A Love So Beautiful, all 29 of The Oath of Love, all 44 of The Brightest Star in the Sky, all 39 of The Legend of Anle, all 56 of Love Like the Galaxy, all 59 of Immortal Samsara and all 49 of The Long Ballad, all 73 of The Story of Ming Lan, all 70 of Story of Yanxi Palace, all 24 of The Romance of Tiger and Rose, all 58 of Princess Agents, all 24 of The Eternal Love, all 45 of The Sword and the Brocade, all 48 of The King’s Woman, all 76 of The Legend of Zhen Huan and all 87 of Ruyi’s Royal Love in the Palace, all 24 of When I Fly Towards You and all 40 of Gen Z, and all 105 of Maria Clara at Ibarra, all 218 of Encantadia, all 188 of Black Rider and all 90 of Voltes V: Legacy, and all 23 of Humsafar, all 25 of Ehd-e-Wafa, all 26 of Zindagi Gulzar Hai, all 30 of Parizaad, all 30 of Suno Chanda (Season 1), all 29 of Yakeen Ka Safar, all 24 parts of Mere Paas Tum Ho, all 30 of Chupke Chupke and all 34 of Kabhi Main Kabhi Tum, and all 20 episodes of Secret Garden, all 58 episodes of Tere Bin and all 56 episodes of Eternal Love of Dream and all 40 episodes of Till The End of The Moon play in full inside the app; EP1–EP48 of Widows’ War are free too (EP49–EP145 are geo-blocked outside the Philippines); EP1–EP2 of Hidden Love, EP1–EP3 of You Are My Glory, EP1–EP21 of Ashes of Love and EP1–EP29 + EP31–EP46 of Joy of Life are free too (EP3–EP6 of Hidden Love are official highlights; Joy of Life EP30 is not available).</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
           html += sectionBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
           html += sectionBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
           html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
