@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '53';
+      window.__APP_VERSION__ = '54';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">75 dramas</span>
+            <span id="statTotal">77 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1778,6 +1778,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="jdrama" type="button">J-Drama</button>
         <button class="tab" role="tab" aria-selected="false" data-section="jpmovies" type="button">Japanese Movies</button>
         <button class="tab" role="tab" aria-selected="false" data-section="prangers" type="button">Power Rangers</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="monsuno" type="button">Monsuno</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
@@ -2001,6 +2002,7 @@
                 <option value="cdrama">C-Drama</option>
                 <option value="jdrama">J-Drama</option>
                 <option value="prangers">Power Rangers</option>
+                <option value="monsuno">Monsuno</option>
                 <option value="phdrama">Philippines</option>
                 <option value="pkdrama">Pakistan</option>
               </select>
@@ -2210,6 +2212,12 @@
         { id:'power-rangers-spd', title:'Power Rangers S.P.D.', section:'prangers', year:2005, rating:7.1, episodes:38, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#20060a,#8c1d2e 55%,#d14f6a)', syn:'In the year 2025, five cadets at the Space Patrol Delta academy — Jack, Sky, Bridge, Z and Sydney — become the S.P.D. Rangers to defend Earth from Emperor Gruumm\u2019s Troobian Empire, under the command of the alien Anubis Cruger.', free:'All 38 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
         { id:'power-rangers-rpm', title:'Power Rangers RPM', section:'prangers', year:2009, rating:7.1, episodes:32, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#2b1a0d,#8c4d1d 55%,#d18a4f)', syn:'In a post-apocalyptic Corinth, five young heroes — Scott, Flynn, Summer, Dillon and Ziggy — become the RPM Rangers to fight the computer virus Venjix and its robot armies, guided by the mysterious Doctor K.', free:'All 32 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
         { id:'power-rangers-jungle-fury', title:'Power Rangers Jungle Fury', section:'prangers', year:2008, rating:7.1, episodes:32, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#2b0d12,#7a1d2e 55%,#c94f5f)', syn:'Three students of the Pai Zhuq martial arts academy — Casey, Lily and Theo — become the Jungle Fury Rangers, mastering animal spirits to battle the evil Dai Shi and his Rinshi army.', free:'All 32 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
+        // v54: Monsuno S1+S2 — full episodes on FamilyTime's licensed
+        // YouTube channel (Questar AVOD; Amazon lists Monsuno's Studio
+        // as "familytime"). Season 3 (13 eps) has no official YouTube
+        // source, so the note says so honestly (Widows' War pattern).
+        { id:'monsuno-s1', title:'Monsuno: World Master', section:'monsuno', year:2012, rating:6.8, episodes:26, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0a1a3d,#123a7a 55%,#3d7bd1)', syn:'Teenager Chase Suno discovers Monsuno — giant monsters controlled by cores — and joins his friends Beyal, Bren and Jinja to battle the evil organisation S.T.O.R.M.', note:'All 26 episodes free in full on FamilyTime\u2019s licensed YouTube channel — original English audio. Seasons 1–2 only — Season 3 is not officially available on YouTube.' },
+        { id:'monsuno-s2', title:'Monsuno: Combat Chaos', section:'monsuno', year:2013, rating:6.8, episodes:26, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0d2b1a,#1d6e3d 55%,#4fae5f)', syn:'Chase and his team face new enemies — the Hand of Destiny and Dr. Klipse — as the battle over Monsuno cores rages on.', note:'All 26 episodes free in full on FamilyTime\u2019s licensed YouTube channel — original English audio. Seasons 1–2 only — Season 3 is not officially available on YouTube.' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -2217,7 +2225,7 @@
       // YouTube channels (SAMURAI VS NINJA, GEM: Cinema Collection,
       // Best Drama Movies) — Japanese audio, manual English subtitles
       // (CC). Movies are NOT dramas: they live outside DRAMAS (the
-      // drama count stays 75, Full Episode Free is dramas only) and
+      // drama count stays 77, Full Episode Free is dramas only) and
       // have no episode list — one video each, played in the same
       // in-app player. Each entry: episodes:1 + movie:true so the
       // player treats it as a single video (no Next, no Up Next).
@@ -2276,7 +2284,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -5372,10 +5380,70 @@
           51: { id: 'cxRvqLbXAEY', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
           52: { id: '7NftxuRj7o4', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' }
         },
+        'monsuno-s1': {
+          // v54: all 26 IDs oEmbed-verified at build time
+          // (author "FamilyTime", S1E-numbers).
+          1: { id: 'T46R3Krv8wc', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          2: { id: 'tSv4WfmWK7I', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          3: { id: 'LVF65qvj_z8', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          4: { id: 'me9S9W7lDPk', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          5: { id: 't6eUm94NReo', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          6: { id: '-qpZ1YX_cxc', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          7: { id: 'DaCByyLW4D4', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          8: { id: 'GIcwgQHWG-I', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          9: { id: 'c9pjlYwoq4k', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          10: { id: 'JRZQ7JDF5Es', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          11: { id: '55R-WGSZhdg', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          12: { id: 'SpgAvLJczLA', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          13: { id: 'N0-ErDmcYGg', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          14: { id: '0qccZkimvH4', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          15: { id: 'UCnvBGNEhLw', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          16: { id: 'gL5s3kSnk5Q', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          17: { id: 'XLWTLbh5udA', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          18: { id: 'L4Bt-Di17Fk', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          19: { id: 'nFo8TZq1vGw', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          20: { id: 'hz97TGWqo24', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          21: { id: '9nlEaiugaRA', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          22: { id: '-Tv159ghac0', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          23: { id: '3y-wJmw-Om4', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          24: { id: 'k2eKTrYilvI', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          25: { id: '8BYlbuiU31Q', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          26: { id: 'PQt5xojDFDA', kind: 'full', label: 'FamilyTime · Full Episode · English audio' }
+        },
+        'monsuno-s2': {
+          // v54: all 26 IDs oEmbed-verified at build time
+          // (author "FamilyTime", S2E-numbers).
+          1: { id: '-GXSQ6DWazA', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          2: { id: 'ZE5lBbqmv1I', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          3: { id: 'y80sTS2dFz4', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          4: { id: 'LYVmuQoghM8', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          5: { id: 'EcxWLmX1eGU', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          6: { id: '1fTjEFVvwC4', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          7: { id: 'bnmqMsC2Yjg', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          8: { id: 'D9hVyxIElks', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          9: { id: 'TkXWQ8eSoYI', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          10: { id: 'kifM_zp_aag', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          11: { id: '1gJoU6Tw2_c', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          12: { id: '59_ryDQhhO8', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          13: { id: 'Xf42m2ulom4', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          14: { id: '2W_P8EwbrBM', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          15: { id: '-YwHIn08NMI', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          16: { id: 'ATmbEl6sg4U', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          17: { id: 'mSV8lfps_cU', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          18: { id: '-uy28U8kAzE', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          19: { id: 'QIaR4c8ccLg', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          20: { id: '5nr-QIoj02g', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          21: { id: 'nDnp3CGRQfM', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          22: { id: 'KhWbDKurRcM', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          23: { id: 'wRTP2jQhaxo', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          24: { id: 'TtpvGEfENEg', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          25: { id: '1u5QZVSjL5Q', kind: 'full', label: 'FamilyTime · Full Episode · English audio' },
+          26: { id: 'L79yjyTiJiM', kind: 'full', label: 'FamilyTime · Full Episode · English audio' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'monsuno-s1', 'monsuno-s2'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -6849,6 +6917,7 @@
           html += sectionBlock('Philippines', list.filter(function(d){ return d.section==='phdrama'; }));
           html += sectionBlock('Pakistan', list.filter(function(d){ return d.section==='pkdrama'; }));
           html += sectionBlock('Power Rangers', list.filter(function(d){ return d.section==='prangers'; }));
+          html += sectionBlock('Monsuno', list.filter(function(d){ return d.section==='monsuno'; }));
           html += movieSectionBlock('Japanese Movies', MOVIES);
           el.innerHTML = html;
         } else {
