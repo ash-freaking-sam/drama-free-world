@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '66';
+      window.__APP_VERSION__ = '67';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">97 dramas</span>
+            <span id="statTotal">98 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1784,6 +1784,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="pokemon" type="button">Pokemon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mrbean" type="button">Mr. Bean</button>
         <button class="tab" role="tab" aria-selected="false" data-section="supastrikas" type="button">Supa Strikas</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="artattack" type="button">Art Attack</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
@@ -2013,6 +2014,7 @@
                 <option value="pokemon">Pokemon</option>
                 <option value="mrbean">Mr. Bean</option>
                 <option value="supastrikas">Supa Strikas</option>
+                <option value="artattack">Art Attack</option>
                 <option value="phdrama">Philippines</option>
                 <option value="pkdrama">Pakistan</option>
               </select>
@@ -2265,6 +2267,7 @@
         { id:'supa-strikas-s5', title:'Supa Strikas: Season 5', section:'supastrikas', year:2017, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
         { id:'supa-strikas-s6', title:'Supa Strikas: Season 6', section:'supastrikas', year:2020, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
         { id:'supa-strikas-s7', title:'Supa Strikas: Season 7', section:'supastrikas', year:2021, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
+        { id:'art-attack', title:'Art Attack', section:'artattack', year:2011, rating:7.5, episodes:30, runtime:'23 min', genres:['Kids','Art & Craft','Family'], grad:'linear-gradient(150deg,#4a148c,#d81b60 55%,#ff8f00)', syn:'Gaurav Juyal hosts Disney India\u2019s Art Attack - fun art and craft projects, big makes and clever ideas for kids, all in Hindi.', free:'Hindi audio - Indian version, no subtitles. Only 30 of 50 episodes are public on Disney India\u2019s channel: Season 1 has 8 of 26 (the rest are private) and Season 2 has 22 of 24 (EP30-31 are private). The 62-min "Dive into the World of Imagination" special is also included below as Special.' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -2340,7 +2343,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -2370,6 +2373,16 @@
         if (d && d.id === 'mr-bean' && ep === 15) return 'Special';
         if (d && d.id === 'power-rangers-megaforce' && (ep === 21 || ep === 22)) return 'Special';
         if (d && d.id === 'power-rangers-dino-fury' && (ep === 22 || ep === 23)) return 'Special';
+        // v67: Art Attack — keys are contiguous 1-30 but the real
+        // episode numbers are gapped (S1 only 8 of 26 are public,
+        // S2 only 22 of 24), so map keys to real S1/S2 numbers.
+        if (d && d.id === 'art-attack') {
+          if (ep === 31) return 'Special';
+          var s1 = [1,2,3,7,8,9,11,15];
+          var s2 = [27,28,29,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50];
+          if (ep <= 8) return 'S1 EP' + (s1[ep-1] < 10 ? '0' + s1[ep-1] : '' + s1[ep-1]);
+          return 'S2 EP' + s2[ep-9];
+        }
         if (d && d.id === 'oh-my-emperor') {
           var s = ep <= 21 ? 'S1' : 'S2';
           var n = ep <= 21 ? ep : ep - 21;
@@ -2383,6 +2396,7 @@
         if (d && d.id === 'power-rangers-megaforce' && (ep === 21 || ep === 22)) return 'Special';
         if (d && d.id === 'power-rangers-dino-fury' && (ep === 22 || ep === 23)) return 'Special';
         if (d && d.id === 'oh-my-emperor') return epLabel(d, ep);
+        if (d && d.id === 'art-attack') return epLabel(d, ep);
         return 'EP ' + ep;
       }
       // v62: A Love So Beautiful has a 26-min bonus special (the
@@ -2396,7 +2410,10 @@
       // and 22; d.episodes stays 20.
       // v65: same pattern for Dino Fury — the two specials (Old Foes,
       // Secret Santa) are mapped as keys 22 and 23; d.episodes stays 21.
-      function epTotal(d) { return (d.episodes || 1) + (d && d.id === 'a-love-so-beautiful' ? 1 : 0) + (d && d.id === 'mr-bean' ? 1 : 0) + (d && d.id === 'power-rangers-megaforce' ? 2 : 0) + (d && d.id === 'power-rangers-dino-fury' ? 2 : 0); }
+      // v67: same pattern for Art Attack — the 62-min "Dive into the
+      // World of Imagination" special is mapped as key 31; d.episodes
+      // stays 30 (only 30 of 50 episodes are public).
+      function epTotal(d) { return (d.episodes || 1) + (d && d.id === 'a-love-so-beautiful' ? 1 : 0) + (d && d.id === 'mr-bean' ? 1 : 0) + (d && d.id === 'power-rangers-megaforce' ? 2 : 0) + (d && d.id === 'power-rangers-dino-fury' ? 2 : 0) + (d && d.id === 'art-attack' ? 1 : 0); }
       function ytSearch(d, ep) {
         var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
         return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
@@ -6170,6 +6187,40 @@
           12: { id: 'NnOf6UQZUs0', kind: 'full', label: 'The Supa Strikas · Full Episode · Strika Chord' },
           13: { id: 'dUBb7M-izAk', kind: 'full', label: 'The Supa Strikas · Full Episode · Game Over' }
         },
+        'art-attack': {
+          // v67: Art Attack (Hindi Indian version, Disney Channel India, hosted by Gaurav Juyal) — 30/50 official full episodes on Disney India (playlist "Art Attack | 2023 Edition" PLnMNQ238a90LXv8LFQ0i0P9EBX_dKVbsa), all oEmbed-verified at build time (author "Disney India"). Keys are contiguous 1-30 but map to the real gapped episode numbers (see epLabel): keys 1-8 = S1 EP1, EP2, EP3, EP7, EP8, EP9, EP11, EP15; keys 9-30 = S2 EP27-29, EP32-50. The rest of S1 (18 eps) and S2 EP30-31 are private on Disney India's channel; S3 is not on YouTube at all. Hindi audio, no subtitles. Key 31 is the 62-min "Dive into the World of Imagination" compilation special (LXOfaUBTj-o) — NOT an episode. NOT in FULL_EPISODE_DRAMAS (incomplete seasons), so not in the Shuffle pool either.
+          1: { id: 'YDi9-uXXRfc', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 1' },
+          2: { id: 'rbx_tCKnkVg', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 2' },
+          3: { id: '0qcn6vGRrMI', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 3' },
+          4: { id: 'EdgNnkpmxeo', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 7' },
+          5: { id: 'tbtRE4Bwrgo', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 8' },
+          6: { id: '6ImXcO_IH88', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 9' },
+          7: { id: 'SSE8TLW2ASE', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 11' },
+          8: { id: '6z0gHwzkiC4', kind: 'full', label: 'Disney India · Full Episode · Season 1 Episode 15' },
+          9: { id: 'Dqrr2_aIsDA', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 27' },
+          10: { id: '6KvG2VVcNvE', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 28' },
+          11: { id: 'YNGTfGwyRoM', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 29' },
+          12: { id: 'd34zWh5deoI', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 32' },
+          13: { id: 'QsLveVql36s', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 33' },
+          14: { id: 'NiBWhW3K5bw', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 34' },
+          15: { id: 'F480x4LbLgM', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 35' },
+          16: { id: 'c2P7Komfd_k', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 36' },
+          17: { id: 'XVntbInBOO0', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 37' },
+          18: { id: 'Lz9VCY8KdCQ', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 38' },
+          19: { id: 'XhP6nIkvWvE', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 39' },
+          20: { id: '9H4ezXqDX7w', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 40' },
+          21: { id: 'H5flZZav9Ek', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 41' },
+          22: { id: 'Se1tSJ1Q59A', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 42' },
+          23: { id: 'NCDvKhKM-LY', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 43' },
+          24: { id: 'oijwLWTMh8c', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 44' },
+          25: { id: '9js-ix_cU8g', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 45' },
+          26: { id: 'X824OAmXGhE', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 46' },
+          27: { id: 'Pq7DEPbtZkQ', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 47' },
+          28: { id: 'nNeoupAROUg', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 48' },
+          29: { id: '-y5OACi9-Ew', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 49' },
+          30: { id: 'VBA6guqCOGs', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 50' },
+          31: { id: 'LXOfaUBTj-o', kind: 'full', label: 'Disney India · Dive into the World of Imagination special (62 min)' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -7672,6 +7723,7 @@
           html += sectionBlock('Pokemon', list.filter(function(d){ return d.section==='pokemon'; }));
           html += sectionBlock('Mr. Bean', list.filter(function(d){ return d.section==='mrbean'; }));
           html += sectionBlock('Supa Strikas', list.filter(function(d){ return d.section==='supastrikas'; }));
+          html += sectionBlock('Art Attack', list.filter(function(d){ return d.section==='artattack'; }));
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }));
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -7754,6 +7806,12 @@
               '<a href="' + ytSearch(d, 22) + '" target="_blank" rel="noopener" data-play-episode="22">▶ Watch</a></div>' +
               '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">22 min</span>' +
               '<a href="' + ytSearch(d, 23) + '" target="_blank" rel="noopener" data-play-episode="23">▶ Watch</a></div>';
+          }
+          // v67: Art Attack special — "Dive into the World of
+          // Imagination" (62 min), mapped as key 31; not Episode 31.
+          if (d.id === 'art-attack') {
+            eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">62 min</span>' +
+              '<a href="' + ytSearch(d, 31) + '" target="_blank" rel="noopener" data-play-episode="31">▶ Watch</a></div>';
           }
         }
         document.getElementById('epList').innerHTML = eps;
