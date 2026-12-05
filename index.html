@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '59';
+      window.__APP_VERSION__ = '60';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">82 dramas</span>
+            <span id="statTotal">83 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2211,6 +2211,7 @@
         { id:'love-better-than-immortality', title:'Love Better Than Immortality', section:'cdrama', year:2019, rating:7.7, episodes:40, runtime:'45 min', genres:['Fantasy','Romance','Adventure'], grad:'linear-gradient(150deg,#22333d,#3d6e6e 55%,#7fb8a8)', syn:'Chun Hua arrives from the future in a fantasy world to experience love for the first time — and falls for two very different men.', free:'All 40 episodes free in full on YOUKU English\u2019s official YouTube channel — Mandarin audio, English subtitles. Note: EP26 may ask for YouTube sign-in (age check).' },
         { id:'a-female-student-arrives-at-the-imperial-college', title:'A Female Student Arrives at the Imperial College', section:'cdrama', year:2021, rating:7.2, episodes:30, runtime:'45 min', genres:['Historical','Comedy','Romance'], grad:'linear-gradient(150deg,#3d0d0d,#8c1d1d 55%,#d14f4f)', syn:'Sang Qi, the Grand Marshal\u2019s daughter, becomes the only female student at the Imperial College — all because of a gamble.', free:'All 30 episodes free in full on Tencent Video\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'please-feel-at-ease-mr-ling', title:'Please Feel at Ease Mr. Ling', section:'cdrama', year:2021, rating:7.2, episodes:24, runtime:'45 min', genres:['Romance','Comedy'], grad:'linear-gradient(150deg,#2b0d33,#7a2e8c 55%,#c97ad1)', syn:'Gu Anxin brings home a stranger she found after an accident — hotshot CEO Ling Yue, the \u201cbig bad wolf\u201d.', free:'All 24 episodes free in full on YOUKU ROMANCE\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        { id:'where-the-mask-ends', title:'Where the Mask Ends', section:'cdrama', year:2026, rating:8.5, episodes:30, runtime:'50 min', genres:['Historical','Romance'], grad:'linear-gradient(150deg,#3d0d1e,#8a1f3d 55%,#d65f7a)', syn:'A-Chou, a lowly night-soil collector who looks exactly like the marquis’s daughter Wei Rao, is forced to become her substitute bride — marrying Lu Zhuo, the comatose heir of a duke’s household, to bring him good fortune. When he wakes, the mask starts to slip. Stars Tian Xiwei in a dual role and Yan An.', free:'All 30 episodes free in full on YOUKU English’s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'power-rangers-samurai', title:'Power Rangers Samurai', section:'prangers', year:2011, rating:7.1, episodes:23, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#3d0d0d,#a11a1a 55%,#e04f4f)', syn:'Five teen samurai — Jayden, Kevin, Mia, Emily and Mike — master the ancient Symbol Power to hold back Master Xandred\u2019s Nighlok army rising from the Sanzu River.', free:'All 23 episodes free in full on Power Rangers Kids\u2019 official YouTube channel — original English audio.' },
         { id:'power-rangers-super-samurai', title:'Power Rangers Super Samurai', section:'prangers', year:2012, rating:7.1, episodes:22, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'The Samurai Rangers return with new powers — the BullZord, the Black Box and Shogun Mode — as Master Xandred and his Nighlok army strike back harder than ever.', free:'All 22 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
         { id:'power-rangers-dino-charge', title:'Power Rangers Dino Charge', section:'prangers', year:2015, rating:7.1, episodes:22, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#0d2b12,#1e6e2e 55%,#4fae5f)', syn:'Ten million years after the Energems were lost, five teens bond with dinosaur spirits to become the Dino Charge Rangers and stop the bounty hunter Sledge from claiming the Energems.', free:'All 22 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio. EP1 and EP2 share one double-length video.' },
@@ -5155,6 +5156,41 @@
           23: { id: 'J6ADVRbIkxk', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
           24: { id: 'lQOoOlv8r4E', kind: 'full', label: 'YOUKU ROMANCE · Mandarin audio, English subtitles' },
         },
+        'where-the-mask-ends': {
+          // v60: 2026 C-drama, 30/30 official full episodes (ENGSUB) on
+          // YOUKU English's official channel (playlist PLVymgKeS4_5o).
+          // EP1-23 appear twice in the playlist; the first run is used.
+          1: { id: 'xvcDGOx-5Dg', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          2: { id: 'OeRUIIKukLg', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          3: { id: 'sTlO52S4pH0', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          4: { id: 'd0C5R0sh4jM', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          5: { id: 'je-2nRFuut8', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          6: { id: 'IuxwS_uFWEw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          7: { id: 'zlRPcIaFaxU', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          8: { id: '0ky20QrcpLw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          9: { id: 'vOt6PJmBJgc', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          10: { id: 'VXXQNTV2DEc', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          11: { id: 'M0AC0qFdmLg', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          12: { id: 'LmzIfX_VzTk', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          13: { id: 'L3Fh4Pr8F1c', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          14: { id: 'lbdTFj5rS-A', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          15: { id: 'ddViD-DsINE', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          16: { id: 'ISBz0BarD6E', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          17: { id: '0gmeped94FA', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          18: { id: 'c6ZRErF0oxk', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          19: { id: '_y3Fz57cZvI', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          20: { id: '0PZHwDL6Hu4', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          21: { id: 'qLIei_raTrk', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          22: { id: 'RM30eocyNLs', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          23: { id: '6sQGwOZlqAE', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          24: { id: 'Ptq9ydKvxqw', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          25: { id: 'Of6VzUGFuuc', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          26: { id: '0iiYz4vlIe0', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          27: { id: 'LWu2UyopxmU', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          28: { id: 'Ikj3h7vUPxM', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          29: { id: 'cT_n5GvQp3g', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' },
+          30: { id: 'GN7QanV5oug', kind: 'full', label: 'YOUKU English · Mandarin audio, English subtitles' }
+        },
         'power-rangers-samurai': {
           1: { id: 'pR52wL8aMfs', kind: 'full', label: 'Power Rangers Kids · Full Episode · English audio' },
           2: { id: 'BNeugFSv-U4', kind: 'full', label: 'Power Rangers Kids · Full Episode · English audio' },
@@ -5764,7 +5800,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
