@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '65';
+      window.__APP_VERSION__ = '66';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">90 dramas</span>
+            <span id="statTotal">97 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1783,6 +1783,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="doraemon" type="button">Doraemon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pokemon" type="button">Pokemon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mrbean" type="button">Mr. Bean</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="supastrikas" type="button">Supa Strikas</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
@@ -2011,6 +2012,7 @@
                 <option value="doraemon">Doraemon</option>
                 <option value="pokemon">Pokemon</option>
                 <option value="mrbean">Mr. Bean</option>
+                <option value="supastrikas">Supa Strikas</option>
                 <option value="phdrama">Philippines</option>
                 <option value="pkdrama">Pakistan</option>
               </select>
@@ -2255,6 +2257,14 @@
         { id:'pokemon-diamond-and-pearl', title:'Pokemon Diamond and Pearl', section:'pokemon', year:2006, rating:7.4, episodes:51, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#1a2b3c,#4a7ba6 55%,#c8d8e8)', syn:'Ash, Dawn and Brock journey through the Sinnoh region, chasing Gym Badges and the Grand Festival — with Pikachu and Piplup by their side.', free:'All 51 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
         // v63: Mr. Bean (1990, 14/14) — all episodes official full episodes on the official Mr Bean YouTube channel (playlist PLClBl87lvJ7k), every ID oEmbed-verified at build time. Numbering is the real broadcast/TVMaze order: the playlist labels Do-It-Yourself "E10" and Mind the Baby "E09" — swapped, ignored. The Best Bits (84 min) is a compilation special, mapped as key 15.
         { id:'mr-bean', title:'Mr. Bean', section:'mrbean', year:1990, rating:8.1, episodes:14, runtime:'25 min', genres:['Comedy','Slapstick','Family'], grad:'linear-gradient(150deg,#3d1a05,#8a4b12 55%,#d18a3d)', syn:'Rowan Atkinson\u2019s bumbling Mr. Bean turns everyday situations into chaos — mostly silent slapstick comedy with almost no dialogue.', free:'All 14 episodes free in full on the official Mr Bean YouTube channel — mostly silent slapstick, minimal dialogue. (The Best Bits compilation special is also included below as Special.)' },
+        // v66: Supa Strikas (7 seasons x 13 = 91 episodes) — all episodes official full episodes on the official The Supa Strikas - Kids Soccer Cartoon YouTube channel, every ID oEmbed-verified at build time (author + title). Real count is 91, not 92. Mapped by title (S3 playlist is shuffled; S6/S7 titles carry no episode numbers — order is the broadcast order per TheTVDB/TV Guide/Simkl/JustWatch). Original ~22-min uploads used, NOT the newer ~20-min re-uploads of the same episodes. Years are the TVMaze season premiere years; rating 7.6 = IMDb. Sami calls the show "Super Strikers" — that name is in `keywords` so search finds it.
+        { id:'supa-strikas-s1', title:'Supa Strikas: Season 1', section:'supastrikas', year:2008, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
+        { id:'supa-strikas-s2', title:'Supa Strikas: Season 2', section:'supastrikas', year:2011, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
+        { id:'supa-strikas-s3', title:'Supa Strikas: Season 3', section:'supastrikas', year:2013, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
+        { id:'supa-strikas-s4', title:'Supa Strikas: Season 4', section:'supastrikas', year:2016, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
+        { id:'supa-strikas-s5', title:'Supa Strikas: Season 5', section:'supastrikas', year:2017, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
+        { id:'supa-strikas-s6', title:'Supa Strikas: Season 6', section:'supastrikas', year:2020, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
+        { id:'supa-strikas-s7', title:'Supa Strikas: Season 7', section:'supastrikas', year:2021, rating:7.6, episodes:13, runtime:'22 min', genres:['Animation','Sports','Family'], keywords:'super strikers', grad:'linear-gradient(150deg,#0a2e12,#1a7a33 55%,#8fd14f)', syn:'Shakes and the Supa Strikas \u2014 the world\u2019s greatest football team \u2014 chase Super League glory against rival clubs, wild adventures and the scheming Vince and his Invincible United.', free:'All 13 episodes free in full on The Supa Strikas - Kids Soccer Cartoon\u2019s official YouTube channel \u2014 English audio. (Also known as Super Strikers.)' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -2330,7 +2340,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -6048,10 +6058,122 @@
           14: { id: 'K7wbeFle2x0', kind: 'full', label: 'Mr Bean · Full Episode · Hair by Mr. Bean of London' },
           15: { id: 'HRny9yAHwvA', kind: 'full', label: 'Mr Bean · Best Bits compilation special (84 min)' }
         },
+        'supa-strikas-s1': {
+          // v66: Supa Strikas Season 1 — 13/13 official, The Supa Strikas - Kids Soccer Cartoon, all oEmbed-verified at build time.
+          1: { id: 'Gw3NeYDyNmA', kind: 'full', label: 'The Supa Strikas · Full Episode · Dancing Rasta On Ice' },
+          2: { id: 'lKrx0Aauz1Q', kind: 'full', label: 'The Supa Strikas · Full Episode · Cool Joe Loses His Groove' },
+          3: { id: 'DBZ-ijnILnk', kind: 'full', label: 'The Supa Strikas · Full Episode · The Lost Star' },
+          4: { id: 'Yo5eZ367BBk', kind: 'full', label: 'The Supa Strikas · Full Episode · Compound Compromised' },
+          5: { id: 'c42LP20dJgg', kind: 'full', label: 'The Supa Strikas · Full Episode · Blasts from the Past' },
+          6: { id: 'pmzBXTFDOxU', kind: 'full', label: 'The Supa Strikas · Full Episode · Between Friends' },
+          7: { id: 'A7RZMjH6wYE', kind: 'full', label: 'The Supa Strikas · Full Episode · Instinct Extinct' },
+          8: { id: 'z4n0JMQWL1M', kind: 'full', label: 'The Supa Strikas · Full Episode · Big Bo Lockdown' },
+          9: { id: 'HG6Smrrs7fg', kind: 'full', label: 'The Supa Strikas · Full Episode · End of Dreams' },
+          10: { id: 'UpFEq_eOaHA', kind: 'full', label: 'The Supa Strikas · Full Episode · No "El" in Team' },
+          11: { id: '7iCjvvWDQ7A', kind: 'full', label: 'The Supa Strikas · Full Episode · Wolf in Coach\'s Clothing' },
+          12: { id: 'WgFjvcdi0Cg', kind: 'full', label: 'The Supa Strikas · Full Episode · Communication Blok' },
+          13: { id: 'yXjcBVVNzC4', kind: 'full', label: 'The Supa Strikas · Full Episode · Ball Control' }
+        },
+        'supa-strikas-s2': {
+          // v66: Supa Strikas Season 2 — 13/13 official, The Supa Strikas - Kids Soccer Cartoon, all oEmbed-verified at build time.
+          1: { id: 'x4oyiB81shc', kind: 'full', label: 'The Supa Strikas · Full Episode · Led Steppin\'' },
+          2: { id: 'g-9huQCqcng', kind: 'full', label: 'The Supa Strikas · Full Episode · Training Trap' },
+          3: { id: '6q6DHBcgQQ0', kind: 'full', label: 'The Supa Strikas · Full Episode · Supa Skarra' },
+          4: { id: 'o05CghU4kOA', kind: 'full', label: 'The Supa Strikas · Full Episode · Spaceballs' },
+          5: { id: '2FsDV8qDpd0', kind: 'full', label: 'The Supa Strikas · Full Episode · El Sound of Silencio' },
+          6: { id: 'ol9NzNof4rw', kind: 'full', label: 'The Supa Strikas · Full Episode · Three\'s a Crowd' },
+          7: { id: 'wSZrU2kJWGM', kind: 'full', label: 'The Supa Strikas · Full Episode · Bad Altitude' },
+          8: { id: 'IQZMU4YA2u4', kind: 'full', label: 'The Supa Strikas · Full Episode · Blok/Attak' },
+          9: { id: 'cgsQ82VN3vI', kind: 'full', label: 'The Supa Strikas · Full Episode · Tough Luck' },
+          10: { id: '1jV8VPRTL_w', kind: 'full', label: 'The Supa Strikas · Full Episode · Hypno-test' },
+          11: { id: '9qXzhUKvTbA', kind: 'full', label: 'The Supa Strikas · Full Episode · Big Bo, To Go!' },
+          12: { id: 'tiK5L_-q3i0', kind: 'full', label: 'The Supa Strikas · Full Episode · Beautiful Gaming' },
+          13: { id: 'oSWw7nmjDcE', kind: 'full', label: 'The Supa Strikas · Full Episode · Bringing Down the House' }
+        },
+        'supa-strikas-s3': {
+          // v66: Supa Strikas Season 3 — 13/13 official, The Supa Strikas - Kids Soccer Cartoon, all oEmbed-verified at build time.
+          1: { id: 'p9WygYOWzBk', kind: 'full', label: 'The Supa Strikas · Full Episode · Hot Shots' },
+          2: { id: 'JzsNgRwOXIw', kind: 'full', label: 'The Supa Strikas · Full Episode · Sky\'s the Limit' },
+          3: { id: 'XwgEdjLJT-w', kind: 'full', label: 'The Supa Strikas · Full Episode · Own Ghoul' },
+          4: { id: 'bKuXMrNQgXA', kind: 'full', label: 'The Supa Strikas · Full Episode · Suit Yourself' },
+          5: { id: 'W0ReTlNtU4U', kind: 'full', label: 'The Supa Strikas · Full Episode · Sleight of Foot' },
+          6: { id: 'jfpuDLoMrIQ', kind: 'full', label: 'The Supa Strikas · Full Episode · Cool Joe Loses His Groove Pt. 2' },
+          7: { id: 'CRzApnvp-zc', kind: 'full', label: 'The Supa Strikas · Full Episode · One Super League Under the Sea' },
+          8: { id: '781svYXfQHI', kind: 'full', label: 'The Supa Strikas · Full Episode · How to Get a Header in The Super League' },
+          9: { id: 'ID36dk0Pels', kind: 'full', label: 'The Supa Strikas · Full Episode · Suspended Animation' },
+          10: { id: 'Opet0-ROGp4', kind: 'full', label: 'The Supa Strikas · Full Episode · Dribbler on the Roof' },
+          11: { id: 'odwgcowb_sY', kind: 'full', label: 'The Supa Strikas · Full Episode · Cheese and Videotape' },
+          12: { id: 'XF4f0pn5NDI', kind: 'full', label: 'The Supa Strikas · Full Episode · Shakes on a Train' },
+          13: { id: 'G96B1uwc_Gk', kind: 'full', label: 'The Supa Strikas · Full Episode · Dooma\'s Day' }
+        },
+        'supa-strikas-s4': {
+          // v66: Supa Strikas Season 4 — 13/13 official, The Supa Strikas - Kids Soccer Cartoon, all oEmbed-verified at build time.
+          1: { id: 'v39zTjtrLbo', kind: 'full', label: 'The Supa Strikas · Full Episode · Field Of Vision' },
+          2: { id: 'yOZ-S1ARYCc', kind: 'full', label: 'The Supa Strikas · Full Episode · Dat Boot' },
+          3: { id: 'SGP2JpaQ-xI', kind: 'full', label: 'The Supa Strikas · Full Episode · Live and Kicking' },
+          4: { id: 'FoZVUjL5G9w', kind: 'full', label: 'The Supa Strikas · Full Episode · Roblok Wars' },
+          5: { id: 'PC0ddFzC4n4', kind: 'full', label: 'The Supa Strikas · Full Episode · Scare Tactics' },
+          6: { id: 'uKn4e54oTmE', kind: 'full', label: 'The Supa Strikas · Full Episode · Cuju Be Loved' },
+          7: { id: '1SOfq1ek6OQ', kind: 'full', label: 'The Supa Strikas · Full Episode · Klaus Encounters of the Nerd Kind' },
+          8: { id: 'LudDWSpLULk', kind: 'full', label: 'The Supa Strikas · Full Episode · El Matador Finds Himself' },
+          9: { id: '7gJSUH6NwTs', kind: 'full', label: 'The Supa Strikas · Full Episode · Spinner Takes All' },
+          10: { id: 'YrOoWppbvWo', kind: 'full', label: 'The Supa Strikas · Full Episode · Stumble in the Jungle' },
+          11: { id: 'TDhdx2wbyLY', kind: 'full', label: 'The Supa Strikas · Full Episode · Worth his Weight in Goals' },
+          12: { id: '9klRdsmSk00', kind: 'full', label: 'The Supa Strikas · Full Episode · 12th Man' },
+          13: { id: '5qD2rTY6M3s', kind: 'full', label: 'The Supa Strikas · Full Episode · Return to the Pirate Tower' }
+        },
+        'supa-strikas-s5': {
+          // v66: Supa Strikas Season 5 — 13/13 official, The Supa Strikas - Kids Soccer Cartoon, all oEmbed-verified at build time.
+          1: { id: 'wv7dnv1ODVY', kind: 'full', label: 'The Supa Strikas · Full Episode · No Man\'s Island' },
+          2: { id: 'eSyVQOkI5KQ', kind: 'full', label: 'The Supa Strikas · Full Episode · Man in the Iron Tank Mask' },
+          3: { id: '-FuRh4Vw1_I', kind: 'full', label: 'The Supa Strikas · Full Episode · Depth Charge' },
+          4: { id: 'Hp_FYJ8ZzgQ', kind: 'full', label: 'The Supa Strikas · Full Episode · Last Action Figure' },
+          5: { id: 'G90Tdaj-3yI', kind: 'full', label: 'The Supa Strikas · Full Episode · Heels Over Head' },
+          6: { id: 'ltq6VIf9dCU', kind: 'full', label: 'The Supa Strikas · Full Episode · Icy Grip' },
+          7: { id: 'VozhfuSzaac', kind: 'full', label: 'The Supa Strikas · Full Episode · Ahead of the Game' },
+          8: { id: 'Id87nStN83A', kind: 'full', label: 'The Supa Strikas · Full Episode · License to Coach' },
+          9: { id: 'w81OGw6GavM', kind: 'full', label: 'The Supa Strikas · Full Episode · The Determinator' },
+          10: { id: 'sQQVlD2xPvE', kind: 'full', label: 'The Supa Strikas · Full Episode · Cool Joe and the Comet' },
+          11: { id: '4253mCRYWGM', kind: 'full', label: 'The Supa Strikas · Full Episode · Cheer and Loafing in Las Vegas' },
+          12: { id: 'epC3jrHOi-0', kind: 'full', label: 'The Supa Strikas · Full Episode · Total Replay' },
+          13: { id: 'MkJHTwreIOM', kind: 'full', label: 'The Supa Strikas · Full Episode · Fastest Gloves in the West' }
+        },
+        'supa-strikas-s6': {
+          // v66: Supa Strikas Season 6 — 13/13 official, The Supa Strikas - Kids Soccer Cartoon, all oEmbed-verified at build time.
+          1: { id: 'k9X1YpkClhM', kind: 'full', label: 'The Supa Strikas · Full Episode · The Brislovian Candidate' },
+          2: { id: 'gB0Z5jwi8o0', kind: 'full', label: 'The Supa Strikas · Full Episode · Fly Hard' },
+          3: { id: 'H6qckq3F7Gw', kind: 'full', label: 'The Supa Strikas · Full Episode · Living the El Life' },
+          4: { id: 'NmhxRUFUvdM', kind: 'full', label: 'The Supa Strikas · Full Episode · Sepak Attack' },
+          5: { id: 'iAndK4eRWj8', kind: 'full', label: 'The Supa Strikas · Full Episode · Hot Property' },
+          6: { id: 'racR4GlgG5s', kind: 'full', label: 'The Supa Strikas · Full Episode · Pitch Imperfect' },
+          7: { id: 'NBdLh-LP71k', kind: 'full', label: 'The Supa Strikas · Full Episode · Broken Record' },
+          8: { id: 'En8Mj9tdDTc', kind: 'full', label: 'The Supa Strikas · Full Episode · On Klaus Inspection' },
+          9: { id: 'ubZA3-MTA_M', kind: 'full', label: 'The Supa Strikas · Full Episode · With Fans Like These' },
+          10: { id: 'Yb-YhP6IfiY', kind: 'full', label: 'The Supa Strikas · Full Episode · Greetings From Sunny Feratuvia' },
+          11: { id: 'oWtz8O5VuSA', kind: 'full', label: 'The Supa Strikas · Full Episode · Training Daze' },
+          12: { id: 'jzPHgWBQSsE', kind: 'full', label: 'The Supa Strikas · Full Episode · Cool Aid' },
+          13: { id: 'r3rJyzNaQQE', kind: 'full', label: 'The Supa Strikas · Full Episode · The Crunch' }
+        },
+        'supa-strikas-s7': {
+          // v66: Supa Strikas Season 7 — 13/13 official, The Supa Strikas - Kids Soccer Cartoon, all oEmbed-verified at build time.
+          1: { id: '_-wlSX-vUv0', kind: 'full', label: 'The Supa Strikas · Full Episode · Fever Pitch' },
+          2: { id: 'EAGXvzNSCDE', kind: 'full', label: 'The Supa Strikas · Full Episode · Asoccerlypse Now' },
+          3: { id: 'c3Edyg_thW4', kind: 'full', label: 'The Supa Strikas · Full Episode · Your Latest Trick' },
+          4: { id: 'uWnTMS0FlHc', kind: 'full', label: 'The Supa Strikas · Full Episode · Weather or Not' },
+          5: { id: 'MZsTRqe4s7M', kind: 'full', label: 'The Supa Strikas · Full Episode · Mind Over Matador' },
+          6: { id: 'dfxkRx60iB4', kind: 'full', label: 'The Supa Strikas · Full Episode · Magnetic North' },
+          7: { id: 'c--9Kmmy2Io', kind: 'full', label: 'The Supa Strikas · Full Episode · Dry Spell' },
+          8: { id: 'uDDL3VYG6GM', kind: 'full', label: 'The Supa Strikas · Full Episode · The Perfect Match' },
+          9: { id: 'VIXPn4Rb110', kind: 'full', label: 'The Supa Strikas · Full Episode · T\'omb It May Concern' },
+          10: { id: 'oQaxPyj8Pek', kind: 'full', label: 'The Supa Strikas · Full Episode · Spirit of the Occasion' },
+          11: { id: '1qcgnb84vz4', kind: 'full', label: 'The Supa Strikas · Full Episode · Food for Thought' },
+          12: { id: 'NnOf6UQZUs0', kind: 'full', label: 'The Supa Strikas · Full Episode · Strika Chord' },
+          13: { id: 'dUBb7M-izAk', kind: 'full', label: 'The Supa Strikas · Full Episode · Game Over' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -7434,7 +7556,7 @@
           if (state.section === 'mylist' && !state.myList[d.id]) return false;
           if (state.section !== 'home' && state.section !== 'mylist' && d.section !== state.section) return false;
           if (state.era !== 'all' && eraOf(d) !== state.era) return false;
-          if (q && norm(d.title).indexOf(nq) === -1 && norm(d.genres.join(' ')).indexOf(nq) === -1) return false;
+          if (q && norm(d.title).indexOf(nq) === -1 && norm(d.genres.join(' ')).indexOf(nq) === -1 && norm(d.keywords || '').indexOf(nq) === -1) return false;
           return true;
         });
         if (state.sort === 'rating') list.sort(function(a,b){ return b.rating - a.rating; });
@@ -7549,6 +7671,7 @@
           html += sectionBlock('Beyblade', list.filter(function(d){ return d.section==='beyblade'; }));
           html += sectionBlock('Pokemon', list.filter(function(d){ return d.section==='pokemon'; }));
           html += sectionBlock('Mr. Bean', list.filter(function(d){ return d.section==='mrbean'; }));
+          html += sectionBlock('Supa Strikas', list.filter(function(d){ return d.section==='supastrikas'; }));
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }));
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -7873,7 +7996,7 @@
           return;
         }
         var hits = DRAMAS.filter(function(d) {
-          return norm(d.title).indexOf(nq) !== -1 || norm(d.genres.join(' ')).indexOf(nq) !== -1;
+          return norm(d.title).indexOf(nq) !== -1 || norm(d.genres.join(' ')).indexOf(nq) !== -1 || norm(d.keywords || '').indexOf(nq) !== -1;
         });
         if (!hits.length) {
           box.innerHTML = '<p class="search-view-hint">No dramas match “' + esc(raw) + '”. Try another title.</p>';
