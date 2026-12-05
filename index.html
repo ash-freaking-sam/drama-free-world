@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '74';
+      window.__APP_VERSION__ = '75';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -1829,7 +1829,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">105 dramas</span>
+            <span id="statTotal">107 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1867,6 +1867,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="wowp" type="button">Wizards of Waverly Place</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
@@ -2100,6 +2101,7 @@
                 <option value="wowp">Wizards of Waverly Place</option>
                 <option value="paddlepop">Paddle Pop</option>
                 <option value="kamenrider">Kamen Rider Dragon Knight</option>
+                <option value="turkish">Turkish</option>
                 <option value="phdrama">Philippines</option>
                 <option value="pkdrama">Pakistan</option>
               </select>
@@ -2360,6 +2362,8 @@
         { id:'paddle-pop-dinoterra', title:'Paddle Pop DinoTerra', section:'paddlepop', year:2013, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1b5e20,#43a047 55%,#ffca28)', syn:'Max and his friends travel back to the age of dinosaurs to protect the Dino Crystals from the Shadow Master.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-magilika', title:'Paddle Pop Magilika', section:'paddlepop', year:2014, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#4a148c,#7b1fa2 55%,#00e5ff)', syn:'Max enters the magical world of Magilika, where wizards, elves and dragons guard the power of the Magic Beans.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
         { id:'kamen-rider-dragon-knight', title:'Kamen Rider Dragon Knight', section:'kamenrider', year:2009, rating:6.3, episodes:40, runtime:'23 min', genres:['Tokusatsu','Action','Sci-Fi'], grad:'linear-gradient(150deg,#1a1a1a,#b71c1c 55%,#ff8f00)', syn:'Kit Taylor becomes Kamen Rider Dragon Knight, fighting the evil General Xaviax and his mirror-world Riders in the American adaptation of Kamen Rider Ryuki.', note:'Episodes are fan uploads — not official. (Full episodes are not on Toei\u2019s official YouTube channel; from Douglas Stewart\u2019s fan playlist.)' },
+        { id:'hayat-murat', title:'Hayat Murat', section:'turkish', year:2016, rating:7.9, episodes:110, runtime:'43 min', genres:['Romance','Comedy','Drama'], grad:'linear-gradient(150deg,#880e4f,#d81b60 55%,#ffab91)', syn:'Hayat, a young woman from a village, takes a job in Istanbul under a false identity and falls for her boss Murat — the Turkish hit A\u015fk Laftan Anlamaz (Love Doesn\u2019t Understand Words), dubbed in Hindi.', note:'Episodes are Hindi-dubbed fan uploads — not official. (No full Bangla-dubbed episodes are on YouTube; from the \u201cPyaar Lafzon Mein Kahan\u201d Hindi-dub playlist.)' },
+        { id:'feriha', title:'Feriha', section:'turkish', year:2011, rating:7.5, episodes:103, runtime:'38 min', genres:['Drama','Romance'], grad:'linear-gradient(150deg,#1a237e,#3949ab 55%,#90caf9)', syn:'Feriha, a poor girl on a scholarship at an elite university, hides her background and falls for playboy Emir — the Turkish hit Ad\u0131n\u0131 Feriha Koydum, dubbed in Hindi.', note:'Episodes are Hindi-dubbed fan uploads — not official. (No full Bangla-dubbed episodes are on YouTube; from the \u201cFeriha (Hindi Dubbed)\u201d playlist.)' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -2435,7 +2439,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -6460,6 +6464,247 @@
           39: { id: 'BsC_z4kkXEk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
           40: { id: 'ikkfnJ93kec', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' }
         },
+        'hayat-murat': {
+          // v75: Hayat Murat (Aşk Laftan Anlamaz, 2016) — 110 Hindi-cut episodes
+          // from the "Pyaar Lafzon Mein Kahan" Hindi-dub playlist
+          // PLBUuwzqYVijkNaVOZnH1X6WsrLA8hfzwZ (EP1-109) + EP110 (Final).
+          // Channel is an UNVERIFIED aggregator, NOT confirmed ZEE/Zindagi
+          // official. All 110 IDs oEmbed-verified at build time (author
+          // "Pyaar Lafzon Mein Kahan"); EP1/EP110 spot-checked playable
+          // via yt-dlp (2725s/2149s, public, age 0). Plain full episodes
+          // only — NOT the (4K) versions, promos or scene clips. Bangla dub:
+          // no full episodes on YouTube (only ~50s clips; full eps on paid
+          // Toffee only). fanKind 'Fan upload', NOT in FULL_EPISODE_DRAMAS,
+          // NOT in the Shuffle pool.
+          1: { id: 'vQZWCf-xDJw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          2: { id: 'EovRhFkIRV4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          3: { id: 'NREVzamiA_s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          4: { id: 'biw7ahpcFzA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          5: { id: 'rnFGBbbGzXU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          6: { id: 'GvvM-ADiiYE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          7: { id: '0anyK1-OQlM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          8: { id: 's7wLOrxdkrE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          9: { id: '_28qhG-_rFY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          10: { id: 'JCt_QO4RWxk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          11: { id: 'wO6k1s-Aq-w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          12: { id: 'tmok1FBJ0T8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          13: { id: 'svfuUniRUUo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          14: { id: 'tp_w9TlA-F0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          15: { id: '3efEc_X0Ms8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          16: { id: 'jZxlE6IoxvM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          17: { id: 'UGL7CIDYwyc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          18: { id: 'M2krOaWMnvI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          19: { id: 'Ci0yckwU-Do', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          20: { id: 'ihAifTacXXE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          21: { id: '0x7bosOHD_c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          22: { id: 'pXYnqj2Cx3Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          23: { id: 'LRfC8BccEkU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          24: { id: 'i4R3vFQo-FU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          25: { id: '89IEqV23ytA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          26: { id: '_dVhjMh5xEs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          27: { id: 'NWoUSpR-8Vw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          28: { id: 'S3NuOZGrUIU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          29: { id: 'nJ4LA1BAA1M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          30: { id: '1cHAxRXU_q4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          31: { id: 'b-Yswhn1S4c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          32: { id: 'fxexF2uS1G4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          33: { id: '183ARM-RGpU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          34: { id: '86sOsg6uHo0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          35: { id: 'w9yjL4HIlnk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          36: { id: 'D9wMpO8s4Dw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          37: { id: '7jf1FE093SQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          38: { id: 'UEVKK_NdLSs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          39: { id: 'CIA_FIvhbWo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          40: { id: 'JeULS28HiAM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          41: { id: 'rLCWCuOPjrA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          42: { id: 'xPBF3oHlqoA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          43: { id: 'cvRh6AfoyjI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          44: { id: '8ESIZ_HFK6o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          45: { id: 'n6PMHFcqdr8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          46: { id: 'E8BAnE4P-fQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          47: { id: 'zrj53QZumbE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          48: { id: 'GTlbVA0w4As', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          49: { id: 'SSW0Q3Zqw8U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          50: { id: 'tzNWoh362l8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          51: { id: 'PrGBmYqQSeA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          52: { id: 'M1DP-6lz33U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          53: { id: 'o-l04kIEH24', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          54: { id: 'hbiIpN0n_os', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          55: { id: 'fW223My0PE8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          56: { id: 'RCy0s06Mexo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          57: { id: 'YhbFRMd_f1U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          58: { id: '2VQLnRaSwrE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          59: { id: 'A71yOFynHCk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          60: { id: 'Q0Rgn-aAoZc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          61: { id: 'Bs27dN3pdLQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          62: { id: 'qzESZyI0F2Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          63: { id: 'wt-81sdrjD4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          64: { id: '-swlIcuinD8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          65: { id: 'RSRaCzJto9o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          66: { id: 'KY6TYhpPST4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          67: { id: 'Q_Ga11geQg4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          68: { id: '3YGPfyDN2Dw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          69: { id: 'WoVLhd9OgVw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          70: { id: 'yvLFES5JRjU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          71: { id: 'WRp8VN5eGYY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          72: { id: '4VbTGk7nmKA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          73: { id: 'pZT2v_epWX0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          74: { id: 'ck3airi3FjE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          75: { id: 'P0sEW78GfIg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          76: { id: 'NXOG95DnspQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          77: { id: '7Jly3FlDi8k', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          78: { id: 'LOFWyv8fI5A', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          79: { id: 'sdO2u45Vqn8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          80: { id: 'QWM0lXl0Vx8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          81: { id: 'zJ1vAmblMcE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          82: { id: 'bxt0O1tE6qQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          83: { id: '5E3e9Hdn5o4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          84: { id: '94nYS7AS_1E', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          85: { id: 'n-6RB94tIkM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          86: { id: 'ZMsE1cPnpi8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          87: { id: 'ysISxb3iNYU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          88: { id: 'IhvxlEMROxY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          89: { id: 'glI1r5I64_k', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          90: { id: 'p0jVC_rSQjY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          91: { id: 'PjyVJvKgINE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          92: { id: 'NCPFEiFjtGs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          93: { id: 'kxYtSLErpnk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          94: { id: 'Q28oqlIQmbs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          95: { id: 'ieeUsViR0EM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          96: { id: 'fg8Yu3-v7iA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          97: { id: '-Nh_uydGYzY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          98: { id: 'XCzyI4Z2jCU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          99: { id: 'EeCzJUow1BQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          100: { id: 'kBG01a4UT0o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          101: { id: 'bzcfwjvID8s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          102: { id: 'gCy4VdKU3OM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          103: { id: 'wS0Vukw6nDY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          104: { id: 'qejevC5Obfg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          105: { id: 'yZHbmBbQwU8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          106: { id: 'nG6hZMt2emw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          107: { id: '2QOyXRUrWY4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          108: { id: 'cI6Fvwy14q8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          109: { id: '6F0T9EzhmIs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' },
+          110: { id: 'MWaGLOM29co', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Pyaar Lafzon Mein Kahan · Fan upload' }
+        },
+        'feriha': {
+          // v75: Feriha (Adını Feriha Koydum, 2011-2012) — 103 Hindi-cut
+          // episodes (~38 min each) from the "Feriha (Hindi Dubbed)" playlist
+          // PLXwoZmwyWIUVI0heugNb8uV-rz6vdEi6c (EP1-102) + EP103.
+          // Channel is an UNVERIFIED aggregator, NOT confirmed ZEE/Zindagi
+          // official. All 103 IDs oEmbed-verified at build time (66 in the
+          // research tables + 37 re-verified at build; author "Feriha (Hindi
+          // Dubbed)"); EP1/EP103 spot-checked playable via yt-dlp (2302s/
+          // 2317s, public, age 0). Do NOT use the ~2h run (playlist
+          // PLP6yWB8mX39k — 25/34 embedding-disabled, will not play in the
+          // app). Bangla dub: no complete run on YouTube (scattered fan
+          // singles only). fanKind 'Fan upload', NOT in FULL_EPISODE_DRAMAS,
+          // NOT in the Shuffle pool. Rating 7.5 is a placeholder (TVMaze has
+          // no rating for this show).
+          1: { id: 'tWzBybkbbus', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          2: { id: 'XT_WPFAVX3Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          3: { id: 'UIjw8ZAdDlk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          4: { id: '3b5JlEsuK54', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          5: { id: 'wzHATnS_Iwk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          6: { id: 'jsrGB5_Bmq0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          7: { id: 'dNm3aCkJGP4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          8: { id: 'RYPeCBMp8dM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          9: { id: 'R4L2JROJUkw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          10: { id: '7hRmh3NsrZE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          11: { id: 'DkfKs93HSf4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          12: { id: 'LIcpMMp1rMY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          13: { id: 'oc9M01k6dlQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          14: { id: 'AoUawfNDmAw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          15: { id: '1ZVrsdlcEAA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          16: { id: 'qL39p50_6X8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          17: { id: '_SdgwZVTDkc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          18: { id: 'uqArxeFMblc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          19: { id: '8ONOutW9iGg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          20: { id: 'vrUYFYpYyxQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          21: { id: 'BMI5Hb7s4c4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          22: { id: 'WpYpOSituwA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          23: { id: 'lxyeRaRAsAQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          24: { id: 'FZ3SteG8sFw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          25: { id: 'muOOQuhSNZY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          26: { id: '0X3tbHL_JIc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          27: { id: 'EHBr80S6D9Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          28: { id: 'd7G5eTkU5ww', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          29: { id: 'cfhu8Wr8kpA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          30: { id: 'GpCJ28zRy64', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          31: { id: 'Wjd9_6qPZfw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          32: { id: 'GO1VGQuHAMA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          33: { id: 'fg6659rF55g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          34: { id: 'v3zmN9AZYpg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          35: { id: 'uLI46VTp2SU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          36: { id: 'qGnSPpHqxvs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          37: { id: 'trl9dU0MZ-I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          38: { id: 'Pm_dKm9Ds4o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          39: { id: 'XrKG0fVd_Vs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          40: { id: 'YGHHx4fCya4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          41: { id: 'f3DIRWQi_Yc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          42: { id: 'rP30f2zGSC0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          43: { id: 'uSz2_R80CDI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          44: { id: 'y6TiW9zGTMw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          45: { id: 'u_xUKNp54Ac', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          46: { id: 'xz68M3fJJPk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          47: { id: 'E10u8fB3p90', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          48: { id: 'Pa3ZPtpvevA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          49: { id: 'NnJEPB3k7E4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          50: { id: 'xNBoJBUltsI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          51: { id: 'GnCGVSY-Aq4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          52: { id: 'sOjLGuC05UI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          53: { id: 'TV2NlyX9Kuc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          54: { id: 'Yo1Am2Qy_hI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          55: { id: '4PKbulD0t4s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          56: { id: 'nuLrhXWEDKQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          57: { id: 'F147W59sDLQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          58: { id: 'BOahIIr3Z_8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          59: { id: 'KMFmr_aTpHc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          60: { id: 'cfepNM8Fiqo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          61: { id: 'BUh1GXiM9b8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          62: { id: 'oscEP4XZ7nY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          63: { id: 'bwrE5_y2k04', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          64: { id: 'qSEGJOW-yQg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          65: { id: 'AAWt6rhpaqY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          66: { id: 'pfInhH-8ZZg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          67: { id: '28ZQgVBbIHs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          68: { id: '3Fw5KQPD5do', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          69: { id: 'MLziW_t4ei0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          70: { id: 'sO1I_ub4r_8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          71: { id: 'Q20FMSWJJjA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          72: { id: 'G6BVZX5jipY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          73: { id: 'ZQjRynH_zjY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          74: { id: '7cde3oKxHXQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          75: { id: 'QvFF7RtVwRs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          76: { id: '1mNmDfsrWOs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          77: { id: 'WLntBggQE7k', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          78: { id: 'SXlIvM0UZR8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          79: { id: 'eN1njpQvabI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          80: { id: 'YedYzki5NTM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          81: { id: 'f5iMUptMASQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          82: { id: 'CVOD7E9Xpoo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          83: { id: 'QK39CnFJCDc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          84: { id: 'N6N-_eH0BPQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          85: { id: '9nSXfcGTBVI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          86: { id: 'MaxvXp6oQ0w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          87: { id: 'XR6r74rsPrU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          88: { id: 'bncRrEnwk6o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          89: { id: 'Vij4OSTeBC4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          90: { id: 'SL9iK7PDm1M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          91: { id: '_cXm7uVLono', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          92: { id: 'L2VGjcz1wuY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          93: { id: 'EaWD9m4iTag', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          94: { id: '8r_Oa2jupp4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          95: { id: 'IKOYhNL9N9o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          96: { id: 'ujtAn7bbyTU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          97: { id: 'Bl1KTL54z58', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          98: { id: 'OLncoh26TNU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          99: { id: 'ZeE-BGTDZxg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          100: { id: 'W-JYFrf63WY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          101: { id: 'hbHtObnTbQY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          102: { id: 'ScG9j_9jZvY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' },
+          103: { id: 'TMmMa_XUXH0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Feriha Hindi Dubbed · Fan upload' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -8005,6 +8250,7 @@
           html += sectionBlock('Wizards of Waverly Place', list.filter(function(d){ return d.section==='wowp'; }));
           html += sectionBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }));
           html += sectionBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }));
+          html += sectionBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }));
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }));
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
