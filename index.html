@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '63';
+      window.__APP_VERSION__ = '64';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">85 dramas</span>
+            <span id="statTotal">88 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2221,6 +2221,10 @@
         { id:'power-rangers-spd', title:'Power Rangers S.P.D.', section:'prangers', year:2005, rating:7.1, episodes:38, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#20060a,#8c1d2e 55%,#d14f6a)', syn:'In the year 2025, five cadets at the Space Patrol Delta academy — Jack, Sky, Bridge, Z and Sydney — become the S.P.D. Rangers to defend Earth from Emperor Gruumm\u2019s Troobian Empire, under the command of the alien Anubis Cruger.', free:'All 38 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
         { id:'power-rangers-rpm', title:'Power Rangers RPM', section:'prangers', year:2009, rating:7.1, episodes:32, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#2b1a0d,#8c4d1d 55%,#d18a4f)', syn:'In a post-apocalyptic Corinth, five young heroes — Scott, Flynn, Summer, Dillon and Ziggy — become the RPM Rangers to fight the computer virus Venjix and its robot armies, guided by the mysterious Doctor K.', free:'All 32 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
         { id:'power-rangers-jungle-fury', title:'Power Rangers Jungle Fury', section:'prangers', year:2008, rating:7.1, episodes:32, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#2b0d12,#7a1d2e 55%,#c94f5f)', syn:'Three students of the Pai Zhuq martial arts academy — Casey, Lily and Theo — become the Jungle Fury Rangers, mastering animal spirits to battle the evil Dai Shi and his Rinshi army.', free:'All 32 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
+        // v64: Mystic Force (2006, 32/32), Megaforce (2013, 20/20 + 2 specials) and Super Megaforce (2014, 20/20) — all official full episodes on Power Rangers' official YouTube channel, every ID oEmbed-verified at build time. Megaforce specials mapped as keys 21-22, not episodes.
+        { id:'power-rangers-mystic-force', title:'Power Rangers Mystic Force', section:'prangers', year:2006, rating:7.1, episodes:32, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#1a0d2b,#5b2a8c 55%,#9b6fd1)', syn:'Five teens in Briarwood are chosen as the Mystic Force Rangers, wielding ancient magic and the power of the Mystic Titans to hold back the armies of the Underworld.', free:'All 32 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
+        { id:'power-rangers-megaforce', title:'Power Rangers Megaforce', section:'prangers', year:2013, rating:7.1, episodes:20, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#1a0d1a,#7a1d5e 55%,#c94f9b)', syn:'Five teens — Troy, Noah, Jake, Emma and Gia — are chosen by the guardian Gosei to become the Megaforce Rangers and defend Earth from the invading Warstar aliens, with help from the mysterious Robo Knight.', free:'All 20 episodes plus 2 specials free in full on Power Rangers\u2019 official YouTube channel — original English audio. (The two specials are included below as Special.)' },
+        { id:'power-rangers-super-megaforce', title:'Power Rangers Super Megaforce', section:'prangers', year:2014, rating:7.1, episodes:20, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#0d2b28,#1d7a6e 55%,#4fc9b8)', syn:'The Megaforce Rangers unlock the legendary Super Megaforce powers — the keys of every Ranger team before them — to face Prince Vekar and the Armada fleet in the final battle for Earth.', free:'All 20 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
         // v54: Monsuno S1+S2 — full episodes on FamilyTime's licensed
         // YouTube channel (Questar AVOD; Amazon lists Monsuno's Studio
         // as "familytime"). Season 3 (13 eps) has no official YouTube
@@ -2352,6 +2356,7 @@
       function epLabel(d, ep) {
         if (d && d.id === 'a-love-so-beautiful' && ep === 24) return 'Special';
         if (d && d.id === 'mr-bean' && ep === 15) return 'Special';
+        if (d && d.id === 'power-rangers-megaforce' && (ep === 21 || ep === 22)) return 'Special';
         if (d && d.id === 'oh-my-emperor') {
           var s = ep <= 21 ? 'S1' : 'S2';
           var n = ep <= 21 ? ep : ep - 21;
@@ -2362,6 +2367,7 @@
       function epShort(d, ep) {
         if (d && d.id === 'a-love-so-beautiful' && ep === 24) return 'Special';
         if (d && d.id === 'mr-bean' && ep === 15) return 'Special';
+        if (d && d.id === 'power-rangers-megaforce' && (ep === 21 || ep === 22)) return 'Special';
         if (d && d.id === 'oh-my-emperor') return epLabel(d, ep);
         return 'EP ' + ep;
       }
@@ -2371,7 +2377,10 @@
       // drama as having 24 playable items.
       // v63: same pattern for Mr. Bean — the 84-min Best Bits
       // compilation special is mapped as key 15; d.episodes stays 14.
-      function epTotal(d) { return (d.episodes || 1) + (d && d.id === 'a-love-so-beautiful' ? 1 : 0) + (d && d.id === 'mr-bean' ? 1 : 0); }
+      // v64: same pattern for Megaforce — the two specials (Raising
+      // Spirits, Robo Knight Before Christmas) are mapped as keys 21
+      // and 22; d.episodes stays 20.
+      function epTotal(d) { return (d.episodes || 1) + (d && d.id === 'a-love-so-beautiful' ? 1 : 0) + (d && d.id === 'mr-bean' ? 1 : 0) + (d && d.id === 'power-rangers-megaforce' ? 2 : 0); }
       function ytSearch(d, ep) {
         var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
         return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
@@ -5420,6 +5429,89 @@
           31: { id: 'u1K56w2aH38', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
           32: { id: '3zaHohjoAh8', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
         },
+        'power-rangers-mystic-force': {
+          // v64: all 32 IDs oEmbed-verified at build time (author "Power Rangers Official", playlist PLbt09tWqepBSmLrNIPjhW4WMOo-Jmkc_q; the playlist's 33rd video is a 20-sec clip, excluded).
+          1: { id: 'dQRcQs74vQQ', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          2: { id: '6iDsVMw9Lwg', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          3: { id: 'sEsK2gO2v2s', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          4: { id: 'ogMNSzPcEo0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          5: { id: '8lTXepUyya4', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          6: { id: '60o8NEkhwCw', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          7: { id: 'OtnuCWLC5VI', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          8: { id: 'TQXKRExAF3s', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          9: { id: '6HAo4K1drv0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          10: { id: 'f3E9o2c4rh0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          11: { id: 'xL7NlOPKlb8', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          12: { id: 'nl4PFT7Izyc', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          13: { id: 'TWZDyyAxhfY', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          14: { id: '0O1njOgN1IM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          15: { id: 'ZGkXkmPOhyc', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          16: { id: 'WgaReg3nwNY', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          17: { id: 'Ql1ZnAQlW_g', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          18: { id: '_wznNQCqMmU', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          19: { id: 'pYyokEYKS8c', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          20: { id: 'K-xuYc-0lbs', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          21: { id: 'zSUyAah30I0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          22: { id: 'q0dLN7ZV0gU', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          23: { id: 'vstrSpTmYDM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          24: { id: 'DYbUsBTxoys', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          25: { id: 'hxuDj_ZvORo', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          26: { id: 'LCoQOuoPiNY', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          27: { id: 'BUubQqQpM5c', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          28: { id: 'DduGdPSZ8_I', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          29: { id: 'Un7HoD1dbcA', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          30: { id: 'b6haLihpins', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          31: { id: 'Iu2wUHZ1X8M', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          32: { id: 'mu_pjwVoolo', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+        },
+        'power-rangers-megaforce': {
+          // v64: all 20 episodes + 2 specials oEmbed-verified at build time (author "Power Rangers Official", playlist PLbt09tWqepBQesFCquGwDUmCdst2BFKlU). Keys 21-22 are the specials, NOT episodes.
+          1: { id: 'KQmNKJxyMjE', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          2: { id: 'pDrc6KKiozM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          3: { id: '4oQ-Qu_KUcI', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          4: { id: 'V9pKX6U7GIA', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          5: { id: 'Fy0NuuryWlA', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          6: { id: '8RVDvu0CxAY', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          7: { id: 'U3sUFL76A1w', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          8: { id: 'ixUXo8MwCa8', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          9: { id: 'vcZHJAJMlbQ', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          10: { id: 'DFBbmofWGCA', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          11: { id: 'y14iApvvnjo', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          12: { id: 'XxwfNsHS_M8', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          13: { id: 'WHaGv9E94y0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          14: { id: 'ZLDbMRiQ7so', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          15: { id: 'y1spw8DgX4k', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          16: { id: 'Mu0wFzC4_NU', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          17: { id: 'cjAerlVsLjk', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          18: { id: 'otVyLBVDyE4', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          19: { id: '26NhJHKZOKQ', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          20: { id: 'sSrODdH1qNo', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          21: { id: 'jSb_eLq6AIM', kind: 'full', label: 'Power Rangers Official · Raising Spirits (Halloween Special) · English audio' },
+          22: { id: 'EnqdwZulFj8', kind: 'full', label: 'Power Rangers Official · The Robo Knight Before Christmas (Christmas Special) · English audio' },
+        },
+        'power-rangers-super-megaforce': {
+          // v64: all 20 IDs oEmbed-verified at build time (author "Power Rangers Official", playlist PLbt09tWqepBTfAwAwWSZi46hNc-HDOfB8; the playlist's 21st video is a clip, excluded).
+          1: { id: 'crTBdiEKVlY', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          2: { id: '9Tqo3xVGWwU', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          3: { id: 'B1bZ-A5LKRw', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          4: { id: 'EewEU9nWluc', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          5: { id: '1MLcuwLF6oM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          6: { id: 'qYrAJGB8rdE', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          7: { id: 'Jm0Ud3g68-8', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          8: { id: 'i7kPavLqxcM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          9: { id: 'l81nX-04Q08', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          10: { id: 'AeWLaAtjR6M', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          11: { id: 'kRkWseiwjCs', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          12: { id: 'ACaXjBohgNE', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          13: { id: '88AhKRet3u8', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          14: { id: '6N5imEer52A', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          15: { id: 'kuwumKgAv8o', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          16: { id: 'UWh_n614qvA', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          17: { id: 'CRh3VXFM18w', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          18: { id: 'sgGePE1d1Ac', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          19: { id: '9SMSjaqwHTM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          20: { id: 'eHvhzRKbop4', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+        },
         'ryukendo': {
           // v50: the ONE non-official show in the app — fan-subtitled
           // English-sub episodes from the "Ryukendo Uploads" fan channel
@@ -5890,7 +5982,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -7452,6 +7544,15 @@
           if (d.id === 'mr-bean') {
             eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">84 min</span>' +
               '<a href="' + ytSearch(d, 15) + '" target="_blank" rel="noopener" data-play-episode="15">▶ Watch</a></div>';
+          }
+          // v64: Megaforce specials — Raising Spirits (Halloween,
+          // 23 min) and The Robo Knight Before Christmas (23 min),
+          // mapped as keys 21 and 22; not Episodes 21/22.
+          if (d.id === 'power-rangers-megaforce') {
+            eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">23 min</span>' +
+              '<a href="' + ytSearch(d, 21) + '" target="_blank" rel="noopener" data-play-episode="21">▶ Watch</a></div>' +
+              '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">23 min</span>' +
+              '<a href="' + ytSearch(d, 22) + '" target="_blank" rel="noopener" data-play-episode="22">▶ Watch</a></div>';
           }
         }
         document.getElementById('epList').innerHTML = eps;
