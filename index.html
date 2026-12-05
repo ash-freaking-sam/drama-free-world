@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '72';
+      window.__APP_VERSION__ = '73';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -434,6 +434,12 @@
       body.tv-mode .player-btn svg { width: 28px; height: 28px; }
       body.tv-mode .player-time { font-size: 1.05rem; }
       body.tv-mode .player-seek { height: 9px; }
+      /* v73: the focused seek slider must be unmistakable on TV —
+         gold ring around the track and a big gold thumb, so Sami
+         always sees where the scene-scrub control is. */
+      body.tv-mode .player-seek:focus { outline: 6px solid var(--gold); outline-offset: 8px; }
+      body.tv-mode .player-seek:focus::-webkit-slider-thumb { width: 34px; height: 34px; background: var(--gold); }
+      body.tv-mode .player-seek:focus::-moz-range-thumb { width: 34px; height: 34px; background: var(--gold); }
       /* Quality selector (v23): a small menu above the control bar.
          setPlaybackQuality is only a suggestion — YouTube plays the
          closest available quality and reports it back, so a missing
@@ -909,6 +915,30 @@
       body.tv-mode .ep-row a { font-size: 1.2rem; }
       body.tv-mode .dialog-body h2 { font-size: 2rem; }
       body.tv-mode .dialog-body p.syn { font-size: 1.15rem; }
+      /* v73: the TV app must never feel like a website (Sami's
+         standing rule) — no site-style footer text, and no small
+         touch-sized controls: dialogs, forms and the search view
+         get big TV-sized targets. */
+      body.tv-mode footer { display: none; }
+      body.tv-mode .dialog-close { width: 64px; height: 64px; font-size: 1.6rem; }
+      body.tv-mode .sort-select { font-size: 1.2rem; padding: 14px 20px; }
+      body.tv-mode .search-view-bar input { font-size: 1.4rem; padding: 16px 24px; min-height: 64px; }
+      body.tv-mode .field input, body.tv-mode .field select, body.tv-mode .field textarea { font-size: 1.2rem; padding: 14px 16px; min-height: 56px; }
+      body.tv-mode .field label { font-size: 1.15rem; }
+      body.tv-mode .swatch { width: 64px; height: 64px; min-height: 64px; }
+      body.tv-mode .player-comment-form input { font-size: 1.15rem; padding: 12px 16px; min-height: 52px; }
+      /* v73: categories must look beautiful on TV (Sami) — big
+         clear section headers, readable show names, clean row
+         spacing, and an unmistakable focused show. */
+      body.tv-mode .section-head { margin: 48px 0 18px; }
+      body.tv-mode .section-head h2 { font-size: 2.4rem; }
+      body.tv-mode .section-head h2::before { width: 6px; }
+      body.tv-mode .section-head p { font-size: 1.15rem; }
+      body.tv-mode .grid { row-gap: 36px; column-gap: 28px; }
+      body.tv-mode .card-body { padding: 18px 18px 20px; }
+      body.tv-mode .card-body h3 { line-height: 1.3; }
+      body.tv-mode .poster-card:focus, body.tv-mode .poster-card:focus-visible { position: relative; z-index: 3; box-shadow: 0 24px 48px rgba(0,0,0,.55); }
+      body.tv-mode .poster-card:focus .card-body h3, body.tv-mode .poster-card:focus-visible .card-body h3 { color: #fff; }
       body.tv-mode :focus-visible {
         outline: 6px solid var(--gold); outline-offset: 4px;
         box-shadow: 0 0 0 10px rgba(255, 179, 64, .3);
@@ -1725,10 +1755,9 @@
       </div>
       <button class="btn btn-add add-btn add-drama-trigger" type="button">＋ Add Drama</button>
       <button class="btn btn-accent download-btn download-btn-top" type="button">⬇ Download App</button>
-      <button class="btn tv-toggle" id="tvToggle" type="button" aria-pressed="false">TV Mode</button>
     </div>
 
-    <div class="tv-hint" id="tvHint" aria-hidden="true">Remote: ← ↑ → ↓ diye ghuro &nbsp;·&nbsp; OK diye kholo / play-pause &nbsp;·&nbsp; player-e ← → diye 10s age-pore &nbsp;·&nbsp; Back diye fire jao</div>
+    <div class="tv-hint" id="tvHint" aria-hidden="true">Remote: ← ↑ → ↓ diye ghuro &nbsp;·&nbsp; OK diye kholo / play-pause &nbsp;·&nbsp; player-e ← → diye button bodlo, ↑ diye seek, seek-e ← → chap diye druto tano &nbsp;·&nbsp; Back diye fire jao</div>
 
     <main>
       <!-- Featured — rotating hero carousel (v35): one featured drama
@@ -8585,8 +8614,13 @@
       // On when the device reports itself as a TV, or when the link ends
       // with ?tv=1 — so the TV link always opens straight into the TV
       // layout, even in a TV browser that does not call itself a TV.
-      // The TV Mode button toggles it anywhere else. In TV mode the
-      // D-pad arrows move a big gold focus ring between cards and
+      // v73: the TV Mode toggle button is gone — Sami wants TV mode
+      // always on in the TV app, with no way to switch it off. TV
+      // mode now comes only from ?tv=1 (what the TV app loads) or
+      // from the TV auto-detection below. The phone app is
+      // unchanged: no TV mode unless ?tv=1 is opened deliberately.
+      // In TV mode the D-pad arrows move a big gold focus ring
+      // between cards and buttons, OK/Enter opens the focused item,
       // buttons, OK/Enter opens the focused item, and Back/Escape
       // closes an open detail view and returns to the grid.
       var tvToggle = document.getElementById('tvToggle');
@@ -8604,7 +8638,7 @@
         // the audio would keep playing with no way to stop it.
         if (!on && miniPlayerShown()) stopMiniPlayback();
         document.body.classList.toggle('tv-mode', on);
-        tvToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if (tvToggle) tvToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
         if (on) {
           var first = document.querySelector('.poster-card');
           if (first) first.focus();
@@ -8614,9 +8648,6 @@
           toast('TV mode on — remote arrows to move, OK to open');
         }
       }
-      tvToggle.addEventListener('click', function() {
-        setTvMode(!document.body.classList.contains('tv-mode'));
-      });
       // v44: a TV browser rarely says "Android TV" in its user agent —
       // Downloader's WebView and Chrome on Sami's Singer Android TV
       // report a plain Android UA, so the regex above missed his TV
@@ -8642,7 +8673,7 @@
       }
       if (tvParamOn() || isTvScreen() || /Android TV|SmartTV|SMART-TV|HbbTV|BRAVIA|AFT|Tizen|Web0S|NetCast/i.test(navigator.userAgent || '')) {
         document.body.classList.add('tv-mode');
-        tvToggle.setAttribute('aria-pressed', 'true');
+        if (tvToggle) tvToggle.setAttribute('aria-pressed', 'true');
       }
       // v44: on TV, warm the player API up right away instead of
       // waiting for an idle moment — a TV is almost always opened
@@ -8650,19 +8681,58 @@
       // parse the script, so the idle wait was the whole first-Watch
       // delay. ensureYtApi dedupes, so the idle pre-warm is harmless.
       if (document.body.classList.contains('tv-mode')) ensureYtApi();
-      // Back / Escape in TV mode: close an open dialog first and return
-      // focus to the grid; leave the search box instead of closing
-      // anything. With nothing open, Back is left to the TV itself.
+      // v73: Back / Escape in TV mode — one layer per press, topmost
+      // first: open player menu -> search view -> open dialog ->
+      // mini-player playback. A text field / select blurs first (and
+      // focus lands on the nearest control, never on <body>), except
+      // the search view's own input, where Back closes the search
+      // view at once. With nothing open, Back is left to the TV
+      // itself. (v72 bug fixed here: closing a dialog used to fall
+      // through and stop the mini-player in the same press.)
       document.addEventListener('keydown', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
         var isBack = e.key === 'Escape' || e.key === 'BrowserBack' || e.keyCode === 10009 || e.keyCode === 461 || e.key === 'Backspace';
         if (!isBack) return;
-        var tag = document.activeElement && document.activeElement.tagName;
-        if (tag === 'INPUT' || tag === 'TEXTAREA') { document.activeElement.blur(); e.preventDefault(); return; }
+        var ae = document.activeElement;
+        var tag = ae && ae.tagName;
         // v26: in true fullscreen, TV Back exits fullscreen only —
         // it must not close the player as well. The next Back, in
         // small screen, closes the player as before.
         if (document.fullscreenElement) { e.preventDefault(); exitTrueFullscreen(); return; }
+        // The search view's own input: Back closes the search view.
+        if (ae === searchViewInput && !searchView.hidden) {
+          e.preventDefault();
+          closeSearchView();
+          var f1 = document.querySelector('.poster-card');
+          if (f1) f1.focus();
+          return;
+        }
+        // Any other text field / select: blur, then focus the
+        // nearest visible control so the remote never strands.
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+          e.preventDefault();
+          ae.blur();
+          if (!tvFocusNearest(ae)) { var f2 = document.querySelector('.poster-card'); if (f2) f2.focus(); }
+          return;
+        }
+        // An open player menu closes first — not the player.
+        var openMenu = document.querySelector('.player-quality-menu.open, .player-speed-menu.open, .player-sleep-menu.open');
+        if (openMenu) {
+          e.preventDefault();
+          openMenu.classList.remove('open');
+          var owner = openMenu.id === 'playerQualityMenu' ? playerQualityBtn :
+            openMenu.id === 'playerSpeedMenu' ? playerSpeedBtn : playerSleepBtn;
+          if (owner) { owner.focus(); tvReveal(owner); }
+          return;
+        }
+        // The full-screen search view closes next.
+        if (!searchView.hidden) {
+          e.preventDefault();
+          closeSearchView();
+          var f3 = document.querySelector('.poster-card');
+          if (f3) f3.focus();
+          return;
+        }
         // Close the TOPMOST open dialog (the player sits above the
         // detail dialog when both are open), not the first in the DOM.
         var openDlgs = document.querySelectorAll('dialog[open]');
@@ -8674,6 +8744,7 @@
             var first = document.querySelector('.poster-card');
             if (first) first.focus();
           }
+          return;
         }
         // v47: with nothing open, Back stops background playback
         // instead of leaving the TV with audio and no visible UI.
@@ -8817,6 +8888,29 @@
         });
         return els;
       }
+      // v73: after Back blurs a text field / select, put the focus
+      // on the nearest visible control instead of leaving it on
+      // <body> (where the next arrow press would jump to the first
+      // element on the page).
+      function tvFocusNearest(el) {
+        var openDlgs = document.querySelectorAll('dialog[open]');
+        var scope = openDlgs.length ? openDlgs[openDlgs.length - 1] : null;
+        if (!scope && !document.getElementById('searchView').hidden) scope = document.getElementById('searchView');
+        var els = tvFocusables(scope);
+        if (!els.length) return false;
+        var r = el.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var best = null, bestScore = Infinity;
+        for (var i = 0; i < els.length; i++) {
+          if (els[i] === el) continue;
+          var b = els[i].getBoundingClientRect();
+          var dx = (b.left + b.width / 2) - cx, dy = (b.top + b.height / 2) - cy;
+          var score = dx * dx + dy * dy;
+          if (score < bestScore) { bestScore = score; best = els[i]; }
+        }
+        if (best) { best.focus(); tvReveal(best); return true; }
+        return false;
+      }
       function tvGeometric(cur, els, dir) {
         var r = cur.getBoundingClientRect();
         var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -8885,13 +8979,27 @@
       // v72: arrow keys inside the player. Returns true when the key
       // is handled here (the caller must not run the generic
       // navigator afterwards).
-      function tvPlayerArrow(dir, ae) {
+      // v73: scrub acceleration — holding Left/Right on the seek
+      // slider (key repeat) scrubs faster in bigger steps: 10s,
+      // then 30s, then 60s, so a whole scene can be skipped
+      // quickly. The step resets on a fresh press, a direction
+      // change, or when focus leaves the slider. (A remote that
+      // sends only discrete presses still scrubs ±10s per press.)
+      var tvScrubDir = null, tvScrubCount = 0;
+      function tvScrubStep(dir, ev) {
+        if (ev && ev.repeat && dir === tvScrubDir) tvScrubCount++;
+        else { tvScrubCount = 0; tvScrubDir = dir; }
+        return tvScrubCount <= 1 ? 10 : tvScrubCount <= 4 ? 30 : 60;
+      }
+      function tvPlayerArrow(dir, ae, ev) {
         if (!playerDlg.open || !playerEnd.hidden) return false;
+        if (ae !== playerSeek) { tvScrubDir = null; tvScrubCount = 0; }
         var isLR = dir === 'left' || dir === 'right';
-        // Seek slider: Left/Right seek ±10s (the v38 shortcut lives
-        // here now); Down drops to the play button.
+        // Seek slider: Left/Right scrub the scene; holding the key
+        // scrubs faster in bigger steps. Down drops to the play
+        // button.
         if (ae === playerSeek) {
-          if (isLR) { seekBy(dir === 'left' ? -10 : 10); flashSeek(dir === 'left' ? -10 : 10); return true; }
+          if (isLR) { var step = tvScrubStep(dir, ev); var d = dir === 'left' ? -step : step; seekBy(d); flashSeek(d); return true; }
           if (dir === 'down') { playerPlayBtn.focus(); tvReveal(playerPlayBtn); return true; }
           return true; // Up: top edge, nothing above the seek bar.
         }
@@ -8950,9 +9058,16 @@
         if (!dir) return;
         var ae = document.activeElement;
         var tag = ae && ae.tagName;
-        // Text fields keep their own arrow keys (caret, volume steps)
-        // — except the player sliders, handled below.
-        if ((tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') && ae !== playerSeek && ae !== playerVol) return;
+        // v73: text fields and selects on TV. Left/Right in a text
+        // field stays the caret (native), but Up/Down moves the focus
+        // to the next control — otherwise the remote strands inside
+        // the field (search, comments, Add Drama) with no way out.
+        // A select is the mirror: Up/Down changes the option
+        // natively, Left/Right moves the focus on. The player
+        // sliders are exempt — handled below.
+        var isField = (tag === 'INPUT' || tag === 'TEXTAREA') && ae !== playerSeek && ae !== playerVol;
+        if (isField && (dir === 'left' || dir === 'right')) return;
+        if (tag === 'SELECT' && (dir === 'up' || dir === 'down')) return;
         // Volume slider: Up/Down steps the volume natively (a range
         // input steps on Up/Down too). Left/Right walks the bar -
         // if Left/Right stepped the volume here, the bar walk would
@@ -8968,7 +9083,7 @@
         if (!scope && !document.getElementById('searchView').hidden) scope = document.getElementById('searchView');
         // Player-specific arrow handling (bar walk, seek slider,
         // menus). True = handled, no generic navigation.
-        if (playerDlg.open && playerEnd.hidden && tvPlayerArrow(dir, ae)) return;
+        if (playerDlg.open && playerEnd.hidden && tvPlayerArrow(dir, ae, e)) return;
         var els = tvFocusables(scope);
         if (!els.length) return;
         var cur = ae;
