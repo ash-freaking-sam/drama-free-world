@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '46';
+      window.__APP_VERSION__ = '47';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1619,6 +1619,50 @@
       body.tv-mode .hero { box-shadow: 0 8px 24px rgba(0,0,0,.4); }
       body.tv-mode .toolbar { box-shadow: 0 4px 12px rgba(0,0,0,.35); }
       body.tv-mode .player-end-feature { box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+      /* ---------- v47: TV mini-player, Shuffle, skip buttons ---------- */
+      /* Shuffle button lives next to the hero Play button but only
+         on TV — phones keep the hero exactly as it is. */
+      #heroShuffleBtn { display: none; }
+      body.tv-mode #heroShuffleBtn { display: inline-flex; }
+      /* Skip buttons sit in the player bar beside the play button,
+         TV only — the phone bar is untouched (display: none there,
+         so they are not focusable and take no space). The round
+         .player-btn shape becomes a wide pill so the label reads. */
+      .player-skip-btn { display: none; }
+      body.tv-mode .player-skip-btn {
+        display: inline-flex; min-width: 92px; height: 64px;
+        border-radius: 14px; padding: 0 16px;
+        font-size: 1.2rem; font-weight: 800; letter-spacing: .02em;
+      }
+      /* Now Playing bar (TV only): a slim fixed bar at the bottom of
+         the home screen while a video keeps playing in the
+         background. No blur, no big shadows — the v44/v46 smoothness
+         rules stay in force. Hidden everywhere unless TV mode and
+         the bar is shown (the [hidden] attribute hides it). */
+      .mini-player { display: none; }
+      body.tv-mode .mini-player:not([hidden]) {
+        display: flex; align-items: center; gap: 16px;
+        position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: 18px; z-index: 80; width: min(1100px, calc(100vw - 48px));
+        background: #1d1830; border: 1px solid var(--line);
+        border-radius: 16px; padding: 12px 18px;
+        box-shadow: 0 8px 24px rgba(0,0,0,.45); color: var(--ink);
+      }
+      body.tv-mode .mini-player-poster { flex: 0 0 64px; width: 64px; height: 96px; border-radius: 8px; overflow: hidden; background: #2a2140; }
+      body.tv-mode .mini-player-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      body.tv-mode .mini-player-info { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      body.tv-mode .mini-player-title { font-size: 1.3rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      body.tv-mode .mini-player-ep { font-size: 1.05rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      body.tv-mode .mini-player-btn {
+        flex: 0 0 auto; min-width: 72px; height: 64px; padding: 0 18px;
+        border-radius: 12px; border: 1px solid rgba(255,255,255,.25);
+        background: rgba(255,255,255,.10); color: #fff;
+        font-size: 1.15rem; font-weight: 800; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      body.tv-mode .mini-player-btn svg { width: 28px; height: 28px; }
+      body.tv-mode .mini-player-watch { background: var(--brand-grad); border-color: transparent; }
+      body.tv-mode .mini-player-btn:focus { outline: 4px solid var(--gold); outline-offset: 2px; }
     </style>
   </head>
   <body>
@@ -1688,6 +1732,9 @@
           <div class="hero-actions">
             <button class="btn btn-accent" id="heroPlayBtn" type="button" data-open-drama="hidden-love">▶ Play</button>
             <button class="btn btn-ghost" type="button" id="heroListBtn">+ My List</button>
+            <!-- v47: Shuffle Play (TV only — hidden on phones by CSS):
+                 plays a random drama + random mapped full episode. -->
+            <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
             <span id="statTotal">59 dramas</span>
@@ -1745,6 +1792,26 @@
       </footer>
     </main>
 
+    <!-- v47: Now Playing bar (TV only) — closing the player on TV
+         keeps the video playing in the background; this slim bar at
+         the bottom of the home screen shows what is playing, with
+         Play/Pause, Watch (reopen the full player at the same spot)
+         and Stop. It stays hidden on phones, where closing the
+         player stops playback as before. -->
+    <div class="mini-player" id="miniPlayer" hidden>
+      <span class="mini-player-poster"><img id="miniPlayerPosterImg" src="" alt="" onerror="this.style.display='none'" /></span>
+      <span class="mini-player-info">
+        <span class="mini-player-title" id="miniPlayerTitle"></span>
+        <span class="mini-player-ep" id="miniPlayerEp"></span>
+      </span>
+      <button class="mini-player-btn" id="miniPlayerPlayBtn" type="button" aria-label="Play or pause">
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+      <button class="mini-player-btn mini-player-watch" id="miniPlayerWatchBtn" type="button">▶ Watch</button>
+      <button class="mini-player-btn" id="miniPlayerStopBtn" type="button" aria-label="Stop playback">■ Stop</button>
+    </div>
+
     <!-- Detail dialog -->
     <dialog id="detailDialog" aria-labelledby="detailTitle">
       <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
@@ -1787,6 +1854,11 @@
               <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
               <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
             </button>
+            <!-- v47: skip buttons beside the play button, TV only
+                 (hidden on phones by CSS) — in addition to the
+                 Left/Right remote seek. -->
+            <button class="player-btn player-skip-btn" id="playerBack10Btn" type="button" aria-label="Back 10 seconds">−10s</button>
+            <button class="player-btn player-skip-btn" id="playerFwd30Btn" type="button" aria-label="Forward 30 seconds">+30s</button>
             <button class="player-btn" id="playerNextBtn" type="button" aria-label="Next episode">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l8-7z" fill="currentColor"/><path d="M16 5h2v14h-2z" fill="currentColor"/></svg>
             </button>
@@ -4680,6 +4752,9 @@
       var playerUpNextRow = document.getElementById('playerUpNextRow');
       // Bottom bar (v24, YouTube-style layout): Next, volume, CC.
       var playerNextBtn = document.getElementById('playerNextBtn');
+      // v47: skip buttons (TV only) in the player bar.
+      var playerBack10Btn = document.getElementById('playerBack10Btn');
+      var playerFwd30Btn = document.getElementById('playerFwd30Btn');
       var playerVolBtn = document.getElementById('playerVolBtn');
       var playerVol = document.getElementById('playerVol');
       var playerCcBtn = document.getElementById('playerCcBtn');
@@ -4822,7 +4897,9 @@
       // never also fires two play/pause toggles.
       var lastTapAt = 0, lastTapSide = null, tapTimer = null, flashTimer = null;
       function flashSeek(delta) {
-        playerSeekFlash.textContent = delta < 0 ? '−10s' : '+10s';
+        // v47: the label comes from the delta, so the +30s skip
+        // button shows "+30s" and double-tap still shows "−10s"/"+10s".
+        playerSeekFlash.textContent = (delta < 0 ? '−' : '+') + Math.abs(delta) + 's';
         playerSeekFlash.classList.remove('show-left', 'show-right');
         void playerSeekFlash.offsetWidth;
         playerSeekFlash.classList.add(delta < 0 ? 'show-left' : 'show-right');
@@ -5038,6 +5115,9 @@
           if (q) q.style.display = playing ? 'block' : 'none';
           btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
         });
+        // v47: keep the Now Playing bar's Play/Pause icon in step
+        // with the real player (it no-ops while the bar is hidden).
+        syncMiniPlayerPlayIcon();
       }
       // v37: the seek slider glides on requestAnimationFrame instead
       // of a 500ms interval, so it moves smoothly instead of jumping
@@ -5246,7 +5326,20 @@
               }
             }
             else if (e.data === window.YT.PlayerState.PAUSED) { hidePlayerLoading(); setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); }
-            else if (e.data === window.YT.PlayerState.ENDED) { setPlayIcons(false); stopSeekTimer(); updateSeek(); var pv = playerCurrent ? (OFFICIAL_VIDEOS[playerCurrent.id] || {})[playerCurrent.ep] : null; if (pv && pv.parts && playerPartIndex < pv.parts.length - 1) { playerPartIndex++; try { ytPlayer.loadVideoById(pv.parts[playerPartIndex]); } catch (e2) {} setPlayerLabel(pv); } else if (loopOn && playerCurrent) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); if (pv && pv.parts) { playerPartIndex = 0; try { ytPlayer.loadVideoById(pv.parts[0]); } catch (e2) {} setPlayerLabel(pv); } else { try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e2) {} } } else { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showEndScreen(); } }
+            else if (e.data === window.YT.PlayerState.ENDED) {
+              setPlayIcons(false); stopSeekTimer(); updateSeek();
+              var pv = playerCurrent ? (OFFICIAL_VIDEOS[playerCurrent.id] || {})[playerCurrent.ep] : null;
+              if (pv && pv.parts && playerPartIndex < pv.parts.length - 1) { playerPartIndex++; try { ytPlayer.loadVideoById(pv.parts[playerPartIndex]); } catch (e2) {} setPlayerLabel(pv); }
+              else if (loopOn && playerCurrent) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); if (pv && pv.parts) { playerPartIndex = 0; try { ytPlayer.loadVideoById(pv.parts[0]); } catch (e2) {} setPlayerLabel(pv); } else { try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e2) {} } }
+              // v47: while minimized (dialog closed, Now Playing bar
+              // up), an ended episode just stops — no end screen and
+              // no autoplay countdown, or the countdown would switch
+              // playerCurrent to the next episode while the finished
+              // video is still loaded. The user picks the next one
+              // from the full player (Watch on the bar).
+              else if (!playerDlg.open) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); }
+              else { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showEndScreen(); }
+            }
             else if (e.data === window.YT.PlayerState.CUED) { hidePlayerLoading(); setPlayIcons(false); showPlayerControls(); }
           },
           onPlaybackQualityChange: function(e) { setQualityLabel(e.data); },
@@ -5556,6 +5649,9 @@
         }
         var partTxt = (v.parts && v.parts.length > 1) ? ' · Part ' + (playerPartIndex + 1) + ' of ' + v.parts.length : '';
         el.innerHTML = '<b>✓ ' + (v.kind === 'full' ? 'Official full episode' : 'Official highlights') + '</b> — ' + esc(v.label) + partTxt;
+        // v47: a part change (Secret Garden) or a new episode also
+        // refreshes the Now Playing bar's text when it is showing.
+        syncMiniPlayerText();
       }
       function loadEpisode(d, ep, resumeAt) {
         var v = (OFFICIAL_VIDEOS[d.id] || {})[ep];
@@ -5618,7 +5714,12 @@
       // every case (close button, Escape, TV remote Back): the
       // dialog's close event tears the API player down, clears the
       // iframe src, and exits true fullscreen / unlocks orientation.
-      playerDlg.addEventListener('close', function() {
+      // v47: EXCEPT on TV while a video is loaded — there, closing
+      // the player keeps the video playing in the background and the
+      // Now Playing bar takes over (same player instance, same
+      // position, Continue Watching keeps saving). Stop on the bar
+      // runs the full teardown below. Phones keep the old behaviour.
+      function teardownPlayer() {
         saveCurrentProgress();
         destroyApiPlayer();
         hideEndScreen();
@@ -5646,7 +5747,114 @@
         playerPartIndex = 0;
         playerResumePending = 0;
         if (hadCurrent) render();
+      }
+      playerDlg.addEventListener('close', function() {
+        // Keep playing in the background on TV: the video must be
+        // loaded in the API player, and the end screen must not be
+        // up (a finished video has nothing to keep playing).
+        if (document.body.classList.contains('tv-mode') && playerCurrent &&
+            playerMode === 'api' && ytPlayer && ytPlayerReady && playerEnd.hidden) {
+          saveCurrentProgress();
+          showMiniPlayer();
+          return;
+        }
+        teardownPlayer();
       });
+
+      // ---------- v47: TV mini-player, Shuffle Play, skip buttons ----------
+      // Mini-player (Now Playing bar, TV only): the same YT player
+      // instance keeps running inside the closed dialog (its iframe
+      // is hidden, the audio keeps playing) and this bar shows what
+      // is playing. Play/Pause toggles the same player, Watch
+      // reopens the full player at the same position, Stop does the
+      // full teardown. Phones never see the bar: closing the player
+      // on a phone stops playback as before.
+      var miniPlayer = document.getElementById('miniPlayer');
+      var miniPlayerPosterImg = document.getElementById('miniPlayerPosterImg');
+      var miniPlayerTitle = document.getElementById('miniPlayerTitle');
+      var miniPlayerEp = document.getElementById('miniPlayerEp');
+      var miniPlayerPlayBtn = document.getElementById('miniPlayerPlayBtn');
+      var miniPlayerWatchBtn = document.getElementById('miniPlayerWatchBtn');
+      var miniPlayerStopBtn = document.getElementById('miniPlayerStopBtn');
+      function miniPlayerShown() { return !!(miniPlayer && !miniPlayer.hidden); }
+      function syncMiniPlayerText() {
+        if (!miniPlayerShown() || !playerCurrent) return;
+        var d = byId(playerCurrent.id);
+        if (!d) return;
+        miniPlayerTitle.textContent = d.title;
+        miniPlayerEp.textContent = 'Episode ' + playerCurrent.ep + (playerPartIndex > 0 ? ' · Part ' + (playerPartIndex + 1) : '');
+      }
+      function syncMiniPlayerPlayIcon() {
+        if (!miniPlayerPlayBtn) return;
+        var p = miniPlayerPlayBtn.querySelector('.ic-play'), q = miniPlayerPlayBtn.querySelector('.ic-pause');
+        if (p) p.style.display = playerPlaying ? 'none' : 'block';
+        if (q) q.style.display = playerPlaying ? 'block' : 'none';
+        miniPlayerPlayBtn.setAttribute('aria-label', playerPlaying ? 'Pause' : 'Play');
+      }
+      function showMiniPlayer() {
+        if (!playerCurrent) return;
+        var d = byId(playerCurrent.id);
+        if (!d) return;
+        miniPlayerTitle.textContent = d.title;
+        miniPlayerEp.textContent = 'Episode ' + playerCurrent.ep + (playerPartIndex > 0 ? ' · Part ' + (playerPartIndex + 1) : '');
+        miniPlayerPosterImg.src = 'assets/posters/' + d.id + '.jpg';
+        miniPlayerPosterImg.style.display = '';
+        syncMiniPlayerPlayIcon();
+        miniPlayer.hidden = false;
+      }
+      function hideMiniPlayer() { if (miniPlayer) miniPlayer.hidden = true; }
+      function stopMiniPlayback() {
+        hideMiniPlayer();
+        teardownPlayer();
+      }
+      miniPlayerPlayBtn.addEventListener('click', function() { togglePlay(); });
+      miniPlayerWatchBtn.addEventListener('click', function() {
+        if (!playerCurrent) return;
+        var d = byId(playerCurrent.id);
+        if (!d) return;
+        var t = 0;
+        try { if (ytPlayer && ytPlayerReady) t = ytPlayer.getCurrentTime() || 0; } catch (e) {}
+        hideMiniPlayer();
+        openPlayer(d, playerCurrent.ep, t);
+      });
+      miniPlayerStopBtn.addEventListener('click', function() { stopMiniPlayback(); });
+
+      // Shuffle Play (TV only): pick a random drama with official
+      // full episodes and a random mapped episode, and play it at
+      // once. The pool is built ONLY from OFFICIAL_VIDEOS entries
+      // whose kind is 'full', so highlights (Hidden Love EP3–EP6),
+      // search fallbacks and dramas with no mapping (all J-dramas,
+      // Netflix-only Sunshine Through the Rain) can never be
+      // picked. Partial dramas contribute only their mapped full
+      // episodes (You Are My Glory EP1–EP3, Ashes of Love EP1–EP21,
+      // Joy of Life minus EP30, Widows' War EP1–EP48).
+      function shufflePool() {
+        var pool = [];
+        FULL_EPISODE_DRAMAS.forEach(function(id) {
+          var eps = OFFICIAL_VIDEOS[id];
+          if (!eps) return;
+          Object.keys(eps).forEach(function(epStr) {
+            var v = eps[epStr];
+            if (v && v.kind === 'full') pool.push({ id: id, ep: parseInt(epStr, 10) });
+          });
+        });
+        return pool;
+      }
+      function shufflePlay() {
+        var pool = shufflePool();
+        if (!pool.length) { toast('Nothing to shuffle yet'); return; }
+        var pick = pool[Math.floor(Math.random() * pool.length)];
+        // Avoid replaying the episode that is already playing.
+        if (pool.length > 1 && playerCurrent && pick.id === playerCurrent.id && pick.ep === playerCurrent.ep) {
+          pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+        }
+        var d = byId(pick.id);
+        if (!d) return;
+        currentDrama = d;
+        openPlayer(d, pick.ep);
+        toast('Playing: ' + d.title + ' EP' + pick.ep);
+      }
+      document.getElementById('heroShuffleBtn').addEventListener('click', function() { shufflePlay(); });
       // Episode Watch buttons open the player instead of leaving the app.
       document.addEventListener('click', function(e) {
         var w = e.target.closest('[data-play-episode]');
@@ -5666,6 +5874,10 @@
         togglePlay();
       });
       playerPlayBtn.addEventListener('click', function() { togglePlay(); });
+      // v47: skip buttons (TV only) — seek −10s / +30s with the same
+      // flash the double-tap and remote seeks show.
+      playerBack10Btn.addEventListener('click', function() { seekBy(-10); flashSeek(-10); });
+      playerFwd30Btn.addEventListener('click', function() { seekBy(30); flashSeek(30); });
       playerFsBtn.addEventListener('click', function() { toggleTrueFullscreen(); showPlayerControls(); });
       playerWrap.addEventListener('pointermove', function() { showPlayerControls(); });
       playerSeek.addEventListener('input', function() {
@@ -6452,6 +6664,10 @@
         }
       }
       function setTvMode(on) {
+        // v47: turning TV mode off hides the Now Playing bar (it is
+        // TV-only), so stop background playback first — otherwise
+        // the audio would keep playing with no way to stop it.
+        if (!on && miniPlayerShown()) stopMiniPlayback();
         document.body.classList.toggle('tv-mode', on);
         tvToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
         if (on) {
@@ -6524,6 +6740,9 @@
             if (first) first.focus();
           }
         }
+        // v47: with nothing open, Back stops background playback
+        // instead of leaving the TV with audio and no visible UI.
+        if (miniPlayerShown()) { e.preventDefault(); stopMiniPlayback(); }
       });
       // v38: OK / Enter and the remote's media keys control playback
       // while the player is open. Enter on a focused button or link
@@ -6569,6 +6788,9 @@
             var w = document.querySelector('#epList [data-play-episode]');
             if (w) { w.focus(); return; }
           }
+          // v47: when the player minimized to the Now Playing bar,
+          // put the remote focus on the bar's Play/Pause button.
+          if (miniPlayerShown()) { miniPlayerPlayBtn.focus(); return; }
           if (!document.querySelector('dialog[open]')) {
             var first = document.querySelector('.poster-card');
             if (first) first.focus();
