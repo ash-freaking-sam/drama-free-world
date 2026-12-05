@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '78';
+      window.__APP_VERSION__ = '79';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2361,7 +2361,7 @@
         { id:'art-attack', title:'Art Attack', section:'artattack', year:2011, rating:7.5, episodes:30, runtime:'23 min', genres:['Kids','Art & Craft','Family'], grad:'linear-gradient(150deg,#4a148c,#d81b60 55%,#ff8f00)', syn:'Gaurav Juyal hosts Disney India\u2019s Art Attack - fun art and craft projects, big makes and clever ideas for kids, all in Hindi.', free:'Hindi audio - Indian version, no subtitles. Only 30 of 50 episodes are public on Disney India\u2019s channel: Season 1 has 8 of 26 (the rest are private) and Season 2 has 22 of 24 (EP30-31 are private). The 62-min "Dive into the World of Imagination" special is also included below as Special.' },
         { id:'wizards-of-waverly-place', title:'Wizards of Waverly Place', section:'wowp', year:2007, rating:7.8, episodes:21, runtime:'22 min', genres:['Comedy','Family','Fantasy'], grad:'linear-gradient(150deg,#311b92,#7b1fa2 55%,#e91e63)', syn:'Alex, Justin and Max Russo juggle school, family life and secret wizard training — with spells that usually go wrong. Selena Gomez stars in Disney Channel\u2019s hit family comedy.', free:'All 21 episodes free in full on Disney Channel\u2019s official YouTube channel — English audio.' },
         { id:'hannah-montana', title:'Hannah Montana', section:'hannahmontana', year:2006, rating:6.6, episodes:20, runtime:'22 min', genres:['Comedy','Family','Music'], grad:'linear-gradient(150deg,#6a1b9a,#ab47bc 55%,#f06292)', syn:'Miley Stewart lives a double life — ordinary schoolgirl by day, pop superstar Hannah Montana by night — in Disney Channel\u2019s hit family comedy. Miley Cyrus stars.', free:'Hindi dubbed — official Disney India uploads. Only 20 of 99 episodes are public on YouTube (S1 14/26, S2 6/29); the rest are private or not uploaded.' },
-        { id:'blue-lock', title:'Blue Lock', section:'bluelock', year:2022, rating:7.2, episodes:24, runtime:'24 min', genres:['Animation','Sports','Action'], grad:'linear-gradient(150deg,#0d47a1,#1565c0 55%,#42a5f5)', syn:'After Japan crashes out of the World Cup, 300 young strikers are locked in the ruthless Blue Lock program to forge the ultimate egoist striker. Yoichi Isagi must fight to survive — or lose his football career forever.', free:'All 24 episodes free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
+        { id:'blue-lock', title:'Blue Lock', section:'bluelock', year:2022, rating:7.2, episodes:38, runtime:'24 min', genres:['Animation','Sports','Action'], grad:'linear-gradient(150deg,#0d47a1,#1565c0 55%,#42a5f5)', syn:'After Japan crashes out of the World Cup, 300 young strikers are locked in the ruthless Blue Lock program to forge the ultimate egoist striker. Yoichi Isagi must fight to survive — or lose his football career forever.', free:'All 38 episodes (Season 1 + Season 2) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2500,6 +2500,13 @@
           var n = ep <= 21 ? ep : ep - 21;
           return s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
+        // v79: Blue Lock — keys 1-24 = S1, 25-38 = S2 ("Blue Lock
+        // vs. U-20 Japan"), so episodes read "S1 EP01" .. "S2 EP14".
+        if (d && d.id === 'blue-lock') {
+          var s = ep <= 24 ? 'S1' : 'S2';
+          var n = ep <= 24 ? ep : ep - 24;
+          return s + ' EP' + (n < 10 ? '0' + n : '' + n);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -2508,6 +2515,7 @@
         if (d && d.id === 'power-rangers-megaforce' && (ep === 21 || ep === 22)) return 'Special';
         if (d && d.id === 'power-rangers-dino-fury' && (ep === 22 || ep === 23)) return 'Special';
         if (d && d.id === 'oh-my-emperor') return epLabel(d, ep);
+        if (d && d.id === 'blue-lock') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -6382,31 +6390,46 @@
           20: { id: 'i9w69SZYwVo', kind: 'full', label: 'Disney India · Full Episode · Season 2 Episode 24' }
         },
         'blue-lock': {
-          // v78: Blue Lock Season 1 — 24/24 official Hindi-dubbed full episodes on Ani-One India (playlist "HINDI DUB — BLUE LOCK" PLhpMvmtHsuqLAnGK-a9QsXamBuwWjPsmc), all oEmbed-verified at build time (author "Ani-One India"). Ani-One is Medialink Group's licensed Ani-One distributor (NOT Muse). Season 1 only — S2 (14 eps) has no official full episodes on YouTube (Crunchyroll India posts only clips); the "Blue Lock: Episode Nagi" movie has only an official Hindi trailer, NOT added. Hindi audio. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
-          1: { id: '-7AD70jdntE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 1' },
-          2: { id: 'Awi09-pPhZI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 2' },
-          3: { id: 'f1joLQRXkUo', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 3' },
-          4: { id: 'GGeoCUekJqE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 4' },
-          5: { id: 'u7JJyXNUXTA', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 5' },
-          6: { id: '2ARaA3RoJ0I', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 6' },
-          7: { id: 'Ds3IcAy-6gE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 7' },
-          8: { id: 'igQn9aDWOO4', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 8' },
-          9: { id: 'cxGJ5pzOxvI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 9' },
-          10: { id: 'EzPfzo5Fuvs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 10' },
-          11: { id: 'Y_7YrTLQ7ko', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 11' },
-          12: { id: 'Rokg-nd3vVE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 12' },
-          13: { id: 'vmeSwdZM9nc', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 13' },
-          14: { id: '3QR21Tga-UM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 14' },
-          15: { id: 'Lk679OLhWKU', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 15' },
-          16: { id: 'w8OlGqJ5X3I', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 16' },
-          17: { id: 'yOJYmHCMiRM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 17' },
-          18: { id: 'U3-CjJCcHWk', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 18' },
-          19: { id: '3hEzAKmfu_Q', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 19' },
-          20: { id: 'aMhIb1lYzwY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 20' },
-          21: { id: '2FgMBm_E0jY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 21' },
-          22: { id: 'Y7UN2yGVFPs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 22' },
-          23: { id: 'OCuZAvbzYhk', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 23' },
-          24: { id: 'lg-jsAVcVXQ', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Episode 24' }
+          // v78: Blue Lock Season 1 — 24/24 official Hindi-dubbed full episodes on Ani-One India (playlist "HINDI DUB — BLUE LOCK" PLhpMvmtHsuqLAnGK-a9QsXamBuwWjPsmc), all oEmbed-verified at build time (author "Ani-One India"). Ani-One is Medialink Group's licensed Ani-One distributor (NOT Muse). Hindi audio. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          // v79: Season 2 added — 14/14 official Hindi-dubbed full episodes on Ani-One India (playlist "HINDI DUB — BLUE LOCK VS. U-20 JAPAN" PLHKe1CkrzPXQ, EP25-38 = S2 EP1-14), all oEmbed-verified at build time (author "Ani-One India"). The v78 note that S2 had no official full episodes was wrong — Sami found the playlist himself. The "Blue Lock: Episode Nagi" movie has only an official Hindi trailer, NOT added.
+          1: { id: '-7AD70jdntE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 1' },
+          2: { id: 'Awi09-pPhZI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 2' },
+          3: { id: 'f1joLQRXkUo', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 3' },
+          4: { id: 'GGeoCUekJqE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 4' },
+          5: { id: 'u7JJyXNUXTA', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 5' },
+          6: { id: '2ARaA3RoJ0I', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 6' },
+          7: { id: 'Ds3IcAy-6gE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 7' },
+          8: { id: 'igQn9aDWOO4', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 8' },
+          9: { id: 'cxGJ5pzOxvI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 9' },
+          10: { id: 'EzPfzo5Fuvs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 10' },
+          11: { id: 'Y_7YrTLQ7ko', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 11' },
+          12: { id: 'Rokg-nd3vVE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 12' },
+          13: { id: 'vmeSwdZM9nc', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 13' },
+          14: { id: '3QR21Tga-UM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 14' },
+          15: { id: 'Lk679OLhWKU', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 15' },
+          16: { id: 'w8OlGqJ5X3I', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 16' },
+          17: { id: 'yOJYmHCMiRM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 17' },
+          18: { id: 'U3-CjJCcHWk', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 18' },
+          19: { id: '3hEzAKmfu_Q', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 19' },
+          20: { id: 'aMhIb1lYzwY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 20' },
+          21: { id: '2FgMBm_E0jY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 21' },
+          22: { id: 'Y7UN2yGVFPs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 22' },
+          23: { id: 'OCuZAvbzYhk', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 23' },
+          24: { id: 'lg-jsAVcVXQ', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 1 Episode 24' },
+          25: { id: 'Js4RYzeCw6E', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 1' },
+          26: { id: 'icfgvoqgcrk', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 2' },
+          27: { id: 'WT6ZddVy5Bs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 3' },
+          28: { id: 'j-yy1ZnPXu4', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 4' },
+          29: { id: 'cOOJiqATv5o', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 5' },
+          30: { id: 'yHlfIaydAFg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 6' },
+          31: { id: 'YCjJCaiYxRA', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 7' },
+          32: { id: 'rTEsgKJXgYE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 8' },
+          33: { id: 'SFhnOf_Ov3I', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 9' },
+          34: { id: 'do6CpMcFs2I', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 10' },
+          35: { id: 'KeC-Ow08xTg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 11' },
+          36: { id: 'LOgxj8mc8Bg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 12' },
+          37: { id: 'G6sqVz4Kr7o', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 13' },
+          38: { id: 'AlphbU1-qgM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Season 2 Episode 14' }
         },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
@@ -7016,7 +7039,87 @@
       function setPlayerQuality(q) {
         if (playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
         try { ytPlayer.setPlaybackQuality(q); } catch (e) {}
+        // v79: remember the level we asked for (a concrete level,
+        // not Auto) so the TV auto-downgrade knows where to step
+        // down from; onPlaybackQualityChange corrects this with
+        // the level YouTube actually plays.
+        if (q && q !== 'auto') tvQualityNow = q;
         markQualityMenu(q);
+      }
+
+      // ---------- TV adaptive quality (v79) ----------
+      // Sami reported (2026-12-06) that on his Singer Android TV
+      // videos stop mid-playback and buffer. Auto quality picks
+      // 1080p and the TV's connection cannot always sustain it, so
+      // TV playback now starts capped at 720p and steps down
+      // automatically when buffering keeps happening. Phones are
+      // untouched: no cap, no auto-downgrade.
+      // setPlaybackQuality is only a suggestion — YouTube plays the
+      // closest available quality and reports it back through
+      // onPlaybackQualityChange, so the levels below are the
+      // ladder we step down, one rung at a time.
+      var TV_QUALITY_LADDER = ['hd1080', 'hd720', 'large', 'medium', 'small'];
+      var tvQualityManual = false; // user picked a quality this session: no auto-downgrade
+      var tvQualityNow = 'auto'; // last quality the player reported (or was asked for)
+      var tvBufferStamps = []; // timestamps (ms) of mid-playback stalls, last 5 min only
+      var tvBufferStart = 0; // ms when the current stall began, 0 = not stalling
+      var tvStallTimer = null; // fires if one stall lasts more than ~10s
+      var tvCapPending = false; // fresh player on TV still needs the 720p cap (re-)applied
+      var playerPlayedOnce = false; // this video has played at least once (initial load buffering is not a stall)
+      function tvIsOn() { return document.body.classList.contains('tv-mode'); }
+      function tvResetStall() {
+        if (tvStallTimer) { clearTimeout(tvStallTimer); tvStallTimer = null; }
+        tvBufferStart = 0;
+      }
+      function tvApplyQualityCap() {
+        if (!tvIsOn() || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        try { ytPlayer.setPlaybackQuality('hd720'); } catch (e) {}
+        tvQualityNow = 'hd720';
+        markQualityMenu('hd720');
+      }
+      function tvStepDownQuality() {
+        if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        var cur = tvQualityNow;
+        if (!cur || cur === 'auto') { try { cur = ytPlayer.getPlaybackQuality() || 'auto'; } catch (e) {} }
+        var idx = TV_QUALITY_LADDER.indexOf(cur);
+        if (idx < 0) idx = (cur === 'highres') ? -1 : 0; // 'highres' sits above hd1080; unknown starts from the top
+        var nextIdx = idx + 1;
+        if (nextIdx >= TV_QUALITY_LADDER.length) return; // already at the lowest rung
+        var next = TV_QUALITY_LADDER[nextIdx];
+        tvBufferStamps = []; // fresh count after a step down
+        try { ytPlayer.setPlaybackQuality(next); } catch (e) {}
+        tvQualityNow = next;
+        markQualityMenu(next);
+        toast('Quality lowered to ' + (QUALITY_LABELS[next] || next) + ' to keep playback smooth');
+      }
+      function tvNoteBufferStart() {
+        // Only mid-playback stalls count: the initial load buffering
+        // before the first frame is normal, not a stall.
+        if (!tvIsOn() || tvQualityManual || !playerPlayedOnce) return;
+        if (!tvBufferStart) tvBufferStart = Date.now();
+        if (tvStallTimer) clearTimeout(tvStallTimer);
+        tvStallTimer = setTimeout(function() {
+          tvStallTimer = null;
+          // One stall lasting more than ~10s: step down now if the
+          // player is still buffering.
+          var st = '';
+          try { st = (ytPlayer && ytPlayer.getPlayerState) ? ytPlayer.getPlayerState() : ''; } catch (e) {}
+          if (st === window.YT.PlayerState.BUFFERING) { tvBufferStamps = []; tvStepDownQuality(); }
+          tvBufferStart = 0;
+        }, 10000);
+      }
+      function tvNoteBufferEnd() {
+        if (tvStallTimer) { clearTimeout(tvStallTimer); tvStallTimer = null; }
+        if (!tvBufferStart || !tvIsOn() || tvQualityManual || !playerPlayedOnce) { tvBufferStart = 0; return; }
+        var stallMs = Date.now() - tvBufferStart;
+        tvBufferStart = 0;
+        tvBufferStamps.push(Date.now());
+        var cutoff = Date.now() - 5 * 60 * 1000;
+        tvBufferStamps = tvBufferStamps.filter(function(t) { return t >= cutoff; });
+        // A single stall of 10s+ steps down at once; otherwise 3+
+        // stalls within 5 minutes step down.
+        if (stallMs >= 10000) { tvStepDownQuality(); return; }
+        if (tvBufferStamps.length >= 3) tvStepDownQuality();
       }
 
       // ---------- Playback speed (v26) ----------
@@ -7438,12 +7541,19 @@
 
       function destroyApiPlayer() {
         stopSeekTimer();
+        tvResetStall();
+        tvCapPending = false;
         if (ytPlayer) { try { ytPlayer.stopVideo(); } catch (e) {} try { ytPlayer.destroy(); } catch (e) {} ytPlayer = null; }
         ytPlayerReady = false;
         playerApiHost.innerHTML = '';
       }
       function startApiPlayer(v, d, ep) {
         playerMode = 'api';
+        // v79: a new video starts un-played — the initial load
+        // buffering is not a stall, and stall state from the
+        // previous video does not carry over.
+        playerPlayedOnce = false;
+        tvResetStall();
         playerWrap.classList.remove('player-fallback');
         playerFrame.style.display = 'none';
         playerFrame.src = '';
@@ -7484,6 +7594,12 @@
             // Keep the volume/mute, speed and subtitles the user picked.
             try { e.target.setVolume(parseInt(playerVol.value, 10) || 100); if (playerMuted) e.target.mute(); } catch (err) {}
             try { e.target.setPlaybackRate(playerRate); } catch (err) {}
+            // v79: on TV, cap the starting quality at 720p — Auto
+            // picks 1080p and the TV's connection cannot always
+            // sustain it, so videos stop mid-playback and buffer.
+            // The viewer can still raise it from the quality menu.
+            tvCapPending = true;
+            tvApplyQualityCap();
             if (captionsOn) applyCaptions();
             setPlayIcons(true); startSeekTimer(); showPlayerControls();
           },
@@ -7492,6 +7608,16 @@
               hideEndScreen();
               hidePlayerLoading();
               setPlayIcons(true); startSeekTimer(); showPlayerControls();
+              // v79: TV adaptive quality — re-apply the 720p cap
+              // once playback actually starts (setPlaybackQuality
+              // in onReady is only a suggestion and may not stick
+              // until the video is playing), and close out any
+              // buffering stall that just ended. playerPlayedOnce
+              // is set AFTER tvNoteBufferEnd so the initial load
+              // buffering before the first frame never counts.
+              if (tvCapPending) { tvCapPending = false; tvApplyQualityCap(); }
+              tvNoteBufferEnd();
+              playerPlayedOnce = true;
               // If the onReady seek did not take (video had not cued
               // yet), seek once now from the saved position.
               if (playerResumePending > 0) {
@@ -7501,9 +7627,10 @@
                 playerResumePending = 0;
               }
             }
-            else if (e.data === window.YT.PlayerState.PAUSED) { hidePlayerLoading(); setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); }
+            else if (e.data === window.YT.PlayerState.BUFFERING) { showPlayerLoading(); tvNoteBufferStart(); }
+            else if (e.data === window.YT.PlayerState.PAUSED) { hidePlayerLoading(); setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); tvResetStall(); }
             else if (e.data === window.YT.PlayerState.ENDED) {
-              setPlayIcons(false); stopSeekTimer(); updateSeek();
+              setPlayIcons(false); stopSeekTimer(); updateSeek(); tvResetStall();
               var pv = currentVideo();
               if (pv && pv.parts && playerPartIndex < pv.parts.length - 1) { playerPartIndex++; try { ytPlayer.loadVideoById(pv.parts[playerPartIndex]); } catch (e2) {} setPlayerLabel(pv); }
               else if (loopOn && playerCurrent) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); if (pv && pv.parts) { playerPartIndex = 0; try { ytPlayer.loadVideoById(pv.parts[0]); } catch (e2) {} setPlayerLabel(pv); } else { try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e2) {} } }
@@ -7516,9 +7643,9 @@
               else if (!playerDlg.open) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); }
               else { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showEndScreen(); }
             }
-            else if (e.data === window.YT.PlayerState.CUED) { hidePlayerLoading(); setPlayIcons(false); showPlayerControls(); }
+            else if (e.data === window.YT.PlayerState.CUED) { hidePlayerLoading(); setPlayIcons(false); showPlayerControls(); tvResetStall(); }
           },
-          onPlaybackQualityChange: function(e) { setQualityLabel(e.data); },
+          onPlaybackQualityChange: function(e) { setQualityLabel(e.data); tvQualityNow = e.data; },
           onError: function() {
             hidePlayerLoading();
             document.getElementById('playerLabel').innerHTML = '<b>This video could not play here.</b> — try another episode.';
@@ -8111,6 +8238,9 @@
       playerQualityMenu.addEventListener('click', function(e) {
         var b = e.target.closest('[data-q]');
         if (!b) return;
+        // v79: a manual pick stops TV auto-downgrade for this
+        // session — the viewer chose this quality on purpose.
+        tvQualityManual = true;
         setPlayerQuality(b.getAttribute('data-q'));
         playerQualityMenu.classList.remove('open');
         showPlayerControls();
