@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '44';
+      window.__APP_VERSION__ = '45';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -642,6 +642,18 @@
         padding: 8px 16px; border-radius: 999px; font-size: .92rem; white-space: nowrap;
         display: inline-flex; align-items: center; min-height: 2.25rem;
       }
+      /* v45: Netflix-only drama — no in-app episodes, one big
+         external button instead of episode rows. */
+      .netflix-box { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+      .netflix-btn {
+        text-decoration: none; background: #E50914; color: #fff; font-weight: 800;
+        padding: 12px 22px; border-radius: 999px; font-size: 1rem; white-space: nowrap;
+        display: inline-flex; align-items: center; min-height: 2.75rem;
+      }
+      .netflix-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+      .netflix-note { color: var(--faint); font-size: .92rem; margin: 0; line-height: 1.5; }
+      body.tv-mode .netflix-btn { padding: 18px 30px; font-size: 1.3rem; min-height: 3.5rem; }
+      body.tv-mode .netflix-note { font-size: 1.1rem; }
       /* ---------- polish pass ---------- */
       ::selection { background: var(--accent); color: #fff; }
       body {
@@ -1701,7 +1713,7 @@
           <button class="btn" type="button" id="detailListBtn">+ My List</button>
           <button class="btn btn-danger" type="button" id="detailRemoveBtn" hidden>Remove added drama</button>
         </div>
-        <h3 style="margin:22px 0 4px">Episodes</h3>
+        <h3 style="margin:22px 0 4px" id="detailEpHeading">Episodes</h3>
         <p style="color:var(--faint);margin:0;font-size:.92rem" id="detailFreeNote"></p>
         <div class="ep-list" id="epList"></div>
       </div>
@@ -2040,6 +2052,10 @@
         { id:'the-kings-woman', title:'The King\u2019s Woman', section:'cdrama', year:2017, rating:7.8, episodes:48, runtime:'45 min', genres:['Historical','Romance','Action'], grad:'linear-gradient(150deg,#2b0d1a,#5c1d33 55%,#8f3d55)', syn:'Swordswoman Gongsun Li is forced into the Qin palace as a concubine, torn between the king who loves her and the rebel she once loved.', free:'All 48 episodes free in full on HLBN\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'the-legend-of-zhen-huan', title:'The Legend of Zhen Huan', section:'cdrama', year:2011, rating:8.5, episodes:76, runtime:'45 min', genres:['Historical','Palace','Drama'], grad:'linear-gradient(150deg,#331a0d,#6e3d1d 55%,#a86e3d)', syn:'Teenager Zhen Huan enters the imperial harem as a low-ranking concubine and survives decades of schemes to become the most powerful woman in the empire.', free:'All 76 episodes free in full on LeTV Official Channel\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         { id:'ruyis-royal-love-in-the-palace', title:'Ruyi\u2019s Royal Love in the Palace', section:'cdrama', year:2018, rating:8.4, episodes:87, runtime:'45 min', genres:['Historical','Palace','Romance'], grad:'linear-gradient(150deg,#1a0d2b,#3d1d5c 55%,#6e3d8f)', syn:'Ulanara Ruyi, the emperor\u2019s first love, becomes empress — then watches her marriage crumble under palace politics and betrayal.', free:'All 87 episodes free in full on MZTV\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        // v45: Netflix-only drama — no official full episodes on
+        // YouTube (0/24), so no episode mapping and no in-app Watch
+        // buttons; the Netflix button below replaces the episode list.
+        { id:'sunshine-through-the-rain', title:'Sunshine Through the Rain', section:'cdrama', year:2026, rating:8.6, episodes:24, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#0d2b3d,#14668c 55%,#2fa3a8)', syn:'Struggling with family debt, biology student Zheng Yu fights for a scholarship while developing an unexpected bond with academic rival Chen Yanzhou. From the director of When I Fly Towards You.', note:'Full episodes are on Netflix, not free on YouTube — tap Watch on Netflix below to open it in your Netflix app.', netflix:'https://www.netflix.com/title/83112498' },
       ];
 
       var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
@@ -5847,9 +5863,18 @@
         document.getElementById('detailFreeNote').textContent = d.free || d.note || 'Tap ▶ Watch to play the episode inside the app — official uploads only. Where the owner hasn’t posted a full episode, the player shows the top result of the official search.';
         updateListBtn();
         var eps = '';
-        for (var i = 1; i <= d.episodes; i++) {
-          eps += '<div class="ep-row"><span class="ep-no">Episode ' + i + '</span><span class="ep-dur">' + esc(d.runtime) + '</span>' +
-            '<a href="' + ytSearch(d, i) + '" target="_blank" rel="noopener" data-play-episode="' + i + '">▶ Watch</a></div>';
+        if (d.netflix) {
+          // v45: Netflix-only drama — no episode rows, no in-app
+          // Watch buttons; one external button opens Netflix.
+          document.getElementById('detailEpHeading').textContent = 'Watch';
+          eps = '<div class="netflix-box"><a class="netflix-btn" href="' + esc(d.netflix) + '" target="_blank" rel="noopener" data-netflix-btn>▶ Watch on Netflix</a>' +
+            '<p class="netflix-note">All ' + d.episodes + ' episodes stream on Netflix (subscription needed). Not available free on YouTube.</p></div>';
+        } else {
+          document.getElementById('detailEpHeading').textContent = 'Episodes';
+          for (var i = 1; i <= d.episodes; i++) {
+            eps += '<div class="ep-row"><span class="ep-no">Episode ' + i + '</span><span class="ep-dur">' + esc(d.runtime) + '</span>' +
+              '<a href="' + ytSearch(d, i) + '" target="_blank" rel="noopener" data-play-episode="' + i + '">▶ Watch</a></div>';
+          }
         }
         document.getElementById('epList').innerHTML = eps;
         var detailDlg = document.getElementById('detailDialog');
@@ -5864,9 +5889,12 @@
         if (!detailDlg.open) detailDlg.showModal();
         // v38: in TV mode put the focus on the first episode's Watch
         // link, so OK on the remote plays Episode 1 straight away.
+        // v45: a Netflix-only drama has no episode links — focus its
+        // Watch on Netflix button instead.
         if (document.body.classList.contains('tv-mode')) {
           var firstWatch = document.querySelector('#epList [data-play-episode]');
           if (firstWatch) firstWatch.focus();
+          else { var nfxBtn = document.querySelector('#epList [data-netflix-btn]'); if (nfxBtn) nfxBtn.focus(); }
         }
       }
 
