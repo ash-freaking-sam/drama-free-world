@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '70';
+      window.__APP_VERSION__ = '71';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -6525,7 +6525,12 @@
       }
       function recordProgressThrottled(t, d) {
         var now = Date.now();
-        if (now - lastProgressSave < 5000) return;
+        // v71: on TV, save the resume position every 10s instead of
+        // 5s — each save is a synchronous localStorage read + JSON
+        // write on the TV's slow storage, and a 10s resume
+        // granularity is plenty. Phones keep the 5s cadence.
+        var gap = document.body.classList.contains('tv-mode') ? 10000 : 5000;
+        if (now - lastProgressSave < gap) return;
         lastProgressSave = now;
         if (playerCurrent) recordProgress(playerCurrent.id, playerCurrent.ep, t, d);
       }
@@ -6836,14 +6841,36 @@
           recordProgressThrottled(cur, dur);
         }
       }
+      // v71: while the player is minimized to the TV Now Playing bar
+      // the seek bar lives in the closed dialog, so there is nothing
+      // visible to update 60 times a second. Drop to a slow 2s
+      // cadence that only records the resume position, and let the TV
+      // CPU rest for the video decode. Reopening the player restarts
+      // the fast loop via startSeekTimer (openPlayer -> startApiPlayer
+      // reuse branch / onReady), which clears the slow timer first.
+      var playerSeekSlowTimer = null;
+      function updateSeekMinimized() {
+        if (!ytPlayer || !ytPlayerReady) return;
+        var dur = 0, cur = 0;
+        try { dur = ytPlayer.getDuration() || 0; cur = ytPlayer.getCurrentTime() || 0; } catch (e) {}
+        if (dur > 0) recordProgressThrottled(cur, dur);
+      }
       function seekLoop() {
         playerSeekRaf = null;
         if (!ytPlayer || !ytPlayerReady || !playerPlaying) return;
+        if (!playerDlg.open) {
+          updateSeekMinimized();
+          playerSeekSlowTimer = setTimeout(seekLoop, 2000);
+          return;
+        }
         updateSeek();
         playerSeekRaf = requestAnimationFrame(seekLoop);
       }
       function startSeekTimer() { stopSeekTimer(); if (playerPlaying) playerSeekRaf = requestAnimationFrame(seekLoop); }
-      function stopSeekTimer() { if (playerSeekRaf) { cancelAnimationFrame(playerSeekRaf); playerSeekRaf = null; } }
+      function stopSeekTimer() {
+        if (playerSeekRaf) { cancelAnimationFrame(playerSeekRaf); playerSeekRaf = null; }
+        if (playerSeekSlowTimer) { clearTimeout(playerSeekSlowTimer); playerSeekSlowTimer = null; }
+      }
       function showPlayerControls() {
         playerWrap.classList.remove('controls-hidden');
         if (playerHideTimer) { clearTimeout(playerHideTimer); playerHideTimer = null; }
@@ -7385,13 +7412,25 @@
           buildUpNextRow();
           buildChannelRow(v);
           buildActionRow();
+        };
+        // v71: on TV the All Episodes list (up to 218 rows) + comments
+        // + recs used to build in the same idle chunk as the rows
+        // above, right as playback started — one long main-thread
+        // block on the slow TV CPU. Build the heavy half in a second,
+        // later idle callback instead; nobody can scroll down to it
+        // that fast. Phones keep the single-frame build.
+        var buildBelowRest = function() {
+          if (!playerCurrent || playerCurrent.id !== d.id || playerCurrent.ep !== ep) return;
           buildAllEpisodes();
           buildComments();
           buildRecs();
         };
-        if (document.body.classList.contains('tv-mode') && window.requestIdleCallback) requestIdleCallback(buildBelow, { timeout: 800 });
-        else if (window.requestAnimationFrame) requestAnimationFrame(buildBelow);
-        else setTimeout(buildBelow, 0);
+        if (document.body.classList.contains('tv-mode') && window.requestIdleCallback) {
+          requestIdleCallback(buildBelow, { timeout: 800 });
+          requestIdleCallback(buildBelowRest, { timeout: 3000 });
+        }
+        else if (window.requestAnimationFrame) requestAnimationFrame(function() { buildBelow(); buildBelowRest(); });
+        else setTimeout(function() { buildBelow(); buildBelowRest(); }, 0);
       }
       function openPlayer(d, ep, resumeAt) {
         loadEpisode(d, ep, resumeAt);
@@ -8120,6 +8159,18 @@
           if (document.hidden) return;
           if (Date.now() < heroResumeAt) return;
           if (state.section !== 'home') return;
+          // v71: never rotate the hero while a video is loaded or a
+          // dialog sits on top of Home. Each slide swap decodes a new
+          // poster and rewrites the hero behind the player — invisible
+          // work that stutters playback on the slow TV browser. The
+          // carousel resumes on its own the next tick after the
+          // player closes (playerCurrent is cleared on teardown).
+          // playerCurrent covers both the open player and the
+          // minimized Now Playing bar; the detail dialog is checked
+          // separately because it does not set playerCurrent.
+          if (playerCurrent) return;
+          var dd = document.getElementById('detailDialog');
+          if (dd && dd.open) return;
           renderHero(heroIndex + 1);
         }, 6000);
       }
