@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '47';
+      window.__APP_VERSION__ = '48';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -654,6 +654,19 @@
       .netflix-note { color: var(--faint); font-size: .92rem; margin: 0; line-height: 1.5; }
       body.tv-mode .netflix-btn { padding: 18px 30px; font-size: 1.3rem; min-height: 3.5rem; }
       body.tv-mode .netflix-note { font-size: 1.1rem; }
+      /* v48: Japanese Movies — one big in-app Watch button instead
+         of an episode list. Brand gradient (not Netflix red) so a
+         movie's Watch button is unmistakable in the detail dialog. */
+      .movie-box { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+      .movie-watch-btn {
+        border: 0; cursor: pointer; background: var(--brand-grad, linear-gradient(135deg, #7c5cff, #4f7cff)); color: #fff; font-weight: 800;
+        padding: 12px 22px; border-radius: 999px; font-size: 1rem; white-space: nowrap;
+        display: inline-flex; align-items: center; min-height: 2.75rem;
+      }
+      .movie-watch-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+      .movie-note { color: var(--faint); font-size: .92rem; margin: 0; line-height: 1.5; }
+      body.tv-mode .movie-watch-btn { padding: 18px 30px; font-size: 1.3rem; min-height: 3.5rem; }
+      body.tv-mode .movie-note { font-size: 1.1rem; }
       /* ---------- polish pass ---------- */
       ::selection { background: var(--accent); color: #fff; }
       body {
@@ -1763,6 +1776,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="kdrama" type="button">K-Drama</button>
         <button class="tab" role="tab" aria-selected="false" data-section="cdrama" type="button">C-Drama</button>
         <button class="tab" role="tab" aria-selected="false" data-section="jdrama" type="button">J-Drama</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="jpmovies" type="button">Japanese Movies</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
@@ -2175,7 +2189,71 @@
         { id:'sunshine-through-the-rain', title:'Sunshine Through the Rain', section:'cdrama', year:2026, rating:8.6, episodes:24, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#0d2b3d,#14668c 55%,#2fa3a8)', syn:'Struggling with family debt, biology student Zheng Yu fights for a scholarship while developing an unexpected bond with academic rival Chen Yanzhou. From the director of When I Fly Towards You.', note:'Full episodes are on Netflix, not free on YouTube — tap Watch on Netflix below to open it in your Netflix app.', netflix:'https://www.netflix.com/title/83112498' },
       ];
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      // ---------- Japanese Movies (v48) ----------
+      // Full Japanese live-action films, free in full on licensed
+      // YouTube channels (SAMURAI VS NINJA, GEM: Cinema Collection,
+      // Best Drama Movies) — Japanese audio, manual English subtitles
+      // (CC). Movies are NOT dramas: they live outside DRAMAS (the
+      // drama count stays 59, Full Episode Free is dramas only) and
+      // have no episode list — one video each, played in the same
+      // in-app player. Each entry: episodes:1 + movie:true so the
+      // player treats it as a single video (no Next, no Up Next).
+      // The Yagyu Conspiracy (1978) was verified and DROPPED: its
+      // upload runs 1:53 against the 130-minute theatrical film —
+      // an edited cut, not the complete film.
+      var MOVIES = [
+        { id:'mushishi', title:'Mushishi', section:'jpmovies', year:2006, rating:6.0, episodes:1, movie:true, runtime:'2h 6m', genres:['Drama','Fantasy'], grad:'linear-gradient(150deg,#123a1e,#1f7040 55%,#45a35e)', syn:'Ginko, a wandering Mushi Master who can see the ethereal Mushi, travels from village to village helping people troubled by the strange creatures. Directed by Katsuhiro Otomo. Stars Joe Odagiri, Nao Omori and Yu Aoi.', free:'Full movie free on GEM: Cinema Collection\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'howling-village', title:'Howling Village', section:'jpmovies', year:2019, rating:5.8, episodes:1, movie:true, runtime:'1h 49m', genres:['Horror','Mystery'], grad:'linear-gradient(150deg,#0d0d12,#2b0d0d 55%,#7a1a1a)', syn:'After her brother goes missing, a young psychologist visits the infamous haunted village of Inunaki to uncover her family\u2019s dark history. Directed by Takashi Shimizu. Stars Ayaka Miyoshi.', free:'Full movie free on Best Drama Movies\u2019 official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'nohime', title:'Nohime: The Samurai Bride', section:'jpmovies', year:2012, episodes:1, movie:true, runtime:'1h 59m', genres:['History','Drama','Romance'], grad:'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)', syn:'The beautiful and clever Princess Nohime is married off to the ambitious warlord Oda Nobunaga — and their unusual marriage unfolds against the Sengoku wars. Stars Alisa Mizuki and Yu Shirota.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'nohime-2', title:'Nohime 2: The Samurai Bride', section:'jpmovies', year:2013, episodes:1, movie:true, runtime:'1h 47m', genres:['History','Drama'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'Nohime and Nobunaga step onto history\u2019s main stage — from the Battle of Okehazama to the fall of the Azai clan — as they mature into adulthood. Stars Alisa Mizuki, Yu Shirota and Manami Higa.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'tange-sazen', title:'Tange Sazen: The Million Ryo Pot', section:'jpmovies', year:1982, episodes:1, movie:true, runtime:'1h 31m', genres:['Jidaigeki','Action'], grad:'linear-gradient(150deg,#14161c,#333a47 55%,#5d6a7d)', syn:'One-armed, one-eyed swordsman Tange Sazen is drawn into a hunt for a pot holding a million ryo. A 1982 jidaigeki special.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'shadow-hunters', title:'Shadow Hunters', section:'jpmovies', year:1983, episodes:1, movie:true, runtime:'1h 32m', genres:['Jidaigeki','Action'], grad:'linear-gradient(150deg,#101010,#2e2e38 55%,#55556b)', syn:'Shadow hunters — the Shogunate\u2019s secret swordsmen — pursue their quarry through Edo-period Japan. A 1983 jidaigeki special (Kage Gari).', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'ninja-wars-blackfox', title:'NINJA WARS: BLACKFOX vs SHOGUN\u2019S NINJA', section:'jpmovies', year:2026, episodes:1, movie:true, runtime:'1h 41m', genres:['Action','Ninja'], grad:'linear-gradient(150deg,#0d2b3d,#155a80 55%,#3d9ec4)', syn:'The worlds of BLACKFOX: Age of the Ninja and SHOGUN\u2019S NINJA collide — the Fox Clan, the Fuma Ninja and the Iga Ninja face off in a three-way battle. Directed by Koichi Sakamoto. Stars Chihiro Yamamoto, Kanon Miyahara and Kane Kosugi.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'furin-kazan', title:'FURIN KAZAN', section:'jpmovies', year:2006, episodes:1, movie:true, runtime:'2h 0m', genres:['History','War','Drama'], grad:'linear-gradient(150deg,#241a10,#57401d 55%,#8f6f35)', syn:'Wandering strategist Yamamoto Kansuke enters the service of warlord Takeda Shingen and rises to become his trusted strategist in the age of warring states. Also known as Samurai Banners. Directed by Kosei Saito.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'nemuri-fire', title:'Nemuri Kyoshiro: Sword of Fire', section:'jpmovies', year:1965, episodes:1, movie:true, runtime:'1h 23m', genres:['Jidaigeki','Action'], grad:'linear-gradient(150deg,#330d0d,#7a1a1a 55%,#b03030)', syn:'Ichikawa Raizo stars as Nemuri Kyoshiro, master swordsman of the full-moon cut, in this 1965 jidaigeki classic.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'nemuri-villainy', title:'Nemuri Kyoshiro: Sword of Villainy', section:'jpmovies', year:1966, episodes:1, movie:true, runtime:'1h 19m', genres:['Jidaigeki','Action'], grad:'linear-gradient(150deg,#1a2b10,#3d6e1e 55%,#6ea83d)', syn:'Nemuri Kyoshiro returns — the lone swordsman crosses blades with villains and conspirators in Edo-period Japan.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'samurai-cat', title:'Samurai Cat THE MOVIE', section:'jpmovies', year:2014, episodes:1, movie:true, runtime:'1h 40m', genres:['Comedy','Action'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'A feared samurai assassin is ordered to kill a white cat — but the cat wins him over instead, changing his life.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'jazz-shogun', title:'The Jazz Shogun', section:'jpmovies', year:1986, episodes:1, movie:true, runtime:'1h 25m', genres:['Comedy','Samurai'], grad:'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)', syn:'A light-hearted 1986 samurai comedy — swing meets the sword in Edo-period Japan.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'samurais-secret-love', title:'A Samurai\u2019s Secret Love', section:'jpmovies', year:1991, episodes:1, movie:true, runtime:'1h 45m', genres:['Comedy','History','Romance'], grad:'linear-gradient(150deg,#2b1a4a,#5a2e8c 55%,#9b6bd5)', syn:'In the last days of the Tokugawa shogunate, gallant swordsman Soji Okita hides a secret — Soji is a woman — and falls for Ryoma Sakamoto in a love triangle with Hijikata. Directed by Mitsuyuki Yakushiji. Stars Riho Makise, Ken Watanabe and Tetta Sugimoto.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'phantom-traveler', title:'The Phantom Traveler', section:'jpmovies', year:2006, episodes:1, movie:true, runtime:'1h 41m', genres:['Fantasy','Adventure'], grad:'linear-gradient(150deg,#0e2233,#1d4e6e 55%,#3d84a8)', syn:'Japanese girl Shaodea lives in Taipei — until a quarrel sends her tumbling back to feudal Taiwan, where she meets thief Haishon and their adventure across time begins. Also known as Tripping. Stars Rena Tanaka, Bo-Lin Chen and Ren Osugi.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'yagyu-code-3', title:'The Yagyu Code 3: Conspiracy in Kyoto', section:'jpmovies', year:1991, episodes:1, movie:true, runtime:'1h 57m', genres:['Jidaigeki','Action'], grad:'linear-gradient(150deg,#170d33,#37218a 55%,#5f47d6)', syn:'The third Yagyu Bugeicho film: when a ronin confesses to murdering Prince Takahito, Jubei Yagyu hunts the missing martial-arts scroll — and the truth behind the prince\u2019s death. Stars Hiroki Matsukata and Keiko Oginome.', free:'Full movie free on SAMURAI VS NINJA\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'gachi-boy', title:'Gachi Boy', section:'jpmovies', year:2008, episodes:1, movie:true, runtime:'1h 56m', genres:['Comedy','Drama'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'A young man whose memory resets every day takes up wrestling — and tries to hold on to the people he loves. Directed by Naoto Kumazawa.', free:'Full movie free on GEM: Cinema Collection\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' },
+        { id:'nuiguruma-z', title:'Nuigurumâ Z', section:'jpmovies', year:2013, episodes:1, movie:true, runtime:'1h 35m', genres:['Action','Comedy','Fantasy'], grad:'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)', syn:'A girl who lost her parents fights back with a homemade teddy-bear robot in this wild action-comedy fantasy. Directed by Noboru Iguchi.', free:'Full movie free on GEM: Cinema Collection\u2019s official YouTube channel — Japanese audio, English subtitles (CC).' }
+      ];
+      // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
+      // player (startApiPlayer, setPlayerLabel, channelName) works
+      // unchanged. label is "<channel> · <title>" so channelName
+      // returns the channel. Every ID was re-verified at build time
+      // via oEmbed + yt-dlp (public, non-live, age-limit 0, manual
+      // English subtitle tracks).
+      var MOVIE_VIDEOS = {
+        'mushishi': { id:'byWzCesxaog', kind:'full', label:'GEM: Cinema Collection · Mushishi' },
+        'howling-village': { id:'KX6qHpn-NnQ', kind:'full', label:'Best Drama Movies · Howling Village' },
+        'nohime': { id:'A66irkIGD3g', kind:'full', label:'SAMURAI VS NINJA · Nohime: The Samurai Bride' },
+        'nohime-2': { id:'pkeyt9bN8VM', kind:'full', label:'SAMURAI VS NINJA · Nohime 2: The Samurai Bride' },
+        'tange-sazen': { id:'AfGxMnRD_VY', kind:'full', label:'SAMURAI VS NINJA · Tange Sazen: The Million Ryo Pot' },
+        'shadow-hunters': { id:'zRd2ooNcARc', kind:'full', label:'SAMURAI VS NINJA · Shadow Hunters' },
+        'ninja-wars-blackfox': { id:'G9qBZ6NaMfY', kind:'full', label:'SAMURAI VS NINJA · NINJA WARS: BLACKFOX vs SHOGUN\u2019S NINJA' },
+        'furin-kazan': { id:'RzeXCWi03Z4', kind:'full', label:'SAMURAI VS NINJA · FURIN KAZAN' },
+        'nemuri-fire': { id:'pJjbIEOBa7U', kind:'full', label:'SAMURAI VS NINJA · Nemuri Kyoshiro: Sword of Fire' },
+        'nemuri-villainy': { id:'XDuvPV84MNc', kind:'full', label:'SAMURAI VS NINJA · Nemuri Kyoshiro: Sword of Villainy' },
+        'samurai-cat': { id:'FhtKBlQZ-yQ', kind:'full', label:'SAMURAI VS NINJA · Samurai Cat THE MOVIE' },
+        'jazz-shogun': { id:'wtApgUtR_qU', kind:'full', label:'SAMURAI VS NINJA · The Jazz Shogun' },
+        'samurais-secret-love': { id:'hhBnsXzx1xA', kind:'full', label:'SAMURAI VS NINJA · A Samurai\u2019s Secret Love' },
+        'phantom-traveler': { id:'HW1emK__-OY', kind:'full', label:'SAMURAI VS NINJA · The Phantom Traveler' },
+        'yagyu-code-3': { id:'78SxLDF4UWw', kind:'full', label:'SAMURAI VS NINJA · The Yagyu Code 3: Conspiracy in Kyoto' },
+        'gachi-boy': { id:'IcSnRiZA-38', kind:'full', label:'GEM: Cinema Collection · Gachi Boy' },
+        'nuiguruma-z': { id:'3_8VlzOv3RQ', kind:'full', label:'GEM: Cinema Collection · Nuigurumâ Z' }
+      };
+      function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
+      // byAny: dramas and movies alike — used only where the player
+      // legitimately handles both (end screen, mini-player, share,
+      // Replay). Everything that must stay drama-only (Shuffle pool,
+      // Continue Watching, History, My List, search over dramas)
+      // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
+      function byAny(id) { return byId(id) || byMovie(id); }
+
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -4816,6 +4894,10 @@
       }
       function recordProgress(id, ep, t, d) {
         if (!id || !ep || !d || d < 60 || t < 10) return;
+        // v48: movies do not record Continue Watching / History —
+        // those views only know dramas (byId), so a movie entry
+        // would be skipped there anyway and only inflate the count.
+        if (MOVIE_VIDEOS[id]) return;
         var map = loadContinue();
         var key = id + ':' + ep;
         if (t >= d - 30) { if (map[key]) { delete map[key]; saveContinueMap(map); } return; }
@@ -4964,7 +5046,7 @@
       }
       playerFollowBtn.addEventListener('click', function() {
         if (!playerCurrent) return;
-        var v = (OFFICIAL_VIDEOS[playerCurrent.id] || {})[playerCurrent.ep];
+        var v = currentVideo();
         var ch = channelName(v);
         var map = loadJsonMap(FOLLOW_KEY);
         if (map[ch]) delete map[ch]; else map[ch] = true;
@@ -4991,9 +5073,9 @@
       });
       playerShareBtn.addEventListener('click', function() {
         if (!playerCurrent) return;
-        var d = byId(playerCurrent.id);
+        var d = byAny(playerCurrent.id);
         if (!d) return;
-        var text = 'Watch ' + d.title + ' Episode ' + playerCurrent.ep + ' on Drama Free World';
+        var text = d.movie ? 'Watch ' + d.title + ' (full movie) on Drama Free World' : 'Watch ' + d.title + ' Episode ' + playerCurrent.ep + ' on Drama Free World';
         var url = location.href.split('#')[0];
         if (navigator.share) { navigator.share({ title: 'Drama Free World', text: text, url: url }).catch(function() {}); }
         else if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(function() { toast('Link copied'); }, function() { toast('Link: ' + url); }); }
@@ -5328,7 +5410,7 @@
             else if (e.data === window.YT.PlayerState.PAUSED) { hidePlayerLoading(); setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); }
             else if (e.data === window.YT.PlayerState.ENDED) {
               setPlayIcons(false); stopSeekTimer(); updateSeek();
-              var pv = playerCurrent ? (OFFICIAL_VIDEOS[playerCurrent.id] || {})[playerCurrent.ep] : null;
+              var pv = currentVideo();
               if (pv && pv.parts && playerPartIndex < pv.parts.length - 1) { playerPartIndex++; try { ytPlayer.loadVideoById(pv.parts[playerPartIndex]); } catch (e2) {} setPlayerLabel(pv); }
               else if (loopOn && playerCurrent) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); if (pv && pv.parts) { playerPartIndex = 0; try { ytPlayer.loadVideoById(pv.parts[0]); } catch (e2) {} setPlayerLabel(pv); } else { try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e2) {} } }
               // v47: while minimized (dialog closed, Now Playing bar
@@ -5389,7 +5471,7 @@
       function buildEndScreen() {
         var cur = playerCurrent;
         if (!cur) return;
-        var d = byId(cur.id);
+        var d = byAny(cur.id);
         if (!d) return;
         var total = d.episodes || 1;
         var next = cur.ep + 1;
@@ -5447,7 +5529,7 @@
       function playEndEpisode(ep) {
         var cur = playerCurrent;
         if (!cur) return;
-        var d = byId(cur.id);
+        var d = byAny(cur.id);
         if (!d) return;
         loadEpisode(d, ep, 0);
       }
@@ -5648,13 +5730,21 @@
           return;
         }
         var partTxt = (v.parts && v.parts.length > 1) ? ' · Part ' + (playerPartIndex + 1) + ' of ' + v.parts.length : '';
-        el.innerHTML = '<b>✓ ' + (v.kind === 'full' ? 'Official full episode' : 'Official highlights') + '</b> — ' + esc(v.label) + partTxt;
+        var isMovie = !!(playerCurrent && MOVIE_VIDEOS[playerCurrent.id]);
+        el.innerHTML = '<b>✓ ' + (isMovie ? 'Official full movie' : (v.kind === 'full' ? 'Official full episode' : 'Official highlights')) + '</b> — ' + esc(v.label) + partTxt;
         // v47: a part change (Secret Garden) or a new episode also
         // refreshes the Now Playing bar's text when it is showing.
         syncMiniPlayerText();
       }
+      // v48: resolve the video for whatever is playing — a movie
+      // comes from MOVIE_VIDEOS, a drama episode from OFFICIAL_VIDEOS.
+      function currentVideo() {
+        if (!playerCurrent) return null;
+        if (MOVIE_VIDEOS[playerCurrent.id]) return MOVIE_VIDEOS[playerCurrent.id];
+        return (OFFICIAL_VIDEOS[playerCurrent.id] || {})[playerCurrent.ep];
+      }
       function loadEpisode(d, ep, resumeAt) {
-        var v = (OFFICIAL_VIDEOS[d.id] || {})[ep];
+        var v = d.movie ? MOVIE_VIDEOS[d.id] : (OFFICIAL_VIDEOS[d.id] || {})[ep];
         playerCurrent = { id: d.id, ep: ep };
         playerResumePending = resumeAt || 0;
         lastProgressSave = 0;
@@ -5665,9 +5755,13 @@
         playerNextBtn.disabled = !(ep < (d.episodes || 1));
         var pdb = playerDlg.querySelector('.dialog-body');
         if (pdb) pdb.scrollTop = 0;
-        document.getElementById('playerTitle').textContent = d.title + ' — Episode ' + ep;
+        document.getElementById('playerTitle').textContent = d.movie ? d.title + ' — Full Movie' : d.title + ' — Episode ' + ep;
         playerPartIndex = 0;
         setPlayerLabel(v);
+        // v48: movies play with English subtitles (CC) on, as the
+        // detail page promises — the CC toggle still lets the viewer
+        // switch them off for the session.
+        if (d.movie) setCaptions(true);
         showPlayerControls();
         showPlayerLoading();
         ensureYtApi().then(function(ok) {
@@ -5779,10 +5873,10 @@
       function miniPlayerShown() { return !!(miniPlayer && !miniPlayer.hidden); }
       function syncMiniPlayerText() {
         if (!miniPlayerShown() || !playerCurrent) return;
-        var d = byId(playerCurrent.id);
+        var d = byAny(playerCurrent.id);
         if (!d) return;
         miniPlayerTitle.textContent = d.title;
-        miniPlayerEp.textContent = 'Episode ' + playerCurrent.ep + (playerPartIndex > 0 ? ' · Part ' + (playerPartIndex + 1) : '');
+        miniPlayerEp.textContent = d.movie ? 'Full Movie' : 'Episode ' + playerCurrent.ep + (playerPartIndex > 0 ? ' · Part ' + (playerPartIndex + 1) : '');
       }
       function syncMiniPlayerPlayIcon() {
         if (!miniPlayerPlayBtn) return;
@@ -5793,10 +5887,10 @@
       }
       function showMiniPlayer() {
         if (!playerCurrent) return;
-        var d = byId(playerCurrent.id);
+        var d = byAny(playerCurrent.id);
         if (!d) return;
         miniPlayerTitle.textContent = d.title;
-        miniPlayerEp.textContent = 'Episode ' + playerCurrent.ep + (playerPartIndex > 0 ? ' · Part ' + (playerPartIndex + 1) : '');
+        miniPlayerEp.textContent = d.movie ? 'Full Movie' : 'Episode ' + playerCurrent.ep + (playerPartIndex > 0 ? ' · Part ' + (playerPartIndex + 1) : '');
         miniPlayerPosterImg.src = 'assets/posters/' + d.id + '.jpg';
         miniPlayerPosterImg.style.display = '';
         syncMiniPlayerPlayIcon();
@@ -5810,7 +5904,7 @@
       miniPlayerPlayBtn.addEventListener('click', function() { togglePlay(); });
       miniPlayerWatchBtn.addEventListener('click', function() {
         if (!playerCurrent) return;
-        var d = byId(playerCurrent.id);
+        var d = byAny(playerCurrent.id);
         if (!d) return;
         var t = 0;
         try { if (ytPlayer && ytPlayerReady) t = ytPlayer.getCurrentTime() || 0; } catch (e) {}
@@ -5949,6 +6043,30 @@
           list.map(cardHTML).join('') + '</div></section>';
       }
 
+      // ---------- Japanese Movies cards (v48) ----------
+      // Same poster-card shape as dramas, but the badge says
+      // "Japanese Movie" and the meta shows year + runtime (no
+      // episode count). Ratings show only when TMDB had one.
+      function movieCardHTML(m) {
+        var meta = (m.rating ? '<span class="star">★</span> ' + m.rating.toFixed(1) + ' &nbsp;·&nbsp; ' : '') + m.year + ' &nbsp;·&nbsp; ' + m.runtime;
+        return '<button class="poster-card" type="button" data-open-movie="' + m.id + '">' +
+          '<span class="poster has-img" data-initials="' + initials(m.title) + '" style="background:' + m.grad + '">' +
+            '<img class="poster-img" src="assets/posters/' + m.id + '.jpg" alt="' + esc(m.title) + ' poster" loading="lazy" onerror="this.parentNode.classList.remove(\'has-img\');this.remove()" />' +
+            '<span class="poster-badge">Japanese Movie</span>' +
+            '<span class="poster-title">' + esc(m.title) + '</span>' +
+          '</span>' +
+          '<span class="card-body">' +
+            '<h3>' + esc(m.title) + '</h3>' +
+            '<span class="card-meta">' + meta + '</span>' +
+            '<span class="card-genre">' + esc(m.genres.join(' · ')) + '</span>' +
+          '</span></button>';
+      }
+      function movieSectionBlock(name, list) {
+        if (!list.length) return '';
+        return '<section><div class="section-head"><h2>' + name + '</h2><p class="section-note">' + list.length + (list.length === 1 ? ' movie' : ' movies') + ' — full films free on YouTube, Japanese audio with English subtitles.</p></div><div class="grid">' +
+          list.map(movieCardHTML).join('') + '</div></section>';
+      }
+
       // Trending Now (v24): the 8 highest-rated dramas in the
       // catalog, as a single horizontal row. Only a highlight of
       // dramas already in the catalog — no new content.
@@ -6060,6 +6178,29 @@
           el.innerHTML = historySectionHTML();
           return;
         }
+        // v48: Japanese Movies — its own view over MOVIES, not
+        // DRAMAS (the drama list, count and filters do not apply).
+        if (state.section === 'jpmovies') {
+          el.classList.remove('home-rows');
+          el.classList.add('single-grid');
+          document.body.classList.remove('home-view');
+          document.body.classList.add('section-view');
+          var mlist = MOVIES.filter(function(m) {
+            if (state.era !== 'all' && eraOf(m) !== state.era) return false;
+            if (q && m.title.toLowerCase().indexOf(q) === -1 && m.genres.join(' ').toLowerCase().indexOf(q) === -1) return false;
+            return true;
+          });
+          if (state.sort === 'rating') mlist.sort(function(a,b){ return (b.rating || 0) - (a.rating || 0); });
+          else if (state.sort === 'newest') mlist.sort(function(a,b){ return b.year - a.year; });
+          else if (state.sort === 'az') mlist.sort(function(a,b){ return a.title.localeCompare(b.title); });
+          document.getElementById('resultCount').textContent = mlist.length + (mlist.length === 1 ? ' movie' : ' movies');
+          if (!mlist.length) {
+            el.innerHTML = '<p class="empty">No movies match your search. Try another title.</p>';
+            return;
+          }
+          el.innerHTML = movieSectionBlock('Japanese Movies', mlist);
+          return;
+        }
         // v16: Netflix-style home = sideways poster rows per section;
         // any other view (single section, search results, My List) = grid.
         var isHomeRows = (state.section === 'home' && !q && state.era === 'all');
@@ -6077,6 +6218,11 @@
         var statEl = document.getElementById('statTotal');
         if (statEl) statEl.textContent = DRAMAS.length + ' dramas';
         if (!list.length) {
+          // v48: a home search that matches only movies still shows them.
+          if (q && state.section === 'home') {
+            var mq0 = MOVIES.filter(function(m) { return m.title.toLowerCase().indexOf(q) !== -1 || m.genres.join(' ').toLowerCase().indexOf(q) !== -1; });
+            if (mq0.length) { document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Japanese Movies', mq0); return; }
+          }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
             : 'No dramas match your search. Try another title, clear the filters — or add it yourself:') +
@@ -6104,16 +6250,23 @@
           html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
           html += sectionBlock('Philippines', list.filter(function(d){ return d.section==='phdrama'; }));
           html += sectionBlock('Pakistan', list.filter(function(d){ return d.section==='pkdrama'; }));
+          html += movieSectionBlock('Japanese Movies', MOVIES);
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
           el.innerHTML = sectionBlock(name, list);
+          // v48: a home search also matches Japanese Movies.
+          if (q && state.section === 'home') {
+            var mq = MOVIES.filter(function(m) { return m.title.toLowerCase().indexOf(q) !== -1 || m.genres.join(' ').toLowerCase().indexOf(q) !== -1; });
+            if (mq.length) el.innerHTML += movieSectionBlock('Japanese Movies', mq);
+          }
         }
       }
 
       function openDrama(id) {
         var d = byId(id); if (!d) return;
         currentDrama = d;
+        document.getElementById('detailListBtn').style.display = '';
         document.getElementById('detailSection').textContent = SECTION_NAMES[d.section] + ' · ' + d.year;
         var dp = document.getElementById('detailPoster');
         if (d.custom) { dp.hidden = true; dp.removeAttribute('src'); }
@@ -6157,6 +6310,41 @@
           var firstWatch = document.querySelector('#epList [data-play-episode]');
           if (firstWatch) firstWatch.focus();
           else { var nfxBtn = document.querySelector('#epList [data-netflix-btn]'); if (nfxBtn) nfxBtn.focus(); }
+        }
+      }
+
+      // ---------- Japanese Movies detail (v48) ----------
+      // Same detail dialog as dramas, but a movie has no episode
+      // list: one big Watch button plays the full film in the
+      // existing in-app player. No My List button for movies (My
+      // List only knows dramas, and recordProgress skips movies).
+      var currentMovie = null;
+      function openMovie(id) {
+        var m = byMovie(id); if (!m) return;
+        currentMovie = m;
+        document.getElementById('detailSection').textContent = 'Japanese Movie · ' + m.year;
+        var dp = document.getElementById('detailPoster');
+        dp.src = 'assets/posters/' + m.id + '.jpg'; dp.alt = m.title + ' poster'; dp.hidden = false;
+        document.getElementById('detailTitle').textContent = m.title;
+        document.getElementById('detailMeta').innerHTML =
+          (m.rating ? '<span><span class="star">★</span> ' + m.rating.toFixed(1) + '</span>' : '') +
+          '<span>' + m.year + '</span><span>' + esc(m.runtime) + '</span><span>' + esc(m.genres.join(' · ')) + '</span>';
+        document.getElementById('detailSyn').textContent = m.syn;
+        document.getElementById('detailFreeNote').textContent = m.free;
+        document.getElementById('detailListBtn').style.display = 'none';
+        document.getElementById('detailRemoveBtn').hidden = true;
+        document.getElementById('detailEpHeading').textContent = 'Watch';
+        document.getElementById('epList').innerHTML =
+          '<div class="movie-box"><button class="movie-watch-btn" type="button" data-play-movie="' + m.id + '">▶ Watch Movie</button>' +
+          '<p class="movie-note">Full movie · ' + esc(m.runtime) + ' · Japanese audio, English subtitles (CC)</p></div>';
+        var detailDlg = document.getElementById('detailDialog');
+        ensureYtApi();
+        if (!detailDlg.open) detailDlg.showModal();
+        // v38/v45: in TV mode put the focus on the Watch button so
+        // OK on the remote starts the movie straight away.
+        if (document.body.classList.contains('tv-mode')) {
+          var wBtn = document.querySelector('#epList [data-play-movie]');
+          if (wBtn) wBtn.focus();
         }
       }
 
@@ -6419,6 +6607,15 @@
       document.addEventListener('click', function(e) {
         var c = e.target.closest('[data-open-drama]');
         if (c) openDrama(c.getAttribute('data-open-drama'));
+        var mv = e.target.closest('[data-open-movie]');
+        if (mv) openMovie(mv.getAttribute('data-open-movie'));
+      });
+      // Movie Watch button plays the full film in the player.
+      document.addEventListener('click', function(e) {
+        var w = e.target.closest('[data-play-movie]');
+        if (!w || !currentMovie) return;
+        e.preventDefault();
+        openPlayer(currentMovie, 1);
       });
       // My List toggles
       document.getElementById('detailListBtn').addEventListener('click', function() {
