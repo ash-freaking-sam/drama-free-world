@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '60';
+      window.__APP_VERSION__ = '61';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">83 dramas</span>
+            <span id="statTotal">84 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2243,6 +2243,8 @@
         { id:'pokemon-horizons', title:'Pokemon Horizons: The Series', section:'pokemon', year:2023, rating:7.4, episodes:45, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0b3d2e,#1d7a5c 55%,#7cd1a8)', syn:'Liko and Roy set off on an adventure with the Rising Volt Tacklers, chasing the mystery of Liko\u2019s pendant and the legendary Pok\u00e9mon Terapagos.', free:'All 45 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
         { id:'pokemon-xyz', title:'Pokemon the Series: XYZ', section:'pokemon', year:2016, rating:7.4, episodes:48, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#3d0b0b,#8c1d1d 55%,#d14f4f)', syn:'Ash and his friends continue their Kalos journey, facing Team Flare and the mysterious Zygarde — with Ash-Greninja\u2019s new power.', free:'All 48 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
         { id:'pokemon-ultimate-journeys', title:'Pokemon Ultimate Journeys', section:'pokemon', year:2022, rating:7.4, episodes:54, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0b2a4a,#1e6fb8 55%,#e8c33d)', syn:'Ash competes in the World Coronation Series, aiming to become the world\u2019s greatest Pok\u00e9mon Master, while Goh continues his quest to catch every Pok\u00e9mon.', free:'All 54 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
+        // v61: Pokemon Diamond and Pearl S10 — 51/51 official, Pokémon Asia Official (Hindi), all oEmbed-verified at build time. Real count is 51, not 52 — TVMaze's 52nd S10 entry is the movie Pokémon: Rise of Darkrai (episode number None), not an episode. Battle Dimension (S11) NOT added (only 35/52).
+        { id:'pokemon-diamond-and-pearl', title:'Pokemon Diamond and Pearl', section:'pokemon', year:2006, rating:7.4, episodes:51, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#1a2b3c,#4a7ba6 55%,#c8d8e8)', syn:'Ash, Dawn and Brock journey through the Sinnoh region, chasing Gym Badges and the Grand Festival — with Pikachu and Piplup by their side.', free:'All 51 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -5797,10 +5799,64 @@
           53: { id: 'xB8e6fdLEMY', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
           54: { id: 'rkEsQvQzbI0', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' }
         },
+        'pokemon-diamond-and-pearl': {
+          // v61: Pokemon Diamond and Pearl S10 — 51/51 official, Pokémon Asia Official (Hindi), all oEmbed-verified at build time.
+          1: { id: 'o0IqkvANLtk', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          2: { id: 'ibBfUHbtkIQ', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          3: { id: '_sJcPvTBaOw', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          4: { id: 'Z5O98ExD_7U', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          5: { id: 'aZNLetaaExs', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          6: { id: 'uwbETZ2osck', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          7: { id: '-u5KYRPL_Ik', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          8: { id: 'J8SZ483EWbk', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          9: { id: 'iZu-bMqLUgM', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          10: { id: 'HVbe1K4DNh4', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          11: { id: 'sNuOmVpVmHo', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          12: { id: '_EXW_RvSXwA', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          13: { id: 'HC_75uKVbdw', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          14: { id: 'IJMVyh2jw4g', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          15: { id: 'iNpVBZHDp8s', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          16: { id: 'fcy6YLbmcI8', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          17: { id: 'H96-HGpCO4E', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          18: { id: 'tWCEJPrexnE', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          19: { id: '43wp0nNBk78', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          20: { id: 'LeESXfNgqEc', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          21: { id: '4-UB7onMfhM', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          22: { id: 'ktfW543uCsg', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          23: { id: 'fCmzVoXJfVM', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          24: { id: 'FyFINdTboYY', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          25: { id: 'YWJQ2vTYoKk', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          26: { id: 'FQnnwWaqdzk', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          27: { id: '_IiljJe9E0E', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          28: { id: 'gH_kP_ILn_Y', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          29: { id: 'st8npKe9WIo', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          30: { id: 'rIrtGeVGz3Y', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          31: { id: '_xgpxvS6P4M', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          32: { id: 'J7NEei_93fE', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          33: { id: 'ksYbwv2arEE', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          34: { id: '6nJOENmFwig', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          35: { id: 'XB0Uqp9h3jU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          36: { id: 'SRXsT_0pQ0Y', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          37: { id: 'IWkkZJ2dtNI', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          38: { id: 'Adcel4cl5fo', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          39: { id: 'yOmn3PAZ2pA', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          40: { id: '9dPbpr27ddA', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          41: { id: 'FbSOc9qYxRk', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          42: { id: 'RLXtlxNzBds', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          43: { id: 'rw1S-d3bFXU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          44: { id: 'm1FGw80nDmo', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          45: { id: 'hxREzbbDB_k', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          46: { id: 'ESzZXCWEo-Y', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          47: { id: 'O1jRwb-A__8', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          48: { id: 'd1UcNXXKUUM', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          49: { id: 'pOv-hwwyhFQ', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          50: { id: 'fgzZJZB5lGs', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          51: { id: 'DFhENa0vpFU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
