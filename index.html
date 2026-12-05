@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '69';
+      window.__APP_VERSION__ = '70';
       function dfwVersionCheck() {
         if (!window.fetch) return;
         fetch('assets/version.json?ts=' + Date.now(), { cache: 'no-store' })
@@ -1750,7 +1750,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">104 dramas</span>
+            <span id="statTotal">105 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -1787,6 +1787,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="artattack" type="button">Art Attack</button>
         <button class="tab" role="tab" aria-selected="false" data-section="wowp" type="button">Wizards of Waverly Place</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phdrama" type="button">Philippines</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pkdrama" type="button">Pakistan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
@@ -2019,6 +2020,7 @@
                 <option value="artattack">Art Attack</option>
                 <option value="wowp">Wizards of Waverly Place</option>
                 <option value="paddlepop">Paddle Pop</option>
+                <option value="kamenrider">Kamen Rider Dragon Knight</option>
                 <option value="phdrama">Philippines</option>
                 <option value="pkdrama">Pakistan</option>
               </select>
@@ -2278,6 +2280,7 @@
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-dinoterra', title:'Paddle Pop DinoTerra', section:'paddlepop', year:2013, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1b5e20,#43a047 55%,#ffca28)', syn:'Max and his friends travel back to the age of dinosaurs to protect the Dino Crystals from the Shadow Master.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-magilika', title:'Paddle Pop Magilika', section:'paddlepop', year:2014, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#4a148c,#7b1fa2 55%,#00e5ff)', syn:'Max enters the magical world of Magilika, where wizards, elves and dragons guard the power of the Magic Beans.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
+        { id:'kamen-rider-dragon-knight', title:'Kamen Rider Dragon Knight', section:'kamenrider', year:2009, rating:6.3, episodes:40, runtime:'23 min', genres:['Tokusatsu','Action','Sci-Fi'], grad:'linear-gradient(150deg,#1a1a1a,#b71c1c 55%,#ff8f00)', syn:'Kit Taylor becomes Kamen Rider Dragon Knight, fighting the evil General Xaviax and his mirror-world Riders in the American adaptation of Kamen Rider Ryuki.', note:'Episodes are fan uploads — not official. (Full episodes are not on Toei\u2019s official YouTube channel; from Douglas Stewart\u2019s fan playlist.)' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -2353,7 +2356,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', paddlepop:'Paddle Pop', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
       var GRADS = [
         'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
         'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
@@ -6329,6 +6332,55 @@
           10: { id: 'hxcr_5Ab6Ag', kind: 'full', label: 'Paddlepop SG · Full Episode · Sun Temple' },
           11: { id: '6daMCNdUWiM', kind: 'full', label: 'Paddlepop SG · Full Episode · End of Darkness' }
         },
+        'kamen-rider-dragon-knight': {
+          // v70: Kamen Rider Dragon Knight (2009) — 40/40 fan uploads from
+          // Douglas Stewart's playlist PLOAijky0gRh-67Vx0HvqZX4YUkXRR808n
+          // (Sami's link; rule changed for this title only). 0 official full
+          // episodes on YouTube. All 40 IDs oEmbed-verified at build time
+          // (author "Douglas Stewart"). EP1-16 are TOEI-blocked from the US
+          // VM but Sami confirmed EP1 plays in Bangladesh. NOT in
+          // FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: '89tZtPgVOwQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          2: { id: 'LF060UnH7oo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          3: { id: 'FnWDk7_vX08', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          4: { id: 'DpLS0KOpQ5Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          5: { id: '8apP8-Qazh0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          6: { id: 'j86DETv2ZqM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          7: { id: 'NXLTdT2BuE4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          8: { id: '8RTcbTGcS4Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          9: { id: 'wGGVCrsZ6B4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          10: { id: 'GH2LIIHyGJY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          11: { id: 'z2WgvY_TVB8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          12: { id: 'SezuHsial1g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          13: { id: 'pE6jzGf6K7I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          14: { id: 'zlKFhwuz8XY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          15: { id: 'DbFeBMrso8E', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          16: { id: '9xJhqdKzWdc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          17: { id: 'qfAxV58_mdY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          18: { id: 'LfMpDhydh1w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          19: { id: '6TJR49Rkk6I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          20: { id: 'mGslLIyf4qc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          21: { id: '8BQQmMn8onU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          22: { id: 'cLQ_TYszlmc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          23: { id: 'xr3IYIrGxhE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          24: { id: 'OrQ8WwoGVhw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          25: { id: 'PBcay7lvQ-4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          26: { id: '0Hwrs5GyAqE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          27: { id: 'GnuKKClPomU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          28: { id: 'SiGoc3O57z8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          29: { id: '73L4ucxE2n0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          30: { id: '1MFFMbXs6Tw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          31: { id: 'p_4fhWBZvXo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          32: { id: 'g-BNtpoi2kw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          33: { id: 'tcNrDG5HC7c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          34: { id: 'htEN1dqC3Cg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          35: { id: 'FUmxK4WBuNo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          36: { id: 'o5pH6GmVvZE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          37: { id: 'kh6y0bDbP0s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          38: { id: 'm8M8TnsBGJM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          39: { id: 'BsC_z4kkXEk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' },
+          40: { id: 'ikkfnJ93kec', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Douglas Stewart · Fan upload' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -7834,6 +7886,7 @@
           html += sectionBlock('Art Attack', list.filter(function(d){ return d.section==='artattack'; }));
           html += sectionBlock('Wizards of Waverly Place', list.filter(function(d){ return d.section==='wowp'; }));
           html += sectionBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }));
+          html += sectionBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }));
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }));
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
