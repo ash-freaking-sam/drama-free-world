@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '88';
+      window.__APP_VERSION__ = '89';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -7174,16 +7174,49 @@
       var tvQualityManual = false; // user picked a quality this session: no auto-downgrade
       var tvQualityPicked = null; // level the viewer picked from the quality menu ('auto' or a concrete level)
       var tvQualityNow = 'auto'; // last quality the player reported (or was asked for)
-      var tvQualityCap = 'hd720'; // v87: the level the TV player SHOULD be at (720p start, downgrades, manual picks) — onPlaybackQualityChange must never overwrite this, or a drift UP would become the new target
+      // v89: adaptive quality memory — remember the level playback
+      // settled at (the last level reached without stalls) in
+      // localStorage, so the next video starts there instead of
+      // re-buffering at 720p first when the connection usually
+      // settles lower. Only reused if saved within the last 24h;
+      // older than that, start at 720p again. Capped at 720p —
+      // never above it, even after a manual 1080p pick. A step-up
+      // (below) lets a low start climb back to 720p when the
+      // connection allows, so the memory can never trap playback
+      // at a low level.
+      var TV_QUALITY_MEMORY_KEY = 'dfw_tv_quality_v1';
+      var TV_QUALITY_MEMORY_MAX_AGE = 24 * 60 * 60 * 1000;
+      function tvSaveQualityMemory(q) {
+        if (!q || q === 'auto') return;
+        var capped = q;
+        var qi = TV_QUALITY_LADDER.indexOf(q);
+        if (qi >= 0 && qi < TV_QUALITY_LADDER.indexOf('hd720')) capped = 'hd720';
+        try { localStorage.setItem(TV_QUALITY_MEMORY_KEY, JSON.stringify({ q: capped, t: Date.now() })); } catch (e) {}
+      }
+      function tvRememberedStart() {
+        try {
+          var raw = localStorage.getItem(TV_QUALITY_MEMORY_KEY);
+          if (!raw) return 'hd720';
+          var o = JSON.parse(raw);
+          if (!o || !o.q || TV_QUALITY_LADDER.indexOf(o.q) < 0) return 'hd720';
+          if (Date.now() - (o.t || 0) > TV_QUALITY_MEMORY_MAX_AGE) return 'hd720';
+          if (TV_QUALITY_LADDER.indexOf(o.q) < TV_QUALITY_LADDER.indexOf('hd720')) return 'hd720';
+          return o.q;
+        } catch (e) { return 'hd720'; }
+      }
+      var tvQualityCap = tvRememberedStart(); // v89: 720p start, or the level playback last settled at (last 24h) — v87: the level the TV player SHOULD be at (720p start, downgrades, manual picks) — onPlaybackQualityChange must never overwrite this, or a drift UP would become the new target
       var tvBufferStamps = []; // timestamps (ms) of mid-playback stalls, last 5 min only
       var tvBufferStart = 0; // ms when the current stall began, 0 = not stalling
       var tvStallTimer = null; // v87: fires if one stall lasts more than ~3s (was ~5s)
       var tvStallTimer2 = null; // v87: fires if one stall lasts more than ~10s — steps down a second rung
       var tvStallStepped = 0; // v87: rungs already stepped down for the current stall
+      var tvStepUpTimer = null; // v89: fires after 60s of smooth playback — step up one rung toward 720p
+      function tvClearStepUp() { if (tvStepUpTimer) { clearTimeout(tvStepUpTimer); tvStepUpTimer = null; } }
       var tvCapPending = false; // fresh player on TV still needs the quality target (re-)applied
       var playerPlayedOnce = false; // this video has played at least once (initial load buffering is not a stall)
       function tvIsOn() { return document.body.classList.contains('tv-mode'); }
       function tvResetStall() {
+        tvClearStepUp(); // v89: a pause/end/cued/new video ends the smooth-playback run
         if (tvStallTimer) { clearTimeout(tvStallTimer); tvStallTimer = null; }
         if (tvStallTimer2) { clearTimeout(tvStallTimer2); tvStallTimer2 = null; }
         tvBufferStart = 0;
@@ -7267,6 +7300,7 @@
       // fast instead of buffering through two separate stalls.
       function tvStepDownQuality(steps) {
         if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        tvClearStepUp(); // v89: a step down ends the smooth-playback run; the next PLAYING re-arms the step-up
         steps = Math.max(1, steps || 1);
         for (var s = 0; s < steps; s++) {
         var cur = tvQualityNow;
@@ -7295,6 +7329,7 @@
         try { ytPlayer.setPlaybackQuality(next); } catch (e) {}
         tvQualityNow = next;
         tvQualityCap = next; // v87: the target drops with the step-down, so the cap (and the drift guard) hold the new level
+        tvSaveQualityMemory(next); // v89: remember the settled level for the next video
         markQualityMenu(next);
         toast('Quality lowered to ' + (QUALITY_LABELS[next] || next) + ' to keep playback smooth');
         }
@@ -7308,6 +7343,7 @@
         // must not sit buffering at 720p; it steps down one rung.
         // Only mid-playback stalls count for the fast path.
         if (!tvIsOn() || tvQualityManual) return;
+        tvClearStepUp(); // v89: a stall resets the 60s smooth-playback timer
         if (tvStallTimer || tvStallTimer2) return; // already counting this stall
         if (!tvBufferStart) tvBufferStart = Date.now();
         var wait = playerPlayedOnce ? 3000 : 5000; // v88: initial-load stall steps down after ~5s (was ~10s)
@@ -7346,6 +7382,46 @@
         if (stallMs >= 10000) { var n2 = 2 - stepped; if (n2 > 0) tvStepDownQuality(n2); return; }
         if (stallMs >= 3000) { var n1 = 1 - stepped; if (n1 > 0) tvStepDownQuality(n1); return; }
         if (tvBufferStamps.length >= 2) tvStepDownQuality(1);
+      }
+      // v89: step UP after 60s of smooth playback — the mirror of
+      // the step-down. A low start (from the quality memory, or
+      // after a downgrade) climbs back toward 720p when the
+      // connection allows, so the memory can never trap playback
+      // at a low level. Never above 720p, never above a manual
+      // pick, and any stall resets the 60s timer (tvNoteBufferStart
+      // clears it; the PLAYING handler re-arms it). A manual pick
+      // disables all auto changes for the session, as before.
+      function tvArmStepUp() {
+        tvClearStepUp();
+        if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        var cur = tvQualityNow;
+        if (!cur || cur === 'auto') { try { cur = ytPlayer.getPlaybackQuality() || 'auto'; } catch (e) {} }
+        if (TV_QUALITY_LADDER.indexOf(cur) <= TV_QUALITY_LADDER.indexOf('hd720')) return; // already at (or above) 720p
+        tvStepUpTimer = setTimeout(function() { tvStepUpTimer = null; tvStepUpQuality(); }, 60000);
+      }
+      function tvStepUpQuality() {
+        if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        var st = '';
+        try { st = ytPlayer.getPlayerState(); } catch (e) {}
+        if (st !== window.YT.PlayerState.PLAYING) return; // only step up while actually playing
+        var cur = tvQualityNow;
+        if (!cur || cur === 'auto') { try { cur = ytPlayer.getPlaybackQuality() || 'auto'; } catch (e) {} }
+        var idx = TV_QUALITY_LADDER.indexOf(cur);
+        if (idx < 0) idx = TV_QUALITY_LADDER.length - 1; // unknown level: start from the bottom
+        var upIdx = idx - 1;
+        if (upIdx < TV_QUALITY_LADDER.indexOf('hd720')) return; // never above 720p
+        var next = TV_QUALITY_LADDER[upIdx];
+        try {
+          var avail = ytPlayer.getAvailableQualityLevels ? ytPlayer.getAvailableQualityLevels() : null;
+          if (avail && avail.length && avail.indexOf(next) < 0) { tvArmStepUp(); return; } // rung above not offered: stay, try again later
+        } catch (e2) {}
+        try { ytPlayer.setPlaybackQuality(next); } catch (e) {}
+        tvQualityNow = next;
+        tvQualityCap = next; // the target climbs with the step-up, so the cap (and drift guard) hold the new level
+        tvSaveQualityMemory(next);
+        markQualityMenu(next);
+        toast('Quality raised to ' + (QUALITY_LABELS[next] || next));
+        tvArmStepUp(); // keep climbing toward 720p after another smooth 60s
       }
 
       // ---------- Playback speed (v26) ----------
@@ -7895,6 +7971,7 @@
               tvCapPending = false;
               tvNoteBufferEnd();
               playerPlayedOnce = true;
+              tvArmStepUp(); // v89: 60s of smooth playback from here steps up one rung toward 720p
               // If the onReady seek did not take (video had not cued
               // yet), seek once now from the saved position.
               if (playerResumePending > 0) {
@@ -8588,6 +8665,8 @@
         // v87: a manual concrete pick becomes the new target, so
         // the cap (and the drift guard) hold the viewer's level.
         if (tvQualityPicked && tvQualityPicked !== 'auto') tvQualityCap = tvQualityPicked;
+        tvSaveQualityMemory(tvQualityPicked); // v89: a manual pick updates the remembered start level too
+        tvClearStepUp(); // v89: a manual pick disables all auto changes for the session
         setPlayerQuality(b.getAttribute('data-q'));
         playerQualityMenu.classList.remove('open');
         showPlayerControls();
@@ -8606,10 +8685,33 @@
         openPlayer(d, ep, entry ? entry.t : 0);
       });
 
+      // v89: TV home rows use small thumbnails (assets/posters/thumb/)
+      // — the DISPLAY size does not change at all: cards stay exactly
+      // as v86 (~107px wide at 960×540, ~228px at 1920×1080), so the
+      // posters look identical on screen. Only the IMAGE FILE is
+      // smaller (280px wide, JPEG ~70 — still above the widest
+      // displayed width, so they stay sharp), and the TV WebView
+      // decodes far less memory per poster: ~130 posters on the home
+      // page, 11.6 MB of full posters vs 3.0 MB of thumbnails. That
+      // is the crash fix — a low-end TV WebView can be killed for
+      // memory, which looks exactly like the app suddenly closing.
+      // Phones and single-section grids keep the full 500×750
+      // posters. A missing thumbnail falls back to the full poster,
+      // never a broken image. render() sets tvThumbRows for the TV
+      // home-rows view only; every other view leaves it false.
+      var tvThumbRows = false;
+      function posterSrc(id) { return 'assets/posters/' + (tvThumbRows ? 'thumb/' : '') + id + '.jpg'; }
+      function posterImgTag(d) {
+        var onerr = tvThumbRows
+          ? 'if(this.dataset.fb){this.parentNode.classList.remove(\'has-img\');this.remove()}else{this.dataset.fb=\'1\';this.src=\'assets/posters/' + d.id + '.jpg\'}'
+          : 'this.parentNode.classList.remove(\'has-img\');this.remove()';
+        return '<img class="poster-img" src="' + posterSrc(d.id) + '" alt="' + esc(d.title) + ' poster" loading="lazy" decoding="async" onerror="' + onerr + '" />';
+      }
+
       function cardHTML(d) {
         return '<button class="poster-card" type="button" data-open-drama="' + d.id + '">' +
           '<span class="poster' + (d.custom ? '' : ' has-img') + '" data-initials="' + initials(d.title) + '" style="background:' + d.grad + '">' +
-            (d.custom ? '' : '<img class="poster-img" src="assets/posters/' + d.id + '.jpg" alt="' + esc(d.title) + ' poster" loading="lazy" onerror="this.parentNode.classList.remove(\'has-img\');this.remove()" />') +
+            (d.custom ? '' : posterImgTag(d)) +
             '<span class="poster-badge">' + SECTION_NAMES[d.section] + '</span>' +
             (d.custom ? '<span class="poster-custom">ADDED BY YOU</span>' : '') +
             '<span class="poster-title">' + esc(d.title) + '</span>' +
@@ -8645,7 +8747,7 @@
         var meta = (m.rating ? '<span class="star">★</span> ' + m.rating.toFixed(1) + ' &nbsp;·&nbsp; ' : '') + m.year + ' &nbsp;·&nbsp; ' + m.runtime;
         return '<button class="poster-card" type="button" data-open-movie="' + m.id + '">' +
           '<span class="poster has-img" data-initials="' + initials(m.title) + '" style="background:' + m.grad + '">' +
-            '<img class="poster-img" src="assets/posters/' + m.id + '.jpg" alt="' + esc(m.title) + ' poster" loading="lazy" onerror="this.parentNode.classList.remove(\'has-img\');this.remove()" />' +
+            posterImgTag(m) +
             '<span class="poster-badge">' + (m.section === 'jpmovies' ? 'Japanese Movie' : (SECTION_NAMES[m.section] || 'Movie') + ' Movie') + '</span>' +
             '<span class="poster-title">' + esc(m.title) + '</span>' +
           '</span>' +
@@ -8693,7 +8795,7 @@
           items.push(
             '<button class="poster-card continue-card" type="button" data-continue="' + key + '">' +
             '<span class="poster' + (d.custom ? '' : ' has-img') + '" data-initials="' + initials(d.title) + '" style="background:' + d.grad + '">' +
-            (d.custom ? '' : '<img class="poster-img" src="assets/posters/' + d.id + '.jpg" alt="' + esc(d.title) + ' poster" loading="lazy" onerror="this.parentNode.classList.remove(\'has-img\');this.remove()" />') +
+            (d.custom ? '' : posterImgTag(d)) +
             '<span class="poster-badge">' + SECTION_NAMES[d.section] + '</span>' +
             '<span class="poster-title">' + esc(d.title) + '</span>' +
             '<span class="continue-ep-chip">' + epShort(d, ep) + ' · ' + leftTxt + '</span>' +
@@ -8754,6 +8856,7 @@
       // v52: punctuation-insensitive search — "spd" must match "S.P.D."
       function norm(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
       function render() {
+        tvThumbRows = false; // v89: only the TV home-rows branch below opts into thumbnails
         var q = state.query.trim().toLowerCase();
         var nq = q.replace(/[^a-z0-9]/g, '');
         var list = DRAMAS.filter(function(d) {
@@ -8850,6 +8953,7 @@
           return;
         }
         if (state.section === 'home' && !q && state.era === 'all') {
+          tvThumbRows = tvIsOn(); // v89: TV home rows use thumbnail posters (same display size, far less decode memory)
           var html = '';
           html += continueSectionHTML();
           html += trendingSectionHTML();
