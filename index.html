@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '86';
+      window.__APP_VERSION__ = '87';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -996,6 +996,11 @@
          get big TV-sized targets. */
       body.tv-mode footer { display: none; }
       body.tv-mode .dialog-close { width: 64px; height: 64px; font-size: 1.6rem; }
+      /* v87: on TV, hide the player's ✕ while the video is playing —
+         Sami asked for the cross to be gone during playback (Back is
+         still the way to close it). It comes back when paused, on
+         the end screen, or when the player closes. */
+      body.tv-mode #playerDialog.is-playing > .dialog-close { display: none !important; }
       body.tv-mode .sort-select { font-size: 1.2rem; padding: 14px 20px; }
       body.tv-mode .search-view-bar input { font-size: 1.4rem; padding: 16px 24px; min-height: 64px; }
       body.tv-mode .field input, body.tv-mode .field select, body.tv-mode .field textarea { font-size: 1.2rem; padding: 14px 16px; min-height: 56px; }
@@ -7169,20 +7174,30 @@
       var tvQualityManual = false; // user picked a quality this session: no auto-downgrade
       var tvQualityPicked = null; // level the viewer picked from the quality menu ('auto' or a concrete level)
       var tvQualityNow = 'auto'; // last quality the player reported (or was asked for)
+      var tvQualityCap = 'hd720'; // v87: the level the TV player SHOULD be at (720p start, downgrades, manual picks) — onPlaybackQualityChange must never overwrite this, or a drift UP would become the new target
       var tvBufferStamps = []; // timestamps (ms) of mid-playback stalls, last 5 min only
       var tvBufferStart = 0; // ms when the current stall began, 0 = not stalling
-      var tvStallTimer = null; // v81: fires if one stall lasts more than ~5s
+      var tvStallTimer = null; // v87: fires if one stall lasts more than ~3s (was ~5s)
+      var tvStallTimer2 = null; // v87: fires if one stall lasts more than ~10s — steps down a second rung
+      var tvStallStepped = 0; // v87: rungs already stepped down for the current stall
       var tvCapPending = false; // fresh player on TV still needs the quality target (re-)applied
       var playerPlayedOnce = false; // this video has played at least once (initial load buffering is not a stall)
       function tvIsOn() { return document.body.classList.contains('tv-mode'); }
       function tvResetStall() {
         if (tvStallTimer) { clearTimeout(tvStallTimer); tvStallTimer = null; }
+        if (tvStallTimer2) { clearTimeout(tvStallTimer2); tvStallTimer2 = null; }
         tvBufferStart = 0;
+        tvStallStepped = 0;
       }
       // v81: the quality the TV player should be at right now —
-      // the last concrete level (a downgrade step, or the viewer's
-      // manual pick), falling back to the 720p start cap (v83).
-      // A manual 'Auto' pick means "don't cap" — YouTube decides.
+      // the start cap (720p, v83), the last downgrade step, or the
+      // viewer's manual pick. A manual 'Auto' pick means "don't
+      // cap" — YouTube decides.
+      // v87: the target is tvQualityCap, NOT tvQualityNow —
+      // tvQualityNow is what YouTube last REPORTED, so if Auto
+      // drifts the quality up to 1080p mid-episode and the target
+      // read tvQualityNow, the drift itself would become the new
+      // target and the cap could never pull it back down.
       // The cap re-applies this level, not always hd720, or an
       // episode change would silently undo a downgrade.
       // hd1080 stays in the ladder below so a manual 1080p pick
@@ -7190,18 +7205,26 @@
       // lands on hd720).
       function tvQualityTarget() {
         if (tvQualityManual && tvQualityPicked === 'auto') return 'auto';
-        return TV_QUALITY_LADDER.indexOf(tvQualityNow) >= 0 ? tvQualityNow : 'hd720';
+        return tvQualityCap;
       }
       function tvApplyQualityCap() {
         if (!tvIsOn() || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
         var target = tvQualityTarget();
         if (target === 'auto') { markQualityMenu('auto'); return; }
         try { ytPlayer.setPlaybackQuality(target); } catch (e) {}
-        tvQualityNow = target;
+        // v87: tvQualityNow is deliberately NOT set here — it is
+        // what YouTube reports (onPlaybackQualityChange), not what
+        // was asked for. The step-down bases itself on the
+        // reported level (or getPlaybackQuality), never on a wish.
         markQualityMenu(target);
       }
-      function tvStepDownQuality() {
+      // v87: steps is how many rungs to drop (default 1) — a stall
+      // past ~10s drops two rungs at once, so the TV sheds quality
+      // fast instead of buffering through two separate stalls.
+      function tvStepDownQuality(steps) {
         if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        steps = Math.max(1, steps || 1);
+        for (var s = 0; s < steps; s++) {
         var cur = tvQualityNow;
         if (!cur || cur === 'auto') { try { cur = ytPlayer.getPlaybackQuality() || 'auto'; } catch (e) {} }
         var idx = TV_QUALITY_LADDER.indexOf(cur);
@@ -7227,37 +7250,59 @@
         tvBufferStamps = []; // fresh count after a step down
         try { ytPlayer.setPlaybackQuality(next); } catch (e) {}
         tvQualityNow = next;
+        tvQualityCap = next; // v87: the target drops with the step-down, so the cap (and the drift guard) hold the new level
         markQualityMenu(next);
         toast('Quality lowered to ' + (QUALITY_LABELS[next] || next) + ' to keep playback smooth');
+        }
       }
       function tvNoteBufferStart() {
-        // Only mid-playback stalls count: the initial load buffering
-        // before the first frame is normal, not a stall.
-        if (!tvIsOn() || tvQualityManual || !playerPlayedOnce) return;
+        // v87: the first stall now steps down after ~3s (was ~5s),
+        // and a stall past ~10s steps down a second rung — the TV
+        // must shed quality fast, before the viewer feels the stop.
+        // The initial load (before the first frame) never counted
+        // as a stall, so a slow connection could sit buffering at
+        // 720p forever with no downgrade: after ~10s of
+        // pre-first-frame buffering it now steps down one rung too.
+        // Only mid-playback stalls count for the fast path.
+        if (!tvIsOn() || tvQualityManual) return;
+        if (tvStallTimer || tvStallTimer2) return; // already counting this stall
         if (!tvBufferStart) tvBufferStart = Date.now();
-        if (tvStallTimer) clearTimeout(tvStallTimer);
+        var wait = playerPlayedOnce ? 3000 : 10000;
         tvStallTimer = setTimeout(function() {
           tvStallTimer = null;
-          // v81: one stall lasting more than ~5s (was ~10s) steps
-          // down now if the player is still buffering.
           var st = '';
           try { st = (ytPlayer && ytPlayer.getPlayerState) ? ytPlayer.getPlayerState() : ''; } catch (e) {}
-          if (st === window.YT.PlayerState.BUFFERING) { tvBufferStamps = []; tvStepDownQuality(); }
-          tvBufferStart = 0;
-        }, 5000);
+          if (st !== window.YT.PlayerState.BUFFERING) { tvBufferStart = 0; return; }
+          tvBufferStamps = [];
+          tvStepDownQuality(1);
+          if (!playerPlayedOnce) { tvBufferStart = 0; return; } // initial load: one rung only
+          tvStallStepped = 1;
+          tvStallTimer2 = setTimeout(function() {
+            tvStallTimer2 = null;
+            var st2 = '';
+            try { st2 = (ytPlayer && ytPlayer.getPlayerState) ? ytPlayer.getPlayerState() : ''; } catch (e) {}
+            if (st2 === window.YT.PlayerState.BUFFERING) { tvStepDownQuality(1); tvStallStepped = 2; }
+            tvBufferStart = 0;
+          }, 7000);
+        }, wait);
       }
       function tvNoteBufferEnd() {
         if (tvStallTimer) { clearTimeout(tvStallTimer); tvStallTimer = null; }
-        if (!tvBufferStart || !tvIsOn() || tvQualityManual || !playerPlayedOnce) { tvBufferStart = 0; return; }
+        if (tvStallTimer2) { clearTimeout(tvStallTimer2); tvStallTimer2 = null; }
+        if (!tvBufferStart || !tvIsOn() || tvQualityManual || !playerPlayedOnce) { tvBufferStart = 0; tvStallStepped = 0; return; }
         var stallMs = Date.now() - tvBufferStart;
         tvBufferStart = 0;
         tvBufferStamps.push(Date.now());
         var cutoff = Date.now() - 5 * 60 * 1000;
         tvBufferStamps = tvBufferStamps.filter(function(t) { return t >= cutoff; });
-        // v81: a single stall of 5s+ steps down at once; otherwise
-        // 2+ stalls within 5 minutes step down (was 10s+ / 3+).
-        if (stallMs >= 5000) { tvStepDownQuality(); return; }
-        if (tvBufferStamps.length >= 2) tvStepDownQuality();
+        // v87: a stall of 3s+ steps down one rung, a stall of 10s+
+        // steps down two rungs (minus any rung the stall timers
+        // already took while the stall was running); otherwise 2+
+        // stalls within 5 minutes step down one rung.
+        var stepped = tvStallStepped; tvStallStepped = 0;
+        if (stallMs >= 10000) { var n2 = 2 - stepped; if (n2 > 0) tvStepDownQuality(n2); return; }
+        if (stallMs >= 3000) { var n1 = 1 - stepped; if (n1 > 0) tvStepDownQuality(n1); return; }
+        if (tvBufferStamps.length >= 2) tvStepDownQuality(1);
       }
 
       // ---------- Playback speed (v26) ----------
@@ -7504,6 +7549,14 @@
       function setPlayIcons(playing) {
         playerPlaying = playing;
         playerWrap.classList.toggle('is-playing', playing);
+        // v87: the dialog carries the same flag so TV CSS can hide
+        // the ✕ close button while the video plays (and show it
+        // again on pause / end screen / close).
+        playerDlg.classList.toggle('is-playing', playing);
+        // v87: if the remote had the ✕ focused when playback starts,
+        // move focus to the play button — the ✕ is hidden while
+        // playing, and focus must never strand on a hidden control.
+        if (playing && document.body.classList.contains('tv-mode') && document.activeElement && playerDlg.contains(document.activeElement) && document.activeElement.classList && document.activeElement.classList.contains('dialog-close')) { playerPlayBtn.focus(); }
         [playerCenterBtn, playerPlayBtn].forEach(function(btn) {
           var p = btn.querySelector('.ic-play'), q = btn.querySelector('.ic-pause');
           if (p) p.style.display = playing ? 'none' : 'block';
@@ -7806,8 +7859,11 @@
             else if (e.data === window.YT.PlayerState.ENDED) {
               setPlayIcons(false); stopSeekTimer(); updateSeek(); tvResetStall();
               var pv = currentVideo();
-              if (pv && pv.parts && playerPartIndex < pv.parts.length - 1) { playerPartIndex++; try { ytPlayer.loadVideoById(pv.parts[playerPartIndex]); } catch (e2) {} setPlayerLabel(pv); }
-              else if (loopOn && playerCurrent) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); if (pv && pv.parts) { playerPartIndex = 0; try { ytPlayer.loadVideoById(pv.parts[0]); } catch (e2) {} setPlayerLabel(pv); } else { try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e2) {} } }
+              // v87: multi-part episodes (Secret Garden) load the
+              // next part with the TV quality target too — the plain
+              // loadVideoById used to let parts start on Auto/1080p.
+              if (pv && pv.parts && playerPartIndex < pv.parts.length - 1) { playerPartIndex++; try { if (tvIsOn()) ytPlayer.loadVideoById({ videoId: pv.parts[playerPartIndex], suggestedQuality: tvQualityTarget() }); else ytPlayer.loadVideoById(pv.parts[playerPartIndex]); } catch (e2) {} setPlayerLabel(pv); }
+              else if (loopOn && playerCurrent) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); if (pv && pv.parts) { playerPartIndex = 0; try { if (tvIsOn()) ytPlayer.loadVideoById({ videoId: pv.parts[0], suggestedQuality: tvQualityTarget() }); else ytPlayer.loadVideoById(pv.parts[0]); } catch (e2) {} setPlayerLabel(pv); } else { try { ytPlayer.seekTo(0, true); ytPlayer.playVideo(); } catch (e2) {} } }
               // v47: while minimized (dialog closed, Now Playing bar
               // up), an ended episode just stops — no end screen and
               // no autoplay countdown, or the countdown would switch
@@ -7819,7 +7875,23 @@
             }
             else if (e.data === window.YT.PlayerState.CUED) { hidePlayerLoading(); setPlayIcons(false); showPlayerControls(); tvResetStall(); }
           },
-          onPlaybackQualityChange: function(e) { setQualityLabel(e.data); tvQualityNow = e.data; },
+          onPlaybackQualityChange: function(e) {
+            // v87: YouTube Auto can drift the quality back UP
+            // mid-episode (a quality change fires no PLAYING
+            // event), silently undoing the 720p cap or a downgrade
+            // — re-assert the target at once. The target is
+            // tvQualityCap, so the drifted level itself can never
+            // become the new target.
+            var driftTarget = (tvIsOn() && !tvQualityManual) ? tvQualityTarget() : null;
+            setQualityLabel(e.data);
+            tvQualityNow = e.data;
+            if (driftTarget && driftTarget !== 'auto') {
+              var repIdx = TV_QUALITY_LADDER.indexOf(e.data);
+              var tgtIdx = TV_QUALITY_LADDER.indexOf(driftTarget);
+              var driftedUp = (e.data === 'highres') || (repIdx >= 0 && tgtIdx >= 0 && repIdx < tgtIdx);
+              if (driftedUp) tvApplyQualityCap();
+            }
+          },
           onError: function() {
             hidePlayerLoading();
             document.getElementById('playerLabel').innerHTML = '<b>This video could not play here.</b> — try another episode.';
@@ -8458,6 +8530,9 @@
         // session — the viewer chose this quality on purpose.
         tvQualityManual = true;
         tvQualityPicked = b.getAttribute('data-q');
+        // v87: a manual concrete pick becomes the new target, so
+        // the cap (and the drift guard) hold the viewer's level.
+        if (tvQualityPicked && tvQualityPicked !== 'auto') tvQualityCap = tvQualityPicked;
         setPlayerQuality(b.getAttribute('data-q'));
         playerQualityMenu.classList.remove('open');
         showPlayerControls();
@@ -9530,6 +9605,14 @@
       // parse the script, so the idle wait was the whole first-Watch
       // delay. ensureYtApi dedupes, so the idle pre-warm is harmless.
       if (document.body.classList.contains('tv-mode')) ensureYtApi();
+      // v87: a video is loaded in the API player (dialog open,
+      // minimized to the Now Playing bar, or anything in between) —
+      // the Back guard below uses this so the app can never be
+      // exited while a video is playing, even if the dialog / bar
+      // state is momentarily out of step with the player.
+      function tvVideoLoaded() {
+        try { return !!(playerCurrent && playerMode === 'api' && ytPlayer && ytPlayerReady); } catch (e) { return false; }
+      }
       // v73: Back / Escape in TV mode — one layer per press, topmost
       // first: open player menu -> search view -> open dialog ->
       // mini-player playback. A text field / select blurs first (and
@@ -9548,7 +9631,14 @@
       // handler at all.
       document.addEventListener('keydown', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
-        var isBack = e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'Back' || e.keyCode === 10009 || e.keyCode === 461 || e.keyCode === 4 || e.key === 'Backspace';
+        // v87: every Back variant a TV remote / browser can send —
+        // key 'GoBack' (UI Events TV value), key 'Cancel', keyCode
+        // 27 (Escape as a code) and keyCode 8 (Backspace as a code)
+        // were missing, so a remote sending one of those fell
+        // straight through to the TV / APK, which closes the app
+        // (the WebView cannot go back). All of them are consumed
+        // here now, exactly like 'Back' / keyCode 4.
+        var isBack = e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'Back' || e.key === 'GoBack' || e.key === 'Cancel' || e.keyCode === 10009 || e.keyCode === 461 || e.keyCode === 4 || e.keyCode === 27 || e.keyCode === 8 || e.key === 'Backspace';
         if (!isBack) return;
         var ae = document.activeElement;
         var tag = ae && ae.tagName;
@@ -9592,6 +9682,33 @@
           closeSearchView();
           var f3 = document.querySelector('.poster-card');
           if (f3) f3.focus();
+          return;
+        }
+        // v87: HARD GUARD — while a video is loaded (player dialog
+        // open, Now Playing bar showing, or a video loaded in the
+        // API player at all), a Back key NEVER passes through to
+        // native and NEVER arms the exit. It always closes one layer
+        // (or is simply consumed). This runs before the dialog /
+        // mini-player branches so no later branch can leak a
+        // pass-through during playback — the v85 exit flow is kept,
+        // it just cannot trigger while a video is playing. (Sami's
+        // Singer TV kicked him out of the app mid-video; the
+        // unrecognised Back variants above are the likeliest cause,
+        // and this guard is the backstop.)
+        if (playerDlg.open || miniPlayerShown() || tvVideoLoaded()) {
+          e.preventDefault();
+          tvExitDisarm();
+          var openDlgs87 = document.querySelectorAll('dialog[open]');
+          if (openDlgs87.length) {
+            openDlgs87[openDlgs87.length - 1].close();
+            // Only return focus to the grid once every dialog is closed.
+            if (openDlgs87.length === 1) {
+              var f87 = document.querySelector('.poster-card');
+              if (f87) f87.focus();
+            }
+          } else if (miniPlayerShown()) {
+            stopMiniPlayback();
+          }
           return;
         }
         // Close the TOPMOST open dialog (the player sits above the
@@ -9652,8 +9769,26 @@
       document.addEventListener('keydown', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
         if (!tvExitArmed) return;
-        var isBackKey = e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'Back' || e.keyCode === 10009 || e.keyCode === 461 || e.keyCode === 4 || e.key === 'Backspace';
+        // v87: same Back variants as the handler above — a variant
+        // key must be treated as the second Back (pass-through),
+        // not as a disarming key (before v87 a variant arming press
+        // was instantly disarmed again by this listener).
+        var isBackKey = e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'Back' || e.key === 'GoBack' || e.key === 'Cancel' || e.keyCode === 10009 || e.keyCode === 461 || e.keyCode === 4 || e.keyCode === 27 || e.keyCode === 8 || e.key === 'Backspace';
         if (!isBackKey) tvExitDisarm();
+      });
+      // v87: keep the remote's focus out of the YouTube iframe while
+      // the player is open. The iframe is cross-origin, so a key
+      // pressed while it has focus never reaches this page's
+      // handlers — a Back press there falls through to the TV / APK,
+      // which closes the app (the WebView cannot go back). The app's
+      // own controls do the work (disablekb: 1), so the iframe never
+      // needs focus; if it grabs it, pull focus back to the play
+      // button at once.
+      document.addEventListener('focusin', function(e) {
+        if (!document.body.classList.contains('tv-mode')) return;
+        if (!playerDlg.open) return;
+        var ae = document.activeElement;
+        if (ae && ae.tagName === 'IFRAME' && playerWrap.contains(ae)) playerPlayBtn.focus();
       });
 // v72: OK / Enter and the remote's media keys on TV — rewritten
       // for Sami's report that OK-pause, subtitles and skip "don't
