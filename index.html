@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '92';
+      window.__APP_VERSION__ = '93';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -315,17 +315,66 @@
       .app-nav { overflow-x: auto; scrollbar-width: none; }
       .app-nav::-webkit-scrollbar { display: none; }
       .app-nav button { flex: 0 0 auto; min-width: 54px; }
-      /* v91: the detail dialog poster is a proper portrait poster
-         now (Sami, 2026-12-06 — name, then poster, then plot, then
-         episodes). The old 190px banner crop cut the top and
-         bottom off the 2:3 poster; a 2:3 box shows it whole,
-         clearly visible and not tiny. On TV it is 260px wide. */
-      .detail-poster {
-        width: min(220px, 62%); aspect-ratio: 2 / 3; object-fit: cover;
-        border-radius: 14px; margin: 10px auto 16px; display: block;
-        border: 1px solid var(--line);
+      /* v93: Netflix-style detail hero — the dialog opens on a wide
+         16:9 backdrop (the first episode's YouTube thumbnail, the
+         drama poster as fallback, a plain dark gradient if neither
+         loads) with the title, meta, synopsis and actions overlaid
+         on a dark gradient, like Netflix's detail page. The 2:3
+         portrait poster is no longer shown in the dialog — it stays
+         as the card art on the home rows. The hero bleeds to the
+         dialog edges (the dialog body pads 24px); the sticky close
+         button floats over its top-right corner. */
+      .detail-hero {
+        position: relative; margin: -24px -24px 0; border-radius: 20px 20px 0 0; overflow: hidden;
+        background: linear-gradient(160deg, #1b1230, #0d0a18); aspect-ratio: 16 / 9; min-height: 240px;
       }
-      body.tv-mode .detail-poster { width: 260px; }
+      .detail-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .detail-hero-grad {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(10,8,16,.30) 0%, rgba(10,8,16,0) 32%, rgba(10,8,16,.55) 62%, rgba(10,8,16,.93) 100%),
+          linear-gradient(90deg, rgba(10,8,16,.72) 0%, rgba(10,8,16,.18) 55%, rgba(10,8,16,0) 100%);
+      }
+      .detail-hero-body {
+        position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end;
+        min-height: 100%; box-sizing: border-box; padding: 20px 24px 22px;
+      }
+      .detail-hero-body .hero-kicker { margin-right: 48px; }
+      .dialog-body .detail-hero-body h2 { font-size: 2rem; color: #fff; }
+      .detail-hero-body .detail-meta { color: #e6e0ee; }
+      .dialog-body .detail-hero-body p.syn { color: #f0ebf5; }
+      .detail-buttons { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+      /* v93: the big white pill Play button, like Netflix's. */
+      .btn-play { background: #fff; border-color: #fff; color: #111; }
+      .btn-play:hover { background: #e9e9e9; }
+      /* v93: season pills — one per season for multi-season dramas
+         (Blue Lock S1/S2, Hannah Montana S1/S2, Oh! My Emperor,
+         Art Attack). OK on a pill scrolls the episode list to that
+         season's rows. Single-season dramas show the count in the
+         "Episodes & More" heading instead. No "Trailers & More" —
+         the app has no trailer data. */
+      .season-pills { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 4px; }
+      .season-pills[hidden] { display: none; }
+      .season-pill {
+        border: 1px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 999px; padding: 9px 18px; font-weight: 700; cursor: pointer;
+      }
+      .season-pill:hover { background: var(--card2); }
+      /* v93: More Like This — other dramas from the same section
+         (up to 8), small poster cards in a horizontal row; OK on
+         one opens that drama's dialog in place. Hidden when the
+         section has no other dramas. */
+      .more-like { margin-top: 26px; }
+      .more-like[hidden] { display: none; }
+      .more-like h3 { font-size: 1.15rem; margin: 0 0 12px; }
+      .more-like-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+      .more-like-row::-webkit-scrollbar { display: none; }
+      .more-like-card { flex: 0 0 120px; width: 120px; background: none; border: 0; padding: 0; text-align: left; color: var(--ink); cursor: pointer; }
+      .more-like-img { width: 120px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); background: #2a2140; display: block; }
+      .more-like-title {
+        display: block; font-size: .92rem; font-weight: 700; line-height: 1.3; margin-top: 6px;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .more-like-card:focus .more-like-img { outline: 3px solid var(--gold); outline-offset: 2px; }
       .poster::before {
         content: attr(data-initials); position: absolute; inset: 0;
         display: flex; align-items: center; justify-content: center;
@@ -691,13 +740,24 @@
         display: flex; align-items: center; gap: 12px;
         background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
       }
-      /* v91: episode thumbnails like YouTube's up-next list — the
-         episode's own YouTube thumbnail on the left, then the
-         episode number and duration stacked, then the Watch
-         button. The thumbnail is not focusable; the row's Watch
-         link stays the single focus target, so D-pad navigation
-         is unchanged. */
-      .ep-row .ep-thumb { flex: 0 0 72px; width: 72px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #2a2140; }
+      /* v93: episode rows, Netflix-style — a LARGE 16:9 thumbnail
+         (220px wide on TV, 120px on phones — bigger than the v91
+         compact thumbs) with the season-episode label ("S1: E1")
+         overlaid on it, then the episode number and duration, then
+         the Watch button. The row's Watch link stays the single
+         focus target, so D-pad navigation is unchanged. There is
+         NO per-episode synopsis line: the app has no per-episode
+         synopsis data, and none is invented — Netflix writes those
+         lines itself. */
+      .ep-row .ep-thumb-wrap {
+        position: relative; flex: 0 0 120px; width: 120px; aspect-ratio: 16 / 9;
+        border-radius: 8px; overflow: hidden; background: #2a2140;
+      }
+      .ep-row .ep-thumb-wrap .ep-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .ep-thumb-label {
+        position: absolute; left: 8px; bottom: 5px; color: #fff; font-weight: 800; font-size: .9rem;
+        text-shadow: 0 1px 6px rgba(0,0,0,.85);
+      }
       .ep-row .ep-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
       .ep-row .ep-no { font-weight: 800; }
       .ep-row .ep-dur { color: var(--faint); font-size: .9rem; }
@@ -985,8 +1045,18 @@
       body.tv-mode .btn { font-size: 1.25rem; padding: 16px 34px; }
       body.tv-mode .ep-row { padding: 20px 24px; font-size: 1.25rem; }
       body.tv-mode .ep-row a { font-size: 1.2rem; }
-      body.tv-mode .ep-row .ep-thumb { flex-basis: 160px; width: 160px; }
+      /* v93: episode thumbs are 220px wide on TV (Netflix-style),
+         the S1:E1 label a touch bigger; the hero title is bigger
+         on the backdrop; More Like This cards and season pills
+         get TV-sized targets. */
+      body.tv-mode .ep-row .ep-thumb-wrap { flex-basis: 220px; width: 220px; }
+      body.tv-mode .ep-thumb-label { font-size: 1.05rem; left: 10px; bottom: 7px; }
       body.tv-mode .dialog-body h2 { font-size: 2rem; }
+      body.tv-mode .dialog-body .detail-hero-body h2 { font-size: 2.6rem; }
+      body.tv-mode .more-like-card { flex-basis: 150px; width: 150px; }
+      body.tv-mode .more-like-img { width: 150px; }
+      body.tv-mode .more-like-title { font-size: 1.05rem; }
+      body.tv-mode .season-pill { font-size: 1.15rem; padding: 13px 26px; }
       body.tv-mode .dialog-body p.syn { font-size: 1.15rem; }
       /* v73: the TV app must never feel like a website (Sami's
          standing rule) — no site-style footer text, and no small
@@ -2042,22 +2112,40 @@
       <button class="mini-player-btn" id="miniPlayerStopBtn" type="button" aria-label="Stop playback">■ Stop</button>
     </div>
 
-    <!-- Detail dialog -->
+    <!-- Detail dialog — v93: Netflix-style. The top is a wide 16:9
+         backdrop hero (first episode's YouTube thumbnail, poster
+         fallback, plain gradient if neither loads) with the title,
+         meta, synopsis and actions overlaid on a dark gradient.
+         Below it: "Episodes & More" (season pills for multi-season
+         dramas), then "More Like This". The 2:3 portrait poster is
+         no longer shown in the dialog — it stays as the card art
+         on the home rows. -->
     <dialog id="detailDialog" aria-labelledby="detailTitle">
       <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
       <div class="dialog-body">
-        <h2 id="detailTitle"></h2>
-        <div class="hero-kicker" id="detailSection" style="color:var(--accent)"></div>
-        <div class="detail-meta" id="detailMeta"></div>
-        <img class="detail-poster" id="detailPoster" alt="" hidden onerror="this.hidden=true" />
-        <p class="syn" id="detailSyn"></p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
-          <button class="btn" type="button" id="detailListBtn">+ My List</button>
-          <button class="btn btn-danger" type="button" id="detailRemoveBtn" hidden>Remove added drama</button>
+        <div class="detail-hero" id="detailHero">
+          <img class="detail-backdrop" id="detailBackdrop" alt="" hidden loading="lazy" decoding="async" onerror="detailBackdropErr(this)" />
+          <div class="detail-hero-grad"></div>
+          <div class="detail-hero-body">
+            <div class="hero-kicker" id="detailSection" style="color:var(--accent)"></div>
+            <h2 id="detailTitle"></h2>
+            <div class="detail-meta" id="detailMeta"></div>
+            <p class="syn" id="detailSyn"></p>
+            <div class="detail-buttons">
+              <button class="btn btn-play" type="button" id="detailPlayBtn">▶ Play Episode 1</button>
+              <button class="btn" type="button" id="detailListBtn">+ My List</button>
+              <button class="btn btn-danger" type="button" id="detailRemoveBtn" hidden>Remove added drama</button>
+            </div>
+          </div>
         </div>
-        <h3 style="margin:22px 0 4px" id="detailEpHeading">Episodes</h3>
+        <h3 style="margin:22px 0 4px" id="detailEpHeading">Episodes &amp; More</h3>
+        <div class="season-pills" id="seasonPills" hidden></div>
         <p style="color:var(--faint);margin:0;font-size:.92rem" id="detailFreeNote"></p>
         <div class="ep-list" id="epList"></div>
+        <div class="more-like" id="moreLike" hidden>
+          <h3>More Like This</h3>
+          <div class="more-like-row" id="moreLikeRow"></div>
+        </div>
       </div>
     </dialog>
 
@@ -8974,14 +9062,105 @@
           ' onerror="epThumbErr(this)" />';
       }
 
+      // v93: Netflix-style detail dialog helpers.
+      // Season of an episode, from its epLabel ("S1 EP01" -> 1,
+      // "Episode 7" -> 1). Specials have no season of their own.
+      function epSeason(d, ep) {
+        var m = /^S(\d+)\s/.exec(epLabel(d, ep));
+        return m ? parseInt(m[1], 10) : 1;
+      }
+      // v93: the label overlaid on an episode thumbnail, Netflix
+      // style — "S1: E1", "S2: E3", or "E7" for single-season
+      // dramas; "Special" for specials.
+      function epSeLabel(d, ep) {
+        var l = epLabel(d, ep);
+        if (l === 'Special') return 'Special';
+        var m = /^S(\d+)\s+EP0*(\d+)$/.exec(l);
+        if (m) return 'S' + m[1] + ': E' + m[2];
+        return 'E' + ep;
+      }
+      // v93: one Netflix-style episode row — a large 16:9 thumbnail
+      // with the S1:E1 label overlaid, then "Episode N" + duration,
+      // then the Watch button. The row carries its season and key
+      // so season pills can scroll to it. No per-episode synopsis:
+      // the app has no per-episode synopsis data, and none is
+      // invented — Netflix writes those lines itself.
+      function epRowHTML(d, ep, dur, season) {
+        var thumb = epThumbTag(d, ep);
+        var thumbWrap = thumb ? '<span class="ep-thumb-wrap">' + thumb + '<span class="ep-thumb-label">' + epSeLabel(d, ep) + '</span></span>' : '';
+        return '<div class="ep-row" data-season="' + season + '" data-ep-key="' + ep + '">' + thumbWrap +
+          '<span class="ep-text"><span class="ep-no">' + epLabel(d, ep) + '</span><span class="ep-dur">' + esc(dur) + '</span></span>' +
+          '<a href="' + ytSearch(d, ep) + '" target="_blank" rel="noopener" data-play-episode="' + ep + '">▶ Watch</a></div>';
+      }
+      // v93: the backdrop is the FIRST mapped episode's YouTube
+      // thumbnail (hqdefault, 480x360 — wide enough for a 16:9
+      // hero; mqdefault is too small here, maxresdefault is not
+      // reliably available). Falls back to the drama poster, then
+      // to the plain dark gradient (no img at all).
+      function firstMappedVideoId(d) {
+        var vids = OFFICIAL_VIDEOS[d.id];
+        if (!vids) return null;
+        var keys = Object.keys(vids).map(function(k){ return +k; }).filter(function(n){ return isFinite(n); }).sort(function(a,b){ return a-b; });
+        for (var i = 0; i < keys.length; i++) { var v = vids[keys[i]]; if (v && v.id) return v.id; }
+        return null;
+      }
+      function setDetailBackdrop(videoId, posterId) {
+        var img = document.getElementById('detailBackdrop');
+        if (!img) return;
+        img.removeAttribute('data-fb');
+        img.style.display = '';
+        if (videoId) {
+          if (posterId) img.setAttribute('data-fb', 'assets/posters/' + posterId + '.jpg');
+          img.src = 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg';
+          img.hidden = false;
+        } else if (posterId) {
+          img.src = 'assets/posters/' + posterId + '.jpg';
+          img.hidden = false;
+        } else {
+          img.hidden = true; img.removeAttribute('src');
+        }
+      }
+      // v93: backdrop error chain — poster first, then the plain
+      // gradient (hide the img; the hero background shows).
+      function detailBackdropErr(img) {
+        if (img.getAttribute('data-fb')) { img.src = img.getAttribute('data-fb'); img.removeAttribute('data-fb'); }
+        else { img.style.display = 'none'; }
+      }
+      // v93: More Like This — other entries from the same section
+      // (up to 8). For dramas: other dramas. For movies: other
+      // movies first, then dramas from the same section (e.g. the
+      // Beyblade movie's row shows the two Beyblade series).
+      function moreLikeCards(items) {
+        return items.map(function(x) {
+          var open = x.movie ? 'data-open-movie="' + x.id + '"' : 'data-open-drama="' + x.id + '"';
+          return '<button class="more-like-card" type="button" ' + open + '>' +
+            '<img class="more-like-img" src="assets/posters/thumb/' + x.id + '.jpg" alt="" loading="lazy" decoding="async" data-fb="assets/posters/' + x.id + '.jpg" onerror="epThumbErr(this)" />' +
+            '<span class="more-like-title">' + esc(x.title) + '</span></button>';
+        }).join('');
+      }
+      function setMoreLike(items) {
+        var box = document.getElementById('moreLike');
+        if (!box) return;
+        if (!items || !items.length) { box.hidden = true; document.getElementById('moreLikeRow').innerHTML = ''; return; }
+        document.getElementById('moreLikeRow').innerHTML = moreLikeCards(items.slice(0, 8));
+        box.hidden = false;
+      }
+
       function openDrama(id) {
         var d = byId(id); if (!d) return;
         currentDrama = d;
+        currentMovie = null;
+        // v93: Netflix-style backdrop hero — the first episode's
+        // YouTube thumbnail (poster fallback, plain gradient if
+        // neither loads).
+        setDetailBackdrop(firstMappedVideoId(d), d.custom ? null : d.id);
+        var playBtn = document.getElementById('detailPlayBtn');
+        playBtn.setAttribute('data-play-episode', '1');
+        playBtn.removeAttribute('data-play-movie');
+        playBtn.textContent = '▶ Play Episode 1';
+        playBtn.style.display = d.netflix ? 'none' : '';
         document.getElementById('detailListBtn').style.display = '';
         document.getElementById('detailSection').textContent = SECTION_NAMES[d.section] + ' · ' + d.year;
-        var dp = document.getElementById('detailPoster');
-        if (d.custom) { dp.hidden = true; dp.removeAttribute('src'); }
-        else { dp.src = 'assets/posters/' + d.id + '.jpg'; dp.alt = d.title + ' poster'; dp.hidden = false; }
         document.getElementById('detailTitle').textContent = d.title;
         document.getElementById('detailMeta').innerHTML =
           '<span><span class="star">★</span> ' + d.rating.toFixed(1) + '</span><span>' + d.episodes + ' episodes</span><span>' + esc(d.runtime) + ' each</span><span>' + esc(d.genres.join(' · ')) + '</span>';
@@ -8989,56 +9168,64 @@
         document.getElementById('detailFreeNote').textContent = d.free || d.note || 'Tap ▶ Watch to play the episode inside the app — official uploads only. Where the owner hasn’t posted a full episode, the player shows the top result of the official search.';
         updateListBtn();
         var eps = '';
+        var pills = document.getElementById('seasonPills');
         if (d.netflix) {
           // v45: Netflix-only drama — no episode rows, no in-app
           // Watch buttons; one external button opens Netflix.
           document.getElementById('detailEpHeading').textContent = 'Watch';
+          pills.innerHTML = ''; pills.hidden = true;
           eps = '<div class="netflix-box"><a class="netflix-btn" href="' + esc(d.netflix) + '" target="_blank" rel="noopener" data-netflix-btn>▶ Watch on Netflix</a>' +
             '<p class="netflix-note">All ' + d.episodes + ' episodes stream on Netflix (subscription needed). Not available free on YouTube.</p></div>';
         } else {
-          document.getElementById('detailEpHeading').textContent = 'Episodes';
-          for (var i = 1; i <= d.episodes; i++) {
-            eps += '<div class="ep-row">' + epThumbTag(d, i) + '<span class="ep-text"><span class="ep-no">' + epLabel(d, i) + '</span><span class="ep-dur">' + esc(d.runtime) + '</span></span>' +
-              '<a href="' + ytSearch(d, i) + '" target="_blank" rel="noopener" data-play-episode="' + i + '">▶ Watch</a></div>';
-          }
+          // v93: build the episode rows (regular episodes, then
+          // the specials), each tagged with its season, and group
+          // them for the season pills.
+          var rows = [];
+          var addRow = function(ep, dur) {
+            var l = epLabel(d, ep);
+            var s = l === 'Special' ? (rows.length ? rows[rows.length - 1].s : 1) : epSeason(d, ep);
+            rows.push({ ep: ep, dur: dur, s: s });
+          };
+          for (var i = 1; i <= d.episodes; i++) addRow(i, d.runtime);
           // v62: A Love So Beautiful bonus special (26 min) — the
           // playlist's 24th video, mapped as key 24; not Episode 24.
-          if (d.id === 'a-love-so-beautiful') {
-            eps += '<div class="ep-row">' + epThumbTag(d, 24) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">26 min</span></span>' +
-              '<a href="' + ytSearch(d, 24) + '" target="_blank" rel="noopener" data-play-episode="24">▶ Watch</a></div>';
-          }
+          if (d.id === 'a-love-so-beautiful') addRow(24, '26 min');
           // v63: Mr. Bean Best Bits compilation special (84 min) —
           // mapped as key 15; not Episode 15.
-          if (d.id === 'mr-bean') {
-            eps += '<div class="ep-row">' + epThumbTag(d, 15) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">84 min</span></span>' +
-              '<a href="' + ytSearch(d, 15) + '" target="_blank" rel="noopener" data-play-episode="15">▶ Watch</a></div>';
-          }
+          if (d.id === 'mr-bean') addRow(15, '84 min');
           // v64: Megaforce specials — Raising Spirits (Halloween,
           // 23 min) and The Robo Knight Before Christmas (23 min),
           // mapped as keys 21 and 22; not Episodes 21/22.
-          if (d.id === 'power-rangers-megaforce') {
-            eps += '<div class="ep-row">' + epThumbTag(d, 21) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">23 min</span></span>' +
-              '<a href="' + ytSearch(d, 21) + '" target="_blank" rel="noopener" data-play-episode="21">▶ Watch</a></div>' +
-              '<div class="ep-row">' + epThumbTag(d, 22) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">23 min</span></span>' +
-              '<a href="' + ytSearch(d, 22) + '" target="_blank" rel="noopener" data-play-episode="22">▶ Watch</a></div>';
-          }
+          if (d.id === 'power-rangers-megaforce') { addRow(21, '23 min'); addRow(22, '23 min'); }
           // v65: Dino Fury specials — Old Foes (Halloween, 22 min)
           // and Secret Santa (Christmas, 22 min), mapped as keys 22
           // and 23; not Episodes 22/23.
-          if (d.id === 'power-rangers-dino-fury') {
-            eps += '<div class="ep-row">' + epThumbTag(d, 22) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">22 min</span></span>' +
-              '<a href="' + ytSearch(d, 22) + '" target="_blank" rel="noopener" data-play-episode="22">▶ Watch</a></div>' +
-              '<div class="ep-row">' + epThumbTag(d, 23) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">22 min</span></span>' +
-              '<a href="' + ytSearch(d, 23) + '" target="_blank" rel="noopener" data-play-episode="23">▶ Watch</a></div>';
-          }
+          if (d.id === 'power-rangers-dino-fury') { addRow(22, '22 min'); addRow(23, '22 min'); }
           // v67: Art Attack special — "Dive into the World of
           // Imagination" (62 min), mapped as key 31; not Episode 31.
-          if (d.id === 'art-attack') {
-            eps += '<div class="ep-row">' + epThumbTag(d, 31) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">62 min</span></span>' +
-              '<a href="' + ytSearch(d, 31) + '" target="_blank" rel="noopener" data-play-episode="31">▶ Watch</a></div>';
+          if (d.id === 'art-attack') addRow(31, '62 min');
+          var groups = [];
+          rows.forEach(function(r) {
+            var g = null;
+            for (var j = 0; j < groups.length; j++) if (groups[j].s === r.s) g = groups[j];
+            if (!g) { g = { s: r.s, count: 0, first: r.ep }; groups.push(g); }
+            if (epLabel(d, r.ep) !== 'Special') g.count++;
+          });
+          if (groups.length > 1) {
+            document.getElementById('detailEpHeading').textContent = 'Episodes & More';
+            pills.innerHTML = groups.map(function(g) {
+              return '<button class="season-pill" type="button" data-season-jump="' + g.s + '">Season ' + g.s + ' — ' + g.count + ' episodes</button>';
+            }).join('');
+            pills.hidden = false;
+          } else {
+            document.getElementById('detailEpHeading').textContent = 'Episodes & More — ' + d.episodes + ' episodes';
+            pills.innerHTML = ''; pills.hidden = true;
           }
+          eps = rows.map(function(r) { return epRowHTML(d, r.ep, r.dur, r.s); }).join('');
         }
         document.getElementById('epList').innerHTML = eps;
+        // v93: More Like This — other dramas from the same section.
+        setMoreLike(DRAMAS.filter(function(x){ return x.section === d.section && x.id !== d.id; }));
         var detailDlg = document.getElementById('detailDialog');
         // v37: warm up the YouTube IFrame API while the user browses
         // episodes, so the first Watch tap does not wait on the
@@ -9049,14 +9236,15 @@
         // — showModal() on an open dialog throws, so only open it
         // when it is not already open.
         if (!detailDlg.open) detailDlg.showModal();
-        // v92: the dialog must open at the top — name + poster first.
-        // The dialog body kept its scroll position between opens, and
-        // focusing the first episode's Watch link scrolled it down to
-        // the episode list, so Sami only ever saw the synopsis + My
-        // List + episodes and never the name + poster at the top.
-        // Reset the scroll and put focus on the close button (the top
-        // control), then reset again — focus can scroll the body, so
-        // the reset runs last (and once more on the next frame).
+        // v92: the dialog must open at the top — name + backdrop
+        // first. The dialog body kept its scroll position between
+        // opens, and focusing the first episode's Watch link
+        // scrolled it down to the episode list, so Sami only ever
+        // saw the synopsis + My List + episodes and never the name
+        // at the top. Reset the scroll and put focus on the close
+        // button (the top control), then reset again — focus can
+        // scroll the body, so the reset runs last (and once more on
+        // the next frame).
         var detailBody = detailDlg.querySelector('.dialog-body');
         var resetDetailTop = function () { if (detailBody) detailBody.scrollTop = 0; };
         resetDetailTop();
@@ -9075,9 +9263,17 @@
       function openMovie(id) {
         var m = byMovie(id); if (!m) return;
         currentMovie = m;
+        currentDrama = null;
+        // v93: same Netflix-style hero — the movie's own YouTube
+        // thumbnail as the backdrop (poster fallback).
+        var mv = MOVIE_VIDEOS[m.id] || {};
+        setDetailBackdrop(mv.id || null, m.id);
+        var playBtn = document.getElementById('detailPlayBtn');
+        playBtn.setAttribute('data-play-movie', m.id);
+        playBtn.removeAttribute('data-play-episode');
+        playBtn.textContent = '▶ Watch Movie';
+        playBtn.style.display = '';
         document.getElementById('detailSection').textContent = (m.section === 'jpmovies' ? 'Japanese Movie' : (SECTION_NAMES[m.section] || 'Movie') + ' Movie') + ' · ' + m.year;
-        var dp = document.getElementById('detailPoster');
-        dp.src = 'assets/posters/' + m.id + '.jpg'; dp.alt = m.title + ' poster'; dp.hidden = false;
         document.getElementById('detailTitle').textContent = m.title;
         document.getElementById('detailMeta').innerHTML =
           (m.rating ? '<span><span class="star">★</span> ' + m.rating.toFixed(1) + '</span>' : '') +
@@ -9087,14 +9283,20 @@
         document.getElementById('detailListBtn').style.display = 'none';
         document.getElementById('detailRemoveBtn').hidden = true;
         document.getElementById('detailEpHeading').textContent = 'Watch';
+        var pills = document.getElementById('seasonPills');
+        pills.innerHTML = ''; pills.hidden = true;
         document.getElementById('epList').innerHTML =
           '<div class="movie-box"><button class="movie-watch-btn" type="button" data-play-movie="' + m.id + '">▶ Watch Movie</button>' +
           '<p class="movie-note">Full movie · ' + esc(m.runtime) + ' · ' + esc(m.watchNote || 'Japanese audio, English subtitles (CC)') + '</p></div>';
+        // v93: More Like This — other movies, then dramas, from
+        // the same section.
+        setMoreLike(MOVIES.filter(function(x){ return x.section === m.section && x.id !== m.id; })
+          .concat(DRAMAS.filter(function(x){ return x.section === m.section; })));
         var detailDlg = document.getElementById('detailDialog');
         ensureYtApi();
         if (!detailDlg.open) detailDlg.showModal();
         // v92: same dialog as dramas — it must open at the top too
-        // (name + poster first), never scrolled down to the Watch
+        // (name + backdrop first), never scrolled down to the Watch
         // button from a previous view.
         var movieBody = detailDlg.querySelector('.dialog-body');
         var resetMovieTop = function () { if (movieBody) movieBody.scrollTop = 0; };
@@ -9430,6 +9632,18 @@
         if (!w || !currentMovie) return;
         e.preventDefault();
         openPlayer(currentMovie, 1);
+      });
+      // v93: season pills — OK on a pill scrolls the episode list
+      // to that season's first row and puts focus on its Watch
+      // link, so the remote stays in the list.
+      document.addEventListener('click', function(e) {
+        var pill = e.target.closest('[data-season-jump]');
+        if (!pill) return;
+        var row = document.querySelector('#epList .ep-row[data-season="' + pill.getAttribute('data-season-jump') + '"]');
+        if (!row) return;
+        try { row.scrollIntoView({ block: 'start' }); } catch (err) {}
+        var w = row.querySelector('[data-play-episode]');
+        if (w) { try { w.focus({ preventScroll: true }); } catch (err2) { w.focus(); } }
       });
       // My List toggles
       document.getElementById('detailListBtn').addEventListener('click', function() {
