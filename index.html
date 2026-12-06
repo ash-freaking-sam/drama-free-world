@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '91';
+      window.__APP_VERSION__ = '92';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -204,14 +204,21 @@
       }
       /* Cinematic bottom gradient over the full-bleed poster art, so
          the title and buttons stay readable on any poster. */
+      /* v92: richer overlay — a soft purple-blue glow at the bottom
+         over the cinematic gradient, so the title stays readable and
+         the hero feels deeper, without touching its layout. */
       .hero::after {
         content: ""; position: absolute; inset: 0;
-        background: linear-gradient(180deg, rgba(16,14,24,.22) 0%, rgba(16,14,24,0) 32%, rgba(16,14,24,.16) 55%, rgba(16,14,24,.85) 86%, rgba(16,14,24,.94) 100%);
+        background: radial-gradient(640px 320px at 18% 100%, rgba(124,92,255,.30), transparent 62%),
+          linear-gradient(180deg, rgba(16,14,24,.22) 0%, rgba(16,14,24,0) 32%, rgba(16,14,24,.16) 55%, rgba(16,14,24,.85) 86%, rgba(16,14,24,.94) 100%);
         pointer-events: none;
       }
       .hero-body { position: relative; z-index: 1; padding: 28px 28px 32px; max-width: 620px; }
+      /* v92: a touch more air around the hero copy on phones (the TV
+         hero stays compact — its own padding rules are untouched). */
+      body:not(.tv-mode) .hero-body { padding: 32px 32px 36px; }
       .hero-kicker { color: #ffd9dd; font-weight: 800; letter-spacing: .14em; font-size: .78rem; text-transform: uppercase; }
-      .hero h1 { font-size: clamp(2.6rem, 7vw, 4rem); margin: 8px 0 8px; line-height: 1.02; font-weight: 800; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
+      .hero h1 { font-size: clamp(2.9rem, 7.5vw, 4.4rem); margin: 8px 0 8px; line-height: 1.02; font-weight: 800; text-shadow: 0 2px 18px rgba(0,0,0,.5); }
       .hero-meta { color: #ffe9eb; font-weight: 600; display: flex; gap: 14px; flex-wrap: wrap; text-shadow: 0 1px 8px rgba(0,0,0,.45); }
       .hero-meta .star { color: var(--gold); }
       .hero p { color: #f6dfe2; line-height: 1.55; margin: 12px 0 20px; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
@@ -249,7 +256,9 @@
         background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
         overflow: hidden; text-align: left; padding: 0; color: var(--ink); width: 100%;
         display: flex; flex-direction: column;
-        box-shadow: 0 10px 28px rgba(0,0,0,.35);
+        /* v92: a touch deeper shadow so cards lift off the background
+           a little more (TV keeps its own smaller shadow, v46). */
+        box-shadow: 0 12px 32px rgba(0,0,0,.42);
         transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
       }
       .poster-card:hover, .poster-card:focus-visible { transform: translateY(-4px); border-color: rgba(255,179,64,.55); box-shadow: 0 16px 34px rgba(0,0,0,.45); }
@@ -753,9 +762,12 @@
       }
 
       .section-head h2 { position: relative; padding-left: 14px; }
+      /* v92: the section-header accent bar is gold now (was the
+         purple-blue accent) — one consistent gold accent across
+         every section header, matching the focus rings and stars. */
       .section-head h2::before {
-        content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 4px;
-        border-radius: 4px; background: var(--accent);
+        content: ""; position: absolute; left: 0; top: .18em; bottom: .18em; width: 5px;
+        border-radius: 4px; background: var(--gold);
       }
 
       .poster-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
@@ -1151,13 +1163,18 @@
         }
       }
 
-      /* ---------- app splash (standalone launch) ---------- */
-      /* When the installed app opens, the first thing on screen is Drama
-         Free World's own launch screen — its play-button icon and name —
-         never a host page. Shown only in standalone/installed mode, and
-         it fades out as soon as the catalog has rendered. */
+      /* ---------- app splash (every launch) ---------- */
+      /* v92: when the app opens, the first thing on screen is Drama
+         Free World's own launch screen — its play-button mark and
+         name, plus "Made By Ashrafi Islam Sami" — never a blank wait.
+         It shows on EVERY launch now (browser, TV WebView, installed
+         app), not only in standalone mode: it is the first element
+         in <body> with inline styles, so it paints before any JS
+         runs or the rest of the page finishes parsing. It stays a
+         few seconds (min ~2.5s once the home is ready, max ~5s),
+         then fades out — or at once on any keypress. */
       .splash {
-        display: none;
+        display: flex;
         position: fixed; inset: 0; z-index: 200;
         background:
           radial-gradient(700px 420px at 85% -60px, rgba(255, 77, 94, .16), transparent 60%),
@@ -1169,7 +1186,9 @@
       }
       body.standalone-app .splash { display: flex; }
       .splash.gone { opacity: 0; pointer-events: none; }
-      .splash img { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 18px 44px rgba(255, 77, 94, .30); }
+      .splash .splash-mark { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 18px 44px rgba(255, 77, 94, .30); }
+      body.tv-mode .splash .splash-mark { width: 140px; height: 140px; }
+      body.tv-mode .splash .splash-name { font-size: 3rem; }
       .splash .splash-name {
         font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
         font-size: 1.9rem; line-height: 1.1; margin: 0;
@@ -1832,18 +1851,32 @@
     </style>
   </head>
   <body>
-    <!-- Launch screen for the installed app: its own icon and name,
-         shown while the catalog loads in standalone mode. -->
+    <!-- Launch screen: the app name + "Made By Ashrafi Islam Sami",
+         the first thing on screen on every launch (v92). The mark is
+         an inline SVG — zero network dependency, so it paints at once
+         even before the 904KB page finishes parsing. -->
     <div class="splash" id="splash" aria-hidden="true">
-      <img src="assets/icon-512.png" alt="" width="104" height="104" />
+      <svg class="splash-mark" width="104" height="104" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="splashMarkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#4f7cff"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#splashMarkGrad)"/><path d="M12 9.5v11l9-5.5z" fill="#fff"/></svg>
       <p class="splash-name">Drama Free World</p>
       <p class="splash-sub">K-Drama · C-Drama · J-Drama · Philippines · Pakistan</p>
       <span class="credit splash-credit">Made By Ashrafi Islam Sami</span>
     </div>
     <script>
-      // Installed-app launch: if this page is running as the installed app
-      // (standalone / full-screen, not inside a browser tab or another
-      // app's viewer), show Drama Free World's own splash while it loads.
+      // v92: the splash shows on EVERY launch (browser, TV WebView,
+      // installed app) — Sami said the app takes a long time to
+      // open, so the app name + credit appear at once, never a blank
+      // wait. Record when it first painted; the main script fades it
+      // out once the home is ready (min ~2.5s, max ~5s — the safety
+      // net below is the hard maximum, even if rendering stalls).
+      window.__splashShownAt = Date.now();
+      // Installed-app detection — runs on EVERY launch, before first paint:
+      // the 'appinstalled' event fires once, at install time only, so it
+      // cannot be what hides install UI on later launches. If this page is
+      // running as the installed app (standalone / fullscreen /
+      // minimal-ui, or iOS standalone), mark it installed NOW. The <html>
+      // class hides install UI from the very first paint; the same classes
+      // are added to <body> as soon as it exists. Nothing is stored at
+      // install time — this is live display-mode detection, every launch.
       (function () {
         var standalone = false;
         try {
@@ -1852,13 +1885,20 @@
             window.matchMedia('(display-mode: fullscreen)').matches ||
             window.matchMedia('(display-mode: minimal-ui)').matches ||
             window.navigator.standalone === true;
-        } catch (e) { /* older browser: no splash */ }
+        } catch (e) { /* older browser: no splash change */ }
         if (standalone) document.body.classList.add('standalone-app', 'is-installed');
         // Safety net: never leave the splash up if anything below stalls.
         window.__splashTimer = setTimeout(function () {
           var s = document.getElementById('splash');
           if (s) s.classList.add('gone');
-        }, 4000);
+        }, 5000);
+        // v92: any keypress skips the splash at once — friendlier on
+        // the TV remote. The key is NOT swallowed: it still reaches
+        // the app behind the splash (the fade takes .45s).
+        document.addEventListener('keydown', function dfwSplashSkip() {
+          var s = document.getElementById('splash');
+          if (s) s.classList.add('gone');
+        }, { once: true, capture: true });
       })();
     </script>
 
@@ -9009,15 +9049,21 @@
         // — showModal() on an open dialog throws, so only open it
         // when it is not already open.
         if (!detailDlg.open) detailDlg.showModal();
-        // v38: in TV mode put the focus on the first episode's Watch
-        // link, so OK on the remote plays Episode 1 straight away.
-        // v45: a Netflix-only drama has no episode links — focus its
-        // Watch on Netflix button instead.
-        if (document.body.classList.contains('tv-mode')) {
-          var firstWatch = document.querySelector('#epList [data-play-episode]');
-          if (firstWatch) firstWatch.focus();
-          else { var nfxBtn = document.querySelector('#epList [data-netflix-btn]'); if (nfxBtn) nfxBtn.focus(); }
-        }
+        // v92: the dialog must open at the top — name + poster first.
+        // The dialog body kept its scroll position between opens, and
+        // focusing the first episode's Watch link scrolled it down to
+        // the episode list, so Sami only ever saw the synopsis + My
+        // List + episodes and never the name + poster at the top.
+        // Reset the scroll and put focus on the close button (the top
+        // control), then reset again — focus can scroll the body, so
+        // the reset runs last (and once more on the next frame).
+        var detailBody = detailDlg.querySelector('.dialog-body');
+        var resetDetailTop = function () { if (detailBody) detailBody.scrollTop = 0; };
+        resetDetailTop();
+        var detailClose = detailDlg.querySelector('.dialog-close');
+        if (detailClose) { try { detailClose.focus({ preventScroll: true }); } catch (e) { detailClose.focus(); } }
+        resetDetailTop();
+        if (window.requestAnimationFrame) requestAnimationFrame(resetDetailTop);
       }
 
       // ---------- Japanese Movies detail (v48) ----------
@@ -9047,12 +9093,16 @@
         var detailDlg = document.getElementById('detailDialog');
         ensureYtApi();
         if (!detailDlg.open) detailDlg.showModal();
-        // v38/v45: in TV mode put the focus on the Watch button so
-        // OK on the remote starts the movie straight away.
-        if (document.body.classList.contains('tv-mode')) {
-          var wBtn = document.querySelector('#epList [data-play-movie]');
-          if (wBtn) wBtn.focus();
-        }
+        // v92: same dialog as dramas — it must open at the top too
+        // (name + poster first), never scrolled down to the Watch
+        // button from a previous view.
+        var movieBody = detailDlg.querySelector('.dialog-body');
+        var resetMovieTop = function () { if (movieBody) movieBody.scrollTop = 0; };
+        resetMovieTop();
+        var movieClose = detailDlg.querySelector('.dialog-close');
+        if (movieClose) { try { movieClose.focus({ preventScroll: true }); } catch (e) { movieClose.focus(); } }
+        resetMovieTop();
+        if (window.requestAnimationFrame) requestAnimationFrame(resetMovieTop);
       }
 
       function updateListBtn() {
@@ -9607,12 +9657,15 @@
         document.body.classList.add('tv-mode');
         if (tvToggle) tvToggle.setAttribute('aria-pressed', 'true');
       }
-      // v44: on TV, warm the player API up right away instead of
-      // waiting for an idle moment — a TV is almost always opened
-      // to watch, and the low-end TV browser is slow to fetch and
-      // parse the script, so the idle wait was the whole first-Watch
-      // delay. ensureYtApi dedupes, so the idle pre-warm is harmless.
-      if (document.body.classList.contains('tv-mode')) ensureYtApi();
+      // v92: do NOT warm the player API up during the first paint —
+      // on a slow TV connection the script download competes with
+      // the home render and the app feels slow to open. The idle
+      // pre-warm (requestIdleCallback, 4s timeout) loads it right
+      // after the home is on screen, still long before the user
+      // picks a drama and taps Watch — and openDrama/openPlayer call
+      // ensureYtApi() anyway. (v44 loaded it at once for the same
+      // reason; the idle wait is the better trade now that the
+      // splash covers the launch.)
       // v87: a video is loaded in the API player (dialog open,
       // minimized to the Now Playing bar, or anything in between) —
       // the Back guard below uses this so the app can never be
@@ -10256,16 +10309,21 @@
         if (heroPlay) heroPlay.focus({ preventScroll: true });
       }
 
-      // Catalog is on screen — fade the installed-app splash out.
+      // v92: the catalog is on screen — fade the splash out, but let
+      // the app name stay a few seconds first (Sami: the name should
+      // stay a few seconds, then the app opens). Minimum ~2.5s from
+      // first paint; the 5s safety timer above is the hard maximum.
+      // A keypress already skipped it (the skip only fades it — this
+      // removes the element once the fade is done).
       if (window.__splashTimer) clearTimeout(window.__splashTimer);
       var splashEl = document.getElementById('splash');
-      if (splashEl && document.body.classList.contains('standalone-app')) {
+      if (splashEl) {
+        var splashShownAt = window.__splashShownAt || Date.now();
+        var splashWait = Math.max(0, 2500 - (Date.now() - splashShownAt));
         setTimeout(function() {
           splashEl.classList.add('gone');
-          setTimeout(function() { splashEl.remove(); }, 600);
-        }, 500);
-      } else if (splashEl) {
-        splashEl.remove();
+          setTimeout(function() { if (splashEl.parentNode) splashEl.remove(); }, 600);
+        }, splashWait);
       }
     </script>
   </body>
