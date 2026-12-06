@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '84';
+      window.__APP_VERSION__ = '85';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -9421,22 +9421,31 @@
       // mini-player playback. A text field / select blurs first (and
       // focus lands on the nearest control, never on <body>), except
       // the search view's own input, where Back closes the search
-      // view at once. With nothing open, Back is left to the TV
-      // itself. (v72 bug fixed here: closing a dialog used to fall
-      // through and stop the mini-player in the same press.)
+      // view at once. (v72 bug fixed here: closing a dialog used to
+      // fall through and stop the mini-player in the same press.)
+      // v85: with nothing left to close, Back goes to the homepage
+      // first; a second Back on the homepage shows a "Press back
+      // again to exit" toast and arms the exit — the next Back within
+      // ~3s is NOT preventDefaulted, so it reaches the TV / APK and
+      // closes the app. Any other key or the timeout disarms it.
+      // The Android BACK key (key 'Back', keyCode 4) is recognised
+      // here too — before v85 only Escape / BrowserBack / 10009 /
+      // 461 / Backspace were, so some remotes never reached this
+      // handler at all.
       document.addEventListener('keydown', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
-        var isBack = e.key === 'Escape' || e.key === 'BrowserBack' || e.keyCode === 10009 || e.keyCode === 461 || e.key === 'Backspace';
+        var isBack = e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'Back' || e.keyCode === 10009 || e.keyCode === 461 || e.keyCode === 4 || e.key === 'Backspace';
         if (!isBack) return;
         var ae = document.activeElement;
         var tag = ae && ae.tagName;
         // v26: in true fullscreen, TV Back exits fullscreen only —
         // it must not close the player as well. The next Back, in
         // small screen, closes the player as before.
-        if (document.fullscreenElement) { e.preventDefault(); exitTrueFullscreen(); return; }
+        if (document.fullscreenElement) { e.preventDefault(); tvExitDisarm(); exitTrueFullscreen(); return; }
         // The search view's own input: Back closes the search view.
         if (ae === searchViewInput && !searchView.hidden) {
           e.preventDefault();
+          tvExitDisarm();
           closeSearchView();
           var f1 = document.querySelector('.poster-card');
           if (f1) f1.focus();
@@ -9446,6 +9455,7 @@
         // nearest visible control so the remote never strands.
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
           e.preventDefault();
+          tvExitDisarm();
           ae.blur();
           if (!tvFocusNearest(ae)) { var f2 = document.querySelector('.poster-card'); if (f2) f2.focus(); }
           return;
@@ -9454,6 +9464,7 @@
         var openMenu = document.querySelector('.player-quality-menu.open, .player-speed-menu.open, .player-sleep-menu.open');
         if (openMenu) {
           e.preventDefault();
+          tvExitDisarm();
           openMenu.classList.remove('open');
           var owner = openMenu.id === 'playerQualityMenu' ? playerQualityBtn :
             openMenu.id === 'playerSpeedMenu' ? playerSpeedBtn : playerSleepBtn;
@@ -9463,6 +9474,7 @@
         // The full-screen search view closes next.
         if (!searchView.hidden) {
           e.preventDefault();
+          tvExitDisarm();
           closeSearchView();
           var f3 = document.querySelector('.poster-card');
           if (f3) f3.focus();
@@ -9473,6 +9485,7 @@
         var openDlgs = document.querySelectorAll('dialog[open]');
         if (openDlgs.length) {
           e.preventDefault();
+          tvExitDisarm();
           openDlgs[openDlgs.length - 1].close();
           // Only return focus to the grid once every dialog is closed.
           if (openDlgs.length === 1) {
@@ -9483,7 +9496,50 @@
         }
         // v47: with nothing open, Back stops background playback
         // instead of leaving the TV with audio and no visible UI.
-        if (miniPlayerShown()) { e.preventDefault(); stopMiniPlayback(); }
+        if (miniPlayerShown()) { e.preventDefault(); tvExitDisarm(); stopMiniPlayback(); return; }
+        // v85: nothing left to close. Back from a section / tab view
+        // (or with a search query / era filter active) goes to the
+        // homepage instead of closing the app; Back on the homepage
+        // arms the exit on the first press and lets the second press
+        // through to the TV / APK, which closes the app.
+        if (state.section !== 'home' || state.query || state.era !== 'all') {
+          e.preventDefault();
+          tvExitDisarm();
+          state.query = '';
+          state.era = 'all';
+          document.getElementById('searchInput').value = '';
+          if (searchViewInput) searchViewInput.value = '';
+          goSection('home', true);
+          var hb = document.getElementById('heroPlayBtn');
+          if (hb) hb.focus(); else { var fb = document.querySelector('.poster-card'); if (fb) fb.focus(); }
+          return;
+        }
+        if (tvExitArmed) { tvExitDisarm(); return; }
+        e.preventDefault();
+        toast('Press back again to exit');
+        tvExitArm();
+      });
+      // v85: exit-arm state for the homepage double-Back. The arm
+      // lasts ~3s; any other key, or the timer, disarms it. The
+      // disarm listener is registered AFTER the Back handler above
+      // so a Back press reaches the handler first, and it ignores
+      // Back keys itself (it must not disarm the press that armed).
+      var tvExitArmed = false;
+      var tvExitTimer = null;
+      function tvExitArm() {
+        tvExitArmed = true;
+        if (tvExitTimer) clearTimeout(tvExitTimer);
+        tvExitTimer = setTimeout(function() { tvExitArmed = false; tvExitTimer = null; }, 3000);
+      }
+      function tvExitDisarm() {
+        tvExitArmed = false;
+        if (tvExitTimer) { clearTimeout(tvExitTimer); tvExitTimer = null; }
+      }
+      document.addEventListener('keydown', function(e) {
+        if (!document.body.classList.contains('tv-mode')) return;
+        if (!tvExitArmed) return;
+        var isBackKey = e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'Back' || e.keyCode === 10009 || e.keyCode === 461 || e.keyCode === 4 || e.key === 'Backspace';
+        if (!isBackKey) tvExitDisarm();
       });
 // v72: OK / Enter and the remote's media keys on TV — rewritten
       // for Sami's report that OK-pause, subtitles and skip "don't
