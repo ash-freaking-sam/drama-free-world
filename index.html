@@ -200,17 +200,22 @@
       .hero {
         margin-top: 18px; border-radius: 20px; overflow: hidden; position: relative;
         background: linear-gradient(100deg, #2b1030 0%, #571d3d 45%, #8c2b3f 100%);
-        min-height: 340px; display: flex; align-items: flex-end;
+        min-height: 380px; display: flex; align-items: flex-end;
       }
       /* Cinematic bottom gradient over the full-bleed poster art, so
          the title and buttons stay readable on any poster. */
       /* v92: richer overlay — a soft purple-blue glow at the bottom
          over the cinematic gradient, so the title stays readable and
-         the hero feels deeper, without touching its layout. */
+         the hero feels deeper, without touching its layout.
+         v95: stronger still — the hero is now a full-bleed backdrop
+         (a YouTube still, often bright and busy), so the gradient
+         must darken the bottom AND the left, where the text sits,
+         or the title drowns in the image. */
       .hero::after {
         content: ""; position: absolute; inset: 0;
         background: radial-gradient(640px 320px at 18% 100%, rgba(124,92,255,.30), transparent 62%),
-          linear-gradient(180deg, rgba(16,14,24,.22) 0%, rgba(16,14,24,0) 32%, rgba(16,14,24,.16) 55%, rgba(16,14,24,.85) 86%, rgba(16,14,24,.94) 100%);
+          linear-gradient(180deg, rgba(16,14,24,.32) 0%, rgba(16,14,24,.08) 30%, rgba(16,14,24,.45) 55%, rgba(16,14,24,.88) 84%, rgba(16,14,24,.96) 100%),
+          linear-gradient(90deg, rgba(16,14,24,.72) 0%, rgba(16,14,24,.42) 45%, rgba(16,14,24,0) 78%);
         pointer-events: none;
       }
       .hero-body { position: relative; z-index: 1; padding: 28px 28px 32px; max-width: 620px; }
@@ -273,12 +278,14 @@
       /* The poster art carries its own title, so the big overlay title is
          only for dramas without a poster image (e.g. ones added by Sami). */
       .poster.has-img .poster-title { display: none; }
-      /* Full poster art, never cropped: object-fit contain keeps both
-         leads in frame (the poster is 2:3 portrait). The hero's dark
-         gradient fills the rest, so the text stays readable. */
-      .hero-poster {
-        position: absolute; top: 0; right: 0; height: 100%;
-        width: min(44%, 360px); object-fit: contain; object-position: right center;
+      /* v95: the home hero is a Netflix-style full-bleed backdrop —
+         the featured drama's EP1 YouTube still (maxresdefault when
+         it exists, hqdefault otherwise — see setBackdropImg), not
+         the small 2:3 portrait poster that used to sit on the right.
+         The portrait poster is gone from the hero entirely. */
+      .hero-backdrop {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center 22%;
         pointer-events: none;
       }
       /* ---------- v35: rotating hero carousel ---------- */
@@ -295,8 +302,8 @@
         transition: background .2s ease, transform .2s ease;
       }
       .hero-dot[aria-selected="true"] { background: #fff; transform: none; }
-      .hero-poster, .hero-body { transition: opacity .25s ease; }
-      .hero.changing .hero-poster, .hero.changing .hero-body { opacity: 0; }
+      .hero-backdrop, .hero-body { transition: opacity .25s ease; }
+      .hero.changing .hero-backdrop, .hero.changing .hero-body { opacity: 0; }
       /* ---------- v35: section views hide the hero ---------- */
       /* Tapping a section must show that section's dramas at once, not
          the same full-screen hero with the grid hidden below the fold.
@@ -329,19 +336,36 @@
         background: linear-gradient(160deg, #1b1230, #0d0a18); aspect-ratio: 16 / 9; min-height: 240px;
       }
       .detail-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      /* v95: the gradient must make the text readable over ANY
+         thumbnail — YouTube stills are often bright and busy, with
+         baked-in text and graphics, and the v93 fade was too weak:
+         the vertical fade was nearly clear at 32% height and only
+         .55 at 62% (right where the synopsis sits), and the
+         horizontal fade was already down to .18 by 55% width, so
+         the title and synopsis collided with the image on the real
+         TV. Now two strong gradients stack: a vertical one that is
+         dark at the bottom where the text sits, and a horizontal
+         one that stays almost opaque across the whole text zone and
+         only clears at the far right, so the text always sits on a
+         dark zone even over the brightest, busiest thumbnail. */
       .detail-hero-grad {
         position: absolute; inset: 0;
-        background: linear-gradient(180deg, rgba(10,8,16,.30) 0%, rgba(10,8,16,0) 32%, rgba(10,8,16,.55) 62%, rgba(10,8,16,.93) 100%),
-          linear-gradient(90deg, rgba(10,8,16,.72) 0%, rgba(10,8,16,.18) 55%, rgba(10,8,16,0) 100%);
+        background: linear-gradient(180deg, rgba(10,8,16,.50) 0%, rgba(10,8,16,.12) 26%, rgba(10,8,16,.62) 56%, rgba(10,8,16,.93) 84%, rgba(10,8,16,.98) 100%),
+          linear-gradient(90deg, rgba(10,8,16,.94) 0%, rgba(10,8,16,.82) 40%, rgba(10,8,16,.45) 62%, rgba(10,8,16,.08) 84%, rgba(10,8,16,0) 100%);
       }
+      /* v95: the text block is constrained to the dark left zone
+         (the right side of the backdrop stays image) and the
+         synopsis is clamped to 3 lines so it can never climb into
+         the bright middle of the image. Text shadows add a last
+         layer of contrast on the worst thumbnails. */
       .detail-hero-body {
         position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end;
-        min-height: 100%; box-sizing: border-box; padding: 20px 24px 22px;
+        min-height: 100%; box-sizing: border-box; padding: 20px 24px 22px; max-width: 64%;
       }
-      .detail-hero-body .hero-kicker { margin-right: 48px; }
-      .dialog-body .detail-hero-body h2 { font-size: 2rem; color: #fff; }
-      .detail-hero-body .detail-meta { color: #e6e0ee; }
-      .dialog-body .detail-hero-body p.syn { color: #f0ebf5; }
+      .detail-hero-body .hero-kicker { margin-right: 48px; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+      .dialog-body .detail-hero-body h2 { font-size: 2rem; color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.75); }
+      .detail-hero-body .detail-meta { color: #e6e0ee; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+      .dialog-body .detail-hero-body p.syn { color: #f0ebf5; text-shadow: 0 1px 10px rgba(0,0,0,.7); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
       .detail-buttons { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
       /* v93: the big white pill Play button, like Netflix's. */
       .btn-play { background: #fff; border-color: #fff; color: #111; }
@@ -736,6 +760,11 @@
       /* Note line under the "Full Episode Free" heading. */
       .section-head .section-note { flex: 1 1 100%; color: var(--faint); font-size: .92rem; line-height: 1.5; }
       .ep-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+      /* v95: the WHOLE row is the play control — it is focusable
+         (tabindex 0, role button) and clickable/tappable anywhere,
+         and the remote's gold ring lands on the row itself. */
+      .ep-row { cursor: pointer; }
+      .ep-row:focus { outline: 3px solid var(--gold); outline-offset: 2px; background: rgba(255,179,64,.10); }
       .ep-row {
         display: flex; align-items: center; gap: 12px;
         background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
@@ -1057,6 +1086,10 @@
       body.tv-mode .ep-thumb-label { font-size: 1.05rem; left: 10px; bottom: 7px; }
       body.tv-mode .dialog-body h2 { font-size: 2rem; }
       body.tv-mode .dialog-body .detail-hero-body h2 { font-size: 2.6rem; }
+      /* v95: on TV the dialog is 680px wide, so the text zone is a
+         little narrower still — the title and synopsis never reach
+         the busy right side of the backdrop. */
+      body.tv-mode .detail-hero-body { max-width: 58%; }
       body.tv-mode .more-like-card { flex-basis: 150px; width: 150px; }
       body.tv-mode .more-like-img { width: 150px; }
       body.tv-mode .more-like-title { font-size: 1.05rem; }
@@ -1289,9 +1322,9 @@
         margin: 0 -16px 8px; border-radius: 0; border: 0;
         min-height: clamp(480px, 72vh, 640px);
       }
-      html.is-installed body:not(.tv-mode) .hero-poster {
+      html.is-installed body:not(.tv-mode) .hero-backdrop {
         left: 0; right: 0; width: 100%;
-        object-fit: contain; object-position: center;
+        object-fit: cover; object-position: center;
         -webkit-mask-image: none; mask-image: none;
       }
       html.is-installed body:not(.tv-mode) .hero::after {
@@ -1367,7 +1400,7 @@
           margin: 0 -16px 8px; border-radius: 0; border: 0;
           min-height: clamp(480px, 72vh, 640px);
         }
-        body:not(.tv-mode) .hero-poster {
+        body:not(.tv-mode) .hero-backdrop {
           left: 0; right: 0; width: 100%;
           -webkit-mask-image: none; mask-image: none;
         }
@@ -1792,18 +1825,19 @@
          that toolbar + hero + tab row fit in ~520px, with the first
          poster row peeking below. Phone rules are untouched: every
          rule here is under body.tv-mode or a min-width:761px query. */
-      /* v86: hero shorter still (Cloud Stream look — the rows must
-         appear quickly): the synopsis is hidden on TV now (it lives
-         in the detail dialog) and the height cap drops, so the hero
-         is ~227px tall at 960x540 and ~320px at 1920x1080. The
-         carousel itself stays — it is the app's signature. */
-      body.tv-mode .hero { min-height: clamp(190px, 42vh, 320px); }
-      body.tv-mode .hero-body { max-width: 860px; padding: 20px 28px 24px; }
-      body.tv-mode .hero h1 { font-size: clamp(2.2rem, 5vw, 3rem); }
-      body.tv-mode .hero-desc { display: none; }
+      /* v95: Netflix-style home hero on TV — tall (roughly half
+         the viewport) with the full-bleed backdrop, a big title and
+         the synopsis visible again. The v86 compact hero (~227px,
+         synopsis hidden) is what Sami called "not Netflix-like":
+         the hero is the first thing a TV viewer sees, and it must
+         feel cinematic. The rows still start below the fold with
+         the first row peeking, as before. */
+      body.tv-mode .hero { min-height: clamp(260px, 56vh, 430px); }
+      body.tv-mode .hero-body { max-width: 860px; padding: 24px 28px 28px; }
+      body.tv-mode .hero h1 { font-size: clamp(2.6rem, 6vw, 3.6rem); }
+      body.tv-mode .hero-desc { display: block; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 1.15rem; max-width: 560px; }
       body.tv-mode .hero-stats { display: none; }
       body.tv-mode .hero-actions .btn { padding: 12px 28px; font-size: 1.1rem; }
-      body.tv-mode .hero-poster { width: min(46%, 520px); }
       body.tv-mode .tabs { padding: 14px 2px 4px; }
       body.tv-mode .tab, body.tv-mode .chip { font-size: 1.15rem; padding: 12px 26px; }
       /* v74: the 400px min above was the bug in Sami's photos — this
@@ -2012,7 +2046,12 @@
            content is filled by renderHero(); the static markup below is
            slide 1 (Hidden Love) so the page never shows an empty hero. -->
       <section class="hero" id="heroCarousel" aria-label="Featured drama">
-        <img class="hero-poster" id="heroPoster" src="assets/posters/hidden-love.jpg" alt="" aria-hidden="true" onerror="this.remove()" />
+        <!-- v95: Netflix-style full-bleed backdrop — the featured
+             drama's EP1 YouTube still (maxresdefault, 1280x720).
+             The static src is Hidden Love EP1; renderHero() swaps it
+             per slide via setBackdropImg(), which falls back to
+             hqdefault, then the poster, if maxres is unavailable. -->
+        <img class="hero-backdrop" id="heroBackdrop" src="https://i.ytimg.com/vi/voCcuTGDqhk/maxresdefault.jpg" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='assets/posters/hidden-love.jpg'" />
         <div class="hero-body">
           <div class="hero-kicker" id="heroKicker">Featured · C-Drama</div>
           <h1 id="heroTitle">Hidden Love</h1>
@@ -8626,8 +8665,24 @@
       document.addEventListener('click', function(e) {
         var w = e.target.closest('[data-play-episode]');
         if (!w || !currentDrama) return;
+        // v95: a Watch link inside an episode row is covered by the
+        // row handler below — skip it here so one tap never plays
+        // the same episode twice.
+        if (w.closest('.ep-row')) return;
         e.preventDefault();
         openPlayer(currentDrama, parseInt(w.getAttribute('data-play-episode'), 10));
+      });
+      // v95: the WHOLE episode row is the play control (Netflix-style)
+      // — a tap/click anywhere on the row, or OK on the focused row,
+      // plays that episode. The row's Watch link is inside it, so the
+      // guard above keeps the two handlers from double-playing.
+      document.addEventListener('click', function(e) {
+        var row = e.target.closest('.ep-row');
+        if (!row || !currentDrama) return;
+        var key = row.getAttribute('data-ep-key');
+        if (key == null) return;
+        e.preventDefault();
+        openPlayer(currentDrama, parseInt(key, 10));
       });
       // Our own controls: tap the video or the buttons to play/pause,
       // drag the seek bar, toggle fullscreen. Any pointer movement
@@ -9155,20 +9210,28 @@
       // so season pills can scroll to it. v94: where a verified
       // TVMaze synopsis exists for this episode, it shows under
       // the duration (2 lines); rows without one are unchanged.
+      // v95: the WHOLE row is the play control — it is focusable
+      // (tabindex 0, role button) and a click/tap anywhere on it,
+      // or OK on the focused row, plays the episode. The Watch link
+      // inside it is tabindex -1: it still works for mouse/touch,
+      // but the remote never stops on it (one stop per row, not
+      // two), and the row — not the small link at the far right —
+      // is what the gold ring lands on.
       function epRowHTML(d, ep, dur, season) {
         var thumb = epThumbTag(d, ep);
         var thumbWrap = thumb ? '<span class="ep-thumb-wrap">' + thumb + '<span class="ep-thumb-label">' + epSeLabel(d, ep) + '</span></span>' : '';
         var syn = epSynopsis(d, ep);
         var synHtml = syn ? '<span class="ep-syn">' + esc(syn) + '</span>' : '';
-        return '<div class="ep-row" data-season="' + season + '" data-ep-key="' + ep + '">' + thumbWrap +
+        return '<div class="ep-row" tabindex="0" role="button" aria-label="Play ' + epLabel(d, ep) + '" data-season="' + season + '" data-ep-key="' + ep + '">' + thumbWrap +
           '<span class="ep-text"><span class="ep-no">' + epLabel(d, ep) + '</span><span class="ep-dur">' + esc(dur) + '</span>' + synHtml + '</span>' +
-          '<a href="' + ytSearch(d, ep) + '" target="_blank" rel="noopener" data-play-episode="' + ep + '">▶ Watch</a></div>';
+          '<a href="' + ytSearch(d, ep) + '" target="_blank" rel="noopener" tabindex="-1" data-play-episode="' + ep + '">▶ Watch</a></div>';
       }
       // v93: the backdrop is the FIRST mapped episode's YouTube
       // thumbnail (hqdefault, 480x360 — wide enough for a 16:9
-      // hero; mqdefault is too small here, maxresdefault is not
-      // reliably available). Falls back to the drama poster, then
-      // to the plain dark gradient (no img at all).
+      // hero; mqdefault is too small here). v95: maxresdefault
+      // (1280x720) is tried FIRST — see setBackdropImg — with
+      // hqdefault as the fallback. Falls back to the drama poster,
+      // then to the plain dark gradient (no img at all).
       function firstMappedVideoId(d) {
         var vids = OFFICIAL_VIDEOS[d.id];
         if (!vids) return null;
@@ -9176,21 +9239,48 @@
         for (var i = 0; i < keys.length; i++) { var v = vids[keys[i]]; if (v && v.id) return v.id; }
         return null;
       }
-      function setDetailBackdrop(videoId, posterId) {
-        var img = document.getElementById('detailBackdrop');
+      // v95: shared backdrop loader — tries the EP1 thumbnail at
+      // maxresdefault (1280x720, sharp on TV) FIRST, then hqdefault
+      // (480x360), then the drama's poster, then hides the image so
+      // the dark gradient shows instead of a broken or grey frame.
+      // YouTube answers maxresdefault two ways when a video has no
+      // 1280px thumbnail: a 404 (onerror fires) or a 200 with a
+      // 120x90 grey placeholder (onload fires with naturalWidth 120)
+      // — both must fall back, never show the placeholder. The same
+      // chain serves the dialog hero and the home hero. (The old
+      // data-fb chain in detailBackdropErr is superseded by this —
+      // the function is kept only because the static HTML still
+      // names it in the backdrop img's onerror attribute.)
+      function setBackdropImg(img, videoId, posterId) {
         if (!img) return;
         img.removeAttribute('data-fb');
         img.style.display = '';
-        if (videoId) {
-          if (posterId) img.setAttribute('data-fb', 'assets/posters/' + posterId + '.jpg');
-          img.src = 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg';
-          img.hidden = false;
-        } else if (posterId) {
-          img.src = 'assets/posters/' + posterId + '.jpg';
-          img.hidden = false;
-        } else {
-          img.hidden = true; img.removeAttribute('src');
+        img.hidden = false;
+        var tries = [];
+        if (videoId) tries.push('https://i.ytimg.com/vi/' + videoId + '/maxresdefault.jpg');
+        if (videoId) tries.push('https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg');
+        if (posterId) tries.push('assets/posters/' + posterId + '.jpg');
+        var i = 0;
+        function next() {
+          i++;
+          if (i < tries.length) { img.src = tries[i]; return; }
+          img.style.display = 'none';
+          img.removeAttribute('src');
         }
+        img.onerror = function() { next(); };
+        img.onload = function() {
+          // Only the maxres attempt (i === 0) can be the grey
+          // placeholder: a real maxres is 1280 wide, the placeholder
+          // is 120 wide. hqdefault (480) and posters are real images.
+          if (i === 0 && img.naturalWidth && img.naturalWidth < 320) next();
+        };
+        if (tries.length) { img.src = tries[0]; }
+        else { img.style.display = 'none'; img.removeAttribute('src'); }
+      }
+      function setDetailBackdrop(videoId, posterId) {
+        var img = document.getElementById('detailBackdrop');
+        if (!img) return;
+        setBackdropImg(img, videoId, posterId);
       }
       // v93: backdrop error chain — poster first, then the plain
       // gradient (hide the img; the hero background shows).
@@ -9419,18 +9509,11 @@
         var d = heroDrama(); if (!d) return;
         var hero = document.getElementById('heroCarousel');
         var apply = function() {
-          var poster = document.getElementById('heroPoster');
-          if (!poster && hero) {
-            poster = document.createElement('img');
-            poster.id = 'heroPoster'; poster.className = 'hero-poster'; poster.alt = '';
-            poster.setAttribute('aria-hidden', 'true');
-            hero.insertBefore(poster, hero.firstChild);
-          }
-          if (poster) {
-            poster.style.display = '';
-            poster.onerror = function() { poster.style.display = 'none'; };
-            poster.src = 'assets/posters/' + d.id + '.jpg';
-          }
+          // v95: the hero backdrop is the featured drama's EP1 still
+          // (maxres first, hq then poster — see setBackdropImg). The
+          // old 2:3 portrait poster on the right is gone.
+          var bd = document.getElementById('heroBackdrop');
+          if (bd) setBackdropImg(bd, firstMappedVideoId(d), d.id);
           document.getElementById('heroKicker').textContent = 'Featured · ' + (SECTION_NAMES[d.section] || 'Drama');
           document.getElementById('heroTitle').textContent = d.title;
           document.getElementById('heroMeta').innerHTML =
@@ -9719,16 +9802,18 @@
         openPlayer(currentMovie, 1);
       });
       // v93: season pills — OK on a pill scrolls the episode list
-      // to that season's first row and puts focus on its Watch
-      // link, so the remote stays in the list.
+      // to that season's first row and puts focus on it, so the
+      // remote stays in the list. v95: focus lands on the ROW
+      // itself (the row is the play control now, not the Watch
+      // link), and tvReveal() scrolls the dialog body explicitly —
+      // scrollIntoView alone did not move it on the TV WebView.
       document.addEventListener('click', function(e) {
         var pill = e.target.closest('[data-season-jump]');
         if (!pill) return;
         var row = document.querySelector('#epList .ep-row[data-season="' + pill.getAttribute('data-season-jump') + '"]');
         if (!row) return;
-        try { row.scrollIntoView({ block: 'start' }); } catch (err) {}
-        var w = row.querySelector('[data-play-episode]');
-        if (w) { try { w.focus({ preventScroll: true }); } catch (err2) { w.focus(); } }
+        try { row.focus({ preventScroll: true }); } catch (err) { row.focus(); }
+        tvReveal(row);
       });
       // My List toggles
       document.getElementById('detailListBtn').addEventListener('click', function() {
@@ -10208,6 +10293,9 @@
         // Activate the focused control explicitly — never rely on
         // the TV browser to turn OK into a click.
         if (tag === 'BUTTON' || tag === 'A') { ae.click(); return; }
+        // v95: a focused episode row is a div, not a button — OK on
+        // it plays the episode (the whole row is the play control).
+        if (ae && ae.classList && ae.classList.contains('ep-row')) { ae.click(); return; }
         // v86: a focused section header (TV home) opens that
         // section's full grid — the header is a div, not a button,
         // so it needs its own branch.
@@ -10238,8 +10326,13 @@
         setTimeout(function() {
           var detailDlg = document.getElementById('detailDialog');
           if (detailDlg.open) {
-            var w = document.querySelector('#epList [data-play-episode]');
-            if (w) { w.focus(); return; }
+            // v95: focus returns to the ROW of the episode that was
+            // playing (the row is the play control now), else the
+            // first row. tvReveal keeps it visible.
+            var row = null;
+            if (playerCurrent && playerCurrent.ep != null) row = document.querySelector('#epList .ep-row[data-ep-key="' + playerCurrent.ep + '"]');
+            if (!row) row = document.querySelector('#epList .ep-row');
+            if (row) { row.focus(); tvReveal(row); return; }
           }
           // v47: when the player minimized to the Now Playing bar,
           // put the remote focus on the bar's Play/Pause button.
@@ -10290,10 +10383,35 @@
         return TV_BAR_ORDER.indexOf(el.id);
       }
       function tvReveal(el) {
-        // Instant on TV: a smooth scroll queues behind every rapid
-        // press and the view lags behind the focus ring.
+        // v95: scroll the focused element into view by setting the
+        // nearest scrollable ancestor's scrollTop DIRECTLY. The old
+        // code relied on scrollIntoView() / native focus scrolling,
+        // which does not move the <dialog>'s scrollable body on the
+        // TV's WebView — the gold ring walked EP1..EP24 below the
+        // fold while the visible list never moved (Sami: "episode
+        // list scroll hoyna"). Direct scrollTop math cannot be
+        // ignored by the browser. Instant on TV: a smooth scroll
+        // queues behind every rapid press and the view lags behind
+        // the focus ring.
+        try {
+          var sc = null, n = el.parentElement;
+          while (n) {
+            if (n.scrollHeight > n.clientHeight + 4) {
+              var oy = '';
+              try { oy = window.getComputedStyle(n).overflowY; } catch (e) {}
+              if (oy === 'auto' || oy === 'scroll') { sc = n; break; }
+            }
+            n = n.parentElement;
+          }
+          if (sc) {
+            var r = el.getBoundingClientRect(), c = sc.getBoundingClientRect();
+            if (r.top < c.top) sc.scrollTop -= (c.top - r.top);
+            else if (r.bottom > c.bottom) sc.scrollTop += (r.bottom - c.bottom);
+            return;
+          }
+        } catch (err) {}
         try { el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' }); }
-        catch (err) { try { el.scrollIntoView(); } catch (e2) {} }
+        catch (err2) { try { el.scrollIntoView(); } catch (e3) {} }
       }
       // v86: offsetParent is null for position:fixed elements in
       // Chrome — even when they are on screen. The old check threw
@@ -10319,6 +10437,14 @@
           // v38: the big centre play button is invisible while the
           // video plays, so it must never take the remote's focus.
           if (el.id === 'playerCenterBtn') return false;
+          // v95: the episode Watch links are not remote targets —
+          // the whole row is the play control (tabindex 0) and the
+          // link is tabindex -1 for mouse/touch only. Leaving the
+          // links in this list would give the remote two stops per
+          // episode row and let the geometric search land on them.
+          // (The detail Play button also carries data-play-episode,
+          // but it is NOT inside #epList, so it stays focusable.)
+          if (el.hasAttribute && el.hasAttribute('data-play-episode') && el.closest && el.closest('#epList')) return false;
           // v72: while the end screen covers the player, the bar
           // underneath must not take focus — its buttons are hidden
           // behind the overlay.
@@ -10578,6 +10704,49 @@
         if (!els.length) return;
         var cur = ae;
         if (!cur || els.indexOf(cur) === -1) { els[0].focus(); tvReveal(els[0]); return; }
+        // v95: inside the detail dialog, Up/Down walks the episode
+        // list in DOM order (Netflix-style linear list navigation).
+        // The geometric search cannot be trusted here: an episode
+        // row's only focusable element used to be its Watch link at
+        // the far right of the row, outside the 120px band from the
+        // hero's Play/My List buttons — so Down from Play/My List
+        // jumped straight past all 24 episodes to More Like This
+        // (Sami: "More like this e chole jay"). The list walk is
+        // deterministic: Down from the hero goes to EP1, Down walks
+        // row by row, Down from the last row goes to More Like This,
+        // Up from More Like This goes back to the last row, and Up
+        // from EP1 falls through to the geometric search (it lands
+        // on the hero's Play/My List buttons).
+        if (scope && scope.id === 'detailDialog') {
+          var epRows = document.querySelectorAll('#epList .ep-row');
+          if (epRows.length) {
+            var rowOf = function(el) { return el && el.closest ? el.closest('.ep-row') : null; };
+            var inList = rowOf(ae);
+            var inMoreLike = ae && ae.closest && ae.closest('#moreLike');
+            if (dir === 'down' && !inList && !inMoreLike) {
+              var firstRow = epRows[0];
+              if (ae && ae.classList && ae.classList.contains('season-pill')) {
+                var sj = ae.getAttribute('data-season-jump');
+                for (var si = 0; si < epRows.length; si++) if (epRows[si].getAttribute('data-season') === sj) { firstRow = epRows[si]; break; }
+              }
+              firstRow.focus(); tvReveal(firstRow); return;
+            }
+            if (dir === 'up' && inMoreLike) {
+              var lastRow = epRows[epRows.length - 1];
+              lastRow.focus(); tvReveal(lastRow); return;
+            }
+            if (inList && (dir === 'up' || dir === 'down')) {
+              var idx = -1;
+              for (var ri = 0; ri < epRows.length; ri++) if (epRows[ri] === inList) { idx = ri; break; }
+              var ni = dir === 'down' ? idx + 1 : idx - 1;
+              if (ni >= 0 && ni < epRows.length) { epRows[ni].focus(); tvReveal(epRows[ni]); return; }
+              if (dir === 'down') {
+                var ml = document.querySelector('#moreLike .more-like-card');
+                if (ml) { ml.focus(); tvReveal(ml); return; }
+              }
+            }
+          }
+        }
         var best = tvGeometric(cur, els, dir);
         // v86: rail fallbacks (only when no dialog / search view
         // scopes the focus — the rail is outside any scope, so
