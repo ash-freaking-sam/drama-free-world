@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '81';
+      window.__APP_VERSION__ = '82';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -981,6 +981,23 @@
       body.tv-mode .section-head h2::before { width: 6px; }
       body.tv-mode .section-head p { font-size: 1.15rem; }
       body.tv-mode .grid { row-gap: 36px; column-gap: 28px; }
+      /* v82: TV home category rows (Sami, 2026-12-06) — on the phone
+         the home sections are Netflix-style sideways poster rows,
+         but on TV they rendered as tall vertical grids, so scrolling
+         through C-Drama (43 cards) meant wading through 11 rows of
+         posters before the next category. On TV home each section is
+         now a sideways-scrolling row too: one row per category, all
+         of its dramas in it, big clear header above. Single-section
+         views (tabs, search, My List) keep the vertical grid. */
+      body.tv-mode #catalog.home-rows .grid {
+        display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+        gap: 28px; margin: 0 -16px; padding: 20px 16px 24px;
+        scrollbar-width: none;
+      }
+      body.tv-mode #catalog.home-rows .grid::-webkit-scrollbar { display: none; }
+      body.tv-mode #catalog.home-rows .poster-card {
+        flex: 0 0 min(250px, 36vh); width: min(250px, 36vh);
+      }
       body.tv-mode .card-body { padding: 18px 18px 20px; }
       body.tv-mode .card-body h3 { line-height: 1.3; }
       body.tv-mode .poster-card:focus, body.tv-mode .poster-card:focus-visible { position: relative; z-index: 3; box-shadow: 0 24px 48px rgba(0,0,0,.55); }
@@ -8389,9 +8406,11 @@
           '</span></button>';
       }
 
-      function sectionBlock(name, list) {
+      // v82: optional count note under the header (TV home rows show
+      // "43 dramas" so it is clear the row holds the whole category).
+      function sectionBlock(name, list, note) {
         if (!list.length) return '';
-        return '<section><div class="section-head"><h2>' + name + '</h2></div><div class="grid">' +
+        return '<section><div class="section-head"><h2>' + name + '</h2>' + (note ? '<p class="section-note">' + note + '</p>' : '') + '</div><div class="grid">' +
           list.map(cardHTML).join('') + '</div></section>';
       }
 
@@ -8609,7 +8628,14 @@
           html += continueSectionHTML();
           html += trendingSectionHTML();
           var my = list.filter(function(d){ return !!state.myList[d.id]; });
-          if (my.length) html += sectionBlock('My List', my);
+          // v82: TV home rows show the drama count under the header
+          // ("43 dramas") so it is clear the row holds the whole
+          // category; phones keep the bare header.
+          var catBlock = function(name, items) {
+            var note = document.body.classList.contains('tv-mode') ? items.length + (items.length === 1 ? ' drama' : ' dramas') : null;
+            return sectionBlock(name, items, note);
+          };
+          if (my.length) html += catBlock('My List', my);
           // Full Episode Free (v19, extended v22–v35): only dramas
           // with a verified official full episode on YouTube — 44
           // dramas in v36 (29 C-dramas, 1 K-drama, 5 Philippines, 9 Pakistan,
@@ -8620,24 +8646,24 @@
           // each episode in 3 parts, played in order); no J-drama in the
           var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
           if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube — tap a drama, then ▶ Watch.</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
-          html += sectionBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
-          html += sectionBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
-          html += sectionBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
-          html += sectionBlock('Philippines', list.filter(function(d){ return d.section==='phdrama'; }));
-          html += sectionBlock('Pakistan', list.filter(function(d){ return d.section==='pkdrama'; }));
-          html += sectionBlock('Power Rangers', list.filter(function(d){ return d.section==='prangers'; }));
-          html += sectionBlock('Monsuno', list.filter(function(d){ return d.section==='monsuno'; }));
-          html += sectionBlock('Beyblade', list.filter(function(d){ return d.section==='beyblade'; }));
-          html += sectionBlock('Pokemon', list.filter(function(d){ return d.section==='pokemon'; }));
-          html += sectionBlock('Mr. Bean', list.filter(function(d){ return d.section==='mrbean'; }));
-          html += sectionBlock('Supa Strikas', list.filter(function(d){ return d.section==='supastrikas'; }));
-          html += sectionBlock('Art Attack', list.filter(function(d){ return d.section==='artattack'; }));
-          html += sectionBlock('Wizards of Waverly Place', list.filter(function(d){ return d.section==='wowp'; }));
-          html += sectionBlock('Hannah Montana', list.filter(function(d){ return d.section==='hannahmontana'; }));
-          html += sectionBlock('Blue Lock', list.filter(function(d){ return d.section==='bluelock'; }));
-          html += sectionBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }));
-          html += sectionBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }));
-          html += sectionBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }));
+          html += catBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
+          html += catBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
+          html += catBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
+          html += catBlock('Philippines', list.filter(function(d){ return d.section==='phdrama'; }));
+          html += catBlock('Pakistan', list.filter(function(d){ return d.section==='pkdrama'; }));
+          html += catBlock('Power Rangers', list.filter(function(d){ return d.section==='prangers'; }));
+          html += catBlock('Monsuno', list.filter(function(d){ return d.section==='monsuno'; }));
+          html += catBlock('Beyblade', list.filter(function(d){ return d.section==='beyblade'; }));
+          html += catBlock('Pokemon', list.filter(function(d){ return d.section==='pokemon'; }));
+          html += catBlock('Mr. Bean', list.filter(function(d){ return d.section==='mrbean'; }));
+          html += catBlock('Supa Strikas', list.filter(function(d){ return d.section==='supastrikas'; }));
+          html += catBlock('Art Attack', list.filter(function(d){ return d.section==='artattack'; }));
+          html += catBlock('Wizards of Waverly Place', list.filter(function(d){ return d.section==='wowp'; }));
+          html += catBlock('Hannah Montana', list.filter(function(d){ return d.section==='hannahmontana'; }));
+          html += catBlock('Blue Lock', list.filter(function(d){ return d.section==='bluelock'; }));
+          html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }));
+          html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }));
+          html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }));
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }));
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
