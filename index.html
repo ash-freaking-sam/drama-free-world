@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '90';
+      window.__APP_VERSION__ = '91';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -306,11 +306,17 @@
       .app-nav { overflow-x: auto; scrollbar-width: none; }
       .app-nav::-webkit-scrollbar { display: none; }
       .app-nav button { flex: 0 0 auto; min-width: 54px; }
+      /* v91: the detail dialog poster is a proper portrait poster
+         now (Sami, 2026-12-06 — name, then poster, then plot, then
+         episodes). The old 190px banner crop cut the top and
+         bottom off the 2:3 poster; a 2:3 box shows it whole,
+         clearly visible and not tiny. On TV it is 260px wide. */
       .detail-poster {
-        width: 100%; height: 190px; object-fit: cover; object-position: center 20%;
-        border-radius: 14px; margin-bottom: 16px; display: block;
+        width: min(220px, 62%); aspect-ratio: 2 / 3; object-fit: cover;
+        border-radius: 14px; margin: 10px auto 16px; display: block;
         border: 1px solid var(--line);
       }
+      body.tv-mode .detail-poster { width: 260px; }
       .poster::before {
         content: attr(data-initials); position: absolute; inset: 0;
         display: flex; align-items: center; justify-content: center;
@@ -676,8 +682,16 @@
         display: flex; align-items: center; gap: 12px;
         background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
       }
-      .ep-row .ep-no { font-weight: 800; min-width: 74px; }
-      .ep-row .ep-dur { color: var(--faint); font-size: .9rem; flex: 1; }
+      /* v91: episode thumbnails like YouTube's up-next list — the
+         episode's own YouTube thumbnail on the left, then the
+         episode number and duration stacked, then the Watch
+         button. The thumbnail is not focusable; the row's Watch
+         link stays the single focus target, so D-pad navigation
+         is unchanged. */
+      .ep-row .ep-thumb { flex: 0 0 72px; width: 72px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: #2a2140; }
+      .ep-row .ep-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+      .ep-row .ep-no { font-weight: 800; }
+      .ep-row .ep-dur { color: var(--faint); font-size: .9rem; }
       .ep-row a {
         text-decoration: none; background: var(--accent); color: #fff; font-weight: 800;
         padding: 8px 16px; border-radius: 999px; font-size: .92rem; white-space: nowrap;
@@ -959,6 +973,7 @@
       body.tv-mode .btn { font-size: 1.25rem; padding: 16px 34px; }
       body.tv-mode .ep-row { padding: 20px 24px; font-size: 1.25rem; }
       body.tv-mode .ep-row a { font-size: 1.2rem; }
+      body.tv-mode .ep-row .ep-thumb { flex-basis: 160px; width: 160px; }
       body.tv-mode .dialog-body h2 { font-size: 2rem; }
       body.tv-mode .dialog-body p.syn { font-size: 1.15rem; }
       /* v73: the TV app must never feel like a website (Sami's
@@ -997,19 +1012,18 @@
         scrollbar-width: none;
       }
       body.tv-mode #catalog.home-rows .grid::-webkit-scrollbar { display: none; }
-      /* v86: Cloud Stream-style compact row cards (Sami's photo,
-         2026-12-06) — poster + title ONLY, ~7.5 cards per row, so
-         the 8th peeks in as a scroll cue. Content width at 960x540
-         is 888px (960 - 72px rail - 32px main padding + 32px row
-         bleed), so a card is (888 - 7*12px) / 7.5 = ~107px wide:
-         poster ~161px + 2-line title ~44px + padding ~18px = ~223px
-         tall, well under half the 540px viewport. At 1920x1080 the
-         card is ~224px wide and ~425px tall (~39% of the viewport).
-         This supersedes the v84 narrower-cards fix (v84 cards were
-         still ~140px wide with a meta line). Single-section grids
-         keep the larger v74 cards — this rule is home-rows only. */
+      /* v91: TV home row cards bigger again (Sami, 2026-12-06) —
+         the v86 ~107px cards were too small to tell apart. Poster
+         + title ONLY, ~5.5 cards per row, so the 6th peeks in as a
+         scroll cue. Content width at 960x540 is 888px (960 - 72px
+         rail - 32px main padding + 32px row bleed), so a card is
+         (888 - 5*12px) / 5.5 = ~150px wide: poster ~226px +
+         2-line title ~41px + padding ~18px = ~285px tall. At
+         1920x1080 the card is ~321px wide and ~545px tall (~50%
+         of the viewport). Single-section grids keep the larger
+         v74 cards — this rule is home-rows only. */
       body.tv-mode #catalog.home-rows .poster-card {
-        flex: 0 0 calc((100% - 7 * 12px) / 7.5); width: calc((100% - 7 * 12px) / 7.5);
+        flex: 0 0 calc((100% - 5 * 12px) / 5.5); width: calc((100% - 5 * 12px) / 5.5);
       }
       /* v86: poster + title ONLY on TV rows (Cloud Stream look,
          Sami's photo) — the rating/year/eps meta line and the genre
@@ -1024,7 +1038,7 @@
       body.tv-mode #catalog.home-rows .section-head .section-note { flex: 0 1 auto; margin: 0 0 0 14px; font-size: 1.15rem; }
       body.tv-mode #catalog.home-rows .poster-card .card-body { padding: 8px 6px 10px; gap: 2px; }
       body.tv-mode #catalog.home-rows .poster-card .card-body h3 {
-        font-size: clamp(.8rem, 1.6vw, 1.3rem); line-height: 1.25;
+        font-size: clamp(.9rem, 1.7vw, 1.35rem); line-height: 1.25;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
       body.tv-mode #catalog.home-rows .poster-card:focus .card-body h3,
@@ -1992,10 +2006,10 @@
     <dialog id="detailDialog" aria-labelledby="detailTitle">
       <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
       <div class="dialog-body">
-        <img class="detail-poster" id="detailPoster" alt="" hidden onerror="this.hidden=true" />
-        <div class="hero-kicker" id="detailSection" style="color:var(--accent)"></div>
         <h2 id="detailTitle"></h2>
+        <div class="hero-kicker" id="detailSection" style="color:var(--accent)"></div>
         <div class="detail-meta" id="detailMeta"></div>
+        <img class="detail-poster" id="detailPoster" alt="" hidden onerror="this.hidden=true" />
         <p class="syn" id="detailSyn"></p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
           <button class="btn" type="button" id="detailListBtn">+ My List</button>
@@ -8891,6 +8905,35 @@
         }
       }
 
+      // v91: episode thumbnail for the detail dialog, like
+      // YouTube's up-next list — the episode's own YouTube
+      // thumbnail (mqdefault, 320x180). Unmapped episodes fall
+      // back to the drama's poster thumbnail; custom dramas have
+      // neither, so no thumbnail at all. epThumbErr walks the
+      // fallback chain and hides the image if every source fails
+      // — never a broken image.
+      function epThumbErr(img) {
+        if (img.getAttribute('data-fb')) { img.src = img.getAttribute('data-fb'); img.removeAttribute('data-fb'); }
+        else if (img.getAttribute('data-fb2')) { img.src = img.getAttribute('data-fb2'); img.removeAttribute('data-fb2'); }
+        else { img.style.display = 'none'; }
+      }
+      function epThumbTag(d, ep) {
+        var v = (OFFICIAL_VIDEOS[d.id] || {})[ep];
+        var src, fb = '', fb2 = '';
+        if (v && v.id) {
+          src = 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg';
+          if (!d.custom) { fb = 'assets/posters/thumb/' + d.id + '.jpg'; fb2 = 'assets/posters/' + d.id + '.jpg'; }
+        } else if (d.custom) {
+          return '';
+        } else {
+          src = 'assets/posters/thumb/' + d.id + '.jpg';
+          fb2 = 'assets/posters/' + d.id + '.jpg';
+        }
+        return '<img class="ep-thumb" src="' + src + '" alt="" loading="lazy" decoding="async"' +
+          (fb ? ' data-fb="' + fb + '"' : '') + (fb2 ? ' data-fb2="' + fb2 + '"' : '') +
+          ' onerror="epThumbErr(this)" />';
+      }
+
       function openDrama(id) {
         var d = byId(id); if (!d) return;
         currentDrama = d;
@@ -8915,43 +8958,43 @@
         } else {
           document.getElementById('detailEpHeading').textContent = 'Episodes';
           for (var i = 1; i <= d.episodes; i++) {
-            eps += '<div class="ep-row"><span class="ep-no">' + epLabel(d, i) + '</span><span class="ep-dur">' + esc(d.runtime) + '</span>' +
+            eps += '<div class="ep-row">' + epThumbTag(d, i) + '<span class="ep-text"><span class="ep-no">' + epLabel(d, i) + '</span><span class="ep-dur">' + esc(d.runtime) + '</span></span>' +
               '<a href="' + ytSearch(d, i) + '" target="_blank" rel="noopener" data-play-episode="' + i + '">▶ Watch</a></div>';
           }
           // v62: A Love So Beautiful bonus special (26 min) — the
           // playlist's 24th video, mapped as key 24; not Episode 24.
           if (d.id === 'a-love-so-beautiful') {
-            eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">26 min</span>' +
+            eps += '<div class="ep-row">' + epThumbTag(d, 24) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">26 min</span></span>' +
               '<a href="' + ytSearch(d, 24) + '" target="_blank" rel="noopener" data-play-episode="24">▶ Watch</a></div>';
           }
           // v63: Mr. Bean Best Bits compilation special (84 min) —
           // mapped as key 15; not Episode 15.
           if (d.id === 'mr-bean') {
-            eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">84 min</span>' +
+            eps += '<div class="ep-row">' + epThumbTag(d, 15) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">84 min</span></span>' +
               '<a href="' + ytSearch(d, 15) + '" target="_blank" rel="noopener" data-play-episode="15">▶ Watch</a></div>';
           }
           // v64: Megaforce specials — Raising Spirits (Halloween,
           // 23 min) and The Robo Knight Before Christmas (23 min),
           // mapped as keys 21 and 22; not Episodes 21/22.
           if (d.id === 'power-rangers-megaforce') {
-            eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">23 min</span>' +
+            eps += '<div class="ep-row">' + epThumbTag(d, 21) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">23 min</span></span>' +
               '<a href="' + ytSearch(d, 21) + '" target="_blank" rel="noopener" data-play-episode="21">▶ Watch</a></div>' +
-              '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">23 min</span>' +
+              '<div class="ep-row">' + epThumbTag(d, 22) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">23 min</span></span>' +
               '<a href="' + ytSearch(d, 22) + '" target="_blank" rel="noopener" data-play-episode="22">▶ Watch</a></div>';
           }
           // v65: Dino Fury specials — Old Foes (Halloween, 22 min)
           // and Secret Santa (Christmas, 22 min), mapped as keys 22
           // and 23; not Episodes 22/23.
           if (d.id === 'power-rangers-dino-fury') {
-            eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">22 min</span>' +
+            eps += '<div class="ep-row">' + epThumbTag(d, 22) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">22 min</span></span>' +
               '<a href="' + ytSearch(d, 22) + '" target="_blank" rel="noopener" data-play-episode="22">▶ Watch</a></div>' +
-              '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">22 min</span>' +
+              '<div class="ep-row">' + epThumbTag(d, 23) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">22 min</span></span>' +
               '<a href="' + ytSearch(d, 23) + '" target="_blank" rel="noopener" data-play-episode="23">▶ Watch</a></div>';
           }
           // v67: Art Attack special — "Dive into the World of
           // Imagination" (62 min), mapped as key 31; not Episode 31.
           if (d.id === 'art-attack') {
-            eps += '<div class="ep-row"><span class="ep-no">Special</span><span class="ep-dur">62 min</span>' +
+            eps += '<div class="ep-row">' + epThumbTag(d, 31) + '<span class="ep-text"><span class="ep-no">Special</span><span class="ep-dur">62 min</span></span>' +
               '<a href="' + ytSearch(d, 31) + '" target="_blank" rel="noopener" data-play-episode="31">▶ Watch</a></div>';
           }
         }
