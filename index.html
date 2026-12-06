@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '93';
+      window.__APP_VERSION__ = '94';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -745,10 +745,9 @@
          compact thumbs) with the season-episode label ("S1: E1")
          overlaid on it, then the episode number and duration, then
          the Watch button. The row's Watch link stays the single
-         focus target, so D-pad navigation is unchanged. There is
-         NO per-episode synopsis line: the app has no per-episode
-         synopsis data, and none is invented — Netflix writes those
-         lines itself. */
+         focus target, so D-pad navigation is unchanged. v94: rows
+         with a verified TVMaze summary show it under the duration
+         (2 lines, muted); rows without one are unchanged. */
       .ep-row .ep-thumb-wrap {
         position: relative; flex: 0 0 120px; width: 120px; aspect-ratio: 16 / 9;
         border-radius: 8px; overflow: hidden; background: #2a2140;
@@ -761,6 +760,11 @@
       .ep-row .ep-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
       .ep-row .ep-no { font-weight: 800; }
       .ep-row .ep-dur { color: var(--faint); font-size: .9rem; }
+      /* v94: per-episode synopsis line — 2-line clamp, muted. Only
+         rows with a verified TVMaze summary get one. */
+      .ep-row .ep-syn { color: var(--faint); font-size: .9rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      /* v94: TVMaze attribution at the bottom of the detail dialog. */
+      .detail-attrib { color: var(--faint); font-size: .85rem; margin: 18px 0 4px; }
       .ep-row a {
         text-decoration: none; background: var(--accent); color: #fff; font-weight: 800;
         padding: 8px 16px; border-radius: 999px; font-size: .92rem; white-space: nowrap;
@@ -2146,6 +2150,7 @@
           <h3>More Like This</h3>
           <div class="more-like-row" id="moreLikeRow"></div>
         </div>
+        <p class="detail-attrib" id="detailAttrib" hidden>Episode summaries: TVMaze.com</p>
       </div>
     </dialog>
 
@@ -9079,17 +9084,84 @@
         if (m) return 'S' + m[1] + ': E' + m[2];
         return 'E' + ep;
       }
+      // v94: per-episode synopses (Phase 1 — TVMaze only). The
+      // summaries live in assets/episode-synopses.json (key
+      // "dramaId:appKey", each ~180 chars, HTML stripped at build
+      // time) and are fetched LAZILY the first time any detail
+      // dialog opens — zero startup cost, and the browser caches
+      // the file after that. Only non-empty TVMaze summaries are
+      // in the file; nothing is invented, copied or generated.
+      // Rows without a synopsis are unchanged.
+      var epSynopses = null;       // null = not loaded yet
+      var epSynopsesLoading = false;
+      function epSynopsis(d, ep) {
+        if (!epSynopses) return null;
+        var s = epSynopses[d.id + ':' + ep];
+        return s || null;
+      }
+      function loadEpSynopses() {
+        if (typeof fetch !== 'function') return;
+        if (epSynopses || epSynopsesLoading) return;
+        epSynopsesLoading = true;
+        fetch('assets/episode-synopses.json').then(function(r) {
+          if (!r.ok) throw new Error('synopses HTTP ' + r.status);
+          return r.json();
+        }).then(function(data) {
+          epSynopses = data || {};
+          epSynopsesLoading = false;
+          // Fill in the synopses for whichever drama's dialog is
+          // still open (the rows in the DOM always belong to
+          // currentDrama — they are rebuilt on every openDrama).
+          var dlg = document.getElementById('detailDialog');
+          if (currentDrama && dlg && dlg.open) fillEpSynopses(currentDrama);
+        }).catch(function() {
+          // Flaky TV connection — the dialog just shows no
+          // synopses. Retry on the next dialog open (epSynopses
+          // stays null, so loadEpSynopses runs again).
+          epSynopsesLoading = false;
+        });
+      }
+      // v94: after the JSON loads, add the synopsis line to each
+      // open row that has one, and show the TVMaze attribution
+      // only if this drama has any synopsis at all.
+      function fillEpSynopses(d) {
+        var list = document.getElementById('epList');
+        var attrib = document.getElementById('detailAttrib');
+        if (!list || !d) return;
+        var hasAny = false;
+        var rows = list.querySelectorAll('.ep-row');
+        for (var i = 0; i < rows.length; i++) {
+          var row = rows[i];
+          var key = row.getAttribute('data-ep-key');
+          var s = epSynopses ? epSynopses[d.id + ':' + key] : null;
+          if (s) {
+            hasAny = true;
+            if (!row.querySelector('.ep-syn')) {
+              var text = row.querySelector('.ep-text');
+              if (text) {
+                var span = document.createElement('span');
+                span.className = 'ep-syn';
+                span.textContent = s;
+                text.appendChild(span);
+              }
+            }
+          }
+        }
+        if (attrib) attrib.hidden = !hasAny;
+      }
       // v93: one Netflix-style episode row — a large 16:9 thumbnail
       // with the S1:E1 label overlaid, then "Episode N" + duration,
       // then the Watch button. The row carries its season and key
-      // so season pills can scroll to it. No per-episode synopsis:
-      // the app has no per-episode synopsis data, and none is
-      // invented — Netflix writes those lines itself.
+      // so season pills can scroll to it. v94: where a verified
+      // TVMaze synopsis exists for this episode, it shows under
+      // the duration (2 lines); rows without one are unchanged.
       function epRowHTML(d, ep, dur, season) {
         var thumb = epThumbTag(d, ep);
         var thumbWrap = thumb ? '<span class="ep-thumb-wrap">' + thumb + '<span class="ep-thumb-label">' + epSeLabel(d, ep) + '</span></span>' : '';
+        var syn = epSynopsis(d, ep);
+        var synHtml = syn ? '<span class="ep-syn">' + esc(syn) + '</span>' : '';
         return '<div class="ep-row" data-season="' + season + '" data-ep-key="' + ep + '">' + thumbWrap +
-          '<span class="ep-text"><span class="ep-no">' + epLabel(d, ep) + '</span><span class="ep-dur">' + esc(dur) + '</span></span>' +
+          '<span class="ep-text"><span class="ep-no">' + epLabel(d, ep) + '</span><span class="ep-dur">' + esc(dur) + '</span>' + synHtml + '</span>' +
           '<a href="' + ytSearch(d, ep) + '" target="_blank" rel="noopener" data-play-episode="' + ep + '">▶ Watch</a></div>';
       }
       // v93: the backdrop is the FIRST mapped episode's YouTube
@@ -9224,6 +9296,17 @@
           eps = rows.map(function(r) { return epRowHTML(d, r.ep, r.dur, r.s); }).join('');
         }
         document.getElementById('epList').innerHTML = eps;
+        // v94: per-episode synopses — fill in now if the JSON is
+        // already loaded, otherwise fetch it lazily and fill in
+        // when it arrives. Netflix-only dramas have no episode
+        // list, so the attribution stays hidden for them.
+        if (d.netflix) {
+          document.getElementById('detailAttrib').hidden = true;
+        } else if (epSynopses) {
+          fillEpSynopses(d);
+        } else {
+          loadEpSynopses();
+        }
         // v93: More Like This — other dramas from the same section.
         setMoreLike(DRAMAS.filter(function(x){ return x.section === d.section && x.id !== d.id; }));
         var detailDlg = document.getElementById('detailDialog');
@@ -9282,6 +9365,8 @@
         document.getElementById('detailFreeNote').textContent = m.free;
         document.getElementById('detailListBtn').style.display = 'none';
         document.getElementById('detailRemoveBtn').hidden = true;
+        // v94: movies have no episode list, so no TVMaze attribution.
+        document.getElementById('detailAttrib').hidden = true;
         document.getElementById('detailEpHeading').textContent = 'Watch';
         var pills = document.getElementById('seasonPills');
         pills.innerHTML = ''; pills.hidden = true;
