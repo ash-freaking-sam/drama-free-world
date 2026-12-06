@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '82';
+      window.__APP_VERSION__ = '83';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -7066,12 +7066,12 @@
         markQualityMenu(q);
       }
 
-      // ---------- TV adaptive quality (v79, v81) ----------
+      // ---------- TV adaptive quality (v79, v81, v83) ----------
       // Sami reported (2026-12-06) that on his Singer Android TV
       // videos stop mid-playback and buffer. Auto quality picks
       // 1080p and the TV's connection cannot always sustain it, so
-      // TV playback now starts capped at 1080p (v80 — Sami asked
-      // for 1080p; v79 started at 720p) and steps down
+      // TV playback now starts capped at 720p (v83 — Sami asked
+      // for 720p; v80 had 1080p) and steps down
       // automatically when buffering keeps happening. Phones are
       // untouched: no cap, no auto-downgrade.
       // setPlaybackQuality is only a suggestion — YouTube plays the
@@ -7099,13 +7099,16 @@
       }
       // v81: the quality the TV player should be at right now —
       // the last concrete level (a downgrade step, or the viewer's
-      // manual pick), falling back to the 1080p start cap. A
-      // manual 'Auto' pick means "don't cap" — YouTube decides.
-      // The cap re-applies this level, not always hd1080, or an
+      // manual pick), falling back to the 720p start cap (v83).
+      // A manual 'Auto' pick means "don't cap" — YouTube decides.
+      // The cap re-applies this level, not always hd720, or an
       // episode change would silently undo a downgrade.
+      // hd1080 stays in the ladder below so a manual 1080p pick
+      // still works as a target (and a step down from hd1080
+      // lands on hd720).
       function tvQualityTarget() {
         if (tvQualityManual && tvQualityPicked === 'auto') return 'auto';
-        return TV_QUALITY_LADDER.indexOf(tvQualityNow) >= 0 ? tvQualityNow : 'hd1080';
+        return TV_QUALITY_LADDER.indexOf(tvQualityNow) >= 0 ? tvQualityNow : 'hd720';
       }
       function tvApplyQualityCap() {
         if (!tvIsOn() || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
@@ -7681,7 +7684,7 @@
             try { e.target.setVolume(parseInt(playerVol.value, 10) || 100); if (playerMuted) e.target.mute(); } catch (err) {}
             try { e.target.setPlaybackRate(playerRate); } catch (err) {}
             // v81: on TV, cap the starting quality at the target
-            // (1080p start — Sami asked for 1080p in v80). If the
+            // (720p start — Sami asked for 720p in v83). If the
             // TV's connection cannot sustain it, the v79 adaptive
             // downgrade still steps quality down on buffering.
             // The viewer can still change it from the quality menu.
