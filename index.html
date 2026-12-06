@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '83';
+      window.__APP_VERSION__ = '84';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -991,13 +991,36 @@
          views (tabs, search, My List) keep the vertical grid. */
       body.tv-mode #catalog.home-rows .grid {
         display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
-        gap: 28px; margin: 0 -16px; padding: 20px 16px 24px;
+        gap: 28px; margin: 0 -16px; padding: 12px 16px 16px;
         scrollbar-width: none;
       }
       body.tv-mode #catalog.home-rows .grid::-webkit-scrollbar { display: none; }
       body.tv-mode #catalog.home-rows .poster-card {
-        flex: 0 0 min(250px, 36vh); width: min(250px, 36vh);
+        flex: 0 0 min(280px, 26vh); width: min(280px, 26vh);
       }
+      /* v84: TV row cards too big/long (Sami's photo, 2026-12-06) —
+         the v82 rows used min(250px,36vh) cards (~194px wide at
+         960x540) with the full info block, so one row nearly filled
+         the 540px viewport. Rows now use narrower cards and a
+         compact info block. Sizes measured with real title widths
+         (DejaVu Bold, calibrated against the photo — it predicts
+         the photo's line counts exactly): card width
+         min(280px,26vh) = 140px at 960x540, 280px at 1920x1080;
+         worst card (longest drama title in the catalog, 41 chars,
+         5 lines) ≈ 380px at 960x540, ≈ 510px at 1920x1080;
+         typical card ≈ 335px / 500px. The count note now sits
+         beside the header instead of under it, so the row header
+         + one full row + a peek of the next row fit on screen
+         (header 72px + row ~380px + peek ~60px at 540).
+         Genre line hidden on TV rows; titles still wrap, never
+         truncate (v73 rule). Grid views (tabs) untouched. */
+      body.tv-mode #catalog.home-rows .section-head { margin: 24px 0 10px; }
+      body.tv-mode #catalog.home-rows .section-head h2 { font-size: 2rem; }
+      body.tv-mode #catalog.home-rows .section-head .section-note { flex: 0 1 auto; margin: 0 0 0 14px; font-size: 1.15rem; }
+      body.tv-mode #catalog.home-rows .poster-card .card-body { padding: 10px 12px 12px; gap: 4px; }
+      body.tv-mode #catalog.home-rows .poster-card .card-body h3 { font-size: .95rem; line-height: 1.3; }
+      body.tv-mode #catalog.home-rows .poster-card .card-meta { font-size: .95rem; line-height: 1.4; }
+      body.tv-mode #catalog.home-rows .poster-card .card-genre { display: none; }
       body.tv-mode .card-body { padding: 18px 18px 20px; }
       body.tv-mode .card-body h3 { line-height: 1.3; }
       body.tv-mode .poster-card:focus, body.tv-mode .poster-card:focus-visible { position: relative; z-index: 3; box-shadow: 0 24px 48px rgba(0,0,0,.55); }
