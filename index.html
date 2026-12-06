@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '80';
+      window.__APP_VERSION__ = '81';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -1007,9 +1007,11 @@
       body.tv-mode .hero-dots { gap: 14px; right: 24px; bottom: 20px; }
       body.tv-mode .hero-dot { width: 20px; height: 20px; }
       body.tv-mode .hero-dot[aria-selected="true"] { transform: scale(1.3); }
-      /* v38: the player bar never auto-hides in TV mode — the remote
-         user must always see the controls and where the focus is. */
-      body.tv-mode .player-wrap.controls-hidden .player-bar { opacity: 1; pointer-events: auto; }
+      // v81: the player bar now auto-hides on TV too, like on
+      // phones (Sami: the bottom row should disappear during
+      // playback and come back with OK). The old v38 rule that
+      // forced it visible is removed — the shared
+      // .controls-hidden rule above hides it.
       .tv-toggle[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
       /* On-screen remote hint, TV mode only — small pill at the bottom. */
       .tv-hint { display: none; }
@@ -7047,7 +7049,7 @@
         markQualityMenu(q);
       }
 
-      // ---------- TV adaptive quality (v79) ----------
+      // ---------- TV adaptive quality (v79, v81) ----------
       // Sami reported (2026-12-06) that on his Singer Android TV
       // videos stop mid-playback and buffer. Auto quality picks
       // 1080p and the TV's connection cannot always sustain it, so
@@ -7058,25 +7060,43 @@
       // setPlaybackQuality is only a suggestion — YouTube plays the
       // closest available quality and reports it back through
       // onPlaybackQualityChange, so the levels below are the
-      // ladder we step down, one rung at a time.
+      // ladder we step down, one rung at a time. v81: the target
+      // is re-asserted on every PLAYING event and on episode
+      // change (the suggestion may not stick), and the fresh
+      // player also gets the vq player var / loadVideoById
+      // suggestedQuality (below) — the only ways the API offers
+      // to ask for a quality at load time.
       var TV_QUALITY_LADDER = ['hd1080', 'hd720', 'large', 'medium', 'small'];
       var tvQualityManual = false; // user picked a quality this session: no auto-downgrade
+      var tvQualityPicked = null; // level the viewer picked from the quality menu ('auto' or a concrete level)
       var tvQualityNow = 'auto'; // last quality the player reported (or was asked for)
       var tvBufferStamps = []; // timestamps (ms) of mid-playback stalls, last 5 min only
       var tvBufferStart = 0; // ms when the current stall began, 0 = not stalling
-      var tvStallTimer = null; // fires if one stall lasts more than ~10s
-      var tvCapPending = false; // fresh player on TV still needs the 1080p cap (re-)applied
+      var tvStallTimer = null; // v81: fires if one stall lasts more than ~5s
+      var tvCapPending = false; // fresh player on TV still needs the quality target (re-)applied
       var playerPlayedOnce = false; // this video has played at least once (initial load buffering is not a stall)
       function tvIsOn() { return document.body.classList.contains('tv-mode'); }
       function tvResetStall() {
         if (tvStallTimer) { clearTimeout(tvStallTimer); tvStallTimer = null; }
         tvBufferStart = 0;
       }
+      // v81: the quality the TV player should be at right now —
+      // the last concrete level (a downgrade step, or the viewer's
+      // manual pick), falling back to the 1080p start cap. A
+      // manual 'Auto' pick means "don't cap" — YouTube decides.
+      // The cap re-applies this level, not always hd1080, or an
+      // episode change would silently undo a downgrade.
+      function tvQualityTarget() {
+        if (tvQualityManual && tvQualityPicked === 'auto') return 'auto';
+        return TV_QUALITY_LADDER.indexOf(tvQualityNow) >= 0 ? tvQualityNow : 'hd1080';
+      }
       function tvApplyQualityCap() {
         if (!tvIsOn() || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
-        try { ytPlayer.setPlaybackQuality('hd1080'); } catch (e) {}
-        tvQualityNow = 'hd1080';
-        markQualityMenu('hd1080');
+        var target = tvQualityTarget();
+        if (target === 'auto') { markQualityMenu('auto'); return; }
+        try { ytPlayer.setPlaybackQuality(target); } catch (e) {}
+        tvQualityNow = target;
+        markQualityMenu(target);
       }
       function tvStepDownQuality() {
         if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
@@ -7087,6 +7107,21 @@
         var nextIdx = idx + 1;
         if (nextIdx >= TV_QUALITY_LADDER.length) return; // already at the lowest rung
         var next = TV_QUALITY_LADDER[nextIdx];
+        // v81: only ask for a level this video actually offers
+        // (getAvailableQualityLevels) — asking for a level that
+        // does not exist is silently ignored by YouTube, which
+        // used to leave the player stuck on the buffering level.
+        try {
+          var avail = ytPlayer.getAvailableQualityLevels ? ytPlayer.getAvailableQualityLevels() : null;
+          if (avail && avail.length && avail.indexOf(next) < 0) {
+            var below = null;
+            for (var k = nextIdx; k < TV_QUALITY_LADDER.length; k++) {
+              if (avail.indexOf(TV_QUALITY_LADDER[k]) >= 0) { below = TV_QUALITY_LADDER[k]; break; }
+            }
+            if (!below) return; // nothing lower is offered: stay put
+            next = below;
+          }
+        } catch (e2) {}
         tvBufferStamps = []; // fresh count after a step down
         try { ytPlayer.setPlaybackQuality(next); } catch (e) {}
         tvQualityNow = next;
@@ -7101,13 +7136,13 @@
         if (tvStallTimer) clearTimeout(tvStallTimer);
         tvStallTimer = setTimeout(function() {
           tvStallTimer = null;
-          // One stall lasting more than ~10s: step down now if the
-          // player is still buffering.
+          // v81: one stall lasting more than ~5s (was ~10s) steps
+          // down now if the player is still buffering.
           var st = '';
           try { st = (ytPlayer && ytPlayer.getPlayerState) ? ytPlayer.getPlayerState() : ''; } catch (e) {}
           if (st === window.YT.PlayerState.BUFFERING) { tvBufferStamps = []; tvStepDownQuality(); }
           tvBufferStart = 0;
-        }, 10000);
+        }, 5000);
       }
       function tvNoteBufferEnd() {
         if (tvStallTimer) { clearTimeout(tvStallTimer); tvStallTimer = null; }
@@ -7117,10 +7152,10 @@
         tvBufferStamps.push(Date.now());
         var cutoff = Date.now() - 5 * 60 * 1000;
         tvBufferStamps = tvBufferStamps.filter(function(t) { return t >= cutoff; });
-        // A single stall of 10s+ steps down at once; otherwise 3+
-        // stalls within 5 minutes step down.
-        if (stallMs >= 10000) { tvStepDownQuality(); return; }
-        if (tvBufferStamps.length >= 3) tvStepDownQuality();
+        // v81: a single stall of 5s+ steps down at once; otherwise
+        // 2+ stalls within 5 minutes step down (was 10s+ / 3+).
+        if (stallMs >= 5000) { tvStepDownQuality(); return; }
+        if (tvBufferStamps.length >= 2) tvStepDownQuality();
       }
 
       // ---------- Playback speed (v26) ----------
@@ -7444,10 +7479,29 @@
         if (playerHideTimer) { clearTimeout(playerHideTimer); playerHideTimer = null; }
         // Auto-hide only while playing (and never in the iframe
         // fallback, where the bar holds the only fullscreen button).
-        // v38: never auto-hide in TV mode — the remote user must
-        // always see the bar and the focused control.
-        if (playerPlaying && playerMode === 'api' && !document.body.classList.contains('tv-mode')) {
-          playerHideTimer = setTimeout(function() { playerWrap.classList.add('controls-hidden'); playerQualityMenu.classList.remove('open'); playerSpeedMenu.classList.remove('open'); }, 3000);
+        // v81: TV now auto-hides too — Sami asked for the bottom
+        // row to disappear during playback and come back with OK.
+        // The bar hides ~4s after the last keypress/activity while
+        // playing; any keypress (or OK) shows it again. It never
+        // hides while paused, while a menu or the end screen is
+        // open, or while the player is minimized.
+        if (playerPlaying && playerMode === 'api' && playerDlg.open) {
+          playerHideTimer = setTimeout(function() {
+            playerHideTimer = null;
+            if (!playerPlaying || playerMode !== 'api' || !playerDlg.open) return;
+            if (!playerEnd.hidden) return; // end screen up: keep the bar
+            if (playerQualityMenu.classList.contains('open') || playerSpeedMenu.classList.contains('open') || document.querySelector('.player-sleep-menu.open')) {
+              // A menu is open: check again in 4s instead of hiding
+              // under the open menu.
+              showPlayerControls();
+              return;
+            }
+            playerWrap.classList.add('controls-hidden');
+            playerQualityMenu.classList.remove('open');
+            playerSpeedMenu.classList.remove('open');
+            // v81: TV hides after ~4s; phones keep their old 3s
+            // (phone behaviour is unchanged).
+          }, document.body.classList.contains('tv-mode') ? 4000 : 3000);
         }
       }
       function togglePlay() {
@@ -7554,6 +7608,7 @@
         // buffering is not a stall, and stall state from the
         // previous video does not carry over.
         playerPlayedOnce = false;
+        captionsNoTrackToasted = false; // v81: the "no subtitles" toast may fire again for the new video
         tvResetStall();
         playerWrap.classList.remove('player-fallback');
         playerFrame.style.display = 'none';
@@ -7569,9 +7624,18 @@
         // from scratch the first time (or after a close).
         if (ytPlayer && ytPlayerReady) {
           try {
-            if (vid) ytPlayer.loadVideoById(vid);
+            // v81: ask YouTube for the TV quality target at load
+            // time (loadVideoById's suggestedQuality) — a fresh
+            // video otherwise starts on Auto and the cap is only
+            // re-asserted later, after it may already have
+            // buffered at 1080p. Phones keep the plain call.
+            if (vid && tvIsOn()) ytPlayer.loadVideoById({ videoId: vid, suggestedQuality: tvQualityTarget() });
+            else if (vid) ytPlayer.loadVideoById(vid);
             else ytPlayer.loadPlaylist({ listType: 'search', list: d.title + ' episode ' + ep + ' official full episode english subtitles' });
           } catch (e2) {}
+          // v81: the cap must be re-applied on the next PLAYING
+          // (onReady does not fire for a reused player).
+          tvCapPending = true;
           try { ytPlayer.setVolume(parseInt(playerVol.value, 10) || 100); if (playerMuted) ytPlayer.mute(); } catch (e3) {}
           try { ytPlayer.setPlaybackRate(playerRate); } catch (e3) {}
           if (captionsOn) applyCaptions();
@@ -7586,6 +7650,10 @@
         var holder = document.createElement('div');
         playerApiHost.appendChild(holder);
         var vars = { controls: 0, modestbranding: 1, rel: 0, playsinline: 1, autoplay: 1, fs: 0, disablekb: 1 };
+        // v81: on TV, ask YouTube for the quality target from the
+        // start (vq is the load-time quality hint). Phones keep
+        // Auto — no vq.
+        if (document.body.classList.contains('tv-mode')) { var _vq = tvQualityTarget(); if (_vq && _vq !== 'auto') vars.vq = _vq; }
         var opts = { host: 'https://www.youtube-nocookie.com', playerVars: vars, events: {
           onReady: function(e) {
             ytPlayerReady = true;
@@ -7595,9 +7663,9 @@
             // Keep the volume/mute, speed and subtitles the user picked.
             try { e.target.setVolume(parseInt(playerVol.value, 10) || 100); if (playerMuted) e.target.mute(); } catch (err) {}
             try { e.target.setPlaybackRate(playerRate); } catch (err) {}
-            // v80: on TV, cap the starting quality at 1080p — Sami
-            // asked for 1080p (v79 started at 720p). If the TV's
-            // connection cannot sustain it, the v79 adaptive
+            // v81: on TV, cap the starting quality at the target
+            // (1080p start — Sami asked for 1080p in v80). If the
+            // TV's connection cannot sustain it, the v79 adaptive
             // downgrade still steps quality down on buffering.
             // The viewer can still change it from the quality menu.
             tvCapPending = true;
@@ -7610,14 +7678,16 @@
               hideEndScreen();
               hidePlayerLoading();
               setPlayIcons(true); startSeekTimer(); showPlayerControls();
-              // v80: TV adaptive quality — re-apply the 1080p cap
-              // once playback actually starts (setPlaybackQuality
-              // in onReady is only a suggestion and may not stick
-              // until the video is playing), and close out any
-              // buffering stall that just ended. playerPlayedOnce
-              // is set AFTER tvNoteBufferEnd so the initial load
-              // buffering before the first frame never counts.
-              if (tvCapPending) { tvCapPending = false; tvApplyQualityCap(); }
+              // v81: TV adaptive quality — re-assert the quality
+              // target on every PLAYING event (setPlaybackQuality
+              // in onReady is only a suggestion and YouTube may
+              // drift back up to Auto/1080p mid-episode), and close
+              // out any buffering stall that just ended.
+              // playerPlayedOnce is set AFTER tvNoteBufferEnd so
+              // the initial load buffering before the first frame
+              // never counts.
+              if (tvIsOn()) tvApplyQualityCap();
+              tvCapPending = false;
               tvNoteBufferEnd();
               playerPlayedOnce = true;
               // If the onReady seek did not take (video had not cued
@@ -7834,15 +7904,57 @@
       }
       playerVolBtn.addEventListener('click', function() { setPlayerMuted(!playerMuted); showPlayerControls(); });
       playerVol.addEventListener('input', function() { setPlayerVolume(parseInt(playerVol.value, 10) || 0); showPlayerControls(); });
-      // Subtitles (CC): a simple on/off toggle for English captions
-      // through the IFrame API captions module. If the video has no
-      // captions, the calls fail silently and nothing changes.
+      // Subtitles (CC) — v81 rewrite. Sami reported CC shows no
+      // subtitles. Two root causes: (1) the old code always asked
+      // for English captions, but most of the catalog is Hindi /
+      // Bangla dubbed and those videos have no English track —
+      // their captions (if any) are in the audio language, so
+      // nothing appeared; (2) loadModule is async, and setOption
+      // straight after it can run before the module is ready and
+      // silently fail. Now the code reads the video's real caption
+      // track list and picks the best one — English first, else
+      // the first available track (including auto-captions) — and
+      // retries once after a short delay if the list is not ready
+      // yet. If the video has no captions at all, a toast says so
+      // instead of silently doing nothing.
       var captionsOn = false;
+      var captionsRetryTimer = null;
+      var captionsNoTrackToasted = false; // toast once per video
+      function pickCaptionTrack() {
+        var list = null;
+        try { list = ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
+        if (!list || !list.length) return null;
+        for (var i = 0; i < list.length; i++) {
+          var lc = (list[i] && list[i].languageCode) || '';
+          if (lc === 'en' || lc.indexOf('en-') === 0) return list[i];
+        }
+        return list[0];
+      }
       function applyCaptions() {
         if (playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+        if (captionsRetryTimer) { clearTimeout(captionsRetryTimer); captionsRetryTimer = null; }
         try {
-          if (captionsOn) { ytPlayer.loadModule('captions'); ytPlayer.setOption('captions', 'track', { languageCode: 'en' }); }
-          else { ytPlayer.unloadModule('captions'); }
+          if (!captionsOn) { ytPlayer.unloadModule('captions'); return; }
+          ytPlayer.loadModule('captions');
+          var track = pickCaptionTrack();
+          if (track) {
+            try { ytPlayer.setOption('captions', 'track', { languageCode: track.languageCode }); } catch (e2) {}
+            return;
+          }
+          // Track list not ready yet (module still loading): try
+          // once more shortly after; if the video truly has no
+          // captions, say so instead of silently doing nothing.
+          var vid = playerCurrent ? (playerCurrent.id + ':' + playerCurrent.ep) : '';
+          captionsRetryTimer = setTimeout(function() {
+            captionsRetryTimer = null;
+            if (!captionsOn || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+            var now = playerCurrent ? (playerCurrent.id + ':' + playerCurrent.ep) : '';
+            if (now !== vid) return; // a different episode loaded meanwhile
+            var t2 = null;
+            try { ytPlayer.loadModule('captions'); t2 = pickCaptionTrack(); } catch (e3) {}
+            if (t2) { try { ytPlayer.setOption('captions', 'track', { languageCode: t2.languageCode }); } catch (e4) {} return; }
+            if (!captionsNoTrackToasted) { captionsNoTrackToasted = true; toast('No subtitles available for this video'); }
+          }, 1200);
         } catch (e) {}
       }
       function setCaptions(on) {
@@ -8243,6 +8355,7 @@
         // v79: a manual pick stops TV auto-downgrade for this
         // session — the viewer chose this quality on purpose.
         tvQualityManual = true;
+        tvQualityPicked = b.getAttribute('data-q');
         setPlayerQuality(b.getAttribute('data-q'));
         playerQualityMenu.classList.remove('open');
         showPlayerControls();
@@ -9351,6 +9464,15 @@
           return;
         }
         if (!tvIsOk(e)) return;
+        // v81: when the player bar is hidden during playback, OK
+        // only brings the bar back — it must NOT pause the video
+        // or activate the (hidden) focused control. The next OK,
+        // with the bar visible, works as before.
+        if (playerDlg.open && playerEnd.hidden && playerWrap.classList.contains('controls-hidden')) {
+          e.preventDefault();
+          showPlayerControls();
+          return;
+        }
         var ae = document.activeElement;
         var tag = ae && ae.tagName;
         // Text fields keep Enter for their own handlers (search,
@@ -9370,6 +9492,15 @@
         // Nothing focusable under the finger: in the player OK
         // toggles play/pause (the video area, or no focus at all).
         if (playerDlg.open && playerEnd.hidden) togglePlay();
+      });
+      // v81: any remote keypress while the player is open brings
+      // the auto-hidden bar back (the bar hides ~4s after the
+      // last activity during playback). Registered after the OK
+      // handler, so OK's own hidden-bar branch runs first and
+      // this just re-arms the hide timer.
+      document.addEventListener('keydown', function(e) {
+        if (!document.body.classList.contains('tv-mode')) return;
+        if (playerDlg.open) showPlayerControls();
       });
       // v38: the big centre play button is invisible while the video
       // plays (opacity 0), so keep it out of the remote's focus order
