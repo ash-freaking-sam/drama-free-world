@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '85';
+      window.__APP_VERSION__ = '86';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -924,12 +924,41 @@
          and unmissable. D-pad arrows move the focus; OK/Enter opens
          whatever is focused; Back/Escape closes a detail view.
          Open with ?tv=1 in the URL to force TV mode on any TV browser. */
-      body.tv-mode { font-size: 22px; overflow-x: hidden; }
+      body.tv-mode { font-size: 22px; overflow-x: hidden; --tv-rail: clamp(64px, 7.5vw, 96px); padding-left: var(--tv-rail); }
       body.tv-mode main { max-width: 1760px; padding-bottom: 110px; }
       body.tv-mode .toolbar { max-width: 1760px; position: static; }
       body.tv-mode .toolbar .search-wrap input { font-size: 1.15rem; padding: 14px 22px; }
-      body.tv-mode .tabs { display: flex; }
+      /* v86: the left rail replaces the top tab row on TV (Sami's
+         Cloud Stream photo) — the tabs are hidden on TV now; the
+         phone keeps its tab row exactly as before. */
+      body.tv-mode .tabs { display: none !important; }
       body.tv-mode .app-nav { display: none !important; }
+      /* v86: Cloud Stream-style left icon rail (TV only) — a narrow
+         dark fixed rail at the screen's left edge, four icon buttons
+         (Home / Search / My List / History), vertically centred.
+         Hidden everywhere except TV mode; the gold selected disc is
+         our app's identity (Cloud Stream uses a white one). The rail
+         is position:fixed, so the D-pad focus list needs the v86
+         tvIsShown rescue in tvFocusables — fixed elements report
+         offsetParent null in Chrome even when visible. */
+      .tv-sidebar { display: none; }
+      body.tv-mode .tv-sidebar {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: clamp(18px, 4vh, 34px);
+        position: fixed; left: 0; top: 0; bottom: 0; z-index: 50;
+        width: var(--tv-rail);
+        background: #0b0a12; border-right: 1px solid rgba(255,255,255,.08);
+        padding: 16px 0;
+      }
+      .tv-side-btn {
+        width: clamp(52px, 6vw, 68px); height: clamp(52px, 6vw, 68px);
+        border-radius: 50%; border: none; background: transparent;
+        color: rgba(255,255,255,.72); display: flex; align-items: center; justify-content: center;
+        cursor: pointer; padding: 0; flex: 0 0 auto;
+      }
+      .tv-side-btn svg { width: clamp(26px, 2.8vw, 34px); height: clamp(26px, 2.8vw, 34px); fill: currentColor; }
+      .tv-side-btn:hover { color: #fff; background: rgba(255,255,255,.08); }
+      .tv-side-btn[aria-selected="true"] { background: var(--gold); color: #1a1405; }
       body.tv-mode .download-band { display: none !important; }
       body.tv-mode .download-btn { display: none !important; }
       body.tv-mode .hero { min-height: 400px; }
@@ -991,36 +1020,50 @@
          views (tabs, search, My List) keep the vertical grid. */
       body.tv-mode #catalog.home-rows .grid {
         display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
-        gap: 28px; margin: 0 -16px; padding: 12px 16px 16px;
+        gap: 12px; margin: 0 -16px; padding: 12px 16px 16px;
         scrollbar-width: none;
       }
       body.tv-mode #catalog.home-rows .grid::-webkit-scrollbar { display: none; }
+      /* v86: Cloud Stream-style compact row cards (Sami's photo,
+         2026-12-06) — poster + title ONLY, ~7.5 cards per row, so
+         the 8th peeks in as a scroll cue. Content width at 960x540
+         is 888px (960 - 72px rail - 32px main padding + 32px row
+         bleed), so a card is (888 - 7*12px) / 7.5 = ~107px wide:
+         poster ~161px + 2-line title ~44px + padding ~18px = ~223px
+         tall, well under half the 540px viewport. At 1920x1080 the
+         card is ~224px wide and ~425px tall (~39% of the viewport).
+         This supersedes the v84 narrower-cards fix (v84 cards were
+         still ~140px wide with a meta line). Single-section grids
+         keep the larger v74 cards — this rule is home-rows only. */
       body.tv-mode #catalog.home-rows .poster-card {
-        flex: 0 0 min(280px, 26vh); width: min(280px, 26vh);
+        flex: 0 0 calc((100% - 7 * 12px) / 7.5); width: calc((100% - 7 * 12px) / 7.5);
       }
-      /* v84: TV row cards too big/long (Sami's photo, 2026-12-06) —
-         the v82 rows used min(250px,36vh) cards (~194px wide at
-         960x540) with the full info block, so one row nearly filled
-         the 540px viewport. Rows now use narrower cards and a
-         compact info block. Sizes measured with real title widths
-         (DejaVu Bold, calibrated against the photo — it predicts
-         the photo's line counts exactly): card width
-         min(280px,26vh) = 140px at 960x540, 280px at 1920x1080;
-         worst card (longest drama title in the catalog, 41 chars,
-         5 lines) ≈ 380px at 960x540, ≈ 510px at 1920x1080;
-         typical card ≈ 335px / 500px. The count note now sits
-         beside the header instead of under it, so the row header
-         + one full row + a peek of the next row fit on screen
-         (header 72px + row ~380px + peek ~60px at 540).
-         Genre line hidden on TV rows; titles still wrap, never
-         truncate (v73 rule). Grid views (tabs) untouched. */
+      /* v86: poster + title ONLY on TV rows (Cloud Stream look,
+         Sami's photo) — the rating/year/eps meta line and the genre
+         line are both hidden, and the title clamps to 2 lines with
+         an ellipsis, like the photo. This supersedes the v73 "names
+         never cut off" rule for TV rows ONLY — Sami chose this look
+         — and the full title is still discoverable: on the focused
+         card the clamp is lifted so the whole title shows. Grid
+         views (tabs) keep the full info block. */
       body.tv-mode #catalog.home-rows .section-head { margin: 24px 0 10px; }
       body.tv-mode #catalog.home-rows .section-head h2 { font-size: 2rem; }
       body.tv-mode #catalog.home-rows .section-head .section-note { flex: 0 1 auto; margin: 0 0 0 14px; font-size: 1.15rem; }
-      body.tv-mode #catalog.home-rows .poster-card .card-body { padding: 10px 12px 12px; gap: 4px; }
-      body.tv-mode #catalog.home-rows .poster-card .card-body h3 { font-size: .95rem; line-height: 1.3; }
-      body.tv-mode #catalog.home-rows .poster-card .card-meta { font-size: .95rem; line-height: 1.4; }
+      body.tv-mode #catalog.home-rows .poster-card .card-body { padding: 8px 6px 10px; gap: 2px; }
+      body.tv-mode #catalog.home-rows .poster-card .card-body h3 {
+        font-size: clamp(.8rem, 1.6vw, 1.3rem); line-height: 1.25;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      body.tv-mode #catalog.home-rows .poster-card:focus .card-body h3,
+      body.tv-mode #catalog.home-rows .poster-card:focus-visible .card-body h3 { display: block; }
+      body.tv-mode #catalog.home-rows .poster-card .card-meta { display: none; }
       body.tv-mode #catalog.home-rows .poster-card .card-genre { display: none; }
+      /* v86: section headers are focusable on TV home (tabindex=0,
+         data-section-open) — OK opens that section's full grid.
+         The gold chevron says it opens; the gold focus ring comes
+         from the app's own :focus rule. */
+      body.tv-mode .section-head[data-section-open] { cursor: pointer; }
+      body.tv-mode .section-head[data-section-open] h2::after { content: ' \203A'; color: var(--gold); }
       body.tv-mode .card-body { padding: 18px 18px 20px; }
       body.tv-mode .card-body h3 { line-height: 1.3; }
       body.tv-mode .poster-card:focus, body.tv-mode .poster-card:focus-visible { position: relative; z-index: 3; box-shadow: 0 24px 48px rgba(0,0,0,.55); }
@@ -1056,8 +1099,8 @@
       /* On-screen remote hint, TV mode only — small pill at the bottom. */
       .tv-hint { display: none; }
       body.tv-mode .tv-hint {
-        display: block; position: fixed; left: 50%; transform: translateX(-50%);
-        bottom: 20px; z-index: 60; white-space: normal; max-width: 92vw; text-align: center;
+        display: block; position: fixed; left: calc(50% + var(--tv-rail) / 2); transform: translateX(-50%);
+        bottom: 20px; z-index: 60; white-space: normal; max-width: calc(92vw - var(--tv-rail)); text-align: center;
         background: rgba(8, 6, 14, .78); color: #fff;
         border: 1px solid var(--gold); border-radius: 999px;
         padding: 12px 26px; font-size: 1.05rem; font-weight: 600;
@@ -1671,13 +1714,15 @@
          that toolbar + hero + tab row fit in ~520px, with the first
          poster row peeking below. Phone rules are untouched: every
          rule here is under body.tv-mode or a min-width:761px query. */
-      body.tv-mode .hero { min-height: clamp(200px, 46vh, 420px); }
+      /* v86: hero shorter still (Cloud Stream look — the rows must
+         appear quickly): the synopsis is hidden on TV now (it lives
+         in the detail dialog) and the height cap drops, so the hero
+         is ~227px tall at 960x540 and ~320px at 1920x1080. The
+         carousel itself stays — it is the app's signature. */
+      body.tv-mode .hero { min-height: clamp(190px, 42vh, 320px); }
       body.tv-mode .hero-body { max-width: 860px; padding: 20px 28px 24px; }
       body.tv-mode .hero h1 { font-size: clamp(2.2rem, 5vw, 3rem); }
-      body.tv-mode .hero-desc {
-        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-        overflow: hidden;
-      }
+      body.tv-mode .hero-desc { display: none; }
       body.tv-mode .hero-stats { display: none; }
       body.tv-mode .hero-actions .btn { padding: 12px 28px; font-size: 1.1rem; }
       body.tv-mode .hero-poster { width: min(46%, 520px); }
@@ -1777,8 +1822,9 @@
       .mini-player { display: none; }
       body.tv-mode .mini-player:not([hidden]) {
         display: flex; align-items: center; gap: 16px;
-        position: fixed; left: 50%; transform: translateX(-50%);
-        bottom: 18px; z-index: 80; width: min(1100px, calc(100vw - 48px));
+        /* v86: centred in the content area, clear of the left rail. */
+        position: fixed; left: calc(50% + var(--tv-rail) / 2); transform: translateX(-50%);
+        bottom: 18px; z-index: 80; width: min(1100px, calc(100vw - var(--tv-rail) - 48px));
         background: #1d1830; border: 1px solid var(--line);
         border-radius: 16px; padding: 12px 18px;
         box-shadow: 0 8px 24px rgba(0,0,0,.45); color: var(--ink);
@@ -1850,6 +1896,19 @@
     </div>
 
     <div class="tv-hint" id="tvHint" aria-hidden="true">Remote: ← ↑ → ↓ diye ghuro &nbsp;·&nbsp; OK diye kholo / play-pause &nbsp;·&nbsp; player-e ← → diye button bodlo, ↑ diye seek, seek-e ← → chap diye druto tano &nbsp;·&nbsp; Back diye fire jao</div>
+
+    <!-- v86: Cloud Stream-style left rail (TV only, Sami's photo,
+         2026-12-06) — Home / Search / My List / History. The rail
+         replaces the top tab row and the bottom pill nav on TV; the
+         phone keeps both. No Downloads icon (the app has no
+         downloads) and no Settings icon (no settings page exists) —
+         never a dead button. -->
+    <nav class="tv-sidebar" id="tvSidebar" aria-label="Main navigation">
+      <button class="tv-side-btn" type="button" data-tv-nav="home" aria-label="Home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></button>
+      <button class="tv-side-btn" type="button" data-tv-nav="search" aria-label="Search" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></button>
+      <button class="tv-side-btn" type="button" data-tv-nav="mylist" aria-label="My List" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg></button>
+      <button class="tv-side-btn" type="button" data-tv-nav="history" aria-label="History" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></button>
+    </nav>
 
     <main>
       <!-- Featured — rotating hero carousel (v35): one featured drama
@@ -8434,9 +8493,17 @@
 
       // v82: optional count note under the header (TV home rows show
       // "43 dramas" so it is clear the row holds the whole category).
-      function sectionBlock(name, list, note) {
+      // v86: optional section key — when given, the header is a
+      // focusable button (tabindex=0, data-section-open) so the
+      // remote's OK opens that section's full grid view; without a
+      // key (single-section views, Trending, Full Episode Free) the
+      // header stays plain.
+      function sectionBlock(name, list, note, key) {
         if (!list.length) return '';
-        return '<section><div class="section-head"><h2>' + name + '</h2>' + (note ? '<p class="section-note">' + note + '</p>' : '') + '</div><div class="grid">' +
+        var head = key
+          ? '<div class="section-head" tabindex="0" role="button" data-section-open="' + key + '" aria-label="Open ' + esc(name) + ' section">'
+          : '<div class="section-head">';
+        return '<section>' + head + '<h2>' + name + '</h2>' + (note ? '<p class="section-note">' + note + '</p>' : '') + '</div><div class="grid">' +
           list.map(cardHTML).join('') + '</div></section>';
       }
 
@@ -8458,9 +8525,12 @@
             '<span class="card-genre">' + esc(m.genres.join(' · ')) + '</span>' +
           '</span></button>';
       }
-      function movieSectionBlock(name, list, note) {
+      function movieSectionBlock(name, list, note, key) {
         if (!list.length) return '';
-        return '<section><div class="section-head"><h2>' + name + '</h2><p class="section-note">' + list.length + (list.length === 1 ? ' movie' : ' movies') + ' — ' + (note || 'full films free on YouTube, Japanese audio with English subtitles.') + '</p></div><div class="grid">' +
+        var mhead = key
+          ? '<div class="section-head" tabindex="0" role="button" data-section-open="' + key + '" aria-label="Open ' + esc(name) + ' section">'
+          : '<div class="section-head">';
+        return '<section>' + mhead + '<h2>' + name + '</h2><p class="section-note">' + list.length + (list.length === 1 ? ' movie' : ' movies') + ' — ' + (note || 'full films free on YouTube, Japanese audio with English subtitles.') + '</p></div><div class="grid">' +
           list.map(movieCardHTML).join('') + '</div></section>';
       }
 
@@ -8657,11 +8727,11 @@
           // v82: TV home rows show the drama count under the header
           // ("43 dramas") so it is clear the row holds the whole
           // category; phones keep the bare header.
-          var catBlock = function(name, items) {
+          var catBlock = function(name, items, key) {
             var note = document.body.classList.contains('tv-mode') ? items.length + (items.length === 1 ? ' drama' : ' dramas') : null;
-            return sectionBlock(name, items, note);
+            return sectionBlock(name, items, note, key);
           };
-          if (my.length) html += catBlock('My List', my);
+          if (my.length) html += catBlock('My List', my, 'mylist');
           // Full Episode Free (v19, extended v22–v35): only dramas
           // with a verified official full episode on YouTube — 44
           // dramas in v36 (29 C-dramas, 1 K-drama, 5 Philippines, 9 Pakistan,
@@ -8672,27 +8742,27 @@
           // each episode in 3 parts, played in order); no J-drama in the
           var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
           if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube — tap a drama, then ▶ Watch.</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
-          html += catBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }));
-          html += catBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }));
-          html += catBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }));
-          html += catBlock('Philippines', list.filter(function(d){ return d.section==='phdrama'; }));
-          html += catBlock('Pakistan', list.filter(function(d){ return d.section==='pkdrama'; }));
-          html += catBlock('Power Rangers', list.filter(function(d){ return d.section==='prangers'; }));
-          html += catBlock('Monsuno', list.filter(function(d){ return d.section==='monsuno'; }));
-          html += catBlock('Beyblade', list.filter(function(d){ return d.section==='beyblade'; }));
-          html += catBlock('Pokemon', list.filter(function(d){ return d.section==='pokemon'; }));
-          html += catBlock('Mr. Bean', list.filter(function(d){ return d.section==='mrbean'; }));
-          html += catBlock('Supa Strikas', list.filter(function(d){ return d.section==='supastrikas'; }));
-          html += catBlock('Art Attack', list.filter(function(d){ return d.section==='artattack'; }));
-          html += catBlock('Wizards of Waverly Place', list.filter(function(d){ return d.section==='wowp'; }));
-          html += catBlock('Hannah Montana', list.filter(function(d){ return d.section==='hannahmontana'; }));
-          html += catBlock('Blue Lock', list.filter(function(d){ return d.section==='bluelock'; }));
-          html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }));
-          html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }));
-          html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }));
-          html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }));
-          html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
-          html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
+          html += catBlock('K-Drama', list.filter(function(d){ return d.section==='kdrama'; }), 'kdrama');
+          html += catBlock('C-Drama', list.filter(function(d){ return d.section==='cdrama'; }), 'cdrama');
+          html += catBlock('J-Drama', list.filter(function(d){ return d.section==='jdrama'; }), 'jdrama');
+          html += catBlock('Philippines', list.filter(function(d){ return d.section==='phdrama'; }), 'phdrama');
+          html += catBlock('Pakistan', list.filter(function(d){ return d.section==='pkdrama'; }), 'pkdrama');
+          html += catBlock('Power Rangers', list.filter(function(d){ return d.section==='prangers'; }), 'prangers');
+          html += catBlock('Monsuno', list.filter(function(d){ return d.section==='monsuno'; }), 'monsuno');
+          html += catBlock('Beyblade', list.filter(function(d){ return d.section==='beyblade'; }), 'beyblade');
+          html += catBlock('Pokemon', list.filter(function(d){ return d.section==='pokemon'; }), 'pokemon');
+          html += catBlock('Mr. Bean', list.filter(function(d){ return d.section==='mrbean'; }), 'mrbean');
+          html += catBlock('Supa Strikas', list.filter(function(d){ return d.section==='supastrikas'; }), 'supastrikas');
+          html += catBlock('Art Attack', list.filter(function(d){ return d.section==='artattack'; }), 'artattack');
+          html += catBlock('Wizards of Waverly Place', list.filter(function(d){ return d.section==='wowp'; }), 'wowp');
+          html += catBlock('Hannah Montana', list.filter(function(d){ return d.section==='hannahmontana'; }), 'hannahmontana');
+          html += catBlock('Blue Lock', list.filter(function(d){ return d.section==='bluelock'; }), 'bluelock');
+          html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
+          html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
+          html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
+          html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }), null, 'jpmovies');
+          html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.', 'beyblade');
+          html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.', 'doraemon');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -8947,6 +9017,8 @@
         for (var i = 0; i < all.length; i++) {
           all[i].setAttribute('aria-selected', all[i].getAttribute('data-section') === state.section ? 'true' : 'false');
         }
+        // v86: the TV rail mirrors the active view too.
+        syncTvSidebar();
       }
       function scrollAppTop() {
         var m = document.querySelector('main');
@@ -9001,6 +9073,46 @@
           })(btns[i]);
         }
       })();
+      // v86: left rail navigation (TV only, Sami's Cloud Stream
+      // photo). The rail buttons carry data-tv-nav — NOT
+      // data-section, so the automatic section binding above does
+      // not grab them. Home clears any search / era filter first,
+      // like the v85 Back-to-home path, so Home always lands on
+      // the home rows. The rail is hidden off-TV (CSS), so these
+      // handlers are inert on the phone.
+      function syncTvSidebar() {
+        var sv = document.getElementById('searchView');
+        var searching = !!(sv && !sv.hidden);
+        var map = {
+          home: !searching && state.section !== 'mylist' && state.section !== 'history',
+          mylist: !searching && state.section === 'mylist',
+          history: !searching && state.section === 'history',
+          search: searching
+        };
+        var btns = document.querySelectorAll('#tvSidebar [data-tv-nav]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].setAttribute('aria-selected', map[btns[i].getAttribute('data-tv-nav')] ? 'true' : 'false');
+        }
+      }
+      document.querySelectorAll('#tvSidebar [data-tv-nav]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var nav = btn.getAttribute('data-tv-nav');
+          if (nav === 'search') { openSearchView(); return; }
+          var sv = document.getElementById('searchView');
+          if (sv && !sv.hidden) closeSearchView();
+          if (nav === 'home') state.era = 'all';
+          goSection(nav === 'home' ? 'home' : nav, true);
+        });
+      });
+      // v86: section headers on the TV home open the full grid —
+      // the rail has no tabs, so the headers are the way into a
+      // single section. Delegated on document because render()
+      // rebuilds the headers on every state change.
+      document.addEventListener('click', function(e) {
+        var head = e.target && e.target.closest ? e.target.closest('[data-section-open]') : null;
+        if (head) goSection(head.getAttribute('data-section-open'), true);
+      });
+      syncTvSidebar();
       // Era filters
       document.getElementById('eraFilters').addEventListener('click', function(e) {
         var c = e.target.closest('[data-era]'); if (!c) return;
@@ -9045,6 +9157,7 @@
         searchView.hidden = false;
         renderSearchResults();
         searchViewInput.focus();
+        syncTvSidebar(); // v86: the rail shows Search active
       }
       function closeSearchView() {
         searchView.hidden = true;
@@ -9052,6 +9165,7 @@
         document.getElementById('searchInput').value = '';
         searchViewInput.value = '';
         render();
+        syncTvSidebar(); // v86: the rail returns to the section icon
       }
       document.getElementById('searchIconBtn').addEventListener('click', openSearchView);
       document.getElementById('searchBackBtn').addEventListener('click', closeSearchView);
@@ -9597,6 +9711,10 @@
         // Activate the focused control explicitly — never rely on
         // the TV browser to turn OK into a click.
         if (tag === 'BUTTON' || tag === 'A') { ae.click(); return; }
+        // v86: a focused section header (TV home) opens that
+        // section's full grid — the header is a div, not a button,
+        // so it needs its own branch.
+        if (ae && ae.hasAttribute && ae.hasAttribute('data-section-open')) { goSection(ae.getAttribute('data-section-open'), true); return; }
         // Nothing focusable under the finger: in the player OK
         // toggles play/pause (the video area, or no focus at all).
         if (playerDlg.open && playerEnd.hidden) togglePlay();
@@ -9680,11 +9798,27 @@
         try { el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' }); }
         catch (err) { try { el.scrollIntoView(); } catch (e2) {} }
       }
+      // v86: offsetParent is null for position:fixed elements in
+      // Chrome — even when they are on screen. The old check threw
+      // those away, so the fixed left rail (and the fixed
+      // mini-player buttons) were unreachable by the remote. The
+      // fallback walks the element and its ancestors, excluding
+      // only display:none / hidden ones; the fast path is unchanged.
+      function tvIsShown(el) {
+        if (el.offsetParent !== null) return true;
+        var n = el;
+        while (n) {
+          if (n.hidden) return false;
+          if (n.nodeType === 1 && getComputedStyle(n).display === 'none') return false;
+          n = n.parentElement;
+        }
+        return true;
+      }
       function tvFocusables(scope) {
         var els = Array.prototype.slice.call((scope || document).querySelectorAll(
           'button:not([disabled]), a[href], input, select, [tabindex="0"]'
         )).filter(function(el) {
-          if (el.offsetParent === null) return false;
+          if (!tvIsShown(el)) return false;
           // v38: the big centre play button is invisible while the
           // video plays, so it must never take the remote's focus.
           if (el.id === 'playerCenterBtn') return false;
@@ -9733,6 +9867,12 @@
         var i, b, x, y, dx, dy, primary, cross, score;
         for (i = 0; i < els.length; i++) {
           if (els[i] === cur) continue;
+          // v86: Down never lands on a section header — a header
+          // sits above its row's cards, so without this every Down
+          // stopped on the next header first and row-to-row moves
+          // cost two presses. Headers stay reachable: Up from a
+          // row's own cards lands on its header (nearest above).
+          if (dir === 'down' && els[i].hasAttribute && els[i].hasAttribute('data-section-open')) continue;
           b = els[i].getBoundingClientRect();
           x = b.left + b.width / 2; y = b.top + b.height / 2;
           dx = x - cx; dy = y - cy;
@@ -9751,6 +9891,8 @@
         bestScore = Infinity;
         for (i = 0; i < els.length; i++) {
           if (els[i] === cur) continue;
+          // v86: same header skip as the banded pass (Down only).
+          if (dir === 'down' && els[i].hasAttribute && els[i].hasAttribute('data-section-open')) continue;
           b = els[i].getBoundingClientRect();
           x = b.left + b.width / 2; y = b.top + b.height / 2;
           dx = x - cx; dy = y - cy;
@@ -9771,6 +9913,12 @@
         var rowY = null, best = null, bestX = null;
         for (var i = 0; i < els.length; i++) {
           if (els[i] === cur) continue;
+          // v86: the wrap lands on the next row's first CARD, not
+          // its header — a header sits above its row's cards, so
+          // without this a Right at row end stopped on the next
+          // row's header, and Right from there had nowhere sensible
+          // to go (the cards sit left of the header's centre).
+          if (els[i].hasAttribute && els[i].hasAttribute('data-section-open')) continue;
           var b = els[i].getBoundingClientRect();
           var x = b.left + b.width / 2, y = b.top + b.height / 2;
           if (dir === 'right') {
@@ -9861,6 +10009,42 @@
         }
         return false; // anything else: generic geometric navigation.
       }
+      // v86: rail navigation helpers. The left rail is a fixed
+      // column at the screen's left edge, so the geometry above
+      // cannot always reach it: tvRailNearest picks the rail button
+      // nearest in height (Left from the leftmost content), and
+      // tvRailRight picks the nearest content element to the right
+      // of a rail button (Right from the rail), scoring like the
+      // geometric pass (primary + cross x 2.2).
+      function tvRailNearest(cur, rail) {
+        var r = cur.getBoundingClientRect();
+        var cy = r.top + r.height / 2;
+        var best = null, bestDy = Infinity;
+        for (var i = 0; i < rail.length; i++) {
+          var b = rail[i].getBoundingClientRect();
+          var dy = Math.abs((b.top + b.height / 2) - cy);
+          if (dy < bestDy) { bestDy = dy; best = rail[i]; }
+        }
+        return best;
+      }
+      function tvRailRight(cur, els) {
+        var r = cur.getBoundingClientRect();
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        var best = null, bestScore = Infinity;
+        for (var i = 0; i < els.length; i++) {
+          if (els[i] === cur) continue;
+          // v86: Right from the rail enters the content cards, not
+          // a section header (a header is reachable from its row's
+          // cards with Up instead).
+          if (els[i].hasAttribute && els[i].hasAttribute('data-section-open')) continue;
+          var b = els[i].getBoundingClientRect();
+          var dx = (b.left + b.width / 2) - cx, dy = (b.top + b.height / 2) - cy;
+          if (dx <= 4) continue;
+          var score = dx + Math.abs(dy) * 2.2;
+          if (score < bestScore) { bestScore = score; best = els[i]; }
+        }
+        return best;
+      }
       document.addEventListener('keydown', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
         var dir = tvKeyDir(e);
@@ -9898,7 +10082,22 @@
         var cur = ae;
         if (!cur || els.indexOf(cur) === -1) { els[0].focus(); tvReveal(els[0]); return; }
         var best = tvGeometric(cur, els, dir);
-        if (!best && (dir === 'right' || dir === 'left')) best = tvWrap(cur, els, dir);
+        // v86: rail fallbacks (only when no dialog / search view
+        // scopes the focus — the rail is outside any scope, so
+        // reaching it from inside a dialog would break containment).
+        // Left from the leftmost content moves onto the rail button
+        // nearest in height; Right from a rail button moves into
+        // the nearest content element; Left while on the rail is a
+        // wall — it never wraps away. This runs before the row
+        // wrap, which would otherwise steal the Left press to the
+        // row above.
+        var onRail = !!(cur.closest && cur.closest('#tvSidebar'));
+        if (!best && dir === 'left' && !onRail && !scope) {
+          var rail = document.querySelectorAll('#tvSidebar .tv-side-btn');
+          if (rail.length) best = tvRailNearest(cur, rail);
+        }
+        if (!best && dir === 'right' && onRail && !scope) best = tvRailRight(cur, els);
+        if (!best && (dir === 'right' || dir === 'left') && !(dir === 'left' && onRail)) best = tvWrap(cur, els, dir);
         if (best) { best.focus(); tvReveal(best); }
       });
 
