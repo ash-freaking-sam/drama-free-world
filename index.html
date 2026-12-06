@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '87';
+      window.__APP_VERSION__ = '88';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -7189,6 +7189,50 @@
         tvBufferStart = 0;
         tvStallStepped = 0;
       }
+      // v88: explicit screen wake lock (TV only). Sami's TV went
+      // idle to its ambient/screensaver screen while a video was
+      // playing (his photo: full-screen aurora wallpaper, clock
+      // 6:33) — a stalled video stops "playing" as far as the TV
+      // is concerned, and some TV WebViews never propagate the
+      // YouTube player's own wake lock at all, so the app holds
+      // the screen awake itself while a video plays. Requested on
+      // PLAYING (and on the iframe fallback's start, which has no
+      // state events), released on pause / end / close / stop.
+      // Never held on the home screen or while paused, so the TV
+      // still sleeps normally when nothing plays. Guarded: older
+      // WebViews without navigator.wakeLock simply skip it.
+      var tvWakeLock = null; // the held WakeLockSentinel, or null
+      var tvWakeLockWant = false; // a video is playing: the lock should be held
+      var tvWakeLockPending = false; // a request is in flight (don't double-request)
+      function tvWakeLockRequest() {
+        if (!tvIsOn() || !tvWakeLockWant) return;
+        if (tvWakeLock || tvWakeLockPending) return; // already held / in flight
+        try {
+          if (!navigator.wakeLock || !navigator.wakeLock.request) return;
+          var p = navigator.wakeLock.request('screen');
+          if (p && p.then) {
+            tvWakeLockPending = true;
+            p.then(function(s) {
+              tvWakeLockPending = false;
+              tvWakeLock = s;
+              // The browser releases the lock (and fires this) when
+              // the page is hidden — clear the handle so the
+              // visibilitychange re-request below can take a new one.
+              if (s && s.addEventListener) s.addEventListener('release', function() { if (tvWakeLock === s) tvWakeLock = null; });
+            }).catch(function() { tvWakeLockPending = false; tvWakeLock = null; });
+          }
+        } catch (e) { tvWakeLockPending = false; tvWakeLock = null; }
+      }
+      function tvWakeLockRelease() {
+        tvWakeLockWant = false;
+        if (tvWakeLock) { var s = tvWakeLock; tvWakeLock = null; try { if (s.release) s.release(); } catch (e) {} }
+      }
+      // v88: the lock is released by the browser when the page is
+      // hidden — re-request it when the page becomes visible again
+      // while a video is still playing.
+      document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'visible' && tvWakeLockWant) tvWakeLockRequest();
+      });
       // v81: the quality the TV player should be at right now —
       // the start cap (720p, v83), the last downgrade step, or the
       // viewer's manual pick. A manual 'Auto' pick means "don't
@@ -7259,15 +7303,14 @@
         // v87: the first stall now steps down after ~3s (was ~5s),
         // and a stall past ~10s steps down a second rung — the TV
         // must shed quality fast, before the viewer feels the stop.
-        // The initial load (before the first frame) never counted
-        // as a stall, so a slow connection could sit buffering at
-        // 720p forever with no downgrade: after ~10s of
-        // pre-first-frame buffering it now steps down one rung too.
+        // v88: the initial load (before the first frame) steps down
+        // after ~5s of buffering (was ~10s) — a slow connection
+        // must not sit buffering at 720p; it steps down one rung.
         // Only mid-playback stalls count for the fast path.
         if (!tvIsOn() || tvQualityManual) return;
         if (tvStallTimer || tvStallTimer2) return; // already counting this stall
         if (!tvBufferStart) tvBufferStart = Date.now();
-        var wait = playerPlayedOnce ? 3000 : 10000;
+        var wait = playerPlayedOnce ? 3000 : 5000; // v88: initial-load stall steps down after ~5s (was ~10s)
         tvStallTimer = setTimeout(function() {
           tvStallTimer = null;
           var st = '';
@@ -7842,6 +7885,13 @@
               // the initial load buffering before the first frame
               // never counts.
               if (tvIsOn()) tvApplyQualityCap();
+              // v88: hold the screen awake while the video plays
+              // on TV (see the wake-lock helpers by the TV quality
+              // code) — the TV went idle to its ambient screen
+              // mid-video because a stall (or a WebView that never
+              // propagates the player's own wake lock) let it
+              // think nothing was playing.
+              if (tvIsOn()) { tvWakeLockWant = true; tvWakeLockRequest(); }
               tvCapPending = false;
               tvNoteBufferEnd();
               playerPlayedOnce = true;
@@ -7855,9 +7905,9 @@
               }
             }
             else if (e.data === window.YT.PlayerState.BUFFERING) { showPlayerLoading(); tvNoteBufferStart(); }
-            else if (e.data === window.YT.PlayerState.PAUSED) { hidePlayerLoading(); setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); tvResetStall(); }
+            else if (e.data === window.YT.PlayerState.PAUSED) { hidePlayerLoading(); setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); tvResetStall(); if (tvIsOn()) tvWakeLockRelease(); }
             else if (e.data === window.YT.PlayerState.ENDED) {
-              setPlayIcons(false); stopSeekTimer(); updateSeek(); tvResetStall();
+              setPlayIcons(false); stopSeekTimer(); updateSeek(); tvResetStall(); if (tvIsOn()) tvWakeLockRelease();
               var pv = currentVideo();
               // v87: multi-part episodes (Secret Garden) load the
               // next part with the TV quality target too — the plain
@@ -7873,7 +7923,7 @@
               else if (!playerDlg.open) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); }
               else { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showEndScreen(); }
             }
-            else if (e.data === window.YT.PlayerState.CUED) { hidePlayerLoading(); setPlayIcons(false); showPlayerControls(); tvResetStall(); }
+            else if (e.data === window.YT.PlayerState.CUED) { hidePlayerLoading(); setPlayIcons(false); showPlayerControls(); tvResetStall(); if (tvIsOn()) tvWakeLockRelease(); }
           },
           onPlaybackQualityChange: function(e) {
             // v87: YouTube Auto can drift the quality back UP
@@ -7920,6 +7970,10 @@
         hidePlayerLoading(); // the embed shows its own loading state
         setPlayIcons(false);
         showPlayerControls();
+        // v88: the fallback embed has no state events, so there is
+        // no PLAYING event to request the wake lock from — hold it
+        // from the start (teardownPlayer releases it).
+        if (document.body.classList.contains('tv-mode')) { tvWakeLockWant = true; tvWakeLockRequest(); }
       }
 
       // ---------- End screen (v24) ----------
@@ -8337,6 +8391,7 @@
       // runs the full teardown below. Phones keep the old behaviour.
       function teardownPlayer() {
         saveCurrentProgress();
+        tvWakeLockRelease(); // v88: stop holding the screen awake — nothing is playing now
         destroyApiPlayer();
         hideEndScreen();
         playerUpNext.hidden = true;
@@ -9788,7 +9843,9 @@
         if (!document.body.classList.contains('tv-mode')) return;
         if (!playerDlg.open) return;
         var ae = document.activeElement;
-        if (ae && ae.tagName === 'IFRAME' && playerWrap.contains(ae)) playerPlayBtn.focus();
+        // v88: show the bar too — the play button is the target,
+        // and the focus ring is invisible while the bar is hidden.
+        if (ae && ae.tagName === 'IFRAME' && playerWrap.contains(ae)) { playerPlayBtn.focus(); showPlayerControls(); }
       });
 // v72: OK / Enter and the remote's media keys on TV — rewritten
       // for Sami's report that OK-pause, subtitles and skip "don't
