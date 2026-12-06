@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '89';
+      window.__APP_VERSION__ = '90';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -719,17 +719,10 @@
       .toolbar { box-shadow: 0 10px 30px rgba(0,0,0,.35); }
       .btn { transition: background .18s ease, transform .18s ease, border-color .18s ease; }
       .btn:active { transform: scale(.97); }
-      .btn-add {
-        background: var(--gold); border-color: var(--gold); color: #2a1a00; font-weight: 800;
-      }
-      .btn-add:hover { background: #ffc25e; border-color: #ffc25e; }
       .btn-danger {
         background: transparent; border-color: #6e2b33; color: #ff8a94;
       }
       .btn-danger:hover { background: rgba(255, 77, 94, .12); }
-      @media (max-width: 640px) {
-        .add-btn { flex: 1 1 100%; padding: 12px 10px; font-size: .98rem; }
-      }
 
       .hero { border: 1px solid rgba(255,255,255,.14); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
       .hero-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
@@ -766,28 +759,6 @@
         padding: 5px 9px; border-radius: 999px; letter-spacing: .04em;
       }
 
-      /* ---------- add-drama form ---------- */
-      .form-grid { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin-top: 14px; }
-      .form-grid .full { grid-column: 1 / -1; }
-      @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
-      .field label { display: block; font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
-      .field label .req { color: var(--accent); }
-      .field input, .field select, .field textarea {
-        width: 100%; background: var(--card); color: var(--ink);
-        border: 1px solid var(--line); border-radius: 12px;
-        padding: 10px 14px; font: inherit; font-size: .98rem;
-      }
-      .field textarea { resize: vertical; min-height: 76px; }
-      .field .hint { color: var(--faint); font-size: .84rem; margin-top: 5px; line-height: 1.45; }
-      .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
-      .swatch {
-        width: 46px; height: 46px; border-radius: 12px; border: 2px solid transparent;
-        padding: 0; min-height: 46px;
-      }
-      .swatch[aria-pressed="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--gold); }
-      .form-error { color: #ff8a94; font-weight: 700; margin: 12px 0 0; }
-      .form-actions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
-      .form-actions .btn { flex: 1; padding: 12px; }
 
       /* ---------- toast ---------- */
       .toast {
@@ -886,14 +857,14 @@
          installed, so Download App must never show, in the toolbar or
          in the band. Hidden from the very first paint via the <html>
          class (set in <head> before the page renders) and via the body
-         class on every installed launch. Search, + Add Drama, TV Mode,
+         class on every installed launch. Search, TV Mode,
          tabs and the catalog are app features and stay visible. */
       html.is-installed .download-btn,
       body.is-installed .download-btn,
       html.is-installed .download-band,
       body.is-installed .download-band { display: none !important; }
       @media (max-width: 640px) {
-        .download-btn-top, .add-btn { flex: 1 1 calc(50% - 5px); }
+        .download-btn-top { flex: 1 1 calc(50% - 5px); }
         .download-band .download-btn { flex: 1 1 100%; }
       }
 
@@ -1003,9 +974,6 @@
       body.tv-mode #playerDialog.is-playing > .dialog-close { display: none !important; }
       body.tv-mode .sort-select { font-size: 1.2rem; padding: 14px 20px; }
       body.tv-mode .search-view-bar input { font-size: 1.4rem; padding: 16px 24px; min-height: 64px; }
-      body.tv-mode .field input, body.tv-mode .field select, body.tv-mode .field textarea { font-size: 1.2rem; padding: 14px 16px; min-height: 56px; }
-      body.tv-mode .field label { font-size: 1.15rem; }
-      body.tv-mode .swatch { width: 64px; height: 64px; min-height: 64px; }
       body.tv-mode .player-comment-form input { font-size: 1.15rem; padding: 12px 16px; min-height: 52px; }
       /* v73: categories must look beautiful on TV (Sami) — big
          clear section headers, readable show names, clean row
@@ -1115,7 +1083,7 @@
       /* ---------- v15: installed app shell (wide-viewport fix) ---------- */
       /* When the app runs installed on a phone it must feel like a
          mobile app, not a web page in a browser tab: a clean header
-         with the app's own icon + name, search and + Add Drama, no
+         with the app's own icon + name and search, no
          TV Mode button (that is for TV, and stays visible in browser
          and TV contexts), and a tab bar pinned to the bottom like a
          native app's. TV mode is untouched — its own rules below and
@@ -1417,7 +1385,6 @@
       html.is-installed body:not(.tv-mode) .toolbar { flex-wrap: nowrap; gap: 10px; padding: 10px 16px; }
       html.is-installed body:not(.tv-mode) .app-brand { flex: 1 1 auto; min-width: 0; }
       html.is-installed body:not(.tv-mode) .toolbar .search-wrap { display: none; }
-      html.is-installed body:not(.tv-mode) .toolbar .add-btn { display: none; }
       html.is-installed body:not(.tv-mode) .toolbar .icon-btn { display: inline-flex; }
       /* Home: no era filters, sort or count — they live in section views. */
       html.is-installed body.home-view:not(.tv-mode) #eraFilters { display: none; }
@@ -1437,7 +1404,6 @@
         body:not(.tv-mode) .toolbar { flex-wrap: nowrap; gap: 10px; padding: 10px 16px; }
         body:not(.tv-mode) .app-brand { display: flex; flex: 1 1 auto; min-width: 0; }
         body:not(.tv-mode) .toolbar .search-wrap { display: none; }
-        body:not(.tv-mode) .toolbar .add-btn { display: none; }
         body:not(.tv-mode) .toolbar .icon-btn { display: inline-flex; }
         body.home-view:not(.tv-mode) #eraFilters { display: none; }
         body:not(.tv-mode) .hero-desc { display: none; }
@@ -1886,17 +1852,14 @@
       <!-- App brand — shown in the installed phone app so the header
            reads as an app (icon + name), not a bare web search bar. -->
       <div class="app-brand"><svg class="brand-mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="brandMarkGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#4f7cff"/></linearGradient></defs><rect width="30" height="30" rx="8" fill="url(#brandMarkGrad)"/><path d="M12 9.5v11l9-5.5z" fill="#fff"/></svg><span>Drama Free World</span></div>
-      <!-- Native-app header icons (app mode only): search opens a
-           full-screen search view, + opens the Add Drama form. The full
-           search bar and the + Add Drama button below stay for browser
-           and TV contexts. -->
+      <!-- Native-app header icon (app mode only): search opens a
+           full-screen search view. The full search bar below stays
+           for browser and TV contexts. -->
       <button class="btn icon-btn search-icon-btn" id="searchIconBtn" type="button" aria-label="Search dramas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg></button>
-      <button class="btn icon-btn add-icon-btn add-drama-trigger" type="button" aria-label="Add a drama">＋</button>
       <div class="search-wrap">
         <input id="searchInput" type="search" placeholder="Search any drama — Secret Garden, Hidden Love…" aria-label="Search dramas" />
         <button class="btn btn-accent" id="searchBtn" type="button">Search</button>
       </div>
-      <button class="btn btn-add add-btn add-drama-trigger" type="button">＋ Add Drama</button>
       <button class="btn btn-accent download-btn download-btn-top" type="button">⬇ Download App</button>
     </div>
 
@@ -2001,7 +1964,7 @@
 
       <footer>
         <div class="footer-credit"><span class="credit">Made By Ashrafi Islam Sami</span></div>
-        Drama Free World — a catalog of Korean, Chinese, Japanese, Philippines and Pakistani dramas. Episode ▶ Watch buttons play video inside the app — official full episodes where the owners have posted them on YouTube (YOUKU, WeTV and others), otherwise the top result of an official search, labelled honestly. Missing a favourite? Tap <b>＋ Add Drama</b> at the top to put it into the catalog.
+        Drama Free World — a catalog of Korean, Chinese, Japanese, Philippines and Pakistani dramas. Episode ▶ Watch buttons play video inside the app — official full episodes where the owners have posted them on YouTube (YOUKU, WeTV and others), otherwise the top result of an official search, labelled honestly.
       </footer>
     </main>
 
@@ -2180,87 +2143,6 @@
       </div>
     </dialog>
 
-    <!-- Add drama dialog -->
-    <dialog id="addDialog" aria-labelledby="addTitle">
-      <button class="dialog-close" type="button" data-close aria-label="Close">✕</button>
-      <div class="dialog-body">
-        <h2 id="addTitle">Add a drama</h2>
-        <p style="color:var(--muted);line-height:1.6;margin:0">Add any drama you love and it appears in the catalog right away, with a full episode list and Watch buttons. Added dramas stay for this session.</p>
-        <form id="addForm" novalidate>
-          <div class="form-grid">
-            <div class="field full">
-              <label for="fTitle">Drama name <span class="req">*</span></label>
-              <input id="fTitle" type="text" placeholder="e.g. My Mister" autocomplete="off" />
-            </div>
-            <div class="field">
-              <label for="fSection">Section <span class="req">*</span></label>
-              <select id="fSection">
-                <option value="kdrama">K-Drama</option>
-                <option value="cdrama">C-Drama</option>
-                <option value="jdrama">J-Drama</option>
-                <option value="prangers">Power Rangers</option>
-                <option value="monsuno">Monsuno</option>
-                <option value="beyblade">Beyblade</option>
-                <option value="doraemon">Doraemon</option>
-                <option value="pokemon">Pokemon</option>
-                <option value="mrbean">Mr. Bean</option>
-                <option value="supastrikas">Supa Strikas</option>
-                <option value="artattack">Art Attack</option>
-                <option value="wowp">Wizards of Waverly Place</option>
-                <option value="hannahmontana">Hannah Montana</option>
-                <option value="bluelock">Blue Lock</option>
-                <option value="paddlepop">Paddle Pop</option>
-                <option value="kamenrider">Kamen Rider Dragon Knight</option>
-                <option value="turkish">Turkish</option>
-                <option value="phdrama">Philippines</option>
-                <option value="pkdrama">Pakistan</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="fYear">Year</label>
-              <input id="fYear" type="number" min="1960" max="2030" placeholder="2023" />
-            </div>
-            <div class="field">
-              <label for="fRating">Rating (0–10)</label>
-              <input id="fRating" type="number" min="0" max="10" step="0.1" placeholder="8.5" />
-            </div>
-            <div class="field">
-              <label for="fEpisodes">Episodes</label>
-              <input id="fEpisodes" type="number" min="1" max="500" placeholder="16" />
-            </div>
-            <div class="field">
-              <label for="fRuntime">Episode length</label>
-              <input id="fRuntime" type="text" placeholder="60 min" autocomplete="off" />
-            </div>
-            <div class="field">
-              <label for="fFree">Availability</label>
-              <select id="fFree">
-                <option value="">Official YouTube search</option>
-                <option value="free">Full episodes free on official YouTube</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label for="fGenres">Genres</label>
-              <input id="fGenres" type="text" placeholder="Romance, Drama" autocomplete="off" />
-              <div class="hint">Separate genres with commas.</div>
-            </div>
-            <div class="field full">
-              <label for="fSyn">Story in one or two lines</label>
-              <textarea id="fSyn" placeholder="What is this drama about?"></textarea>
-            </div>
-            <div class="field full">
-              <label>Poster colour</label>
-              <div class="swatches" id="swatches" role="group" aria-label="Poster colour"></div>
-            </div>
-          </div>
-          <p class="form-error" id="formError" hidden></p>
-          <div class="form-actions">
-            <button class="btn btn-accent" type="submit">＋ Add to catalog</button>
-            <button class="btn" type="button" data-close>Cancel</button>
-          </div>
-        </form>
-      </div>
-    </dialog>
 
     <!-- Download dialog: shown only when the browser has not offered its
          one-tap install yet, with the working path for that exact browser. -->
@@ -2553,16 +2435,6 @@
       function byAny(id) { return byId(id) || byMovie(id); }
 
       var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
-      var GRADS = [
-        'linear-gradient(150deg,#2b1030,#571d3d 55%,#8c2b3f)',
-        'linear-gradient(150deg,#0d2b45,#1565a0 55%,#4fa3d1)',
-        'linear-gradient(150deg,#14261c,#1e5c40 55%,#3f9e6e)',
-        'linear-gradient(150deg,#3d0d2b,#80155a 55%,#c43d9e)',
-        'linear-gradient(150deg,#4a2b0d,#a05a15 55%,#d18c4f)',
-        'linear-gradient(150deg,#0a2e2e,#14666b 55%,#2fa3a8)',
-        'linear-gradient(150deg,#26060d,#6e1220 55%,#b03040)',
-        'linear-gradient(150deg,#14161c,#333a47 55%,#5d6a7d)'
-      ];
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -8948,8 +8820,7 @@
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
-            : 'No dramas match your search. Try another title, clear the filters — or add it yourself:') +
-            ' <button class="btn btn-add add-drama-trigger" type="button" style="margin-left:8px">＋ Add Drama</button></p>';
+            : 'No dramas match your search. Try another title or clear the filters.') + '</p>';
           return;
         }
         if (state.section === 'home' && !q && state.era === 'all') {
@@ -9505,7 +9376,7 @@
         }
       });
 
-      // ---------- Add a drama (session only) ----------
+      // ---------- Toast ----------
       var toastTimer = null;
       function toast(msg) {
         var t = document.getElementById('toast');
@@ -9514,71 +9385,6 @@
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(function() { t.classList.remove('show'); }, 3200);
       }
-      var selectedGrad = 0;
-      var swatchWrap = document.getElementById('swatches');
-      swatchWrap.innerHTML = GRADS.map(function(g, i) {
-        return '<button class="swatch" type="button" data-grad="' + i + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '" aria-label="Poster colour ' + (i + 1) + '" style="background:' + g + '"></button>';
-      }).join('');
-      swatchWrap.addEventListener('click', function(e) {
-        var s = e.target.closest('[data-grad]'); if (!s) return;
-        selectedGrad = parseInt(s.getAttribute('data-grad'), 10);
-        var all = swatchWrap.querySelectorAll('.swatch');
-        for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === s ? 'true' : 'false');
-      });
-      function openAddDrama() {
-        document.getElementById('addForm').reset();
-        document.getElementById('formError').hidden = true;
-        selectedGrad = 0;
-        var all = swatchWrap.querySelectorAll('.swatch');
-        for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-        document.getElementById('addDialog').showModal();
-        document.getElementById('fTitle').focus();
-      }
-      document.addEventListener('click', function(e) {
-        if (e.target.closest('.add-drama-trigger')) openAddDrama();
-      });
-      document.getElementById('addForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        var err = document.getElementById('formError');
-        var title = document.getElementById('fTitle').value.trim();
-        if (!title) {
-          err.textContent = 'Please write the drama name first.';
-          err.hidden = false;
-          document.getElementById('fTitle').focus();
-          return;
-        }
-        var year = parseInt(document.getElementById('fYear').value, 10);
-        if (isNaN(year) || year < 1960 || year > 2030) year = new Date().getFullYear();
-        var rating = parseFloat(document.getElementById('fRating').value);
-        if (isNaN(rating)) rating = 8.0;
-        rating = Math.max(0, Math.min(10, rating));
-        var eps = parseInt(document.getElementById('fEpisodes').value, 10);
-        if (isNaN(eps) || eps < 1) eps = 16;
-        if (eps > 500) eps = 500;
-        var runtime = document.getElementById('fRuntime').value.trim() || '45 min';
-        var genresRaw = document.getElementById('fGenres').value.split(',').map(function(g){ return g.trim(); }).filter(Boolean);
-        var syn = document.getElementById('fSyn').value.trim() || 'Added by you to Drama Free World.';
-        var d = {
-          id: 'custom-' + Date.now(),
-          title: title,
-          section: document.getElementById('fSection').value,
-          year: year, rating: rating, episodes: eps, runtime: runtime,
-          genres: genresRaw.length ? genresRaw.slice(0, 4) : ['Drama'],
-          grad: GRADS[selectedGrad], syn: syn, custom: true
-        };
-        if (document.getElementById('fFree').value === 'free') d.free = 'Full episodes free on official YouTube — added by you.';
-        DRAMAS.unshift(d);
-        document.getElementById('addDialog').close();
-        // Jump to the new drama's section so it is right there on screen
-        state.section = d.section; state.era = 'all'; state.query = '';
-        document.getElementById('searchInput').value = '';
-        var eraChips = document.querySelectorAll('#eraFilters .chip');
-        for (var i = 0; i < eraChips.length; i++) eraChips[i].setAttribute('aria-pressed', eraChips[i].getAttribute('data-era') === 'all' ? 'true' : 'false');
-        syncSectionUI();
-        render();
-        toast('✓ “' + d.title + '” added to ' + SECTION_NAMES[d.section]);
-        openDrama(d.id);
-      });
       // Remove a drama the user added
       document.getElementById('detailRemoveBtn').addEventListener('click', function() {
         if (!currentDrama || !currentDrama.custom) return;
@@ -10350,7 +10156,7 @@
         // v73: text fields and selects on TV. Left/Right in a text
         // field stays the caret (native), but Up/Down moves the focus
         // to the next control — otherwise the remote strands inside
-        // the field (search, comments, Add Drama) with no way out.
+        // the field (search, comments) with no way out.
         // A select is the mirror: Up/Down changes the option
         // natively, Left/Right moves the focus on. The player
         // sliders are exempt — handled below.
