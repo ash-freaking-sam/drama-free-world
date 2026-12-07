@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '114';
+      window.__APP_VERSION__ = '115';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">120 dramas</span>
+            <span id="statTotal">121 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2375,6 +2375,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="attackontitan" type="button">Attack on Titan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bakugan" type="button">Bakugan Battle Brawlers</button>
         <button class="tab" role="tab" aria-selected="false" data-section="scooby" type="button">Scooby-Doo! Mystery Incorporated</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="phineasandferb" type="button">Phineas and Ferb</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2820,6 +2821,8 @@
         // v113: Bakugan Battle Brawlers (Sami's link) — Season 1, 52/52, English dub, FAN uploads from "Cartoon Power Up" (playlist "BAKUGAN BATTLE BRAWLERS | Full Episodes | SEASON 1-8" PLiih4uqcEp-3Hjaqk81c76VQLCTIPq16j). Sami chose "English fan diye add koro" (2026-12-07). 0 official full episodes of the 2007 series on YouTube (official Bakugan channel only has Battle Planet reboot full episodes + classic clips). All 52 IDs oEmbed-verified at build time (author "Cartoon Power Up"). Later seasons (New Vestroia etc.) also sit in the same playlist but were NOT added — Sami asked for Battle Brawlers S1 only. Rating 6.5 MAL (6.52, ~74,000 users). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
         { id:'bakugan-battle-brawlers', title:'Bakugan Battle Brawlers', section:'bakugan', year:2007, rating:6.5, episodes:52, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'bakugan battle brawlers dan drago', grad:'linear-gradient(150deg,#7b1e1e,#c62828 55%,#ff8f00)', syn:'When mysterious cards fall from the sky, Dan Kuso and his friends discover the Bakugan — powerful creatures that battle in a game that turns out to be very real. With his partner Drago, Dan must master the game and stop the masked Masquerade from destroying Vestroia.', note:'Episodes are fan uploads — not official. (No official full episodes of the 2007 series on YouTube; from the \u201cBAKUGAN BATTLE BRAWLERS | Full Episodes | SEASON 1-8\u201d fan playlist by Cartoon Power Up. Later seasons were not added.)' },
         { id:'scooby-doo-mystery-incorporated', title:'Scooby-Doo! Mystery Incorporated', section:'scooby', year:2010, rating:8.2, episodes:10, runtime:'22 min', genres:['Animation','Comedy','Mystery'], keywords:'scooby doo mystery incorporated shaggy velma fred daphne', grad:'linear-gradient(150deg,#06281f,#0f766e 55%,#a3e635)', syn:'Scooby-Doo and the Mystery Inc. gang \u2014 Fred, Daphne, Velma, Shaggy and Scooby \u2014 return to their hometown of Crystal Cove, the most haunted place on Earth, where a new mystery lurks around every corner and an old secret ties them all together.', free:'Only 10 of 52 episodes are officially on YouTube \u2014 5 from Season 1 and 5 from Season 2, free in full on Boomerang UK\u2019s official YouTube channel \u2014 English audio. The rest of the series is not officially on YouTube.' },
+        // v115: Phineas and Ferb (Sami's choice, 2026-12-08: "S4 / S5 Also Mission Marvel Star Wars") — 30 official full episodes on Disney Channel Animation (channel UCw7SNYrYei7F5ttQO3o-rpA). Season 1 complete 26/26 (Disney Channel's own S1 E1-E26 labels; E14 "Dude, We're Getting the Band Back Together" has no S/E in its upload title but is Disney's S1E14 per Wikipedia production order, prod 114 — verified). Season 4: only the two 1-hour specials — Mission Marvel (S4 E11) + Star Wars (S4 E40 per the upload's own label; Wikipedia production order lists the special as S4 episodes 31/32, TVMaze segment #41 — app follows the uploader's numbering). Season 5: E1 "Summer is Starting Right Now" + E20 "Vendpocalypse: The Musical" (Wikipedia S5 No. 20). All 30 IDs oEmbed-verified at build time (200, author "Disney Channel Animation"). Sami tap-tested S1E1 in Bangladesh: PLAYS. EXCLUDED: "Perry and Candace Switch Bodies" (701s = single 11-min segment, not a full episode), all holiday/Halloween/summer compilations, the LIVE stream, Chibiverse. Rating 8.1 IMDb. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        { id:'phineas-and-ferb', title:'Phineas and Ferb', section:'phineasandferb', year:2007, rating:8.1, episodes:30, runtime:'22 min', genres:['Animation','Comedy','Family'], keywords:'phineas and ferb perry platypus candace doofenshmirtz', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#facc15)', syn:'Stepbrothers Phineas and Ferb make every day of summer vacation the best day ever \u2014 building wild inventions in the backyard while their big sister Candace tries to bust them, and their pet platypus Perry secretly fights the evil Dr. Doofenshmirtz as Agent P. The series returned in 2025 with a new season after a ten-year break.', free:'Season 1 complete (26 episodes) + Season 4 specials Mission Marvel and Star Wars + Season 5 episodes 1 and 20, free in full on Disney Channel\u2019s official YouTube channel \u2014 English audio. Seasons 2\u20133 are not officially on YouTube.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2913,7 +2916,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3024,6 +3027,16 @@
           if (ep <= 5) return 'S1 EP' + (sc1[ep-1] < 10 ? '0' + sc1[ep-1] : '' + sc1[ep-1]);
           return 'S2 EP' + (sc2[ep-6] < 10 ? '0' + sc2[ep-6] : '' + sc2[ep-6]);
         }
+        // v115: Phineas and Ferb — keys 1-26 = S1 E1-E26, key 27 = S4 E11 Mission Marvel,
+        // key 28 = S4 E40 Star Wars (uploader's label; see OFFICIAL_VIDEOS comment),
+        // key 29 = S5 E1, key 30 = S5 E20 Vendpocalypse.
+        if (d && d.id === 'phineas-and-ferb') {
+          if (ep <= 26) return 'S1 EP' + (ep < 10 ? '0' + ep : '' + ep);
+          if (ep === 27) return 'S4 EP11';
+          if (ep === 28) return 'S4 EP40';
+          if (ep === 29) return 'S5 EP01';
+          return 'S5 EP20';
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3041,6 +3054,7 @@
         if (d && d.id === 'attack-on-titan') return epLabel(d, ep);
         if (d && d.id === 'ryukendo') return epLabel(d, ep);
         if (d && d.id === 'scooby-doo-mystery-incorporated') return epLabel(d, ep);
+        if (d && d.id === 'phineas-and-ferb') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -7374,6 +7388,39 @@
           9: { id: 'PUlQXuiW60w', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 2 Episode 22' },
           10: { id: 'osIz6lB9w-0', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 2 Episode 26' }
         },
+        'phineas-and-ferb': {
+          // v115: Phineas and Ferb — 30 official full episodes on Disney Channel Animation (Sami chose "S4 / S5 Also Mission Marvel Star Wars", 2026-12-08; Sami tap-tested S1E1 in Bangladesh: PLAYS). S1 complete 26/26 (Disney Channel's own S1 E1-E26 labels; E14 "Dude, We're Getting the Band Back Together" kZ-IOh9-f90 has no S/E in its upload title but is Disney's S1E14 per Wikipedia production order, prod 114). S4: only the two 1-hour specials — Mission Marvel S4 E11 (2643s) + Star Wars S4 E40 (3063s; the upload labels it "S4 E40" — Wikipedia production order lists the special as S4 episodes 31/32 and TVMaze segment #41, but the app follows the uploader's own numbering, as for AoT specials). S5: E1 "Summer is Starting Right Now" (1320s) + E20 "Vendpocalypse: The Musical" (1381s, Wikipedia S5 No. 20). All 30 IDs oEmbed-verified at build time (200, author "Disney Channel Animation"). EXCLUDED: "Perry and Candace Switch Bodies" (701s = one 11-min segment), all compilations, LIVE stream, Chibiverse. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Rating 8.1 IMDb.
+          1: { id: 'fLWBx37eKBM', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 1' },
+          2: { id: 'NNOkMRw78t8', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 2' },
+          3: { id: '467GFAwZvR4', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 3' },
+          4: { id: 'fRm09idULbg', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 4' },
+          5: { id: 'lXW1g38ylOw', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 5' },
+          6: { id: 'Ov4hnz8Yy8k', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 6' },
+          7: { id: 'iiTMAYiT4E8', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 7' },
+          8: { id: 'UrU4S7tobGU', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 8' },
+          9: { id: 'YXXuTj1YLfA', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 9' },
+          10: { id: 'ww8flWMKTJ8', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 10' },
+          11: { id: 'ezkQfjz7Ltw', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 11' },
+          12: { id: '1gwSbmWjVBY', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 12' },
+          13: { id: '24Sh4VDieRE', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 13' },
+          14: { id: 'kZ-IOh9-f90', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 14' },
+          15: { id: '3tMaQ18Scy0', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 15' },
+          16: { id: 'FsnDrcXdKUg', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 16' },
+          17: { id: 'B5qjkFAXDO8', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 17' },
+          18: { id: 'h1oUZ24FD2A', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 18' },
+          19: { id: 'uMMoWbnYEIo', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 19' },
+          20: { id: 'iraPeWP90JQ', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 20' },
+          21: { id: 'Hf9SI76pRbQ', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 21' },
+          22: { id: 'lgyeqcDXarc', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 22' },
+          23: { id: 'UUSb9XwvX9Y', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 23' },
+          24: { id: 'HsWyHRfNfEM', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 24' },
+          25: { id: 'sVHwavuJ_o0', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 25' },
+          26: { id: 'FT6NOwSqONE', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 1 Episode 26' },
+          27: { id: 'Q3d1wNKPzcE', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 4 Episode 11 \u00b7 Mission Marvel (44 min)' },
+          28: { id: '_qmmP-NpnNg', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 4 Episode 40 \u00b7 Star Wars (51 min)' },
+          29: { id: '9Wq9gNnspYc', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 5 Episode 1' },
+          30: { id: 'cUWne95zor8', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 5 Episode 20 \u00b7 Vendpocalypse: The Musical' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -7814,7 +7861,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -9915,6 +9962,7 @@
           html += catBlock('Attack on Titan', list.filter(function(d){ return d.section==='attackontitan'; }), 'attackontitan');
           html += catBlock('Bakugan Battle Brawlers', list.filter(function(d){ return d.section==='bakugan'; }), 'bakugan');
           html += catBlock('Scooby-Doo! Mystery Incorporated', list.filter(function(d){ return d.section==='scooby'; }), 'scooby');
+          html += catBlock('Phineas and Ferb', list.filter(function(d){ return d.section==='phineasandferb'; }), 'phineasandferb');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
@@ -10219,7 +10267,13 @@
             var s = l === 'Special' ? (rows.length ? rows[rows.length - 1].s : 1) : epSeason(d, ep);
             rows.push({ ep: ep, dur: dur, s: s });
           };
-          for (var i = 1; i <= d.episodes; i++) addRow(i, d.runtime);
+          for (var i = 1; i <= d.episodes; i++) {
+            // v115: Phineas and Ferb — the two Season 4 specials are longer than a regular episode.
+            var dur = d.runtime;
+            if (d.id === 'phineas-and-ferb' && i === 27) dur = '44 min';
+            if (d.id === 'phineas-and-ferb' && i === 28) dur = '51 min';
+            addRow(i, dur);
+          }
           // v62: A Love So Beautiful bonus special (26 min) — the
           // playlist's 24th video, mapped as key 24; not Episode 24.
           if (d.id === 'a-love-so-beautiful') addRow(24, '26 min');
