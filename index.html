@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '110';
+      window.__APP_VERSION__ = '111';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2814,7 +2814,7 @@
         { id:'dan-da-dan', title:'DAN DA DAN', section:'dandadan', year:2024, rating:8.4, episodes:24, runtime:'24 min', genres:['Animation','Action','Comedy','Supernatural'], keywords:'dan da dan dandadan momo okarun', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#f59e0b)', syn:'High schooler Momo, from a family of spirit mediums, meets occult geek Okarun — she believes in ghosts but not aliens, he believes in aliens but not ghosts. When both turn out real, Momo awakens a hidden power and Okarun gains a cursed power, and together they fight the paranormal forces threatening their world.', free:'All 24 episodes (Season 1, 12 + Season 2, 12) free in full on Muse Asia\u2019s YouTube channel — English subtitles, Japanese audio.' },
         { id:'idaten-jump', title:'Idaten Jump', section:'idatenjump', year:2005, rating:7.4, episodes:52, runtime:'24 min', genres:['Animation','Action','Adventure','Sports'], keywords:'idaten jump idaten mtb flame kaiser', grad:'linear-gradient(150deg,#0d47a1,#1565c0 55%,#ff8f00)', syn:'Sho Yamato loves mountain biking — until a race with rival Gabu warps him and his friends into the X-Zone, a mysterious world where riders settle everything in Idaten Battles on their MTB bikes. To get home, they must win the battles and collect ten gold emblems.', note:'Episodes are fan uploads — not official. (No official full Hindi episodes on YouTube; from the \u201cIdaten Jump All Episodes In Hindi\u201d fan playlist. The playlist\u2019s 12th video is dead/private and is not counted.)' },
         // v110: Attack on Titan (Sami's link) — Season 1, 25/25, English dub, official distributor "Anime Manga Official" (channel UCsOtSH0C-hdkaFFDKAxb-jw), all oEmbed-verified at build time (author "Anime Manga Official"). Playlist: "Full Anime | The entire first season of "Attack on Titan" Ep.1~25 (English Dub)" — description says the content is distributed with prior permission from the rights holders, available for a limited time only (until Oct 26, 2027). REPLACES the aborted Hindi v110: only EP1–EP3 of the Hindi dub are Muse Hindi Dub (BD-playable); EP4–EP25 are Muse India (India-only) and Sami declined the partial ("Thak, lagbe na"). Do NOT use any Muse India / Muse Hindi Dub ID here. Rating 8.6 MAL (8.57, ~3,078,740 users). v110 update: Season 3, 22/22 (real EP38–59), [English Sub], official Muse Asia, mapped to keys 26–47 — S2 EN-sub is Muse India (India-only) so S2 stays out; the Roar of Awakening movie recaps it. S4 EN-sub is also Muse India — stays out. In FEF + Shuffle.
-        { id:'attack-on-titan', title:'Attack on Titan', section:'attackontitan', year:2013, rating:8.6, episodes:47, runtime:'24 min', genres:['Animation','Action','Drama','Fantasy'], keywords:'attack on titan aot eren mikasa armin', grad:'linear-gradient(150deg,#1a1a1a,#7f1d1d 55%,#b45309)', syn:'Humanity lives behind three great walls, safe from the giant Titans that devour people — until the Colossal Titan kicks a hole in Wall Maria. Young Eren Yeager watches his home fall and vows to wipe out every last Titan, joining the Survey Corps to fight back.', free:'Season 1 (25 episodes, English dub) + Season 3 (episodes 38–59, English sub) free in full — Season 1 on Anime Manga Official\u2019s YouTube channel, Season 3 on Muse Asia\u2019s. Season 1 is available for a limited time (until Oct 26, 2027, per the uploader). Season 2 is not on YouTube in Bangladesh — the Roar of Awakening movie recaps it. Season 4 is not available.' },
+        { id:'attack-on-titan', title:'Attack on Titan', section:'attackontitan', year:2013, rating:8.6, episodes:94, runtime:'24 min', genres:['Animation','Action','Drama','Fantasy'], keywords:'attack on titan aot eren mikasa armin', grad:'linear-gradient(150deg,#1a1a1a,#7f1d1d 55%,#b45309)', syn:'Humanity lives behind three great walls, safe from the giant Titans that devour people — until the Colossal Titan kicks a hole in Wall Maria. Young Eren Yeager watches his home fall and vows to wipe out every last Titan, joining the Survey Corps to fight back.', free:'All 4 seasons. Season 1 English dub; Seasons 2\u20134 English sub (Japanese audio). Season 4 includes the Final Chapter specials. Season 1 is available for a limited time (until Oct 26, 2027, per the uploader).' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2997,11 +2997,14 @@
           return s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
         // v110: Attack on Titan — keys 1-25 = S1 (English dub),
-        // keys 26-47 = S3 (real EP38-59, English sub; S2 is
-        // absent), so episodes read "S1 EP01" .. "S3 EP22".
+        // keys 26-47 = S3 (real EP38-59, English sub; S2 was
+        // absent). v111: keys remapped to contiguous 1-94 —
+        // 26-37 = S2 (real EP26-37), 38-59 = S3 (real EP38-59),
+        // 60-94 = S4 (real EP60-94), so episodes read
+        // "S1 EP01" .. "S4 EP35".
         if (d && d.id === 'attack-on-titan') {
-          var s = ep <= 25 ? 'S1' : 'S3';
-          var n = ep <= 25 ? ep : ep - 25;
+          var s = ep <= 25 ? 'S1' : (ep <= 37 ? 'S2' : (ep <= 59 ? 'S3' : 'S4'));
+          var n = ep <= 25 ? ep : (ep <= 37 ? ep - 25 : (ep <= 59 ? ep - 37 : ep - 59));
           return s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
         return 'Episode ' + ep;
@@ -7219,29 +7222,78 @@
           23: { id: 'GVnpKGv0Bdk', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 23' },
           24: { id: 'NScjSMllgl8', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 24' },
           25: { id: 'DuyUywyuEeA', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 25' },
-          // v110 (update): Season 3 — 22/22, [English Sub], official Muse Asia (channel UCGbshtvS9t-8CW11W7TooQg), all oEmbed-verified at build time (author "Muse Asia", titles 'Attack on Titan - Episode NN (S3E0N) [English Sub]'). Mapped to contiguous keys 26-47 (real EP38-59; S2 EP26-37 is absent — S2 EN-sub is Muse India, India-only, so S2 stays out; the Roar of Awakening movie recaps it). Do NOT use the AniLove catalogue's S3 EN-sub IDs — those are Muse India, India-only. S4 EN-sub is also Muse India — stays out.
-          26: { id: 'Bx0JEOXfRQY', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 1' },
-          27: { id: '73Bk8zIAwb8', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 2' },
-          28: { id: 'MCrQjTRKUcM', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 3' },
-          29: { id: 'vSIZY806ipQ', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 4' },
-          30: { id: '8WYQHXrWYw8', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 5' },
-          31: { id: 'e-D1GsaTq9s', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 6' },
-          32: { id: '3RL7mXX1bWE', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 7' },
-          33: { id: 'c03S2WSQ8xU', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 8' },
-          34: { id: 'Po30_DTJhVI', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 9' },
-          35: { id: 'Pii3_l78f_E', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 10' },
-          36: { id: 'qYyzHmIHpTI', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 11' },
-          37: { id: '7B9iHd4o4M0', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 12' },
-          38: { id: '12Dd5FCBE7k', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 13' },
-          39: { id: 'mZ1zc-gsTog', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 14' },
-          40: { id: 'vOhGlzpAdlk', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 15' },
-          41: { id: 'zoKuA_iMz4k', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 16' },
-          42: { id: 'Q86fwfiYRMA', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 17' },
-          43: { id: 'fOJIfJnad_0', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 18' },
-          44: { id: 'JGp5WdsnmXo', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 19' },
-          45: { id: 'Xm3B9iWAdCI', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 20' },
-          46: { id: 'nccIXG828Pc', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 21' },
-          47: { id: 'FdocyFEFFVw', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 22' }
+          // v111: Season 2 — 12/12, [English Sub], official Muse Asia (channel UCGbshtvS9t-8CW11W7TooQg), all oEmbed-verified at build time (author "Muse Asia", titles 'Attack on Titan - Episode NN (S2E0N) [English Sub]'). Source: the official Muse Asia full-series playlist PLwLSw1_eDZl1Z2OaPWYl4DqhX9GkB-jkR (103 videos), found via the description of the S4 Part 1 compilation video on Muse Asia. The v110 note claiming S2 EN-sub was Muse India-only was WRONG — Muse Asia carries its own S2 (and S4) uploads, Bangladesh-allowlisted. Do NOT use the AniLove catalogue's S2 IDs — those ARE Muse India, India-only — or the Muse Philippines playlist IDs (Philippines-only).
+          26: { id: '3yS8cxDpq64', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 1' },
+          27: { id: '4PVl9C3hr4o', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 2' },
+          28: { id: 'gvtogj95A04', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 3' },
+          29: { id: 'DgNU4BYeYTU', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 4' },
+          30: { id: 'i1VZEBwv0sg', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 5' },
+          31: { id: 'q4G6Gqa0Y_w', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 6' },
+          32: { id: 'DpM0qxPNDUs', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 7' },
+          33: { id: 'tCCFE-TlR8g', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 8' },
+          34: { id: 'oGloNKNK_nY', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 9' },
+          35: { id: 'faR2qzAX-ew', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 10' },
+          36: { id: 'IeGG3grRc5I', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 11' },
+          37: { id: 'fF47Mtvh9vs', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 2 Episode 12' },
+          // v111: Season 3 — same 22 Muse Asia IDs as v110, re-keyed 38-59 (real EP38-59) so keys stay contiguous 1-94.
+          38: { id: 'Bx0JEOXfRQY', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 1' },
+          39: { id: '73Bk8zIAwb8', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 2' },
+          40: { id: 'MCrQjTRKUcM', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 3' },
+          41: { id: 'vSIZY806ipQ', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 4' },
+          42: { id: '8WYQHXrWYw8', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 5' },
+          43: { id: 'e-D1GsaTq9s', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 6' },
+          44: { id: '3RL7mXX1bWE', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 7' },
+          45: { id: 'c03S2WSQ8xU', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 8' },
+          46: { id: 'Po30_DTJhVI', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 9' },
+          47: { id: 'Pii3_l78f_E', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 10' },
+          48: { id: 'qYyzHmIHpTI', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 11' },
+          49: { id: '7B9iHd4o4M0', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 12' },
+          50: { id: '12Dd5FCBE7k', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 13' },
+          51: { id: 'mZ1zc-gsTog', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 14' },
+          52: { id: 'vOhGlzpAdlk', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 15' },
+          53: { id: 'zoKuA_iMz4k', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 16' },
+          54: { id: 'Q86fwfiYRMA', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 17' },
+          55: { id: 'fOJIfJnad_0', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 18' },
+          56: { id: 'JGp5WdsnmXo', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 19' },
+          57: { id: 'Xm3B9iWAdCI', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 20' },
+          58: { id: 'nccIXG828Pc', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 21' },
+          59: { id: 'FdocyFEFFVw', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 22' },
+          // v111: Season 4 — 35/35, [English Sub], official Muse Asia, all oEmbed-verified at build time (author "Muse Asia", titles 'Attack on Titan - Episode NN (S4ENN) [English Sub]'). Keys 60-87 = the 28 regular episodes (real EP60-87); keys 88-94 = the Final Chapter specials as listed in the playlist (real EP88-94). Same Muse Asia full-series playlist PLwLSw1_eDZl1Z2OaPWYl4DqhX9GkB-jkR. Do NOT use the S4 Part 1 compilation video or the S4 Hindi compilation as episode mapping (single videos, cannot be split). Do NOT add the 8 OADs or THE LAST ATTACK — not asked for.
+          60: { id: 'zCQqilqB9t4', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 1' },
+          61: { id: 'T5iF-49nGRc', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 2' },
+          62: { id: 'laS0_emh4KE', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 3' },
+          63: { id: 'SVepsjMR2i4', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 4' },
+          64: { id: 'gVO0Lo7ka4E', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 5' },
+          65: { id: '9cXUVHBY38U', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 6' },
+          66: { id: 'ixngomNSdpE', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 7' },
+          67: { id: 'W9b-ZwyE_MY', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 8' },
+          68: { id: '1o8zbzOAGX4', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 9' },
+          69: { id: 'YY-yEkvC3Z4', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 10' },
+          70: { id: 'GqaBqEP_waY', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 11' },
+          71: { id: '_oCZ5EHIaNo', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 12' },
+          72: { id: 'FHl8rFduPpY', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 13' },
+          73: { id: '-vKW08HSZjM', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 14' },
+          74: { id: 'i-UpToV3BJ0', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 15' },
+          75: { id: 'tjlSninopSE', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 16' },
+          76: { id: '5UQmrZGDhK0', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 17' },
+          77: { id: '_zy9itpveNE', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 18' },
+          78: { id: 'izC25sY4yuY', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 19' },
+          79: { id: '2BUPP4I3jM4', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 20' },
+          80: { id: '9TCphIzY--g', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 21' },
+          81: { id: 'dXUGZhZ30ew', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 22' },
+          82: { id: 'ZLX6i-wAanc', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 23' },
+          83: { id: 'a29Y9ehVi5Q', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 24' },
+          84: { id: 'awpKtJ6m3nE', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 25' },
+          85: { id: 'XWBRqOQNuW8', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 26' },
+          86: { id: 'IM63-XtU2Lo', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 27' },
+          87: { id: '5MQjix2EuyM', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 28' },
+          88: { id: 'rcHHMijhsvI', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 29' },
+          89: { id: 'IJx22Ln55rY', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 30' },
+          90: { id: '22J-W03FxH4', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 31' },
+          91: { id: 'Mh2Ew_cDbnM', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 32' },
+          92: { id: 'cncvnB_m8Z4', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 33' },
+          93: { id: '8OAB84cFNeA', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 34' },
+          94: { id: 'VXP63_hAHPU', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 35' }
         },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
