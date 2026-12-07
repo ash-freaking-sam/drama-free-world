@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '111';
+      window.__APP_VERSION__ = '112';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2705,7 +2705,7 @@
         { id:'one-liter-of-tears', title:'One Liter of Tears', section:'jdrama', year:2005, rating:8.9, episodes:11, runtime:'45 min', genres:['Drama','Melodrama'], grad:'linear-gradient(150deg,#2b2b33,#55556b 55%,#8c8ca8)', syn:'Based on the real diary of Aya Kito, a 15-year-old girl diagnosed with a degenerative disease, and her fight to live every day fully.' },
         { id:'nodame-cantabile', title:'Nodame Cantabile', section:'jdrama', year:2006, rating:8.2, episodes:11, runtime:'50 min', genres:['Comedy','Music'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'A talented but messy pianist and a perfectionist conducting student fall in love through classical music.' },
         { id:'legal-high', title:'Legal High', section:'jdrama', year:2012, rating:8.1, episodes:11, runtime:'55 min', genres:['Comedy','Law'], grad:'linear-gradient(150deg,#1a2b10,#3d6e1e 55%,#6ea83d)', syn:'A lawyer who will win at any cost takes on cases with a passionate rookie attorney who still believes in justice.' },
-        { id:'ryukendo', title:'Ryukendo', section:'jdrama', year:2006, rating:8.4, episodes:52, runtime:'25 min', genres:['Tokusatsu','Action','Sci-Fi'], grad:'linear-gradient(150deg,#0d2b52,#1a5a9c 55%,#d9a441)', syn:'High-schooler Kenji Narukami becomes Ryukendo, a magic-bullet warrior fighting the demon army of Jamanga.', note:'English subtitles by fans — not an official upload.' },
+        { id:'ryukendo', title:'Ryukendo', section:'jdrama', year:2006, rating:8.4, episodes:40, runtime:'25 min', genres:['Tokusatsu','Action','Sci-Fi'], grad:'linear-gradient(150deg,#0d2b52,#1a5a9c 55%,#d9a441)', syn:'High-schooler Kenji Narukami becomes Ryukendo, a magic-bullet warrior fighting the demon army of Jamanga.', note:'Hindi dub (fan upload) — EP13–EP52; EP1–EP12 not available.' },
         // ---------- Philippines (v35) ----------
         { id:'maria-clara-at-ibarra', title:'Maria Clara at Ibarra', section:'phdrama', year:2022, rating:8.2, episodes:105, runtime:'45 min', genres:['Historical','Fantasy','Romance'], grad:'linear-gradient(150deg,#3d2b0d,#8c6e15 55%,#d1b84f)', syn:'Klay, a Gen Z nursing student, wakes up inside the world of Jos\u00e9 Rizal\u2019s novels Noli Me Tangere and El Filibusterismo, where she meets Maria Clara and Crisostomo Ibarra.', free:'All 105 episodes free in full on GMA Network\u2019s official YouTube channel — Tagalog audio, English subtitles.' },
         { id:'encantadia', title:'Encantadia', section:'phdrama', year:2016, rating:7.9, episodes:218, runtime:'45 min', genres:['Fantasy','Adventure','Action'], grad:'linear-gradient(150deg,#0d2b1a,#1e6e3d 55%,#42a35e)', syn:'In the enchanted realm of Encantadia, four sisters — the Sang\u2019gres Pirena, Amihan, Alena and Danaya — guard the elemental gems against the dark kingdom of Hathoria.', free:'All 218 episodes free in full on GMA Network\u2019s official YouTube channel — Tagalog audio, English subtitles.' },
@@ -3007,6 +3007,9 @@
           var n = ep <= 25 ? ep : (ep <= 37 ? ep - 25 : (ep <= 59 ? ep - 37 : ep - 59));
           return s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
+        // v112: Ryukendo — Hindi dub, keys 1-40 = real EP13-52
+        // (EP1-EP12 Hindi do not exist; EP19 from Shambhu Ali).
+        if (d && d.id === 'ryukendo') return 'S1 EP' + (ep + 12);
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3022,6 +3025,7 @@
         if (d && d.id === 'spy-x-family') return epLabel(d, ep);
         if (d && d.id === 'dan-da-dan') return epLabel(d, ep);
         if (d && d.id === 'attack-on-titan') return epLabel(d, ep);
+        if (d && d.id === 'ryukendo') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -3042,7 +3046,7 @@
       // stays 30 (only 30 of 50 episodes are public).
       function epTotal(d) { return (d.episodes || 1) + (d && d.id === 'a-love-so-beautiful' ? 1 : 0) + (d && d.id === 'mr-bean' ? 1 : 0) + (d && d.id === 'power-rangers-megaforce' ? 2 : 0) + (d && d.id === 'power-rangers-dino-fury' ? 2 : 0) + (d && d.id === 'art-attack' ? 1 : 0); }
       function ytSearch(d, ep) {
-        var q = d.title + ' episode ' + ep + ' official full episode english subtitles';
+        var q = (d && d.id === 'ryukendo') ? ('Ryukendo episode ' + (ep + 12) + ' hindi dubbed full episode') : (d.title + ' episode ' + ep + ' official full episode english subtitles');
         return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
       }
 
@@ -3052,11 +3056,16 @@
       // { id, kind, label }. kind 'full' is a real official full
       // episode (20+ min); kind 'highlights' is an official combined /
       // highlights upload, NOT a full episode, and is labelled so.
-      // v50 exception — Ryukendo is the ONE non-official show in the
-      // app (Sami changed the rule for this show only): fan-subtitled
-      // English-sub episodes from the "Ryukendo Uploads" fan channel.
-      // Its entries carry fan: true, it is NOT in FULL_EPISODE_DRAMAS,
-      // and the player labels it "Fan-subtitled episode", never official.
+      // v112 — Ryukendo is Hindi-dubbed now (Sami asked 2026-12-07
+      // to replace the English-sub version): fan-uploaded Hindi dub
+      // from the "MEME LAND" fan channel (playlist
+      // PLtBWC1Bc-FDiAi-p5GdgNMErSRjBS7rPN), EP13-EP52 in 2 parts
+      // each (EP29 Part 01 only — its Part 02 is dead; EP19 is a
+      // single video from "Shambhu Ali"). EP1-EP12 Hindi do not
+      // exist. Keys are contiguous 1-40 = real EP13-EP52 (see
+      // epLabel). Entries carry fan: true, it is NOT in
+      // FULL_EPISODE_DRAMAS, and the player labels it "Fan upload",
+      // never official.
       // v55 exception — Beyblade Metal Masters (Sami changed the rule
       // for this title only, same pattern): EP1-37 are official, but
       // EP38-51 are fan uploads from "Brian Leon 2001" (Sami's
@@ -6236,62 +6245,49 @@
           10: { id: 'Q_TUgP8cj_s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
         },
         'ryukendo': {
-          // v50: the ONE non-official show in the app — fan-subtitled
-          // English-sub episodes from the "Ryukendo Uploads" fan channel
-          // (Sami's own link, rule changed for this show only). NOT in
-          // FULL_EPISODE_DRAMAS. All 52 IDs oEmbed-verified at build time.
-          1: { id: '9XWV_nxoeSQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          2: { id: 'YkYRM4O2z60', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          3: { id: 'B_L0CYxlWS4', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          4: { id: 'L6TGWUmDwn0', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          5: { id: '4A9Ysj00HeQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          6: { id: 'kwB5n8weg9o', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          7: { id: '6mum60iM5Mo', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          8: { id: 'Cus_Mggdyrs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          9: { id: 'kKvhP1_FaXs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          10: { id: 'zPieCl-XSCo', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          11: { id: 'tseIWu_LIcI', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          12: { id: 'QAGEx_ZU4Hs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          13: { id: 'gl6yYs1WZJQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          14: { id: 'MZBkaT2oNVo', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          15: { id: 'RaxH17qHB6A', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          16: { id: 'kxafeRuzLpw', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          17: { id: 'rDw4JbFG6UQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          18: { id: 'uMLTqsd-3ZI', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          19: { id: 'qiql9VqkUGM', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          20: { id: 'vDpFWxiLYPw', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          21: { id: 'DCD6vmgrmTI', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          22: { id: 'bqy6qFx6kFs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          23: { id: 'rE5evPAHpcQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          24: { id: '_aoFG4EXI0Q', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          25: { id: 'Av-CJPnn_EM', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          26: { id: 'D3obAA6g8xA', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          27: { id: '9Hr8aYfcvTA', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          28: { id: 'QFW5utedYDM', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          29: { id: '3PgDtuwWNd0', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          30: { id: '7zXjF5VMwXU', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          31: { id: 'rbC_iUN54bw', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          32: { id: '8yBoETaiiIg', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          33: { id: 'bA2Ex9oU-AY', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          34: { id: 'VG0PM55yW8A', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          35: { id: 'AKqUujMQ0Ps', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          36: { id: 'iFoE4dD6mFU', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          37: { id: '56PzGNbrJxY', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          38: { id: 'fnDER-lLUWU', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          39: { id: '3XYyYDJCkYc', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          40: { id: 'IVq-mJGHQT8', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          41: { id: 'QgkIigr3D9U', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          42: { id: 'fBl5i-K7cbQ', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          43: { id: 'udV7Cq-U0EA', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          44: { id: 'epGru-GWyQs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          45: { id: 'U1JR7PNepBo', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          46: { id: 'AQirizCJDUs', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          47: { id: 'R0MkhtvEthA', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          48: { id: 'nIlU55yYtXY', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          49: { id: 'q4qyaQI49V0', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          50: { id: 'h7eC3k1AxLM', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          51: { id: 'cxRvqLbXAEY', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' },
-          52: { id: '7NftxuRj7o4', kind: 'full', fan: true, label: 'Ryukendo Uploads · English subtitles' }
+          // v112: Hindi dub, keys 1-40 = real EP13-EP52
+          // (MEME LAND fan channel; EP19 from Shambhu Ali).
+          // EP29 has Part 01 only. All IDs oEmbed-verified.
+          1: { id: 'wvOJi2amigk', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['wvOJi2amigk', 'zATF7Fuam7Y'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          2: { id: 'Oh_nBk-rzig', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['Oh_nBk-rzig', '_iK5yUj8Xl0'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          3: { id: 'iAcbGG4srAI', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['iAcbGG4srAI', 'wl1CUVn8-5s'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          4: { id: 'JWBei8NsapY', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['JWBei8NsapY', 'qXCU3tSEoiI'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          5: { id: 'N6IoANTgb9Q', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['N6IoANTgb9Q', 'uppiRrITMo4'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          6: { id: 'buLdPXusvt8', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['buLdPXusvt8', 'he_jC9iqlOQ'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          7: { id: 'gQDiN1U-ZF8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Shambhu Ali · Hindi dubbed' },
+          8: { id: 'acafqrvitss', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['acafqrvitss', 'PRNqqJjhhgA'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          9: { id: 'uQNs8Yzc64I', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['uQNs8Yzc64I', '9Ef1GFWoFZE'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          10: { id: 'tfZiCs_eqUs', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['tfZiCs_eqUs', 'cDPstFDreek'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          11: { id: 'voroQnMwjcw', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['voroQnMwjcw', 'r09DPQTXhD4'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          12: { id: 'N2dQrzqgzgo', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['N2dQrzqgzgo', 'nToII-3ndGM'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          13: { id: 'H3X8oI3cQXg', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['H3X8oI3cQXg', 'yzJ7nVG41XQ'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          14: { id: 'qFAAelP4g6s', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['qFAAelP4g6s', 'TfeCvmHS1EA'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          15: { id: 'l-FUE9OKa_Q', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['l-FUE9OKa_Q', 'u5yb0ZDaTLM'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          16: { id: 'uk3qv5c-2VA', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['uk3qv5c-2VA', 'CRTWt1G4q90'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          17: { id: '_dyK6CPOGWE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MEME LAND · Hindi dubbed' },
+          18: { id: 'jM9ydtB8ie0', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['jM9ydtB8ie0', 'DGwYHQSquYI'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          19: { id: 'OquXTIoJiGo', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['OquXTIoJiGo', 'BoqQwCCA6Gk'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          20: { id: '1aVL_JIKhHw', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['1aVL_JIKhHw', 'yawd8nw6vH8'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          21: { id: 'YunoI4KnXzQ', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['YunoI4KnXzQ', 'ST3Fblg3wPY'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          22: { id: '-t2B2ZzLo38', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['-t2B2ZzLo38', 'UJ-aauEGLsU'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          23: { id: '3UsIG9NdVgo', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['3UsIG9NdVgo', '5GQunlcybXc'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          24: { id: 'XlTNh791f2U', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['XlTNh791f2U', '9TQb5rsTPOc'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          25: { id: 'o3jjjShy2y0', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['o3jjjShy2y0', 'szBZA-BxPKU'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          26: { id: 'c01EBAdph_E', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['c01EBAdph_E', 'k3r18wnh-gk'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          27: { id: 'fIJHrNKMY5M', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['fIJHrNKMY5M', 'CLcnNaWyp6U'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          28: { id: 'NFcSroLdYIY', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['NFcSroLdYIY', 'QNONybCansQ'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          29: { id: 'YgIuq0No9EY', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['YgIuq0No9EY', 'K9JGOg4Vv-I'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          30: { id: 'Z3xj64DCm84', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['Z3xj64DCm84', 'orw9GEljqc4'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          31: { id: 'ZdHCTwUAWhs', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['ZdHCTwUAWhs', 'KRriq5dlTTo'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          32: { id: 'xZ6P4RSt0Z0', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['xZ6P4RSt0Z0', '09YpqcxTK1Q'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          33: { id: 'ti6CndlbTkU', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['ti6CndlbTkU', 'PFTCtTPRrwo'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          34: { id: '9AIbFfG0Lu8', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['9AIbFfG0Lu8', '0S7SQ44gmAs'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          35: { id: 'QELmLGJzl7M', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['QELmLGJzl7M', 'frtzP6kxEpA'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          36: { id: 'nLUInuHzWWw', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['nLUInuHzWWw', 'CRzGdBcCdPw'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          37: { id: 'VXuVGPHc9mQ', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['VXuVGPHc9mQ', 'oLfFuQZWJ14'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          38: { id: 'CUEr-1R-awk', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['CUEr-1R-awk', '5ZedqEYKLJg'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          39: { id: 'mzMVPNuIAl0', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['mzMVPNuIAl0', '3TebQbku6cg'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' },
+          40: { id: '7QouPYSbCLY', kind: 'full', fan: true, fanKind: 'Fan upload', parts: ['7QouPYSbCLY', 'jOsepJxNzUo'], label: 'MEME LAND · Hindi dubbed — episode in 2 parts' }
         },
         'monsuno-s1': {
           // v54: all 26 IDs oEmbed-verified at build time
@@ -6358,7 +6354,7 @@
           // at build time, author + Ep. number). EP38-51 are fan uploads
           // from "Brian Leon 2001" (Sami's playlist PLHNXWeCfzpr2G_Pwvmj7UEdr_pinwRjHK),
           // oEmbed-verified at build time (author + Episode number) —
-          // Ryukendo-style exception for this title only: fan: true,
+          // Fan exception for this title only: fan: true,
           // fanKind 'Fan upload', NOT in FULL_EPISODE_DRAMAS.
           // NOTE: the research table had EP8/EP17/EP18 and EP36/EP37
           // IDs shifted/duplicated — all 51 IDs below were re-derived
@@ -6420,7 +6416,7 @@
           // at build time, author + Ep. number). EP41-51 are fan uploads
           // from "Beyblade 4K Channel" (Sami's playlist PLFMjbNjQqvbutI4UtlDvXRV3qQDJxeZ1x),
           // oEmbed-verified at build time (author + Episode number) —
-          // Ryukendo-style exception for this title only: fan: true,
+          // Fan exception for this title only: fan: true,
           // fanKind 'Fan upload', NOT in FULL_EPISODE_DRAMAS.
           1: { id: 'q8l9UGsmvWs', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
           2: { id: 'd7do-uEMWdY', kind: 'full', label: 'BEYBLADE English · Full Episode · English dub' },
