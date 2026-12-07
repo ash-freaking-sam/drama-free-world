@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '97';
+      window.__APP_VERSION__ = '98';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2043,12 +2043,53 @@
          panel; the per-slide --hero-panel (see HERO_PANEL) then
          ends just before the leftmost lead. Phone keeps cover
          (its portrait hero needs the full-bleed crop). */
-      body.tv-mode .hero-backdrop { object-fit: contain; object-position: right center; }
-      body.tv-mode .hero-body { max-width: 860px; padding: 24px 28px 28px; }
-      body.tv-mode .hero h1 { font-size: clamp(2.6rem, 6vw, 3.6rem); }
-      body.tv-mode .hero-desc { display: block; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 1.15rem; max-width: 560px; }
+      /* v98 (Sami's TV photo, Hidden Love + "Aibhabe kro homepage" —
+         the v97 dialog is the target look): the hero backdrop is
+         DECOUPLED from the hero height — fixed 280px tall, top-right
+         — so the still is always 498px wide at hero x 358-856 and the
+         leads sit in the same place on every slide no matter how tall
+         the text makes the hero. v97's contain-full-height still
+         moved with the hero height (font-dependent: 355px in the
+         sandbox, 357-385px on the real TV), so a face that cleared
+         the feather by 8px in the sandbox sat 27px inside it on
+         Sami's TV. The hero background is solid dark so the bands
+         above/below the still read as dark, like the dialog. */
+      body.tv-mode .hero { background: #0d0a18; }
+      body.tv-mode .hero-backdrop { top: 0; right: 0; bottom: auto; left: auto; width: auto; height: 280px; object-fit: contain; object-position: right top; }
+      /* v98: TV-only .hero::after — same solid panel + vertical
+         layers as the theme rule, plus a top band and a top-right
+         radial that dim the baked-in channel logos (YOUKU top-right,
+         "FULL"/"01" badges top-left) without touching any face: the
+         top band ends at 16% (~45px) and the radial fades out by
+         ~63px, while the highest face top on any slide is ~59px
+         (Untamed, left lead) and sits far left of the radial. The
+         logos end up muted to roughly 15-30% brightness, not
+         erased — baked-in art cannot be removed cleanly. */
+      body.tv-mode .hero::after {
+        background:
+          radial-gradient(220px 90px at 92% 0%, rgba(13,10,24,.55), rgba(13,10,24,0) 70%),
+          linear-gradient(180deg, rgba(13,10,24,.55) 0%, rgba(13,10,24,.28) 9%, rgba(13,10,24,0) 16%),
+          linear-gradient(180deg, rgba(16,14,24,.30) 0%, rgba(16,14,24,0) 30%, rgba(16,14,24,.12) 52%, rgba(16,14,24,.82) 84%, rgba(16,14,24,.96) 100%),
+          linear-gradient(90deg, #0d0a18 0%, #0d0a18 var(--hero-panel, 50%), rgba(13,10,24,0) calc(var(--hero-panel, 50%) + 6%));
+      }
+      body.tv-mode .hero-body { max-width: 860px; padding: 18px 28px 20px; }
+      /* v98: dialog-like title on TV — 2.2-2.8rem, max 400px wide,
+         so every featured title wraps to 2 lines inside the solid
+         panel instead of running across the photo (v97: "The Story
+         of Ming Lan" ended at hero x 586, past the feather). */
+      body.tv-mode .hero h1 { font-size: clamp(2.2rem, 5vw, 2.8rem); max-width: 340px; margin: 4px 0 6px; }
+      /* v98: dialog-like synopsis on TV — 2 lines, 360px wide, so
+         the longest line ends at ~388px, inside the 40% panel's
+         feather (v97: 3 lines at 560px ran to ~587px, across the
+         photo). The meta stays one line: its chips carry their own
+         dark pill backgrounds, so they read fine over the photo,
+         and wrapping them would push the hero taller. Tightened
+         vertical spacing keeps the hero compact now the title wraps
+         to 2 lines on long titles. */
+      body.tv-mode .hero-desc { display: block; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 1.15rem; max-width: 360px; }
+      body.tv-mode .hero p { margin: 8px 0 14px; }
       body.tv-mode .hero-stats { display: none; }
-      body.tv-mode .hero-actions .btn { padding: 12px 28px; font-size: 1.1rem; }
+      body.tv-mode .hero-actions .btn { padding: 10px 24px; font-size: 1.1rem; }
       body.tv-mode .tabs { padding: 14px 2px 4px; }
       body.tv-mode .tab, body.tv-mode .chip { font-size: 1.15rem; padding: 12px 26px; }
       /* v74: the 400px min above was the bug in Sami's photos — this
@@ -2256,7 +2297,7 @@
            at a time, auto-advancing, swipeable, dots to jump. The
            content is filled by renderHero(); the static markup below is
            slide 1 (Hidden Love) so the page never shows an empty hero. -->
-      <section class="hero" id="heroCarousel" aria-label="Featured drama">
+      <section class="hero" id="heroCarousel" aria-label="Featured drama" style="--hero-panel: 40%">
         <!-- v95: Netflix-style full-bleed backdrop — the featured
              drama's EP1 YouTube still (maxresdefault, 1280x720).
              The static src is Hidden Love EP1; renderHero() swaps it
@@ -9741,52 +9782,64 @@
       // drama. Featured picks favour dramas whose full episodes play
       // in the app, plus two top-rated K/J titles.
       var HERO_FEATURED = ['hidden-love', 'the-untamed', 'go-go-squid', 'love-like-the-galaxy', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'secret-garden', 'nirvana-in-fire'];
-      // v97 (Sami: "Shudhu hero na, Heroine too" — both leads must
-      // stay visible): the solid left panel's width is per-slide,
-      // because the EP1 stills frame their leads differently — a
-      // single width hides a lead on some slides and leaves
-      // baked-in title art showing on others. Face positions and
-      // baked-in title extents were measured on each slide's
-      // maxres EP1 still (1280x720) at the 960x540 TV geometry:
-      // the hero is 856px wide and the still is shown with
-      // object-fit: contain right-aligned, so it is 681px wide at
-      // hero x 175-856 (at the ~383px hero height). The panel ends
-      // just before the leftmost lead's face (its 6% feather may
-      // dim the face's edge) and just past the baked-in title art,
-      // so both leads stay visible and the text zone stays dark.
-      //   love-like-the-galaxy 56 — gold title ends at 55.5% of
-      //     the still (hero x 475); male lead's face starts at 57%
-      //     (hero x 563), female at 82.8% (739). 56% hides the
-      //     gold and leaves both faces clear.
-      //   hidden-love 40 — girl's face starts at 28% of the still
-      //     (hero x 366); 40% leaves her mostly clear (left edge
-      //     in the feather) and the boy (43.2%, hero x 469) clear.
-      //   the-untamed 36 — left lead's face starts at 22.5%
-      //     (hero x 328); 36% leaves him mostly clear; the gold
-      //     "THE UNTAMED" title (to 30%) is mostly hidden.
-      //   go-go-squid 34 — male lead's face starts at 20.2%
-      //     (hero x 311); 34% leaves him mostly clear; the female
-      //     lead (43.6%, hero x 472) is fully clear.
-      //   the-story-of-ming-lan 40 — heroine's face starts at
-      //     27.5% (hero x 362); 40% leaves her mostly clear; the
-      //     "01" and "FULL Multi SUB" ribbon (to 20%) are hidden.
-      //   story-of-yanxi-palace 50 — heroine's face starts at
-      //     53.2% (hero x 536); 50% hides the baked-in calligraphy
-      //     title (to 42%) and leaves her fully clear.
-      //   secret-garden 34 — male lead's face starts at 20.5%
-      //     (hero x 315); 34% leaves him mostly clear; the female
-      //     lead (70%, hero x 652) is fully clear.
-      //   nirvana-in-fire 30 — left lead's face starts at 14.5%
-      //     (hero x 274); 30% leaves him mostly clear (left edge
-      //     in the feather); the right lead (70.5%, hero x 655)
-      //     is fully clear. The gold title sits mid-image (35-62%)
-      //     and stays dimmed by the brightness filter — it cannot
-      //     be panelled out without hiding the left lead.
+      // v98 (Sami: "Hae homepage thik kro. Shob drama jeno dekha
+      // jay. Hero & heroine" + "Aibhabe kro homepage" with the v97
+      // When I Fly Towards You dialog as the target look): the v97
+      // panel widths are WRONG and are replaced, not tweaked.
+      // Root cause, measured with real fonts + real maxres stills at
+      // 960x540 ?tv=1 (/tmp/v98test/measure.py, tag tvreal): v97
+      // measured face-SKIN left edges and let the panel feather end
+      // right AT the face (its own rule was "the 6% feather may dim
+      // the face's edge"), while the head/hair extends further left
+      // and the face's hero-x moves with the hero height, which is
+      // font-dependent — the sandbox (fallback fonts) measured hero
+      // 355px and the faces cleared the feather by 8px, but the
+      // real TV (Manrope/Bricolage) measures hero 357-385px and the
+      // same faces sit 11-33px INSIDE the feather. Strict margins
+      // (leftmost head edge minus feather end) on v97: hidden-love
+      // -27px, the-untamed +5px, go-go-squid -11px, LLG +28px,
+      // ming-lan -33px, yanxi +60px, secret-garden -30px,
+      // nirvana +5px — 4 of 8 slides dim a lead, 2 more clear by
+      // only ~5px. That is exactly Sami's Hidden Love photo: Sang
+      // Zhi's hair and the edge of her face sit in the feather.
+      // Fix: the TV hero backdrop is now a FIXED 280px tall (see the
+      // tv-mode .hero-backdrop rule), so the still is always 498px
+      // wide at hero x 358-856 and face positions no longer move
+      // with the hero height or the font. Face spans below are the
+      // visual-grounding bboxes on each slide's maxres EP1 still
+      // (1280x720) — the CONSERVATIVE head edge, hair included —
+      // converted to hero-x at the fixed geometry (x = 358 + f*498).
+      // The rule now is strict: the feather end must sit at least
+      // 24px left of the leftmost face edge on every slide, and the
+      // title must end inside the solid panel. Baked-in title art
+      // is hidden only where it does not cost a face (LLG gold ends
+      // 562, male face starts 640 — panel 62 hides it; Yanxi
+      // calligraphy ends 567, face starts 625 — panel 62 hides it;
+      // Untamed gold to 507 overlaps its left face at 471, so it
+      // stays visible, dimmed by brightness .6; Nirvana gold sits
+      // mid-image and stays dimmed). Top-edge logos/badges are
+      // dimmed by the top band in the TV .hero::after, not the panel.
+      //   love-like-the-galaxy 62 — gold ends 562, male face 640,
+      //     female 771; feather ends 582 (gold hidden, 58px margin).
+      //   hidden-love 40 — girl's head starts 473, boy 575;
+      //     feather ends 394 (79px margin).
+      //   the-untamed 40 — left lead starts 471, right 647;
+      //     feather ends 394 (77px margin); gold to 507 stays.
+      //   go-go-squid 40 — male lead starts 444, female 572;
+      //     feather ends 394 (50px margin).
+      //   the-story-of-ming-lan 40 — heroine starts 496;
+      //     feather ends 394 (102px margin).
+      //   story-of-yanxi-palace 62 — calligraphy ends 567,
+      //     heroine starts 625; feather ends 582 (43px margin).
+      //   secret-garden 40 — male lead starts 460, female 704;
+      //     feather ends 394 (66px margin).
+      //   nirvana-in-fire 40 — left lead starts 430, right 712;
+      //     feather ends 394 (36px margin); gold stays dimmed.
       // Default 50% for any slide without a measured value.
       var HERO_PANEL = {
-        'love-like-the-galaxy': 56, 'hidden-love': 40, 'the-untamed': 36,
-        'go-go-squid': 34, 'the-story-of-ming-lan': 40,
-        'story-of-yanxi-palace': 50, 'secret-garden': 34, 'nirvana-in-fire': 30
+        'love-like-the-galaxy': 62, 'hidden-love': 40, 'the-untamed': 40,
+        'go-go-squid': 40, 'the-story-of-ming-lan': 40,
+        'story-of-yanxi-palace': 62, 'secret-garden': 40, 'nirvana-in-fire': 40
       };
       var heroIndex = 0;
       var heroTimer = null;
@@ -9869,6 +9922,13 @@
         }, 6000);
       }
       startHeroCarousel();
+      // v98: apply the first slide at init (instant, no fade) so the
+      // per-slide --hero-panel is set from the first paint. Before
+      // this, renderHero() only ran on the 6s auto-advance or user
+      // input, so the static Hidden Love slide showed with the 50%
+      // default panel for the first ~6s — its feather ended at 56%
+      // and dimmed Sang Zhi's face (hero x 473) on load.
+      renderHero(heroIndex, true);
 
       // Section switching — the top tab row (wide screens) and the bottom
       // app nav (phones) both drive the same state and stay in sync.
