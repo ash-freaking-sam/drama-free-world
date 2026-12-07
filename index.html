@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '104';
+      window.__APP_VERSION__ = '105';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">113 dramas</span>
+            <span id="statTotal">114 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2368,6 +2368,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="bluelock" type="button">Blue Lock</button>
         <button class="tab" role="tab" aria-selected="false" data-section="jujutsukaisen" type="button">Jujutsu Kaisen</button>
         <button class="tab" role="tab" aria-selected="false" data-section="myheroacademia" type="button">My Hero Academia</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="polaropposites" type="button">You and I Are Polar Opposites</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2804,6 +2805,7 @@
         { id:'blue-lock', title:'Blue Lock', section:'bluelock', year:2022, rating:7.2, episodes:38, runtime:'24 min', genres:['Animation','Sports','Action'], grad:'linear-gradient(150deg,#0d47a1,#1565c0 55%,#42a5f5)', syn:'After Japan crashes out of the World Cup, 300 young strikers are locked in the ruthless Blue Lock program to forge the ultimate egoist striker. Yoichi Isagi must fight to survive — or lose his football career forever.', free:'All 38 episodes (Season 1 + Season 2) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
         { id:'jujutsu-kaisen', title:'Jujutsu Kaisen', section:'jujutsukaisen', year:2020, rating:8.6, episodes:47, runtime:'24 min', genres:['Animation','Action','Supernatural'], keywords:'jujutsu kaisen jjk yuji sukuna gojo megumi nobara', grad:'linear-gradient(150deg,#2b0a0a,#6d1a1a 55%,#b91c1c)', syn:'Yuji Itadori swallows a cursed finger and becomes the vessel of the legendary curse Ryomen Sukuna. To protect humanity, he joins Tokyo Jujutsu High, where alongside Megumi Fushiguro and Nobara Kugisaki — and under the strongest sorcerer, Satoru Gojo — he battles deadly cursed spirits.', free:'All 47 episodes (Season 1, 24 + Season 2, 23) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed. Season 2: Hidden Inventory arc EP25–29 + Shibuya Incident arc EP30–47.' },
         { id:'my-hero-academia', title:'My Hero Academia', section:'myheroacademia', year:2016, rating:8.6, episodes:38, runtime:'24 min', genres:['Animation','Action','Superhero'], keywords:'my hero academia mha deku midoriya all might bakugo', grad:'linear-gradient(150deg,#0b3d2e,#14532d 55%,#22c55e)', syn:'A superhero-admiring boy enrolls in a prestigious hero academy and learns what it really means to be a hero, after the strongest superhero grants him his own powers.', free:'All 38 episodes (Season 1, 13 + Season 2, 25) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
+        { id:'you-and-i-are-polar-opposites', title:'You and I Are Polar Opposites', section:'polaropposites', year:2026, rating:8.3, episodes:12, runtime:'24 min', genres:['Animation','Romance','Comedy'], keywords:'you and i are polar opposites polar opposites seihantai', grad:'linear-gradient(150deg,#880e4f,#d81b60 55%,#f48fb1)', syn:'A heartwarming romantic comedy about two classmates who couldn\u2019t be more different — one energetic and expressive, the other calm and reserved. As their worlds collide, small everyday moments slowly turn into meaningful connections.', free:'All 12 episodes free in full on Ani-One India\u2019s YouTube channel — English subtitles, Japanese audio.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2888,7 +2890,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -6973,6 +6975,21 @@
           37: { id: 'g3h6QoHWSRg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 24' },
           38: { id: '6CDL3DOZdLs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 25' }
         },
+        'you-and-i-are-polar-opposites': {
+          // v105: You and I Are Polar Opposites (Seihantai na Kimi to Boku, 2026) — 12/12 official EN Sub / JP Dub full episodes on Ani-One India (playlist "⟪You and I Are Polar Opposites⟫【Ani-One India】" PLhpMvmtHsuqKJR6b4czkRFooRYKv1SAPl, Sami's link), all oEmbed-verified at build time (author "Ani-One India"). Playlist order is jumbled — EP4 sits at position 7, EP5 at position 4 — so keys are mapped by episode NUMBER from the video titles, NOT by playlist position. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: '2SO5ifnfoUQ', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 1' },
+          2: { id: '2osZnuKWhAQ', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 2' },
+          3: { id: 'uB1y8kC77MI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 3' },
+          4: { id: '97l4eTcymFM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 4' },
+          5: { id: 'wL7rSziITTs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 5' },
+          6: { id: 'pQgZqxxZ6TA', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 6' },
+          7: { id: 'lOVxkbTW_6U', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 7' },
+          8: { id: 'ylfuZL07MhI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 8' },
+          9: { id: 'mBwWlyT-CgY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 9' },
+          10: { id: 'mG31zJGeDJY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 10' },
+          11: { id: 'ngGxRmOKRjg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 11' },
+          12: { id: '1uLg9scOY-g', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 12' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -7413,7 +7430,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -9503,6 +9520,7 @@
           html += catBlock('Blue Lock', list.filter(function(d){ return d.section==='bluelock'; }), 'bluelock');
           html += catBlock('Jujutsu Kaisen', list.filter(function(d){ return d.section==='jujutsukaisen'; }), 'jujutsukaisen');
           html += catBlock('My Hero Academia', list.filter(function(d){ return d.section==='myheroacademia'; }), 'myheroacademia');
+          html += catBlock('You and I Are Polar Opposites', list.filter(function(d){ return d.section==='polaropposites'; }), 'polaropposites');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
