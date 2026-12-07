@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '99';
+      window.__APP_VERSION__ = '100';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -1085,6 +1085,11 @@
       body.tv-mode main { max-width: 1760px; padding-bottom: 110px; }
       body.tv-mode .toolbar { max-width: 1760px; position: static; }
       body.tv-mode .toolbar .search-wrap input { font-size: 1.15rem; padding: 14px 22px; }
+      body.tv-mode #surpriseBtn { padding: 14px 22px; font-size: 1.15rem; }
+      /* v100: TV clock — small muted HH:MM at the header's right end.
+         Hidden everywhere else (TV only, never a focus stop). */
+      #tvClock { display: none; }
+      body.tv-mode #tvClock { display: block; margin-left: auto; color: var(--faint); font-weight: 700; font-size: 1.15rem; letter-spacing: .06em; white-space: nowrap; }
       /* v86: the left rail replaces the top tab row on TV (Sami's
          Cloud Stream photo) — the tabs are hidden on TV now; the
          phone keeps its tab row exactly as before. */
@@ -2274,7 +2279,13 @@
         <input id="searchInput" type="search" placeholder="Search any drama — Secret Garden, Hidden Love…" aria-label="Search dramas" />
         <button class="btn btn-accent" id="searchBtn" type="button">Search</button>
       </div>
+      <!-- v100: Surprise Me — toolbar, not the hero row, so the tuned hero
+           heights never change; visible in every mode (the search-wrap
+           is hidden in the installed phone app, so the button sits
+           outside it). -->
+      <button class="btn btn-ghost" id="surpriseBtn" type="button">🎲 Surprise</button>
       <button class="btn btn-accent download-btn download-btn-top" type="button">⬇ Download App</button>
+      <span id="tvClock" aria-hidden="true"></span>
     </div>
 
     <div class="tv-hint" id="tvHint" aria-hidden="true">Remote: ← ↑ → ↓ diye ghuro &nbsp;·&nbsp; OK diye kholo / play-pause &nbsp;·&nbsp; player-e ← → diye button bodlo, ↑ diye seek, seek-e ← → chap diye druto tano &nbsp;·&nbsp; Back diye fire jao</div>
@@ -2317,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">110 dramas</span>
+            <span id="statTotal">111 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2721,6 +2732,7 @@
         // YouTube (0/24), so no episode mapping and no in-app Watch
         // buttons; the Netflix button below replaces the episode list.
         { id:'sunshine-through-the-rain', title:'Sunshine Through the Rain', section:'cdrama', year:2026, rating:8.6, episodes:24, runtime:'45 min', genres:['Romance','Youth'], grad:'linear-gradient(150deg,#0d2b3d,#14668c 55%,#2fa3a8)', syn:'Struggling with family debt, biology student Zheng Yu fights for a scholarship while developing an unexpected bond with academic rival Chen Yanzhou. From the director of When I Fly Towards You.', note:'Full episodes are on Netflix, not free on YouTube — tap Watch on Netflix below to open it in your Netflix app.', netflix:'https://www.netflix.com/title/83112498' },
+        { id:'who-rules-the-world', title:'Who Rules The World', section:'cdrama', year:2022, rating:8.6, episodes:40, runtime:'45 min', genres:['Romance','Wuxia','Fantasy'], grad:'linear-gradient(150deg,#16233d,#274b7a 55%,#6f9fd8)', syn:'Two rival martial artists — Hei Fengxi and Bai Fengxi — spar for years without knowing each is secretly royal, until court politics pulls them into a war for the throne.', note:'Full episodes are on Netflix, not free on YouTube — tap Watch on Netflix below to open it in your Netflix app.', netflix:'https://www.netflix.com/title/81605075', keywords:'who rules the world yang yang zhao lusi lusi qie shi tian xia' },
       // ---------- v49: 8 Zhao Lusi C-dramas ----------
       // All 260 episodes verified individually via oEmbed against
       // the official channels (YOUKU English, Tencent Video, Fresh
@@ -2872,7 +2884,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -8913,6 +8925,26 @@
         toast('Playing: ' + d.title + ' EP' + pick.ep);
       }
       document.getElementById('heroShuffleBtn').addEventListener('click', function() { shufflePlay(); });
+      // v100: Surprise Me — opens a RANDOM drama's detail dialog, from
+      // the same full-episode pool Shuffle uses (official full episodes
+      // only; never a Netflix link-out, never a fan-exception title).
+      // The pick is a drama id (not an episode), so every press lands
+      // on a drama with at least one playable episode.
+      function surpriseMe() {
+        var pool = shufflePool();
+        if (!pool.length) { toast('Nothing to surprise with yet'); return; }
+        var ids = [];
+        pool.forEach(function(p){ if (ids.indexOf(p.id) === -1) ids.push(p.id); });
+        var pick = ids[Math.floor(Math.random() * ids.length)];
+        if (ids.length > 1 && currentDrama && pick === currentDrama.id) {
+          pick = ids[(ids.indexOf(pick) + 1) % ids.length];
+        }
+        var d = byId(pick);
+        if (!d) return;
+        currentDrama = d;
+        openDrama(pick);
+      }
+      document.getElementById('surpriseBtn').addEventListener('click', function() { surpriseMe(); });
       // Episode Watch buttons open the player instead of leaving the app.
       document.addEventListener('click', function(e) {
         var w = e.target.closest('[data-play-episode]');
@@ -9076,6 +9108,21 @@
         }).join('');
         return '<section><div class="section-head"><h2>Top 10</h2><p class="section-note">The highest-rated dramas in the catalog right now.</p></div><div class="grid">' + items + '</div></section>';
       }
+      // ---------- v100: Zhao Lusi row (Sami's "special feature") ----------
+      // Lusi's own collection row — her 12 dramas, in catalog order.
+      // Not a section tab: the row lives on Home only, and OK on its
+      // header opens the full grid via the 'lusi' virtual section
+      // (same pattern as 'mylist'). Gen Z shows the new group poster.
+      var LUSI_IDS = ['hidden-love', 'love-like-the-galaxy', 'gen-z', 'the-romance-of-tiger-and-rose', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling'];
+      function lusiList() {
+        return LUSI_IDS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
+      }
+      function lusiSectionHTML() {
+        var items = lusiList();
+        if (!items.length) return '';
+        var note = document.body.classList.contains('tv-mode') ? items.length + ' dramas' : null;
+        return sectionBlock('Zhao Lusi', items, note, 'lusi');
+      }
       function sectionBlock(name, list, note, key) {
         if (!list.length) return '';
         var head = key
@@ -9207,7 +9254,8 @@
         var nq = q.replace(/[^a-z0-9]/g, '');
         var list = DRAMAS.filter(function(d) {
           if (state.section === 'mylist' && !state.myList[d.id]) return false;
-          if (state.section !== 'home' && state.section !== 'mylist' && d.section !== state.section) return false;
+          if (state.section === 'lusi' && LUSI_IDS.indexOf(d.id) === -1) return false;
+          if (state.section !== 'home' && state.section !== 'mylist' && state.section !== 'lusi' && d.section !== state.section) return false;
           if (state.era !== 'all' && eraOf(d) !== state.era) return false;
           if (q && norm(d.title).indexOf(nq) === -1 && norm(d.genres.join(' ')).indexOf(nq) === -1 && norm(d.keywords || '').indexOf(nq) === -1) return false;
           return true;
@@ -9300,10 +9348,6 @@
         if (state.section === 'home' && !q && state.era === 'all') {
           tvThumbRows = tvIsOn(); // v89: TV home rows use thumbnail posters (same display size, far less decode memory)
           var html = '';
-          html += continueSectionHTML();
-          html += top10SectionHTML(); // v96: Top 10 row, after Continue Watching
-          html += trendingSectionHTML();
-          var my = list.filter(function(d){ return !!state.myList[d.id]; });
           // v82: TV home rows show the drama count under the header
           // ("43 dramas") so it is clear the row holds the whole
           // category; phones keep the bare header.
@@ -9311,7 +9355,13 @@
             var note = document.body.classList.contains('tv-mode') ? items.length + (items.length === 1 ? ' drama' : ' dramas') : null;
             return sectionBlock(name, items, note, key);
           };
-          if (my.length) html += catBlock('My List', my, 'mylist');
+          var my = list.filter(function(d){ return !!state.myList[d.id]; });
+          html += continueSectionHTML();
+          html += top10SectionHTML(); // v96: Top 10 row, after Continue Watching
+          html += lusiSectionHTML(); // v100: Zhao Lusi row, right after Top 10
+          if (my.length && document.body.classList.contains('tv-mode')) html += catBlock('My List', my, 'mylist'); // v100: TV home — My List right after Lusi
+          html += trendingSectionHTML();
+          if (my.length && !document.body.classList.contains('tv-mode')) html += catBlock('My List', my, 'mylist'); // phones keep the old spot (after Trending)
           // Full Episode Free (v19, extended v22–v35): only dramas
           // with a verified official full episode on YouTube — 44
           // dramas in v36 (29 C-dramas, 1 K-drama, 5 Philippines, 9 Pakistan,
@@ -9781,7 +9831,7 @@
       // old static hero opened); the + My List button toggles that
       // drama. Featured picks favour dramas whose full episodes play
       // in the app, plus two top-rated K/J titles.
-      var HERO_FEATURED = ['hidden-love', 'the-untamed', 'go-go-squid', 'love-like-the-galaxy', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'secret-garden', 'nirvana-in-fire'];
+      var HERO_FEATURED = ['hidden-love', 'gen-z', 'the-untamed', 'go-go-squid', 'love-like-the-galaxy', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'secret-garden', 'nirvana-in-fire', 'parizaad', 'when-i-fly-towards-you'];
       // v98 (Sami: "Hae homepage thik kro. Shob drama jeno dekha
       // jay. Hero & heroine" + "Aibhabe kro homepage" with the v97
       // When I Fly Towards You dialog as the target look): the v97
@@ -9837,9 +9887,10 @@
       //     feather ends 394 (36px margin); gold stays dimmed.
       // Default 50% for any slide without a measured value.
       var HERO_PANEL = {
-        'love-like-the-galaxy': 62, 'hidden-love': 40, 'the-untamed': 40,
+        'love-like-the-galaxy': 62, 'hidden-love': 40, 'gen-z': 62, 'the-untamed': 40,
         'go-go-squid': 40, 'the-story-of-ming-lan': 40,
-        'story-of-yanxi-palace': 62, 'secret-garden': 40, 'nirvana-in-fire': 40
+        'story-of-yanxi-palace': 62, 'secret-garden': 40, 'nirvana-in-fire': 40,
+        'parizaad': 62, 'when-i-fly-towards-you': 48
       };
       var heroIndex = 0;
       var heroTimer = null;
@@ -10403,6 +10454,21 @@
       if (tvParamOn() || isTvScreen() || /Android TV|SmartTV|SMART-TV|HbbTV|BRAVIA|AFT|Tizen|Web0S|NetCast/i.test(navigator.userAgent || '')) {
         document.body.classList.add('tv-mode');
         if (tvToggle) tvToggle.setAttribute('aria-pressed', 'true');
+      }
+      // v100: TV clock — a small HH:MM in the header, the touch a real
+      // TV app has (the WebView has no system status bar). TV only;
+      // never a focus stop (a plain span, no tabindex). Aligned to the
+      // minute boundary so it never shows a stale minute.
+      function tickTvClock() {
+        var c = document.getElementById('tvClock');
+        if (!c) return;
+        var now = new Date();
+        c.textContent = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      }
+      if (document.body.classList.contains('tv-mode')) {
+        tickTvClock();
+        var msToNextMin = 60000 - (Date.now() % 60000);
+        setTimeout(function() { tickTvClock(); setInterval(tickTvClock, 60000); }, msToNextMin);
       }
       // v92: do NOT warm the player API up during the first paint —
       // on a slow TV connection the script download competes with
