@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '118';
+      window.__APP_VERSION__ = '119';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">124 dramas</span>
+            <span id="statTotal">125 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2379,6 +2379,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="dinosaurking" type="button">Dinosaur King</button>
         <button class="tab" role="tab" aria-selected="false" data-section="ultimatespiderman" type="button">Ultimate Spider-Man</button>
         <button class="tab" role="tab" aria-selected="false" data-section="fairytail" type="button">Fairy Tail</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2832,6 +2833,8 @@
         { id:'ultimate-spider-man', title:'Ultimate Spider-Man', section:'ultimatespiderman', year:2012, rating:7.2, episodes:101, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'ultimate spider-man peter parker miles morales venom', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#1d4ed8)', syn:'Teenager Peter Parker joins S.H.I.E.L.D. and trains alongside Nova, White Tiger, Power Man and Iron Fist \u2014 balancing school, friends and battles against Green Goblin, Venom, Doctor Octopus and the Sinister Six, with Miles Morales joining the team in later seasons.', free:'Seasons 1\u20133 complete (26 episodes each) + Season 4 episodes 1\u201323, free in full on Marvel HQ\u2019s official YouTube channel \u2014 English audio. Season 4 episodes 24\u201326 are not officially on YouTube.' },
         // v118: Fairy Tail (Sami's playlist link, 2026-12-08) — 328/328 official full episodes on Muse Asia (playlist PLwLSw1_eDZl2VQRIahDF73hnkdPjNRYnu, "Fairy Tail [English Sub]"). All 328 IDs oEmbed-verified at build time (200, author "Muse Asia"). S1 48, S2 24, S3 28, S4 25, S5 25, S6 25, S7 90, S8 12, S9 51 — mapped by the uploader's S/E labels in the titles. Geo: US-blocked but Bangladesh is explicitly on the allowlist (per YouTube's own error message listing BD among the allowed countries); Sami's tap-test was requested in parallel. Rating 7.8 IMDb (MAL 7.57, TVMaze 7.7). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'fairy-tail', title:'Fairy Tail', section:'fairytail', year:2009, rating:7.8, episodes:328, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'fairy tail natsu lucy gray erza', grad:'linear-gradient(150deg,#7f1d1d,#ea580c 55%,#f59e0b)', syn:'Celestial wizard Lucy Heartfilia joins the Fairy Tail guild and teams up with fire dragon slayer Natsu Dragneel, Happy, Gray and Erza \u2014 taking on jobs, battling dark guilds and protecting their found family across 328 episodes, from 2009 to the Final Season in 2019.', free:'All 328 episodes (Seasons 1\u20139, 2009\u20132019), free in full on Muse Asia\u2019s official YouTube channel \u2014 English subtitles, Japanese audio.' },
+        // v119: Beyblade Shogun Steel (Sami said "Beyblade Shogun Steel add kro", 2026-12-08) — 26/26 fan-uploaded English-dubbed full episodes from fan channel "Brian Leon 2001" (UCaQGjwWSAxo5D-ovKj_FbYA). Sami's explicit per-title fan exception, same as Bakugan/Idaten Jump/Ryukendo. 0 official full episodes of Shogun Steel on YouTube (the official Beyblade channel only has the intro). All 26 IDs oEmbed-verified at build time (200, author "Brian Leon 2001"); spot-checked durations EP1 1300s, EP13 1340s, EP26 1336s (~22 min, full episodes). Fallback source (not used): Blader's Spirit (UCFuuzZ9hWxzdSLsVCaKhgPw) has the same 26 English-dub episodes. The English version has 26 episodes; the Japanese original (Metal Fight Beyblade Zero-G) ran 38. Rating 6.1 MAL (6.06, ~9,190 users, MAL id 13231). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+        { id:'beyblade-shogun-steel', title:'Beyblade Shogun Steel', section:'shogunsteel', year:2012, rating:6.1, episodes:26, runtime:'22 min', genres:['Animation','Action'], keywords:'beyblade shogun steel zero g zyro', grad:'linear-gradient(150deg,#450a0a,#dc2626 55%,#f97316)', syn:'Seven years after Gingka Hagane\u2019s battles, a new blader named Zyro Kurogane arrives with his Samurai Ifrit \u2014 and the Zero-G Beyblade era begins. With Kite, Eight and Ren at his side, Zyro takes on the DNA organization and the mysterious Kuroyami in high-speed Synchrome battles.', note:'Episodes are fan uploads \u2014 not official. (No official full episodes of Shogun Steel on YouTube; from the fan channel \u201cBrian Leon 2001\u201d, English dubbed. The English version has 26 episodes; the Japanese original ran 38.)' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2925,7 +2928,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -7974,6 +7977,35 @@
           327: { id: 'g756VNQhq4A', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 50' },
           328: { id: 'RGtCiEkHJPY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 51' }
         },
+        'beyblade-shogun-steel': {
+          // v119: Beyblade Shogun Steel (2012) — 26/26 fan-uploaded English-dubbed full episodes from Sami's choice, fan channel "Brian Leon 2001" (UCaQGjwWSAxo5D-ovKj_FbYA). Sami said "Beyblade Shogun Steel add kro" (2026-12-08) — explicit per-title fan exception, same as Bakugan/Idaten Jump/Ryukendo. 0 official full episodes of Shogun Steel on YouTube (official Beyblade channel only has the intro). All 26 IDs oEmbed-verified at build time (200, author "Brian Leon 2001"); spot-checked durations EP1 1300s, EP13 1340s, EP26 1336s (~22 min). Fallback source (not used): Blader's Spirit (UCFuuzZ9hWxzdSLsVCaKhgPw) has the same 26 English-dub episodes. The English version has 26 episodes; the Japanese original (Metal Fight Beyblade Zero-G) ran 38. Entries carry kind 'full' + fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Rating 6.1 MAL (6.06, ~9,190 users, MAL id 13231).
+          1: { id: '7UKIGozKPQY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 1' },
+          2: { id: 'oqA8dGBjycc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 2' },
+          3: { id: '8XEwb5xBHPw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 3' },
+          4: { id: 'MQzX0rvcrk8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 4' },
+          5: { id: 'RCR885y0tPU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 5' },
+          6: { id: 'C9BGUE2j7O4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 6' },
+          7: { id: 'OqSliCtkCUA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 7' },
+          8: { id: 'dS4wf_6qSf8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 8' },
+          9: { id: '9vAb5mawvl4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 9' },
+          10: { id: 'QvogURYIzlk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 10' },
+          11: { id: 'e_M0fVwlbwY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 11' },
+          12: { id: 'dCx4N904d28', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 12' },
+          13: { id: 'kKi7HeNMibY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 13' },
+          14: { id: 'cWHJ9qx4OH8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 14' },
+          15: { id: 'occa5QZNs6o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 15' },
+          16: { id: 'uNPxF-EI4xQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 16' },
+          17: { id: 'a7n8rzlirHI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 17' },
+          18: { id: '5scJg1HVkVU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 18' },
+          19: { id: 'v9wHKj2Ztww', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 19' },
+          20: { id: 'n8rD7eD1wkU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 20' },
+          21: { id: 'jht1r_5tI-c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 21' },
+          22: { id: 'CtnEAWYUYzU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 22' },
+          23: { id: 'JvxXKdeFQiM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 23' },
+          24: { id: 'KM7giuseeTA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 24' },
+          25: { id: 'dtIY5VMSI8k', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 25' },
+          26: { id: 'wZlAeR3wYFo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 26' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -10519,6 +10551,7 @@
           html += catBlock('Dinosaur King', list.filter(function(d){ return d.section==='dinosaurking'; }), 'dinosaurking');
           html += catBlock('Ultimate Spider-Man', list.filter(function(d){ return d.section==='ultimatespiderman'; }), 'ultimatespiderman');
           html += catBlock('Fairy Tail', list.filter(function(d){ return d.section==='fairytail'; }), 'fairytail');
+          html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
