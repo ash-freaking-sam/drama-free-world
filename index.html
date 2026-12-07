@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '109';
+      window.__APP_VERSION__ = '110';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">117 dramas</span>
+            <span id="statTotal">118 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2372,6 +2372,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="spyxfamily" type="button">SPY x FAMILY</button>
         <button class="tab" role="tab" aria-selected="false" data-section="dandadan" type="button">DAN DA DAN</button>
         <button class="tab" role="tab" aria-selected="false" data-section="idatenjump" type="button">Idaten Jump</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="attackontitan" type="button">Attack on Titan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2812,6 +2813,8 @@
         { id:'spy-x-family', title:'SPY x FAMILY', section:'spyxfamily', year:2022, rating:8.4, episodes:50, runtime:'24 min', genres:['Animation','Action','Comedy'], keywords:'spy x family spy family anya loid yor forger', grad:'linear-gradient(150deg,#1c3a2a,#2f5d3a 55%,#7fb069)', syn:'Master spy Twilight must build a fake family for his mission — so he adopts Anya, a little girl who can read minds, and marries Yor, a woman who is secretly an assassin. None of them knows the others\u2019 secrets — except Anya, who knows everything.', free:'All 50 episodes (Season 1, 25 + Season 2, 12 + Season 3, 13) free in full on Muse Asia\u2019s YouTube channel — English subtitles, Japanese audio.' },
         { id:'dan-da-dan', title:'DAN DA DAN', section:'dandadan', year:2024, rating:8.4, episodes:24, runtime:'24 min', genres:['Animation','Action','Comedy','Supernatural'], keywords:'dan da dan dandadan momo okarun', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#f59e0b)', syn:'High schooler Momo, from a family of spirit mediums, meets occult geek Okarun — she believes in ghosts but not aliens, he believes in aliens but not ghosts. When both turn out real, Momo awakens a hidden power and Okarun gains a cursed power, and together they fight the paranormal forces threatening their world.', free:'All 24 episodes (Season 1, 12 + Season 2, 12) free in full on Muse Asia\u2019s YouTube channel — English subtitles, Japanese audio.' },
         { id:'idaten-jump', title:'Idaten Jump', section:'idatenjump', year:2005, rating:7.4, episodes:52, runtime:'24 min', genres:['Animation','Action','Adventure','Sports'], keywords:'idaten jump idaten mtb flame kaiser', grad:'linear-gradient(150deg,#0d47a1,#1565c0 55%,#ff8f00)', syn:'Sho Yamato loves mountain biking — until a race with rival Gabu warps him and his friends into the X-Zone, a mysterious world where riders settle everything in Idaten Battles on their MTB bikes. To get home, they must win the battles and collect ten gold emblems.', note:'Episodes are fan uploads — not official. (No official full Hindi episodes on YouTube; from the \u201cIdaten Jump All Episodes In Hindi\u201d fan playlist. The playlist\u2019s 12th video is dead/private and is not counted.)' },
+        // v110: Attack on Titan (Sami's link) — Season 1, 25/25, English dub, official distributor "Anime Manga Official" (channel UCsOtSH0C-hdkaFFDKAxb-jw), all oEmbed-verified at build time (author "Anime Manga Official"). Playlist: "Full Anime | The entire first season of "Attack on Titan" Ep.1~25 (English Dub)" — description says the content is distributed with prior permission from the rights holders, available for a limited time only (until Oct 26, 2027). REPLACES the aborted Hindi v110: only EP1–EP3 of the Hindi dub are Muse Hindi Dub (BD-playable); EP4–EP25 are Muse India (India-only) and Sami declined the partial ("Thak, lagbe na"). Do NOT use any Muse India / Muse Hindi Dub ID here. Rating 8.6 MAL (8.57, ~3,078,740 users). v110 update: Season 3, 22/22 (real EP38–59), [English Sub], official Muse Asia, mapped to keys 26–47 — S2 EN-sub is Muse India (India-only) so S2 stays out; the Roar of Awakening movie recaps it. S4 EN-sub is also Muse India — stays out. In FEF + Shuffle.
+        { id:'attack-on-titan', title:'Attack on Titan', section:'attackontitan', year:2013, rating:8.6, episodes:47, runtime:'24 min', genres:['Animation','Action','Drama','Fantasy'], keywords:'attack on titan aot eren mikasa armin', grad:'linear-gradient(150deg,#1a1a1a,#7f1d1d 55%,#b45309)', syn:'Humanity lives behind three great walls, safe from the giant Titans that devour people — until the Colossal Titan kicks a hole in Wall Maria. Young Eren Yeager watches his home fall and vows to wipe out every last Titan, joining the Survey Corps to fight back.', free:'Season 1 (25 episodes, English dub) + Season 3 (episodes 38–59, English sub) free in full — Season 1 on Anime Manga Official\u2019s YouTube channel, Season 3 on Muse Asia\u2019s. Season 1 is available for a limited time (until Oct 26, 2027, per the uploader). Season 2 is not on YouTube in Bangladesh — the Roar of Awakening movie recaps it. Season 4 is not available.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2859,7 +2862,10 @@
         { id:'doraemon-antarctica', title:'Doraemon the Movie 2017: Great Adventure in the Antarctic Kachi Kochi', section:'doraemon', year:2017, rating:6.5, episodes:1, movie:true, runtime:'1h 41m', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0b2a4a,#1e6fb8 55%,#7cc4e8)', syn:'Unable to stand the summer heat, Doraemon takes Nobita and friends to a huge iceberg — where they find a strange ring frozen in the ice, leading them to a frozen city buried under Antarctica. The 37th Doraemon feature film. Directed by Atsushi Takahashi.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' },
         { id:'doraemon-2112', title:'2112: The Birth of Doraemon', section:'doraemon', year:1995, rating:8.1, episodes:1, movie:true, runtime:'31m', genres:['Animation','Family'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'The origin story of Doraemon: how the blue robotic cat was born in the year 2112, lost his ears, and decided to travel back in time to help Nobita. A 30-minute short film \u2014 not a feature.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' },
         // v107: SPY x FAMILY CODE: White (Sami's link) — full movie, official Muse Asia, EN Sub / JP Dub, oEmbed-verified at build time (author "Muse Asia", title "SPY x FAMILY CODE: White [English Sub]"). IS in the movies section; NOT counted in drama episodes, FEF or Shuffle.
-        { id:'spy-x-family-code-white', title:'SPY x FAMILY CODE: White', section:'spyxfamily', year:2023, rating:8.1, episodes:1, movie:true, runtime:'1h 50m', genres:['Animation','Action','Comedy'], grad:'linear-gradient(150deg,#0b3d3a,#0f766e 55%,#2dd4bf)', syn:'The Forgers head off on a winter family trip — but Loid\u2019s mission, Yor\u2019s cooking and Anya\u2019s curiosity collide into a wild adventure. The first SPY x FAMILY movie. Directed by Takashi Katagiri.', free:'Full movie free on Muse Asia\u2019s YouTube channel — English subtitles, Japanese audio.' }
+        // v107: SPY x FAMILY CODE: White (Sami's link) — full movie, official Muse Asia, EN Sub / JP Dub, oEmbed-verified at build time (author "Muse Asia", title "SPY x FAMILY CODE: White [English Sub]"). IS in the movies section; NOT counted in drama episodes, FEF or Shuffle.
+        { id:'spy-x-family-code-white', title:'SPY x FAMILY CODE: White', section:'spyxfamily', year:2023, rating:8.1, episodes:1, movie:true, runtime:'1h 50m', genres:['Animation','Action','Comedy'], grad:'linear-gradient(150deg,#0b3d3a,#0f766e 55%,#2dd4bf)', syn:'The Forgers head off on a winter family trip — but Loid\u2019s mission, Yor\u2019s cooking and Anya\u2019s curiosity collide into a wild adventure. The first SPY x FAMILY movie. Directed by Takashi Katagiri.', free:'Full movie free on Muse Asia\u2019s YouTube channel — English subtitles, Japanese audio.' },
+        // v110: Attack on Titan Season 2 the Movie: Roar of Awakening (Sami's link) — full movie, official distributor Anime Manga Official (same channel as the S1 episodes), oEmbed-verified at build time (author "Anime Manga Official", title "Full Movie | Attack on Titan Season 2 the Movie: Roar of Awakening (English Dub)", 7150s). The S2 recap compilation movie (Clash of the Titans arc). Poster is a 2:3 blurred-fill rebuild of the video's official Japanese movie key-art maxres thumbnail (no true 2:3 poster found). Rating 8.0 MAL (7.99, ~28,840 users). IS in the movies section; NOT counted in drama episodes, FEF or Shuffle.
+        { id:'attack-on-titan-roar-of-awakening', title:'Attack on Titan Season 2 the Movie: Roar of Awakening', section:'attackontitan', year:2018, rating:8.0, episodes:1, movie:true, runtime:'1h 59m', genres:['Animation','Action','Drama'], grad:'linear-gradient(150deg,#0d0d12,#4a0d0d 55%,#991b1b)', syn:'The second season retold as a feature film: after the Colossal Titan appears inside Wall Rose, Eren and the Survey Corps face the Beast Titan — and a shocking truth about the Titans hiding within the walls themselves. A recap of Season 2, the Clash of the Titans arc.', free:'Full movie free on Anime Manga Official\u2019s YouTube channel — English dubbed.' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -2890,7 +2896,9 @@
         'doraemon-antarctica': { id:'WnDfoSwoL9M', kind:'full', fan:true, fanKind:'Fan upload', label:'Magic Box TV · Hindi dubbed' },
         'doraemon-2112': { id:'Px941QNVRls', kind:'full', fan:true, fanKind:'Fan upload', label:'Anime_hub · Hindi dubbed' },
         // v107: CODE: White — full movie, official Muse Asia, EN Sub / JP Dub, oEmbed-verified at build time.
-        'spy-x-family-code-white': { id:'sCfNDQmoxkA', kind:'full', label:'Muse Asia · SPY x FAMILY CODE: White' }
+        'spy-x-family-code-white': { id:'sCfNDQmoxkA', kind:'full', label:'Muse Asia · SPY x FAMILY CODE: White' },
+        // v110: Roar of Awakening — full movie, official distributor Anime Manga Official, English dub, oEmbed-verified at build time.
+        'attack-on-titan-roar-of-awakening': { id:'PvvQZInIagQ', kind:'full', label:'Anime Manga Official · Attack on Titan Season 2 the Movie: Roar of Awakening' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -2900,7 +2908,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -2988,6 +2996,14 @@
           var n = ep <= 25 ? ep : (ep <= 37 ? ep - 25 : ep - 37);
           return s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
+        // v110: Attack on Titan — keys 1-25 = S1 (English dub),
+        // keys 26-47 = S3 (real EP38-59, English sub; S2 is
+        // absent), so episodes read "S1 EP01" .. "S3 EP22".
+        if (d && d.id === 'attack-on-titan') {
+          var s = ep <= 25 ? 'S1' : 'S3';
+          var n = ep <= 25 ? ep : ep - 25;
+          return s + ' EP' + (n < 10 ? '0' + n : '' + n);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3002,6 +3018,7 @@
         if (d && d.id === 'you-and-i-are-polar-opposites') return epLabel(d, ep);
         if (d && d.id === 'spy-x-family') return epLabel(d, ep);
         if (d && d.id === 'dan-da-dan') return epLabel(d, ep);
+        if (d && d.id === 'attack-on-titan') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -7175,6 +7192,57 @@
           51: { id: 'sMBYewqnkHk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 51' },
           52: { id: 'F0LX5nfpP34', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 52' }
         },
+        // v110: Attack on Titan S1 (Sami's link) — 25/25, English dub, official distributor "Anime Manga Official" (channel UCsOtSH0C-hdkaFFDKAxb-jw). All 25 IDs oEmbed-verified at build time (author "Anime Manga Official", titles 'Full Anime | "Attack on Titan" Season 1 Ep.N (English Dub)'). Playlist description: distributed with prior permission from the rights holders, available for a limited time only (until Oct 26, 2027). REPLACES the aborted Hindi v110 — do NOT use any Muse India / Muse Hindi Dub ID. Rating 8.6 MAL. In FEF + Shuffle.
+        'attack-on-titan': {
+          1: { id: 'OEdHsZbJHrk', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 1' },
+          2: { id: '75ccB77BtF4', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 2' },
+          3: { id: 'mOmhQ54MwG4', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 3' },
+          4: { id: 'Opr5daXls8g', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 4' },
+          5: { id: '63I9FCeqq3s', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 5' },
+          6: { id: '0nj6gcRzz-8', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 6' },
+          7: { id: 'IODkNroPobU', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 7' },
+          8: { id: '8oDxmZ27SMU', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 8' },
+          9: { id: '91x-5X_-Qgs', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 9' },
+          10: { id: 'vGXsywjZtuA', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 10' },
+          11: { id: 'J1kQNIjhX5s', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 11' },
+          12: { id: '80WN7yqS_t4', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 12' },
+          13: { id: 'pN7XzG7tnYM', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 13' },
+          14: { id: '7Ji3R8U6R_U', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 14' },
+          15: { id: 'hFsHqFN2Rx0', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 15' },
+          16: { id: 'OJX9eDQS1pw', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 16' },
+          17: { id: 'LXDl3o3vziM', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 17' },
+          18: { id: '37z06Cfp50g', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 18' },
+          19: { id: 'XvuE2Y-KI70', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 19' },
+          20: { id: 'XGs5_3eRiKg', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 20' },
+          21: { id: 'PCAYYpdsyug', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 21' },
+          22: { id: '0LOj77HhBaM', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 22' },
+          23: { id: 'GVnpKGv0Bdk', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 23' },
+          24: { id: 'NScjSMllgl8', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 24' },
+          25: { id: 'DuyUywyuEeA', kind: 'full', label: 'Anime Manga Official · Full Episode · Episode 25' },
+          // v110 (update): Season 3 — 22/22, [English Sub], official Muse Asia (channel UCGbshtvS9t-8CW11W7TooQg), all oEmbed-verified at build time (author "Muse Asia", titles 'Attack on Titan - Episode NN (S3E0N) [English Sub]'). Mapped to contiguous keys 26-47 (real EP38-59; S2 EP26-37 is absent — S2 EN-sub is Muse India, India-only, so S2 stays out; the Roar of Awakening movie recaps it). Do NOT use the AniLove catalogue's S3 EN-sub IDs — those are Muse India, India-only. S4 EN-sub is also Muse India — stays out.
+          26: { id: 'Bx0JEOXfRQY', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 1' },
+          27: { id: '73Bk8zIAwb8', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 2' },
+          28: { id: 'MCrQjTRKUcM', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 3' },
+          29: { id: 'vSIZY806ipQ', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 4' },
+          30: { id: '8WYQHXrWYw8', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 5' },
+          31: { id: 'e-D1GsaTq9s', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 6' },
+          32: { id: '3RL7mXX1bWE', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 7' },
+          33: { id: 'c03S2WSQ8xU', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 8' },
+          34: { id: 'Po30_DTJhVI', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 9' },
+          35: { id: 'Pii3_l78f_E', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 10' },
+          36: { id: 'qYyzHmIHpTI', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 11' },
+          37: { id: '7B9iHd4o4M0', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 12' },
+          38: { id: '12Dd5FCBE7k', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 13' },
+          39: { id: 'mZ1zc-gsTog', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 14' },
+          40: { id: 'vOhGlzpAdlk', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 15' },
+          41: { id: 'zoKuA_iMz4k', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 16' },
+          42: { id: 'Q86fwfiYRMA', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 17' },
+          43: { id: 'fOJIfJnad_0', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 18' },
+          44: { id: 'JGp5WdsnmXo', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 19' },
+          45: { id: 'Xm3B9iWAdCI', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 20' },
+          46: { id: 'nccIXG828Pc', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 21' },
+          47: { id: 'FdocyFEFFVw', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 3 Episode 22' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -7615,7 +7683,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -9640,11 +9708,13 @@
               var mq0bey = mq0.filter(function(m){ return m.section==='beyblade'; });
               var mq0dor = mq0.filter(function(m){ return m.section==='doraemon'; });
               var mq0spy = mq0.filter(function(m){ return m.section==='spyxfamily'; });
+              var mq0aot = mq0.filter(function(m){ return m.section==='attackontitan'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mq0dor.length) mhtml0 += movieSectionBlock('Doraemon', mq0dor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
               if (mq0spy.length) mhtml0 += movieSectionBlock('SPY x FAMILY Movie', mq0spy);
+              if (mq0aot.length) mhtml0 += movieSectionBlock('Attack on Titan Movie', mq0aot);
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -9711,6 +9781,7 @@
           html += catBlock('SPY x FAMILY', list.filter(function(d){ return d.section==='spyxfamily'; }), 'spyxfamily');
           html += catBlock('DAN DA DAN', list.filter(function(d){ return d.section==='dandadan'; }), 'dandadan');
           html += catBlock('Idaten Jump', list.filter(function(d){ return d.section==='idatenjump'; }), 'idatenjump');
+          html += catBlock('Attack on Titan', list.filter(function(d){ return d.section==='attackontitan'; }), 'attackontitan');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
@@ -9718,6 +9789,7 @@
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.', 'beyblade');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.', 'doraemon');
           html += movieSectionBlock('SPY x FAMILY Movie', MOVIES.filter(function(m){ return m.section==='spyxfamily'; }), null, 'spyxfamily');
+          html += movieSectionBlock('Attack on Titan Movie', MOVIES.filter(function(m){ return m.section==='attackontitan'; }), null, 'attackontitan');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -9730,6 +9802,10 @@
             var sm = MOVIES.filter(function(m){ return m.section==='spyxfamily' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (sm.length) el.innerHTML += movieSectionBlock('SPY x FAMILY Movie', sm);
           }
+          if (state.section === 'attackontitan') {
+            var am = MOVIES.filter(function(m){ return m.section==='attackontitan' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (am.length) el.innerHTML += movieSectionBlock('Attack on Titan Movie', am);
+          }
           // v48: a home search also matches Japanese Movies.
           if (q && state.section === 'home') {
             var mq = MOVIES.filter(function(m) { return norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1; });
@@ -9738,10 +9814,12 @@
               var mqbey = mq.filter(function(m){ return m.section==='beyblade'; });
               var mqdor = mq.filter(function(m){ return m.section==='doraemon'; });
               var mqspy = mq.filter(function(m){ return m.section==='spyxfamily'; });
+              var mqaot = mq.filter(function(m){ return m.section==='attackontitan'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
               if (mqspy.length) el.innerHTML += movieSectionBlock('SPY x FAMILY Movie', mqspy);
+              if (mqaot.length) el.innerHTML += movieSectionBlock('Attack on Titan Movie', mqaot);
             }
           }
         }
