@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '115';
+      window.__APP_VERSION__ = '116';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">121 dramas</span>
+            <span id="statTotal">122 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2376,6 +2376,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="bakugan" type="button">Bakugan Battle Brawlers</button>
         <button class="tab" role="tab" aria-selected="false" data-section="scooby" type="button">Scooby-Doo! Mystery Incorporated</button>
         <button class="tab" role="tab" aria-selected="false" data-section="phineasandferb" type="button">Phineas and Ferb</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="dinosaurking" type="button">Dinosaur King</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2823,6 +2824,8 @@
         { id:'scooby-doo-mystery-incorporated', title:'Scooby-Doo! Mystery Incorporated', section:'scooby', year:2010, rating:8.2, episodes:10, runtime:'22 min', genres:['Animation','Comedy','Mystery'], keywords:'scooby doo mystery incorporated shaggy velma fred daphne', grad:'linear-gradient(150deg,#06281f,#0f766e 55%,#a3e635)', syn:'Scooby-Doo and the Mystery Inc. gang \u2014 Fred, Daphne, Velma, Shaggy and Scooby \u2014 return to their hometown of Crystal Cove, the most haunted place on Earth, where a new mystery lurks around every corner and an old secret ties them all together.', free:'Only 10 of 52 episodes are officially on YouTube \u2014 5 from Season 1 and 5 from Season 2, free in full on Boomerang UK\u2019s official YouTube channel \u2014 English audio. The rest of the series is not officially on YouTube.' },
         // v115: Phineas and Ferb (Sami's choice, 2026-12-08: "S4 / S5 Also Mission Marvel Star Wars") — 30 official full episodes on Disney Channel Animation (channel UCw7SNYrYei7F5ttQO3o-rpA). Season 1 complete 26/26 (Disney Channel's own S1 E1-E26 labels; E14 "Dude, We're Getting the Band Back Together" has no S/E in its upload title but is Disney's S1E14 per Wikipedia production order, prod 114 — verified). Season 4: only the two 1-hour specials — Mission Marvel (S4 E11) + Star Wars (S4 E40 per the upload's own label; Wikipedia production order lists the special as S4 episodes 31/32, TVMaze segment #41 — app follows the uploader's numbering). Season 5: E1 "Summer is Starting Right Now" + E20 "Vendpocalypse: The Musical" (Wikipedia S5 No. 20). All 30 IDs oEmbed-verified at build time (200, author "Disney Channel Animation"). Sami tap-tested S1E1 in Bangladesh: PLAYS. EXCLUDED: "Perry and Candace Switch Bodies" (701s = single 11-min segment, not a full episode), all holiday/Halloween/summer compilations, the LIVE stream, Chibiverse. Rating 8.1 IMDb. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'phineas-and-ferb', title:'Phineas and Ferb', section:'phineasandferb', year:2007, rating:8.1, episodes:30, runtime:'22 min', genres:['Animation','Comedy','Family'], keywords:'phineas and ferb perry platypus candace doofenshmirtz', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#facc15)', syn:'Stepbrothers Phineas and Ferb make every day of summer vacation the best day ever \u2014 building wild inventions in the backyard while their big sister Candace tries to bust them, and their pet platypus Perry secretly fights the evil Dr. Doofenshmirtz as Agent P. The series returned in 2025 with a new season after a ten-year break.', free:'Season 1 complete (26 episodes) + Season 4 specials Mission Marvel and Star Wars + Season 5 episodes 1 and 20, free in full on Disney Channel\u2019s official YouTube channel \u2014 English audio. Seasons 2\u20133 are not officially on YouTube.' },
+        // v116: Dinosaur King (Sami's choice, 2026-12-08: "English fan 79 ta add koro") — Seasons 1-2, 79/79, English dub, FAN uploads from "The_Korean_Guy01" (channel UCVurPNSJ-X1KRmtu4T1sApw). 0 official full episodes of Dinosaur King on YouTube. All 79 IDs oEmbed-verified at build time (200, author "The_Korean_Guy01"). S1 EP02-EP06 are [Reupload] versions on the same channel. Sami chose the English fan run over the Hindi fan run (20 scattered episodes on the "Dinosaur King" channel) — Hindi IDs NOT used. Rating 6.5 MAL (6.53, ~18,700 users). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+        { id:'dinosaur-king', title:'Dinosaur King', section:'dinosaurking', year:2007, rating:6.5, episodes:79, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'dinosaur king max rex ace chomp', grad:'linear-gradient(150deg,#14532d,#16a34a 55%,#facc15)', syn:'Max, Rex and Zoe are three kids who find mysterious stone tablets and dinosaur cards that bring dinosaurs back to life. With their partners Chomp, Ace and Paris, they travel the world collecting the cards — and battle the Alpha Gang, who want the dinosaurs for themselves.', note:'Episodes are fan uploads — not official. (No official full episodes of Dinosaur King on YouTube; from the fan channel \u201cThe_Korean_Guy01\u201d, English dubbed. The Hindi fan run was not used.)' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2916,7 +2919,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3037,6 +3040,13 @@
           if (ep === 29) return 'S5 EP01';
           return 'S5 EP20';
         }
+        // v116: Dinosaur King — keys 1-49 = S1, 50-79 = S2,
+        // so episodes read "S1 EP01" .. "S2 EP30".
+        if (d && d.id === 'dinosaur-king') {
+          var s = ep <= 49 ? 'S1' : 'S2';
+          var n = ep <= 49 ? ep : ep - 49;
+          return s + ' EP' + (n < 10 ? '0' + n : '' + n);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3055,6 +3065,7 @@
         if (d && d.id === 'ryukendo') return epLabel(d, ep);
         if (d && d.id === 'scooby-doo-mystery-incorporated') return epLabel(d, ep);
         if (d && d.id === 'phineas-and-ferb') return epLabel(d, ep);
+        if (d && d.id === 'dinosaur-king') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -7421,6 +7432,88 @@
           29: { id: '9Wq9gNnspYc', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 5 Episode 1' },
           30: { id: 'cUWne95zor8', kind: 'full', label: 'Disney Channel Animation \u00b7 Full Episode \u00b7 Season 5 Episode 20 \u00b7 Vendpocalypse: The Musical' }
         },
+        'dinosaur-king': {
+          // v116: Dinosaur King (2007-2008) — Seasons 1-2, 79/79 fan-uploaded English-dubbed full episodes from Sami's choice, fan channel "The_Korean_Guy01" (UCVurPNSJ-X1KRmtu4T1sApw). Sami chose "English fan 79 ta add koro" (2026-12-08). 0 official full episodes of Dinosaur King on YouTube. All 79 IDs oEmbed-verified at build time (200, author "The_Korean_Guy01"). S1 EP02-EP06 are [Reupload] versions on the same channel. Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. NOTE: kind is 'fan' (not 'full') — the only fan entry using kind 'fan'; Bakugan/Idaten Jump/Ryukendo/Kamen Rider use kind 'full' + fan: true. Either way the Shuffle pool only draws from FULL_EPISODE_DRAMAS, and the player label shows fanKind when fan is true.
+          1: { id: 'gljGaz7arVU', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 1' },
+          2: { id: 'ZELWZs9796s', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 2' },
+          3: { id: 'bXw-8II2kN8', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 3' },
+          4: { id: 'HfgOHKKstBE', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 4' },
+          5: { id: 'Ox9GzsWEX-E', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 5' },
+          6: { id: 'tnUcNKJtAQQ', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 6' },
+          7: { id: 'Da4-DGcbCkg', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 7' },
+          8: { id: 'PB1vfDXLBQU', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 8' },
+          9: { id: 'Qj6puI9EoxU', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 9' },
+          10: { id: 'sa1f9LTP0JQ', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 10' },
+          11: { id: 'ESZz64bunpY', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 11' },
+          12: { id: '6jMMi04YiTY', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 12' },
+          13: { id: 'MOHlIPujyRI', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 13' },
+          14: { id: 'XBM0oWrnIkk', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 14' },
+          15: { id: 'R8IW7yV4ZU8', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 15' },
+          16: { id: 'q9e5G0qwIXg', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 16' },
+          17: { id: 'njYDwdgxLA0', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 17' },
+          18: { id: '88QobC_FiZo', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 18' },
+          19: { id: 'jCZBoKqqohw', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 19' },
+          20: { id: 'bexGcb6Ie-Y', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 20' },
+          21: { id: 'IUVedV7lwcw', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 21' },
+          22: { id: 'JdjJTk1E8PE', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 22' },
+          23: { id: 'G8kZ4YK8z_k', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 23' },
+          24: { id: 'cdBC6Vcv8O0', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 24' },
+          25: { id: 'CVSp81rxpx0', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 25' },
+          26: { id: 'leqez3bDAbs', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 26' },
+          27: { id: 'KHt9UiOzTNI', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 27' },
+          28: { id: 'LGU6l_8jBoo', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 28' },
+          29: { id: 'iai6HSanSPg', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 29' },
+          30: { id: 'jBJHkCwC6Oo', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 30' },
+          31: { id: 'Ru0bFGrSuVs', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 31' },
+          32: { id: 'nr-DYDiWOo4', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 32' },
+          33: { id: 'o3USHN7G3Ck', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 33' },
+          34: { id: '3RyHKVTlDqM', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 34' },
+          35: { id: 'a-Gc2mJV1Ig', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 35' },
+          36: { id: '3hdJ0wVDQJY', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 36' },
+          37: { id: 'ip9wc5fByFg', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 37' },
+          38: { id: 'KlcFeh0AnXQ', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 38' },
+          39: { id: '2L6n1fAIFJ4', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 39' },
+          40: { id: 'ml827JZ6ZdU', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 40' },
+          41: { id: 'YNBfuN7e3ik', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 41' },
+          42: { id: 'jpgC6UYu3m0', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 42' },
+          43: { id: 'oA96BhyEFro', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 43' },
+          44: { id: 'y9cOWkGLPt4', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 44' },
+          45: { id: 'vt7SwJrrq5M', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 45' },
+          46: { id: 'CUmuXGzySX8', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 46' },
+          47: { id: 'EFc-nvNI06M', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 47' },
+          48: { id: '-1oAP8Pw19k', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 48' },
+          49: { id: 'Np9K40FEpc8', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 1 Episode 49' },
+          50: { id: 'VdjZantwFuM', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 1' },
+          51: { id: 'TSScZ5_oyMk', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 2' },
+          52: { id: '3ERXMfYYEVg', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 3' },
+          53: { id: 'J0mIo0YCzOo', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 4' },
+          54: { id: 'KA2BLGdHQjI', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 5' },
+          55: { id: 'X3bsYEFKUtk', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 6' },
+          56: { id: '7qHdcQJ__m0', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 7' },
+          57: { id: 'zqDrrdTzLow', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 8' },
+          58: { id: '2tAe1fiFMx8', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 9' },
+          59: { id: '3YnhpQF04Nc', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 10' },
+          60: { id: 'wO4P-tJhKJQ', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 11' },
+          61: { id: '_yFaK4XWfvY', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 12' },
+          62: { id: 'AXE0jLk0z3E', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 13' },
+          63: { id: 'lmj8j8eTK3Y', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 14' },
+          64: { id: 'WJAQb17XrFI', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 15' },
+          65: { id: 'zu5iZL45oF0', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 16' },
+          66: { id: 'blfqoIviVuo', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 17' },
+          67: { id: 'jGzdFZOvP7k', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 18' },
+          68: { id: '69uOQUSFXhg', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 19' },
+          69: { id: 'Azd3N_q4aQM', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 20' },
+          70: { id: 'OaE6AbuiUVY', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 21' },
+          71: { id: 'JxRB4fcM-X4', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 22' },
+          72: { id: '4MPjhFKWogs', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 23' },
+          73: { id: 'flIHIV-Nz6k', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 24' },
+          74: { id: 'lcp7wi6wRDY', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 25' },
+          75: { id: '7hMwPHVtMvE', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 26' },
+          76: { id: 'YdhZPxZqMVA', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 27' },
+          77: { id: 'HAh932F0V5c', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 28' },
+          78: { id: 'gvn4ZHs-aAk', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 29' },
+          79: { id: 'yDZvi6Kkn4o', kind: 'fan', fan: true, fanKind: 'Fan upload', label: 'The_Korean_Guy01 \u00b7 Fan upload \u00b7 Season 2 Episode 30' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -9963,6 +10056,7 @@
           html += catBlock('Bakugan Battle Brawlers', list.filter(function(d){ return d.section==='bakugan'; }), 'bakugan');
           html += catBlock('Scooby-Doo! Mystery Incorporated', list.filter(function(d){ return d.section==='scooby'; }), 'scooby');
           html += catBlock('Phineas and Ferb', list.filter(function(d){ return d.section==='phineasandferb'; }), 'phineasandferb');
+          html += catBlock('Dinosaur King', list.filter(function(d){ return d.section==='dinosaurking'; }), 'dinosaurking');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
