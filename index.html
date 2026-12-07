@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '106';
+      window.__APP_VERSION__ = '107';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">114 dramas</span>
+            <span id="statTotal">115 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2369,6 +2369,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="jujutsukaisen" type="button">Jujutsu Kaisen</button>
         <button class="tab" role="tab" aria-selected="false" data-section="myheroacademia" type="button">My Hero Academia</button>
         <button class="tab" role="tab" aria-selected="false" data-section="polaropposites" type="button">You and I Are Polar Opposites</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="spyxfamily" type="button">SPY x FAMILY</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2806,6 +2807,7 @@
         { id:'jujutsu-kaisen', title:'Jujutsu Kaisen', section:'jujutsukaisen', year:2020, rating:8.6, episodes:47, runtime:'24 min', genres:['Animation','Action','Supernatural'], keywords:'jujutsu kaisen jjk yuji sukuna gojo megumi nobara', grad:'linear-gradient(150deg,#2b0a0a,#6d1a1a 55%,#b91c1c)', syn:'Yuji Itadori swallows a cursed finger and becomes the vessel of the legendary curse Ryomen Sukuna. To protect humanity, he joins Tokyo Jujutsu High, where alongside Megumi Fushiguro and Nobara Kugisaki — and under the strongest sorcerer, Satoru Gojo — he battles deadly cursed spirits.', free:'All 47 episodes (Season 1, 24 + Season 2, 23) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed. Season 2: Hidden Inventory arc EP25–29 + Shibuya Incident arc EP30–47.' },
         { id:'my-hero-academia', title:'My Hero Academia', section:'myheroacademia', year:2016, rating:8.6, episodes:38, runtime:'24 min', genres:['Animation','Action','Superhero'], keywords:'my hero academia mha deku midoriya all might bakugo', grad:'linear-gradient(150deg,#0b3d2e,#14532d 55%,#22c55e)', syn:'A superhero-admiring boy enrolls in a prestigious hero academy and learns what it really means to be a hero, after the strongest superhero grants him his own powers.', free:'All 38 episodes (Season 1, 13 + Season 2, 25) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
         { id:'you-and-i-are-polar-opposites', title:'You and I Are Polar Opposites', section:'polaropposites', year:2026, rating:8.3, episodes:25, runtime:'24 min', genres:['Animation','Romance','Comedy'], keywords:'you and i are polar opposites polar opposites seihantai', grad:'linear-gradient(150deg,#880e4f,#d81b60 55%,#f48fb1)', syn:'A heartwarming romantic comedy about two classmates who couldn\u2019t be more different — one energetic and expressive, the other calm and reserved. As their worlds collide, small everyday moments slowly turn into meaningful connections.', free:'All 25 episodes (Season 1, 12 + Season 2, 13) free in full on Ani-One India\u2019s YouTube channel — English subtitles, Japanese audio.' },
+        { id:'spy-x-family', title:'SPY x FAMILY', section:'spyxfamily', year:2022, rating:8.4, episodes:37, runtime:'24 min', genres:['Animation','Action','Comedy'], keywords:'spy x family spy family anya loid yor forger', grad:'linear-gradient(150deg,#1c3a2a,#2f5d3a 55%,#7fb069)', syn:'Master spy Twilight must build a fake family for his mission — so he adopts Anya, a little girl who can read minds, and marries Yor, a woman who is secretly an assassin. None of them knows the others\u2019 secrets — except Anya, who knows everything.', free:'All 37 episodes (Season 1, 25 + Season 2, 12) free in full on Muse Asia\u2019s YouTube channel — English subtitles, Japanese audio. Seasons 1 and 2 only — Season 3 is not on YouTube in Bangladesh.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2851,7 +2853,9 @@
         { id:'beyblade-metal-fight-movie', title:'Beyblade: Metal Fight \u2014 The Movie', section:'beyblade', year:2010, rating:6.3, episodes:1, movie:true, runtime:'1h 16m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0b2a4a,#1e6fb8 55%,#e8a33d)', syn:'It\u2019s summer vacation! Gingka and his friends enter a Beyblade tournament \u2014 until Helios, a mysterious youth with the legendary Sol Blaze, stands in their way. As Gingka vs. Helios unfolds, extreme weather develops across the world. Also known as Metal Fight Beyblade vs the Sun: Sol Blaze, the Scorching-Hot Invader. Directed by Kunihisa Sugishima and Yoshinori Odaka.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' },
         // v58: Doraemon movies (Sami asked for Doraemon) — Hindi fan dubs, NOT official; fanKind 'Fan upload', NOT in FULL_EPISODE_DRAMAS. Hindi EPISODES were NOT added (scattered across ~50 tiny fan channels, mostly 11-min half-episodes, deletion-prone).
         { id:'doraemon-antarctica', title:'Doraemon the Movie 2017: Great Adventure in the Antarctic Kachi Kochi', section:'doraemon', year:2017, rating:6.5, episodes:1, movie:true, runtime:'1h 41m', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0b2a4a,#1e6fb8 55%,#7cc4e8)', syn:'Unable to stand the summer heat, Doraemon takes Nobita and friends to a huge iceberg — where they find a strange ring frozen in the ice, leading them to a frozen city buried under Antarctica. The 37th Doraemon feature film. Directed by Atsushi Takahashi.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' },
-        { id:'doraemon-2112', title:'2112: The Birth of Doraemon', section:'doraemon', year:1995, rating:8.1, episodes:1, movie:true, runtime:'31m', genres:['Animation','Family'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'The origin story of Doraemon: how the blue robotic cat was born in the year 2112, lost his ears, and decided to travel back in time to help Nobita. A 30-minute short film \u2014 not a feature.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' }
+        { id:'doraemon-2112', title:'2112: The Birth of Doraemon', section:'doraemon', year:1995, rating:8.1, episodes:1, movie:true, runtime:'31m', genres:['Animation','Family'], grad:'linear-gradient(150deg,#123a3d,#1f7070 55%,#45a3a3)', syn:'The origin story of Doraemon: how the blue robotic cat was born in the year 2112, lost his ears, and decided to travel back in time to help Nobita. A 30-minute short film \u2014 not a feature.', free:'Full movie in Hindi \u2014 Hindi dubbed by fans, not an official upload.', watchNote:'Hindi dubbed' },
+        // v107: SPY x FAMILY CODE: White (Sami's link) — full movie, official Muse Asia, EN Sub / JP Dub, oEmbed-verified at build time (author "Muse Asia", title "SPY x FAMILY CODE: White [English Sub]"). IS in the movies section; NOT counted in drama episodes, FEF or Shuffle.
+        { id:'spy-x-family-code-white', title:'SPY x FAMILY CODE: White', section:'spyxfamily', year:2023, rating:8.1, episodes:1, movie:true, runtime:'1h 50m', genres:['Animation','Action','Comedy'], grad:'linear-gradient(150deg,#0b3d3a,#0f766e 55%,#2dd4bf)', syn:'The Forgers head off on a winter family trip — but Loid\u2019s mission, Yor\u2019s cooking and Anya\u2019s curiosity collide into a wild adventure. The first SPY x FAMILY movie. Directed by Takashi Katagiri.', free:'Full movie free on Muse Asia\u2019s YouTube channel — English subtitles, Japanese audio.' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -2880,7 +2884,9 @@
         'beyblade-metal-fight-movie': { id:'M7pIua00dXw', kind:'full', fan:true, fanKind:'Fan upload', label:'A-FANS STUDIO · Hindi dubbed' },
         // v58: Doraemon movies — both re-verified at build time via oEmbed (author + title) and duration (Antarctica 6054s, 2112 1838s). Backups for Antarctica (same film, other fan channels): KC5-O-GB8OA (Ibrar juni vlogs), DTVjVDTbCE0 (Doremon reels pk official), 0i_0Lc6cxc4 (xoqt).
         'doraemon-antarctica': { id:'WnDfoSwoL9M', kind:'full', fan:true, fanKind:'Fan upload', label:'Magic Box TV · Hindi dubbed' },
-        'doraemon-2112': { id:'Px941QNVRls', kind:'full', fan:true, fanKind:'Fan upload', label:'Anime_hub · Hindi dubbed' }
+        'doraemon-2112': { id:'Px941QNVRls', kind:'full', fan:true, fanKind:'Fan upload', label:'Anime_hub · Hindi dubbed' },
+        // v107: CODE: White — full movie, official Muse Asia, EN Sub / JP Dub, oEmbed-verified at build time.
+        'spy-x-family-code-white': { id:'sCfNDQmoxkA', kind:'full', label:'Muse Asia · SPY x FAMILY CODE: White' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -2890,7 +2896,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -2963,6 +2969,13 @@
           var n = ep <= 12 ? ep : ep - 12;
           return s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
+        // v107: SPY x FAMILY — keys 1-25 = S1, 26-37 = S2,
+        // so episodes read "S1 EP01" .. "S2 EP12".
+        if (d && d.id === 'spy-x-family') {
+          var s = ep <= 25 ? 'S1' : 'S2';
+          var n = ep <= 25 ? ep : ep - 25;
+          return s + ' EP' + (n < 10 ? '0' + n : '' + n);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -2975,6 +2988,7 @@
         if (d && d.id === 'jujutsu-kaisen') return epLabel(d, ep);
         if (d && d.id === 'my-hero-academia') return epLabel(d, ep);
         if (d && d.id === 'you-and-i-are-polar-opposites') return epLabel(d, ep);
+        if (d && d.id === 'spy-x-family') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -7012,6 +7026,46 @@
           24: { id: 'NNEHzVK14PI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 12' },
           25: { id: 'Z-9YuT-SaRg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 13' }
         },
+        'spy-x-family': {
+          // v107: SPY x FAMILY (2022) — Seasons 1+2, 37/37 official EN Sub / JP Dub full episodes on Muse Asia (channel UCGbshtvS9t-8CW11W7TooQg), all oEmbed-verified at build time (author "Muse Asia"). S1 keys 1-25 (titles "SPY×FAMILY - Episode NN [English Sub]"); S2 keys 26-37 (titles "SPY×FAMILY - Episode NN (S2ENN) [English Sub]", playlist "SPY×FAMILY Season2 [English Sub]" PLwLSw1_eDZl29jJI3xLiviArPPoyC7EQp, Sami's link). Sami tap-tested S1 EP1 on his phone in Bangladesh — it PLAYS. The Hindi dub of all 3 seasons is on Muse India but geo-blocked to India (Sami tap-tested: does NOT play in Bangladesh), so NO Muse India IDs are used here; S3 EN Sub is on Muse India too, so this entry is Seasons 1+2 only. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'h_tL16PZ0IE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 1' },
+          2: { id: 'NIgOI38wYzc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 2' },
+          3: { id: 'ziiXFMl2nto', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 3' },
+          4: { id: '0V9Z--9wiLo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 4' },
+          5: { id: 'iuWEhuT8EFk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 5' },
+          6: { id: '-4JBrnZbJKQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 6' },
+          7: { id: 'EnhaNyRj-Zw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 7' },
+          8: { id: 'u4JGQH7S69o', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 8' },
+          9: { id: 'aU9lnYcJ0mA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 9' },
+          10: { id: '_UlrwZOAJVs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 10' },
+          11: { id: 'Dmin_CIjSp8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 11' },
+          12: { id: 'BQaowAHHc2k', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 12' },
+          13: { id: 'odwmQQZWuvo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 13' },
+          14: { id: 'Ra_1rACtfMU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 14' },
+          15: { id: 'e5FeX8M1HRQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 15' },
+          16: { id: 'FrvIhJ3AVA8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 16' },
+          17: { id: 'eoxXSHvIIAQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 17' },
+          18: { id: 's1HoravTVfs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 18' },
+          19: { id: '_8933fMmtUQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 19' },
+          20: { id: 'lVpVCdGqW4c', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 20' },
+          21: { id: '7UPhwtaWZIg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 21' },
+          22: { id: 'ePPowdWQlxQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 22' },
+          23: { id: '6INXx_U7PdM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 23' },
+          24: { id: 'XrwPBNKU7cQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 24' },
+          25: { id: 'ly2ZhjGGx50', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 25' },
+          26: { id: 'DXiywPWDnqA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 1' },
+          27: { id: 'Ja70oDrRlws', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 2' },
+          28: { id: 'F-7zShHDXWA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 3' },
+          29: { id: '_sXq1pbDxNg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 4' },
+          30: { id: 'ROBKU3AqW70', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 5' },
+          31: { id: '_7Ddnmy34Eo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 6' },
+          32: { id: 'O3STlMz4tXk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 7' },
+          33: { id: 'Xwfqz4VnhGQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 8' },
+          34: { id: '9cmQauxwCBs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 9' },
+          35: { id: 'PFUecRko9d4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 10' },
+          36: { id: '0S9QYZHNmwI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 11' },
+          37: { id: 'PVsCgHAn8K0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 12' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -7452,7 +7506,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -9476,10 +9530,12 @@
               var mq0jp = mq0.filter(function(m){ return m.section==='jpmovies'; });
               var mq0bey = mq0.filter(function(m){ return m.section==='beyblade'; });
               var mq0dor = mq0.filter(function(m){ return m.section==='doraemon'; });
+              var mq0spy = mq0.filter(function(m){ return m.section==='spyxfamily'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mq0dor.length) mhtml0 += movieSectionBlock('Doraemon', mq0dor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
+              if (mq0spy.length) mhtml0 += movieSectionBlock('SPY x FAMILY Movie', mq0spy);
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -9543,12 +9599,14 @@
           html += catBlock('Jujutsu Kaisen', list.filter(function(d){ return d.section==='jujutsukaisen'; }), 'jujutsukaisen');
           html += catBlock('My Hero Academia', list.filter(function(d){ return d.section==='myheroacademia'; }), 'myheroacademia');
           html += catBlock('You and I Are Polar Opposites', list.filter(function(d){ return d.section==='polaropposites'; }), 'polaropposites');
+          html += catBlock('SPY x FAMILY', list.filter(function(d){ return d.section==='spyxfamily'; }), 'spyxfamily');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }), null, 'jpmovies');
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.', 'beyblade');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.', 'doraemon');
+          html += movieSectionBlock('SPY x FAMILY Movie', MOVIES.filter(function(m){ return m.section==='spyxfamily'; }), null, 'spyxfamily');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -9557,6 +9615,10 @@
             var bm = MOVIES.filter(function(m){ return m.section==='beyblade' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (bm.length) el.innerHTML += movieSectionBlock('Beyblade Movie', bm, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
           }
+          if (state.section === 'spyxfamily') {
+            var sm = MOVIES.filter(function(m){ return m.section==='spyxfamily' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (sm.length) el.innerHTML += movieSectionBlock('SPY x FAMILY Movie', sm);
+          }
           // v48: a home search also matches Japanese Movies.
           if (q && state.section === 'home') {
             var mq = MOVIES.filter(function(m) { return norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1; });
@@ -9564,9 +9626,11 @@
               var mqjp = mq.filter(function(m){ return m.section==='jpmovies'; });
               var mqbey = mq.filter(function(m){ return m.section==='beyblade'; });
               var mqdor = mq.filter(function(m){ return m.section==='doraemon'; });
+              var mqspy = mq.filter(function(m){ return m.section==='spyxfamily'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
+              if (mqspy.length) el.innerHTML += movieSectionBlock('SPY x FAMILY Movie', mqspy);
             }
           }
         }
