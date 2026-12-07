@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '113';
+      window.__APP_VERSION__ = '114';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">119 dramas</span>
+            <span id="statTotal">120 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2374,6 +2374,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="idatenjump" type="button">Idaten Jump</button>
         <button class="tab" role="tab" aria-selected="false" data-section="attackontitan" type="button">Attack on Titan</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bakugan" type="button">Bakugan Battle Brawlers</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="scooby" type="button">Scooby-Doo! Mystery Incorporated</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2818,6 +2819,7 @@
         { id:'attack-on-titan', title:'Attack on Titan', section:'attackontitan', year:2013, rating:8.6, episodes:94, runtime:'24 min', genres:['Animation','Action','Drama','Fantasy'], keywords:'attack on titan aot eren mikasa armin', grad:'linear-gradient(150deg,#1a1a1a,#7f1d1d 55%,#b45309)', syn:'Humanity lives behind three great walls, safe from the giant Titans that devour people — until the Colossal Titan kicks a hole in Wall Maria. Young Eren Yeager watches his home fall and vows to wipe out every last Titan, joining the Survey Corps to fight back.', free:'All 4 seasons. Season 1 English dub; Seasons 2\u20134 English sub (Japanese audio). Season 4 includes the Final Chapter specials. Season 1 is available for a limited time (until Oct 26, 2027, per the uploader).' },
         // v113: Bakugan Battle Brawlers (Sami's link) — Season 1, 52/52, English dub, FAN uploads from "Cartoon Power Up" (playlist "BAKUGAN BATTLE BRAWLERS | Full Episodes | SEASON 1-8" PLiih4uqcEp-3Hjaqk81c76VQLCTIPq16j). Sami chose "English fan diye add koro" (2026-12-07). 0 official full episodes of the 2007 series on YouTube (official Bakugan channel only has Battle Planet reboot full episodes + classic clips). All 52 IDs oEmbed-verified at build time (author "Cartoon Power Up"). Later seasons (New Vestroia etc.) also sit in the same playlist but were NOT added — Sami asked for Battle Brawlers S1 only. Rating 6.5 MAL (6.52, ~74,000 users). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
         { id:'bakugan-battle-brawlers', title:'Bakugan Battle Brawlers', section:'bakugan', year:2007, rating:6.5, episodes:52, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'bakugan battle brawlers dan drago', grad:'linear-gradient(150deg,#7b1e1e,#c62828 55%,#ff8f00)', syn:'When mysterious cards fall from the sky, Dan Kuso and his friends discover the Bakugan — powerful creatures that battle in a game that turns out to be very real. With his partner Drago, Dan must master the game and stop the masked Masquerade from destroying Vestroia.', note:'Episodes are fan uploads — not official. (No official full episodes of the 2007 series on YouTube; from the \u201cBAKUGAN BATTLE BRAWLERS | Full Episodes | SEASON 1-8\u201d fan playlist by Cartoon Power Up. Later seasons were not added.)' },
+        { id:'scooby-doo-mystery-incorporated', title:'Scooby-Doo! Mystery Incorporated', section:'scooby', year:2010, rating:8.2, episodes:10, runtime:'22 min', genres:['Animation','Comedy','Mystery'], keywords:'scooby doo mystery incorporated shaggy velma fred daphne', grad:'linear-gradient(150deg,#06281f,#0f766e 55%,#a3e635)', syn:'Scooby-Doo and the Mystery Inc. gang \u2014 Fred, Daphne, Velma, Shaggy and Scooby \u2014 return to their hometown of Crystal Cove, the most haunted place on Earth, where a new mystery lurks around every corner and an old secret ties them all together.', free:'Only 10 of 52 episodes are officially on YouTube \u2014 5 from Season 1 and 5 from Season 2, free in full on Boomerang UK\u2019s official YouTube channel \u2014 English audio. The rest of the series is not officially on YouTube.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2911,7 +2913,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3013,6 +3015,15 @@
         // v112: Ryukendo — Hindi dub, keys 1-40 = real EP13-52
         // (EP1-EP12 Hindi do not exist; EP19 from Shambhu Ali).
         if (d && d.id === 'ryukendo') return 'S1 EP' + (ep + 12);
+        // v114: Scooby-Doo! Mystery Incorporated - keys are contiguous 1-10 but the real
+        // episode numbers are gapped (only 10 of 52 episodes are officially on YouTube),
+        // so map keys to real S1/S2 numbers (verified against TVMaze show 2711).
+        if (d && d.id === 'scooby-doo-mystery-incorporated') {
+          var sc1 = [7,17,23,25,26];
+          var sc2 = [10,13,21,22,26];
+          if (ep <= 5) return 'S1 EP' + (sc1[ep-1] < 10 ? '0' + sc1[ep-1] : '' + sc1[ep-1]);
+          return 'S2 EP' + (sc2[ep-6] < 10 ? '0' + sc2[ep-6] : '' + sc2[ep-6]);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3029,6 +3040,7 @@
         if (d && d.id === 'dan-da-dan') return epLabel(d, ep);
         if (d && d.id === 'attack-on-titan') return epLabel(d, ep);
         if (d && d.id === 'ryukendo') return epLabel(d, ep);
+        if (d && d.id === 'scooby-doo-mystery-incorporated') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -7349,6 +7361,19 @@
           51: { id: 'ynkRTYHsgDQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 51' },
           52: { id: 'b-hzt1JD4_M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 52' }
         },
+        'scooby-doo-mystery-incorporated': {
+          // v114: Scooby-Doo! Mystery Incorporated (2010-2013) - 10/52 official full episodes on Boomerang UK (Sami chose "Mystery Incorporated (10 ta) add koro", 2026-12-08). WB Kids (US official) has only marathons/compilations; Boomerang UK is the only official source of individual full episodes. Keys are contiguous 1-10; real S/E numbers verified against TVMaze show 2711 (S1E7, S1E17, S1E23, S1E25, S1E26; S2E10, S2E13, S2E21, S2E22, S2E26) - see epLabel. All 10 IDs oEmbed-verified at build time (200, author "Boomerang UK"). English audio. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Rating 8.2 IMDb.
+          1: { id: 'hLXTifzKngQ', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 1 Episode 7' },
+          2: { id: 'ej7ERG1zFU4', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 1 Episode 17' },
+          3: { id: 'DDDfRNTtsEc', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 1 Episode 23' },
+          4: { id: '8FPQa7X4nXE', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 1 Episode 25' },
+          5: { id: 'EgUcqgW0NCI', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 1 Episode 26' },
+          6: { id: '5g4ak5OWi4E', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 2 Episode 10' },
+          7: { id: 'j_qpa1HS0fg', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 2 Episode 13' },
+          8: { id: 'yr1z9hCBXzM', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 2 Episode 21' },
+          9: { id: 'PUlQXuiW60w', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 2 Episode 22' },
+          10: { id: 'osIz6lB9w-0', kind: 'full', label: 'Boomerang UK \u00b7 Full Episode \u00b7 Season 2 Episode 26' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -7789,7 +7814,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -9889,6 +9914,7 @@
           html += catBlock('Idaten Jump', list.filter(function(d){ return d.section==='idatenjump'; }), 'idatenjump');
           html += catBlock('Attack on Titan', list.filter(function(d){ return d.section==='attackontitan'; }), 'attackontitan');
           html += catBlock('Bakugan Battle Brawlers', list.filter(function(d){ return d.section==='bakugan'; }), 'bakugan');
+          html += catBlock('Scooby-Doo! Mystery Incorporated', list.filter(function(d){ return d.section==='scooby'; }), 'scooby');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
