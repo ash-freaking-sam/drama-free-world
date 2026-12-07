@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '96';
+      window.__APP_VERSION__ = '97';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -210,12 +210,30 @@
          v95: stronger still — the hero is now a full-bleed backdrop
          (a YouTube still, often bright and busy), so the gradient
          must darken the bottom AND the left, where the text sits,
-         or the title drowns in the image. */
+         or the title drowns in the image.
+         v97 (Sami's TV photo + Netflix reference for "100 Days of
+         Deception"): Netflix's left text zone is essentially SOLID
+         BLACK — the gradient goes fully opaque across the left
+         ~45% and only fades into the photo on the right. So the
+         horizontal layer is now a SOLID opaque panel (#0d0a18) over
+         the left 60% of the hero, with only a short 6% feathered
+         edge — not a translucent fade: title, meta, synopsis and
+         buttons sit on black, with zero collision from the
+         baked-in poster text (giant gold letters, red ribbon).
+         Panel width measured against the real TV rendering: the
+         longest featured title ("Love Like the Galaxy", photo 1)
+         ends at ~63% of the hero width incl. padding.
+         v97 (Sami: "Shudhu hero na, Heroine too" — both leads must
+         stay visible): the panel width is per-slide, set by the
+         carousel as --hero-panel (see HERO_PANEL) — the EP1 stills
+         frame their leads differently, so one width hides a lead
+         on some slides and leaves baked-in title art showing on
+         others. Default 50% if the variable is unset. */
       .hero::after {
         content: ""; position: absolute; inset: 0;
         background: radial-gradient(640px 320px at 18% 100%, rgba(124,92,255,.30), transparent 62%),
           linear-gradient(180deg, rgba(16,14,24,.32) 0%, rgba(16,14,24,.08) 30%, rgba(16,14,24,.45) 55%, rgba(16,14,24,.88) 84%, rgba(16,14,24,.96) 100%),
-          linear-gradient(90deg, rgba(16,14,24,.72) 0%, rgba(16,14,24,.42) 45%, rgba(16,14,24,0) 78%);
+          linear-gradient(90deg, #0d0a18 0%, #0d0a18 var(--hero-panel, 50%), rgba(13,10,24,0) calc(var(--hero-panel, 50%) + 6%));
         pointer-events: none;
       }
       .hero-body { position: relative; z-index: 1; padding: 28px 28px 32px; max-width: 620px; }
@@ -290,10 +308,18 @@
          the featured drama's EP1 YouTube still (maxresdefault when
          it exists, hqdefault otherwise — see setBackdropImg), not
          the small 2:3 portrait poster that used to sit on the right.
-         The portrait poster is gone from the hero entirely. */
+         The portrait poster is gone from the hero entirely.
+         v97 (Sami's TV photo, Love Like the Galaxy): the still has
+         the drama title baked in as giant gold letters plus a red
+         "SUBSCRIBE" ribbon, and the app's own title/meta/synopsis
+         sat right on top of them. So the art is pushed right and
+         dimmed (brightness .6) — the baked-in letters and ribbon
+         sit muted behind the overlay text, like Netflix's
+         photo-right / text-on-black layout. */
       .hero-backdrop {
         position: absolute; inset: 0; width: 100%; height: 100%;
-        object-fit: cover; object-position: center 22%;
+        object-fit: cover; object-position: right 22%;
+        filter: brightness(.6);
         pointer-events: none;
       }
       /* ---------- v35: rotating hero carousel ---------- */
@@ -341,9 +367,20 @@
          button floats over its top-right corner. */
       .detail-hero {
         position: relative; margin: -24px -24px 0; border-radius: 20px 20px 0 0; overflow: hidden;
-        background: linear-gradient(160deg, #1b1230, #0d0a18); aspect-ratio: 16 / 9; min-height: 240px;
+        background: linear-gradient(160deg, #1b1230, #0d0a18); min-height: 240px;
       }
-      .detail-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      /* v97: NO aspect-ratio any more. The 16/9 box (382px in the
+         680px TV dialog) was shorter than the text block it holds
+         (kicker + title + meta + synopsis + buttons ≈ 400–520px on
+         TV, measured with real font metrics) — the hero-body
+         overflowed downward and overflow:hidden clipped the
+         BOTTOM, so the ▶ Play Episode 1 / + My List buttons were
+         cut off on TV (and on phones) in v93–v96, even though the
+         buttons existed in the DOM. The hero is now as tall as its
+         content, so the buttons can never be clipped; on TV the
+         IMAGE is capped separately (see the tv-mode rule below) so
+         the episodes still start near the top. */
+      .detail-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; filter: brightness(.85); }
       /* v95: the gradient must make the text readable over ANY
          thumbnail — YouTube stills are often bright and busy, with
          baked-in text and graphics, and the v93 fade was too weak:
@@ -355,11 +392,25 @@
          dark at the bottom where the text sits, and a horizontal
          one that stays almost opaque across the whole text zone and
          only clears at the far right, so the text always sits on a
-         dark zone even over the brightest, busiest thumbnail. */
+         dark zone even over the brightest, busiest thumbnail.
+         v97 (Sami's TV photo + Netflix reference for "100 Days of
+         Deception"): Netflix's left text zone is essentially SOLID
+         BLACK — opaque across the left ~45% and fading into the
+         photo only on the right, with the faces pushed right. So
+         the horizontal layer is now a SOLID opaque panel (#05050c)
+         over the left 64% — exactly the text zone's width (v97:
+         the zone was widened from 58% so the meta fits on 2 lines
+         and the buttons fit side by side; see the TV rule below) —
+         with only a short 6% feathered edge, not a translucent
+         fade: the title/meta/synopsis sit entirely on black. The
+         backdrop art is right-aligned and dimmed. No
+         cast/creators/match lines (the app has no such data —
+         nothing invented) and no HD/maturity badges (no such data
+         either). */
       .detail-hero-grad {
         position: absolute; inset: 0;
-        background: linear-gradient(180deg, rgba(10,8,16,.50) 0%, rgba(10,8,16,.12) 26%, rgba(10,8,16,.62) 56%, rgba(10,8,16,.93) 84%, rgba(10,8,16,.98) 100%),
-          linear-gradient(90deg, rgba(10,8,16,.94) 0%, rgba(10,8,16,.82) 40%, rgba(10,8,16,.45) 62%, rgba(10,8,16,.08) 84%, rgba(10,8,16,0) 100%);
+        background: linear-gradient(180deg, rgba(5,5,12,.45) 0%, rgba(5,5,12,.10) 22%, rgba(5,5,12,.55) 55%, rgba(5,5,12,.92) 85%, rgba(5,5,12,.98) 100%),
+          linear-gradient(90deg, #05050c 0%, #05050c 64%, rgba(5,5,12,0) 70%);
       }
       /* v95: the text block is constrained to the dark left zone
          (the right side of the backdrop stays image) and the
@@ -1135,11 +1186,68 @@
       body.tv-mode .ep-row .ep-thumb-wrap { flex-basis: 220px; width: 220px; }
       body.tv-mode .ep-thumb-label { font-size: 1.05rem; left: 10px; bottom: 7px; }
       body.tv-mode .dialog-body h2 { font-size: 2rem; }
-      body.tv-mode .dialog-body .detail-hero-body h2 { font-size: 2.6rem; }
+      body.tv-mode .dialog-body .detail-hero-body h2 { font-size: 2.2rem; }
       /* v95: on TV the dialog is 680px wide, so the text zone is a
          little narrower still — the title and synopsis never reach
          the busy right side of the backdrop. */
-      body.tv-mode .detail-hero-body { max-width: 58%; }
+      /* v97 (real-browser measurement, not the PIL estimate): at the
+         old 58% text zone the content is only 300px wide, so the meta
+         wraps to 3 lines (87px, incl. the flex row-gap) and the two
+         buttons (202px + 135px + gap) do NOT fit side by side — they
+         stack into two rows (112px). The hero measured 422px tall
+         and the first episode row was 0% visible on open. At 64%
+         the content is 336px: the meta fits on 2 lines and the
+         buttons (now 10px 20px) fit on one line, so the hero is
+         ~330px and the first row is ~2/3 visible. The solid panel
+         (.detail-hero-grad) is widened to match the text zone. */
+      body.tv-mode .detail-hero-body { max-width: 64%; }
+      /* ---------- v97: TV detail dialog (Sami's TV photos) ---------- */
+      /* The backdrop IMAGE is capped at 48vh on TV — in v93–v96 the
+         16/9 hero filled 382px of the 475px dialog viewport, so the
+         "Episodes & More" heading sat at the very bottom edge with
+         only a sliver of the first episode row visible. The hero
+         itself is now as tall as its text (see the base rule above),
+         so the episodes start right under the buttons; the image
+         just stops at 48vh and the text below it sits on the dark
+         hero background. The dialog is a touch taller too (92vh)
+         so the heading + note + most of the first episode row are
+         visible the moment the dialog opens. The hero text is
+         compacted on TV (smaller title, 2-line synopsis, tighter
+         padding/buttons) so the whole block stays short. */
+      body.tv-mode .detail-backdrop, body.tv-mode .detail-hero-grad { height: 48vh; bottom: auto; }
+      /* v97 (Sami: "Shudhu hero na, Heroine too" — When I Fly
+         Towards You: the boy is left/centre, the girl is right):
+         the 64% solid panel hid the boy entirely (his face is at
+         30–48% of the still). On TV the dialog backdrop is now
+         object-fit: contain, right-aligned — the full 16:9 still
+         shows (461px wide in the 600px hero at 48vh, so the still
+         starts at hero x 139) — and the panel narrows to 38%
+         (solid to 228px, feather to 44%/264px): the boy's face
+         (hero x 277–360) and the girl's (453–519) are both fully
+         clear of the panel. The text zone stays 64% wide (see
+         above) — the title's right end only just reaches the
+         boy's face edge, the meta/synopsis sit below his face on
+         dark background, and the buttons sit below the image on
+         solid dark, so the text stays readable. Phone keeps cover
+         + the 64% panel (its narrow dialog needs the full-bleed
+         crop and the wider dark zone). */
+      body.tv-mode .detail-backdrop { object-fit: contain; object-position: right center; }
+      body.tv-mode .detail-hero-grad {
+        background: linear-gradient(180deg, rgba(5,5,12,.45) 0%, rgba(5,5,12,.10) 22%, rgba(5,5,12,.55) 55%, rgba(5,5,12,.92) 85%, rgba(5,5,12,.98) 100%),
+          linear-gradient(90deg, #05050c 0%, #05050c 38%, rgba(5,5,12,0) 44%);
+      }
+      /* v97: the dialog is 94vh on TV (92vh left the first episode
+         row at 49% visible — one Down press short of half; 94vh
+         buys the ~11px that puts it over half) so the heading +
+         note + most of the first episode row are visible the moment
+         the dialog opens. */
+      body.tv-mode #detailDialog, body.tv-mode #detailDialog .dialog-body { max-height: 94vh; }
+      body.tv-mode .detail-hero-body { padding: 14px 24px; }
+      body.tv-mode .detail-hero-body .detail-meta { font-size: .9rem; }
+      body.tv-mode .dialog-body .detail-hero-body p.syn { -webkit-line-clamp: 2; margin: 0; }
+      body.tv-mode .detail-buttons { margin-top: 10px; }
+      body.tv-mode .detail-buttons .btn { padding: 10px 20px; font-size: 1.15rem; }
+      body.tv-mode .dialog-body > .detail-sec-head { margin-top: 12px !important; }
       body.tv-mode .more-like-card { flex-basis: 150px; width: 150px; }
       body.tv-mode .more-like-img { width: 150px; }
       body.tv-mode .more-like-title { font-size: 1.05rem; }
@@ -1231,7 +1339,17 @@
         font-size: clamp(56px, 14vw, 76px); margin-right: -6px; margin-bottom: -2px;
         pointer-events: none; user-select: none;
       }
-      body.tv-mode .top10-rank { font-size: clamp(84px, 11vw, 120px); }
+      /* v97: on Sami's TV photo the rank numerals read as thin
+         hollow outlines — the dark fill (#161616) vanishes on the
+         dark background and only the 2px white stroke shows, so a
+         "1" looks half-there at the row's left edge. Thicker
+         stroke + stronger shadow on TV so the numerals read as
+         solid Netflix-style ranks. (The rank itself was NOT
+         clipped: at scroll position 0 it starts inside the row's
+         16px padding; the photo shows the row scrolled after Sami
+         moved right to the 2nd card, which is normal carousel
+         behaviour — the numeral and its title are fully visible.) */
+      body.tv-mode .top10-rank { font-size: clamp(84px, 11vw, 120px); -webkit-text-stroke: 3px rgba(255,255,255,.9); text-shadow: 0 2px 16px rgba(0,0,0,.7); }
       body.tv-mode #catalog.home-rows .top10-item .poster-card { flex: 0 0 clamp(150px, 16vw, 220px); width: clamp(150px, 16vw, 220px); }
       body:not(.tv-mode) #catalog.home-rows .top10-item .poster-card { flex: 0 0 clamp(132px, 17vw, 168px); width: clamp(132px, 17vw, 168px); }
       html.is-installed body:not(.tv-mode) #catalog.home-rows .top10-item .poster-card { flex: 0 0 clamp(132px, 17vw, 168px); width: clamp(132px, 17vw, 168px); }
@@ -1710,10 +1828,19 @@
         background: linear-gradient(105deg, #241040 0%, #3d1f63 42%, #274b9e 78%, #2f6fb4 100%);
         box-shadow: 0 28px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(124,92,255,.20);
       }
+      /* v97 (Sami's TV photo + Netflix reference): this theme rule
+         REDEFINES .hero::after and comes AFTER the base rule, so it
+         is the one the TV actually paints — the base rule's solid
+         panel was dead code until this layer was fixed too. Same
+         solid opaque panel, but per-slide (see HERO_PANEL): the
+         width is --hero-panel, set by the carousel per featured
+         drama so both leads stay visible on every slide ("Shudhu
+         hero na, Heroine too"). The theme's vertical layer is kept
+         as-is. */
       .hero::after {
         background:
           linear-gradient(180deg, rgba(16,14,24,.30) 0%, rgba(16,14,24,0) 30%, rgba(16,14,24,.12) 52%, rgba(16,14,24,.82) 84%, rgba(16,14,24,.96) 100%),
-          linear-gradient(90deg, rgba(20,12,40,.55) 0%, rgba(20,12,40,0) 60%);
+          linear-gradient(90deg, #0d0a18 0%, #0d0a18 var(--hero-panel, 50%), rgba(13,10,24,0) calc(var(--hero-panel, 50%) + 6%));
       }
       .hero h1 { letter-spacing: -.02em; }
       .hero-kicker { color: var(--gold); text-shadow: 0 1px 10px rgba(0,0,0,.5); }
@@ -1907,6 +2034,16 @@
          feel cinematic. The rows still start below the fold with
          the first row peeking, as before. */
       body.tv-mode .hero { min-height: clamp(260px, 56vh, 430px); }
+      /* v97 (Sami: "Shudhu hero na, Heroine too"): on TV the hero
+         backdrop is object-fit: contain, right-aligned — the full
+         16:9 still is visible (cover crops the sides, which is
+         what cut a lead out entirely on slides whose leads sit
+         left-of-centre). The still is 681px wide in the 856px hero
+         at 383px height, so both leads shift right of the solid
+         panel; the per-slide --hero-panel (see HERO_PANEL) then
+         ends just before the leftmost lead. Phone keeps cover
+         (its portrait hero needs the full-bleed crop). */
+      body.tv-mode .hero-backdrop { object-fit: contain; object-position: right center; }
       body.tv-mode .hero-body { max-width: 860px; padding: 24px 28px 28px; }
       body.tv-mode .hero h1 { font-size: clamp(2.6rem, 6vw, 3.6rem); }
       body.tv-mode .hero-desc { display: block; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 1.15rem; max-width: 560px; }
@@ -9604,6 +9741,53 @@
       // drama. Featured picks favour dramas whose full episodes play
       // in the app, plus two top-rated K/J titles.
       var HERO_FEATURED = ['hidden-love', 'the-untamed', 'go-go-squid', 'love-like-the-galaxy', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'secret-garden', 'nirvana-in-fire'];
+      // v97 (Sami: "Shudhu hero na, Heroine too" — both leads must
+      // stay visible): the solid left panel's width is per-slide,
+      // because the EP1 stills frame their leads differently — a
+      // single width hides a lead on some slides and leaves
+      // baked-in title art showing on others. Face positions and
+      // baked-in title extents were measured on each slide's
+      // maxres EP1 still (1280x720) at the 960x540 TV geometry:
+      // the hero is 856px wide and the still is shown with
+      // object-fit: contain right-aligned, so it is 681px wide at
+      // hero x 175-856 (at the ~383px hero height). The panel ends
+      // just before the leftmost lead's face (its 6% feather may
+      // dim the face's edge) and just past the baked-in title art,
+      // so both leads stay visible and the text zone stays dark.
+      //   love-like-the-galaxy 56 — gold title ends at 55.5% of
+      //     the still (hero x 475); male lead's face starts at 57%
+      //     (hero x 563), female at 82.8% (739). 56% hides the
+      //     gold and leaves both faces clear.
+      //   hidden-love 40 — girl's face starts at 28% of the still
+      //     (hero x 366); 40% leaves her mostly clear (left edge
+      //     in the feather) and the boy (43.2%, hero x 469) clear.
+      //   the-untamed 36 — left lead's face starts at 22.5%
+      //     (hero x 328); 36% leaves him mostly clear; the gold
+      //     "THE UNTAMED" title (to 30%) is mostly hidden.
+      //   go-go-squid 34 — male lead's face starts at 20.2%
+      //     (hero x 311); 34% leaves him mostly clear; the female
+      //     lead (43.6%, hero x 472) is fully clear.
+      //   the-story-of-ming-lan 40 — heroine's face starts at
+      //     27.5% (hero x 362); 40% leaves her mostly clear; the
+      //     "01" and "FULL Multi SUB" ribbon (to 20%) are hidden.
+      //   story-of-yanxi-palace 50 — heroine's face starts at
+      //     53.2% (hero x 536); 50% hides the baked-in calligraphy
+      //     title (to 42%) and leaves her fully clear.
+      //   secret-garden 34 — male lead's face starts at 20.5%
+      //     (hero x 315); 34% leaves him mostly clear; the female
+      //     lead (70%, hero x 652) is fully clear.
+      //   nirvana-in-fire 30 — left lead's face starts at 14.5%
+      //     (hero x 274); 30% leaves him mostly clear (left edge
+      //     in the feather); the right lead (70.5%, hero x 655)
+      //     is fully clear. The gold title sits mid-image (35-62%)
+      //     and stays dimmed by the brightness filter — it cannot
+      //     be panelled out without hiding the left lead.
+      // Default 50% for any slide without a measured value.
+      var HERO_PANEL = {
+        'love-like-the-galaxy': 56, 'hidden-love': 40, 'the-untamed': 36,
+        'go-go-squid': 34, 'the-story-of-ming-lan': 40,
+        'story-of-yanxi-palace': 50, 'secret-garden': 34, 'nirvana-in-fire': 30
+      };
       var heroIndex = 0;
       var heroTimer = null;
       var heroResumeAt = 0;
@@ -9616,6 +9800,9 @@
           // v95: the hero backdrop is the featured drama's EP1 still
           // (maxres first, hq then poster — see setBackdropImg). The
           // old 2:3 portrait poster on the right is gone.
+          // v97: per-slide solid panel width (see HERO_PANEL) so
+          // both leads stay visible on every slide.
+          if (hero) hero.style.setProperty('--hero-panel', (HERO_PANEL[d.id] || 50) + '%');
           var bd = document.getElementById('heroBackdrop');
           if (bd) setBackdropImg(bd, firstMappedVideoId(d), d.id);
           document.getElementById('heroKicker').textContent = 'Featured · ' + (SECTION_NAMES[d.section] || 'Drama');
