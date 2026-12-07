@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '117';
+      window.__APP_VERSION__ = '118';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">123 dramas</span>
+            <span id="statTotal">124 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2378,6 +2378,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="phineasandferb" type="button">Phineas and Ferb</button>
         <button class="tab" role="tab" aria-selected="false" data-section="dinosaurking" type="button">Dinosaur King</button>
         <button class="tab" role="tab" aria-selected="false" data-section="ultimatespiderman" type="button">Ultimate Spider-Man</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="fairytail" type="button">Fairy Tail</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2829,6 +2830,8 @@
         { id:'dinosaur-king', title:'Dinosaur King', section:'dinosaurking', year:2007, rating:6.5, episodes:79, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'dinosaur king max rex ace chomp', grad:'linear-gradient(150deg,#14532d,#16a34a 55%,#facc15)', syn:'Max, Rex and Zoe are three kids who find mysterious stone tablets and dinosaur cards that bring dinosaurs back to life. With their partners Chomp, Ace and Paris, they travel the world collecting the cards — and battle the Alpha Gang, who want the dinosaurs for themselves.', note:'Episodes are fan uploads — not official. (No official full episodes of Dinosaur King on YouTube; from the fan channel \u201cThe_Korean_Guy01\u201d, English dubbed. The Hindi fan run was not used.)' },
         // v117: Ultimate Spider-Man (Sami's choice, 2026-12-08: "101 ta episode add koro") — 101/104 official full episodes on Marvel HQ (channel UCxwitsUVNzwS5XBSC5UQV8Q). S1 26/26, S2 26/26, S3 26/26 complete; S4 23/26 (E24-E26, the final 3 episodes, do NOT exist as individual full episodes on Marvel HQ — no IDs invented, multi-episode compilation videos NOT used). All 101 IDs oEmbed-verified at build time (200, author "Marvel HQ"). Rating 7.2 IMDb (TVMaze 7.6). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'ultimate-spider-man', title:'Ultimate Spider-Man', section:'ultimatespiderman', year:2012, rating:7.2, episodes:101, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'ultimate spider-man peter parker miles morales venom', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#1d4ed8)', syn:'Teenager Peter Parker joins S.H.I.E.L.D. and trains alongside Nova, White Tiger, Power Man and Iron Fist \u2014 balancing school, friends and battles against Green Goblin, Venom, Doctor Octopus and the Sinister Six, with Miles Morales joining the team in later seasons.', free:'Seasons 1\u20133 complete (26 episodes each) + Season 4 episodes 1\u201323, free in full on Marvel HQ\u2019s official YouTube channel \u2014 English audio. Season 4 episodes 24\u201326 are not officially on YouTube.' },
+        // v118: Fairy Tail (Sami's playlist link, 2026-12-08) — 328/328 official full episodes on Muse Asia (playlist PLwLSw1_eDZl2VQRIahDF73hnkdPjNRYnu, "Fairy Tail [English Sub]"). All 328 IDs oEmbed-verified at build time (200, author "Muse Asia"). S1 48, S2 24, S3 28, S4 25, S5 25, S6 25, S7 90, S8 12, S9 51 — mapped by the uploader's S/E labels in the titles. Geo: US-blocked but Bangladesh is explicitly on the allowlist (per YouTube's own error message listing BD among the allowed countries); Sami's tap-test was requested in parallel. Rating 7.8 IMDb (MAL 7.57, TVMaze 7.7). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        { id:'fairy-tail', title:'Fairy Tail', section:'fairytail', year:2009, rating:7.8, episodes:328, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'fairy tail natsu lucy gray erza', grad:'linear-gradient(150deg,#7f1d1d,#ea580c 55%,#f59e0b)', syn:'Celestial wizard Lucy Heartfilia joins the Fairy Tail guild and teams up with fire dragon slayer Natsu Dragneel, Happy, Gray and Erza \u2014 taking on jobs, battling dark guilds and protecting their found family across 328 episodes, from 2009 to the Final Season in 2019.', free:'All 328 episodes (Seasons 1\u20139, 2009\u20132019), free in full on Muse Asia\u2019s official YouTube channel \u2014 English subtitles, Japanese audio.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2922,7 +2925,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3058,6 +3061,15 @@
           var n2 = ep <= 26 ? ep : ep <= 52 ? ep - 26 : ep <= 78 ? ep - 52 : ep - 78;
           return 'S' + s2 + ' EP' + (n2 < 10 ? '0' + n2 : '' + n2);
         }
+        // v118: Fairy Tail — keys 1-48 = S1, 49-72 = S2, 73-100 = S3,
+        // 101-125 = S4, 126-150 = S5, 151-175 = S6, 176-265 = S7,
+        // 266-277 = S8, 278-328 = S9, so episodes read
+        // "S1 EP01" .. "S9 EP51" (uploader's own S/E labels).
+        if (d && d.id === 'fairy-tail') {
+          var s = ep <= 48 ? 1 : ep <= 72 ? 2 : ep <= 100 ? 3 : ep <= 125 ? 4 : ep <= 150 ? 5 : ep <= 175 ? 6 : ep <= 265 ? 7 : ep <= 277 ? 8 : 9;
+          var n = ep <= 48 ? ep : ep <= 72 ? ep - 48 : ep <= 100 ? ep - 72 : ep <= 125 ? ep - 100 : ep <= 150 ? ep - 125 : ep <= 175 ? ep - 150 : ep <= 265 ? ep - 175 : ep <= 277 ? ep - 265 : ep - 277;
+          return 'S' + s + ' EP' + (n < 10 ? '0' + n : '' + n);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3078,6 +3090,7 @@
         if (d && d.id === 'phineas-and-ferb') return epLabel(d, ep);
         if (d && d.id === 'dinosaur-king') return epLabel(d, ep);
         if (d && d.id === 'ultimate-spider-man') return epLabel(d, ep);
+        if (d && d.id === 'fairy-tail') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -7630,6 +7643,337 @@
           100: { id: 'A2RmzjfsXUY', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 4 Episode 22' },
           101: { id: 'TB9VAsCVAp4', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 4 Episode 23' }
         },
+        'fairy-tail': {
+          // v118: Fairy Tail (2009-2019) — 328/328 official full episodes on Muse Asia (playlist PLwLSw1_eDZl2VQRIahDF73hnkdPjNRYnu, "Fairy Tail [English Sub]", uploader "Muse Asia"; Sami sent the playlist link, 2026-12-08). S1 48, S2 24, S3 28, S4 25, S5 25, S6 25, S7 90, S8 12, S9 51 — mapped by the uploader's S/E labels in the titles. All 328 IDs oEmbed-verified at build time (200, author "Muse Asia"). English subtitles, Japanese audio. Geo: US-blocked but Bangladesh is explicitly on the allowlist (YouTube's own error message lists BD among allowed countries); Sami's tap-test requested in parallel. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Rating 7.8 IMDb (MAL 7.57, TVMaze 7.7).
+          1: { id: 'wyKA_h1PBGg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 1' },
+          2: { id: 'wG67sijv5Js', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 2' },
+          3: { id: '5L19npzg9TI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 3' },
+          4: { id: 'S_0pr3WrRBY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 4' },
+          5: { id: 'xeV59d9ORRA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 5' },
+          6: { id: 'CwitjO6IaQ0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 6' },
+          7: { id: 'rU_JXEEvU1Q', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 7' },
+          8: { id: 'UON8o7kd9Us', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 8' },
+          9: { id: 'F12_tvAJnbs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 9' },
+          10: { id: 'XdV7oEfhEys', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 10' },
+          11: { id: 'sY-ZOHuaW7w', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 11' },
+          12: { id: 'RKo4EkZfLxo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 12' },
+          13: { id: 'qUrWJWc7goo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 13' },
+          14: { id: 'LMid5zLoqxg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 14' },
+          15: { id: 'TFefgP8635o', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 15' },
+          16: { id: 'GJ3hmZ8d5yo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 16' },
+          17: { id: 'tElu0NG_wAo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 17' },
+          18: { id: '0g3xe2MmBKc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 18' },
+          19: { id: 'ADI9xXZZI98', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 19' },
+          20: { id: 'PVjz-09CtF8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 20' },
+          21: { id: 'uURIMsPLYmE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 21' },
+          22: { id: 'dwxE_SxJ_Ew', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 22' },
+          23: { id: 'Ku50MWVaxCw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 23' },
+          24: { id: 'UK_AbymWPJc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 24' },
+          25: { id: 'tJYPy5rxHBg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 25' },
+          26: { id: 'LYw7QU4_8go', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 26' },
+          27: { id: '273UyDoZLvY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 27' },
+          28: { id: 'SdxvLy5kmVc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 28' },
+          29: { id: 'swp_MW7MVwQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 29' },
+          30: { id: 'So44_izzZ6s', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 30' },
+          31: { id: 'J4zuCdL7VKw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 31' },
+          32: { id: '1JdgUBIhe-M', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 32' },
+          33: { id: 'KHhqAapnEF8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 33' },
+          34: { id: 'wG_HaqNY6ng', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 34' },
+          35: { id: 'kl-jyU1KdQg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 35' },
+          36: { id: '-XDDLKJh1TY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 36' },
+          37: { id: 'MVRY7-NA7hk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 37' },
+          38: { id: 'Sd-MecMmBto', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 38' },
+          39: { id: 'ZJMdLf2bdSc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 39' },
+          40: { id: 'ppehf78Qzzk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 40' },
+          41: { id: 'ZLtKo4VTDO0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 41' },
+          42: { id: 'Cjapn4ALNaE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 42' },
+          43: { id: 'nw5r9dUgySI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 43' },
+          44: { id: 'BpP5Gn-x1uQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 44' },
+          45: { id: '4s2PTN09vH4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 45' },
+          46: { id: 'UIIfxYhjxWg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 46' },
+          47: { id: 'YvIo0T-NGSk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 47' },
+          48: { id: 'fX1RfDwti5k', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 1 Episode 48' },
+          49: { id: 'DqtbygdRxL4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 1' },
+          50: { id: 'hrH-lD_NLdw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 2' },
+          51: { id: 'n19zElgdfPE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 3' },
+          52: { id: 'xtgA9FnR8cs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 4' },
+          53: { id: 'gqwpyfxtz5s', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 5' },
+          54: { id: 'L05NrqT9Cpo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 6' },
+          55: { id: 'zDq04fJT-LY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 7' },
+          56: { id: 'KnWaoq9d00Y', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 8' },
+          57: { id: 'fEtA8oDfO6c', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 9' },
+          58: { id: 'VEHEx6pXdGw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 10' },
+          59: { id: 'pOKz-_Nr3lE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 11' },
+          60: { id: 'RaaJmlttn3o', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 12' },
+          61: { id: 'RHV-9LROaQo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 13' },
+          62: { id: 'Kj5E8jB3F_E', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 14' },
+          63: { id: 'Tv33wl-vIhU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 15' },
+          64: { id: 'FshHHHrBkz8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 16' },
+          65: { id: 'xv1SKup76RI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 17' },
+          66: { id: 'mSu2dNLYOW8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 18' },
+          67: { id: 'uxdt7T4kzng', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 19' },
+          68: { id: 'PjLpHVH9vfg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 20' },
+          69: { id: 'kWL8OWlPSZs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 21' },
+          70: { id: 'UQejyNjP8bU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 22' },
+          71: { id: 'sk1gp2ZvYpc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 23' },
+          72: { id: 'uWAj02mo4lQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 2 Episode 24' },
+          73: { id: 'o0fyqXAn9wI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 1' },
+          74: { id: 'W16T1wfmfQc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 2' },
+          75: { id: 'pxkU70CBZMU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 3' },
+          76: { id: 'xU1UT5rs8Wo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 4' },
+          77: { id: 'OMLR6n-ubT4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 5' },
+          78: { id: 'cZxPrv52koQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 6' },
+          79: { id: '2lyu4mFzRxs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 7' },
+          80: { id: 'pycdMH7dQjQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 8' },
+          81: { id: 'fyN761lwoUc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 9' },
+          82: { id: 'G84nsYkJ3Rk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 10' },
+          83: { id: 'N9-Ni1ikfic', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 11' },
+          84: { id: 'pVPszRI5P0k', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 12' },
+          85: { id: 'q8fbO3k-dx0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 13' },
+          86: { id: 'ZO1G0ZBtoHM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 14' },
+          87: { id: 'ag3CXjrEcKc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 15' },
+          88: { id: 'v6zRhsp2Gpc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 16' },
+          89: { id: 'v_ijgtFgmHo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 17' },
+          90: { id: 'Du0QqFV0R40', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 18' },
+          91: { id: 'dxrR99Eu40E', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 19' },
+          92: { id: 'xOxqRrdlOQI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 20' },
+          93: { id: 'o78XaGIU-DA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 21' },
+          94: { id: 'tPMmpMEVKCM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 22' },
+          95: { id: '3K5qLUpV1b0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 23' },
+          96: { id: 'ppe2AzHmXog', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 24' },
+          97: { id: 'V0xgPif4Sw4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 25' },
+          98: { id: 'OloD2G6cEy0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 26' },
+          99: { id: 'MLuAlJUTM_k', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 27' },
+          100: { id: 'fDd3DQla38s', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 3 Episode 28' },
+          101: { id: 'iIwaLrZRpUY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 1' },
+          102: { id: 'B8OaDoK7nFs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 2' },
+          103: { id: '9OK_14822uk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 3' },
+          104: { id: 'TP0PzJpjTl4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 4' },
+          105: { id: '5qPzKf2HZ1g', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 5' },
+          106: { id: 'n3BpUs5dq0c', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 6' },
+          107: { id: 'tzyEjf1TW5c', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 7' },
+          108: { id: 'vVQKJfNtnX4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 8' },
+          109: { id: 'XHv956gKBwA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 9' },
+          110: { id: 'IcEvqQWiHLU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 10' },
+          111: { id: 'F_ZkFBjzGtc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 11' },
+          112: { id: 'LFixvkNpF6Y', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 12' },
+          113: { id: '1EIs3_NVIiM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 13' },
+          114: { id: '2ePoVkmWljE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 14' },
+          115: { id: '1XGUYuJ65ck', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 15' },
+          116: { id: 'pYfVMN0zfe8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 16' },
+          117: { id: 'ced_I4kLsK8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 17' },
+          118: { id: 'e1RJAtm13Ac', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 18' },
+          119: { id: 'Zrq-SsUkSLc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 19' },
+          120: { id: 'TOUtQn8kVNs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 20' },
+          121: { id: 'oJ2RSQKRfgc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 21' },
+          122: { id: 'rdH6esaPrG0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 22' },
+          123: { id: 'mGtjZOtMaCM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 23' },
+          124: { id: '90zlfZw64uY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 24' },
+          125: { id: 'hJqFCeG-79M', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 4 Episode 25' },
+          126: { id: 'C21v_UDah3c', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 1' },
+          127: { id: 'VjNO_UVtaSw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 2' },
+          128: { id: 'Pb8Zr0G_8mk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 3' },
+          129: { id: 'Ya_L8JSjoGQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 4' },
+          130: { id: 'GDjWIDjMQNE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 5' },
+          131: { id: 'sovsE7q48Sk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 6' },
+          132: { id: '_N2vNYwx7IQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 7' },
+          133: { id: 'rJtiDutPGuo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 8' },
+          134: { id: '3YgMnIRfOh0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 9' },
+          135: { id: '6JuEB2A562g', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 10' },
+          136: { id: 'ZniUFeLSqX4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 11' },
+          137: { id: 'B_tz64X7rAE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 12' },
+          138: { id: 'KqSqf6wKH6s', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 13' },
+          139: { id: 'ROa2NhvOLI0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 14' },
+          140: { id: 'Un0pCbEHoSg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 15' },
+          141: { id: '5_yNdP35G10', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 16' },
+          142: { id: 'mVYFIM3D-RI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 17' },
+          143: { id: '4X9eSyaH-Z8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 18' },
+          144: { id: 'lII-K2bNM5Q', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 19' },
+          145: { id: '9lVBDDxntXk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 20' },
+          146: { id: 'IagDNw1qvII', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 21' },
+          147: { id: 'Hzun5IOWwaQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 22' },
+          148: { id: '5wk3__jegAY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 23' },
+          149: { id: 'c2NXFDgPTjY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 24' },
+          150: { id: 'onf9cbT7VNI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 5 Episode 25' },
+          151: { id: 'nH3QYHcu1ks', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 1' },
+          152: { id: 'HfqVQlYjoZM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 2' },
+          153: { id: 'fxcHqGvisG8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 3' },
+          154: { id: 'IPyVxshB3ac', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 4' },
+          155: { id: 'ZT4eaBPO87A', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 5' },
+          156: { id: '6L0c4NBjHIY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 6' },
+          157: { id: 'vPwib2ztrtY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 7' },
+          158: { id: 'w2-_Yc81iMY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 8' },
+          159: { id: 'sycr2gGBb6o', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 9' },
+          160: { id: 'Bt-ZLdYuA_k', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 10' },
+          161: { id: 'Xwb51jcQxYs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 11' },
+          162: { id: 'qssuFB0q4lQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 12' },
+          163: { id: 'M-xd1abjXYc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 13' },
+          164: { id: 'K32NqnaQXXg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 14' },
+          165: { id: '9nkReHWJfRg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 15' },
+          166: { id: 'vuABvTCgHTU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 16' },
+          167: { id: '4mPIQfNxkvQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 17' },
+          168: { id: 'V0yaed5ZfII', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 18' },
+          169: { id: 'iEqd6fL8OFM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 19' },
+          170: { id: 'rfHNTL5y778', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 20' },
+          171: { id: 'kHoldXIP76Y', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 21' },
+          172: { id: 'KBgvxyi5-9g', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 22' },
+          173: { id: 'aLUpJUSRJcE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 23' },
+          174: { id: 'MzXETS0vvco', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 24' },
+          175: { id: 'RABvtW8O4N4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 6 Episode 25' },
+          176: { id: 'tLZDR-3UHwo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 1' },
+          177: { id: 'WE4FAsoTZ04', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 2' },
+          178: { id: 'opFW7QsSS7Y', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 3' },
+          179: { id: 'vz8kesp7Y1k', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 4' },
+          180: { id: 'sFpzk6n5nvM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 5' },
+          181: { id: 'pLbfWb_-7Mk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 6' },
+          182: { id: 'SFN_N2ImX_0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 7' },
+          183: { id: 'uStMKbWmfzo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 8' },
+          184: { id: '5r69zr6jNRk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 9' },
+          185: { id: 'S8AakHFfriY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 10' },
+          186: { id: '4K-gc4CznFw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 11' },
+          187: { id: 'WBl4I6Ncoy0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 12' },
+          188: { id: 'lgOy8EyGlO8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 13' },
+          189: { id: 'o888OCYfgxs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 14' },
+          190: { id: 'za84JLFTRGk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 15' },
+          191: { id: 'VK3tpp5idd0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 16' },
+          192: { id: 'EFLrYQhz0MQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 17' },
+          193: { id: 'bhEIiRzKcZU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 18' },
+          194: { id: 'QE0-A_MbhCQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 19' },
+          195: { id: '0QDQhpMAQXc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 20' },
+          196: { id: 'PA6ZDaUbQlE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 21' },
+          197: { id: 'GUgpU7F8xYk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 22' },
+          198: { id: 'hyurZW0I0kc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 23' },
+          199: { id: '8UwOdSxlAPE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 24' },
+          200: { id: 'zqPipAsnTYo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 25' },
+          201: { id: 'vqjsIVSIueg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 26' },
+          202: { id: 'U-sgABIto-g', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 27' },
+          203: { id: '5qqKmi3iio8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 28' },
+          204: { id: 'Y-KLwCZGhSs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 29' },
+          205: { id: '95Hjjv6qyDw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 30' },
+          206: { id: '6gCoEkitwJU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 31' },
+          207: { id: 's35YH788VmI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 32' },
+          208: { id: 'v6diBdSuVPI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 33' },
+          209: { id: '-MoqYVmwl_8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 34' },
+          210: { id: 'wk5BOVnBTdw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 35' },
+          211: { id: 'HhEbtgeNeTM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 36' },
+          212: { id: '0NGOTuOKd1A', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 37' },
+          213: { id: 'V1qQaIb_4Zc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 38' },
+          214: { id: 'HTX-6S78hLY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 39' },
+          215: { id: 'VWyR-J_fHPg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 40' },
+          216: { id: 'eqLj5fHt8Pw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 41' },
+          217: { id: 'fUtNrPrqtY8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 42' },
+          218: { id: 'cZNojasQVZ4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 43' },
+          219: { id: 'XB5oXgNTf0M', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 44' },
+          220: { id: 'jKrujeN3C9I', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 45' },
+          221: { id: '-2r0ARp0id0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 46' },
+          222: { id: 'jgNHpI9R_cc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 47' },
+          223: { id: 'I0g49oGrsWc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 48' },
+          224: { id: 'qvgCQ5yHqnE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 49' },
+          225: { id: '2PH2USWESls', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 50' },
+          226: { id: 'zeue9ylAwcc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 51' },
+          227: { id: '48cBuCUuaes', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 52' },
+          228: { id: 'dALk6heAd6k', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 53' },
+          229: { id: 'Z5DCfrzci8Y', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 54' },
+          230: { id: 'qGuX6Bucaw4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 55' },
+          231: { id: 'HW_40fhxgc4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 56' },
+          232: { id: 'yQWHLGlMZ1s', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 57' },
+          233: { id: 'SnP3A35SeTc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 58' },
+          234: { id: 'bDXMFVAwzCg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 59' },
+          235: { id: 'MPYZ7_XSWkc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 60' },
+          236: { id: '0glhtngokDk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 61' },
+          237: { id: 'cV1EC3ZPRiQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 62' },
+          238: { id: 'tTPd5QIk35U', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 63' },
+          239: { id: '9dkkvTsgqe0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 64' },
+          240: { id: '8NqrpzbQxv0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 65' },
+          241: { id: '3jTu15CXpfE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 66' },
+          242: { id: 'zHI6oTWVF9E', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 67' },
+          243: { id: 'qyOuyF2l1lA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 68' },
+          244: { id: 'FyP62Z8IjJo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 69' },
+          245: { id: 'X4K_pvl7llk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 70' },
+          246: { id: '1Pl8fOs1gs8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 71' },
+          247: { id: 'lcQUvr69YGA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 72' },
+          248: { id: 'Z5vPmI36_HI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 73' },
+          249: { id: 'Ft1hlaVuk6U', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 74' },
+          250: { id: 'c_fnkLwqPQo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 75' },
+          251: { id: 'ZOjpyL1B5jw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 76' },
+          252: { id: 'iy6_Y4uTYjI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 77' },
+          253: { id: '78QH3ivIzIU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 78' },
+          254: { id: 'ZmRYYjAnTVA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 79' },
+          255: { id: 'yQf2UyibHvg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 80' },
+          256: { id: 'UBtJAi5Qlek', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 81' },
+          257: { id: 'vh6gdhQSFcw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 82' },
+          258: { id: 'WMNT7XV-ffU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 83' },
+          259: { id: 'EYJyoVfyeRc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 84' },
+          260: { id: 'hs6hlGSDaT0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 85' },
+          261: { id: '_e6kj8RDxB4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 86' },
+          262: { id: '-cm9R5r5tAE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 87' },
+          263: { id: 'KjU7-j1nJ6U', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 88' },
+          264: { id: 'K34h96ej5QY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 89' },
+          265: { id: 'XnuloOshnqw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 7 Episode 90' },
+          266: { id: '7aguO3V9tLg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 1' },
+          267: { id: 'E7WyO_wdKY4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 2' },
+          268: { id: 'jAkFHU79bBY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 3' },
+          269: { id: 'I__tEVafDqk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 4' },
+          270: { id: 'LHalybr_YOU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 5' },
+          271: { id: '5Z6jUXkoCiU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 6' },
+          272: { id: 'OTVKYLvlPrs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 7' },
+          273: { id: 'DXB-q1kBVI4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 8' },
+          274: { id: '8jDAb43W4ZU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 9' },
+          275: { id: 'y_8qBxRopsY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 10' },
+          276: { id: 'ihw8xza7GlI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 11' },
+          277: { id: 'Z9LsUBoj3zk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 8 Episode 12' },
+          278: { id: 'ERwgK00GKhc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 1' },
+          279: { id: 'QMdaOzKZ02g', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 2' },
+          280: { id: 'jQsg1WAclN8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 3' },
+          281: { id: 'IscgvkahDZ8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 4' },
+          282: { id: 'tfwSuEY2l5M', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 5' },
+          283: { id: 'aRZVuJIiW8Q', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 6' },
+          284: { id: '_FHFDMz0Jl8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 7' },
+          285: { id: 'Jr_cp-yJGwg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 8' },
+          286: { id: '78DjgrQ8O-0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 9' },
+          287: { id: 'FFJf1XVNlxQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 10' },
+          288: { id: 'ffaMfW_tlIA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 11' },
+          289: { id: 'P8AK9mF0kL8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 12' },
+          290: { id: 'a1FRscrvPDo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 13' },
+          291: { id: 'K2ptG9M5sy8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 14' },
+          292: { id: 'XtOm9dFUtbY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 15' },
+          293: { id: 'y_YerfRwlJ0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 16' },
+          294: { id: 'h2aV-B64XO4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 17' },
+          295: { id: '7oTi6zkYLt8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 18' },
+          296: { id: '2L3hJSmcftg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 19' },
+          297: { id: 'hw8uFWDUmMw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 20' },
+          298: { id: 'ndUb-fb08c0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 21' },
+          299: { id: 'IPHSf1wIzR0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 22' },
+          300: { id: 'CbMGyY8L7nE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 23' },
+          301: { id: 'rRJM_fITlV8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 24' },
+          302: { id: 'fTxqeVzP18c', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 25' },
+          303: { id: 'ZDmGJr-P7H4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 26' },
+          304: { id: 'NlNksEfqrfk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 27' },
+          305: { id: 'EQauhBPcDVk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 28' },
+          306: { id: '5POiaizUDC8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 29' },
+          307: { id: 'of6jpRzrYMk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 30' },
+          308: { id: 'nQWjkfnRWak', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 31' },
+          309: { id: 'WkIl4ZApMWE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 32' },
+          310: { id: 'phe5v49p5Ek', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 33' },
+          311: { id: 'dkmDVbRmt9Y', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 34' },
+          312: { id: 'Ljk3IDgXej0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 35' },
+          313: { id: '55e070QTOnY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 36' },
+          314: { id: 'Ehg8g-i82IA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 37' },
+          315: { id: 'yS_fn3UhTYQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 38' },
+          316: { id: '0PB6OPWnozE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 39' },
+          317: { id: 'djcbm7W4kp0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 40' },
+          318: { id: 'UDCiCufEzao', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 41' },
+          319: { id: '9s3sYLTGt8M', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 42' },
+          320: { id: 'aZhkvWnqCso', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 43' },
+          321: { id: '4nK_TrMHr54', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 44' },
+          322: { id: 'owMaEA1UdP0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 45' },
+          323: { id: '3YRMSMxGBdY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 46' },
+          324: { id: 'ULSRNRSczHs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 47' },
+          325: { id: 'QX7Xnk9Uu6U', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 48' },
+          326: { id: 'cGOb00O8dDE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 49' },
+          327: { id: 'g756VNQhq4A', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 50' },
+          328: { id: 'RGtCiEkHJPY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 51' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -8070,7 +8414,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -10174,6 +10518,7 @@
           html += catBlock('Phineas and Ferb', list.filter(function(d){ return d.section==='phineasandferb'; }), 'phineasandferb');
           html += catBlock('Dinosaur King', list.filter(function(d){ return d.section==='dinosaurking'; }), 'dinosaurking');
           html += catBlock('Ultimate Spider-Man', list.filter(function(d){ return d.section==='ultimatespiderman'; }), 'ultimatespiderman');
+          html += catBlock('Fairy Tail', list.filter(function(d){ return d.section==='fairytail'; }), 'fairytail');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
