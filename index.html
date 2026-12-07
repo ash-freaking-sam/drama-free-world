@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '105';
+      window.__APP_VERSION__ = '106';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2805,7 +2805,7 @@
         { id:'blue-lock', title:'Blue Lock', section:'bluelock', year:2022, rating:7.2, episodes:38, runtime:'24 min', genres:['Animation','Sports','Action'], grad:'linear-gradient(150deg,#0d47a1,#1565c0 55%,#42a5f5)', syn:'After Japan crashes out of the World Cup, 300 young strikers are locked in the ruthless Blue Lock program to forge the ultimate egoist striker. Yoichi Isagi must fight to survive — or lose his football career forever.', free:'All 38 episodes (Season 1 + Season 2) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
         { id:'jujutsu-kaisen', title:'Jujutsu Kaisen', section:'jujutsukaisen', year:2020, rating:8.6, episodes:47, runtime:'24 min', genres:['Animation','Action','Supernatural'], keywords:'jujutsu kaisen jjk yuji sukuna gojo megumi nobara', grad:'linear-gradient(150deg,#2b0a0a,#6d1a1a 55%,#b91c1c)', syn:'Yuji Itadori swallows a cursed finger and becomes the vessel of the legendary curse Ryomen Sukuna. To protect humanity, he joins Tokyo Jujutsu High, where alongside Megumi Fushiguro and Nobara Kugisaki — and under the strongest sorcerer, Satoru Gojo — he battles deadly cursed spirits.', free:'All 47 episodes (Season 1, 24 + Season 2, 23) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed. Season 2: Hidden Inventory arc EP25–29 + Shibuya Incident arc EP30–47.' },
         { id:'my-hero-academia', title:'My Hero Academia', section:'myheroacademia', year:2016, rating:8.6, episodes:38, runtime:'24 min', genres:['Animation','Action','Superhero'], keywords:'my hero academia mha deku midoriya all might bakugo', grad:'linear-gradient(150deg,#0b3d2e,#14532d 55%,#22c55e)', syn:'A superhero-admiring boy enrolls in a prestigious hero academy and learns what it really means to be a hero, after the strongest superhero grants him his own powers.', free:'All 38 episodes (Season 1, 13 + Season 2, 25) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
-        { id:'you-and-i-are-polar-opposites', title:'You and I Are Polar Opposites', section:'polaropposites', year:2026, rating:8.3, episodes:12, runtime:'24 min', genres:['Animation','Romance','Comedy'], keywords:'you and i are polar opposites polar opposites seihantai', grad:'linear-gradient(150deg,#880e4f,#d81b60 55%,#f48fb1)', syn:'A heartwarming romantic comedy about two classmates who couldn\u2019t be more different — one energetic and expressive, the other calm and reserved. As their worlds collide, small everyday moments slowly turn into meaningful connections.', free:'All 12 episodes free in full on Ani-One India\u2019s YouTube channel — English subtitles, Japanese audio.' },
+        { id:'you-and-i-are-polar-opposites', title:'You and I Are Polar Opposites', section:'polaropposites', year:2026, rating:8.3, episodes:25, runtime:'24 min', genres:['Animation','Romance','Comedy'], keywords:'you and i are polar opposites polar opposites seihantai', grad:'linear-gradient(150deg,#880e4f,#d81b60 55%,#f48fb1)', syn:'A heartwarming romantic comedy about two classmates who couldn\u2019t be more different — one energetic and expressive, the other calm and reserved. As their worlds collide, small everyday moments slowly turn into meaningful connections.', free:'All 25 episodes (Season 1, 12 + Season 2, 13) free in full on Ani-One India\u2019s YouTube channel — English subtitles, Japanese audio.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2956,6 +2956,13 @@
           var n = ep <= 13 ? ep : ep - 13;
           return s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
+        // v106: You and I Are Polar Opposites — keys 1-12 = S1,
+        // 13-25 = S2, so episodes read "S1 EP01" .. "S2 EP13".
+        if (d && d.id === 'you-and-i-are-polar-opposites') {
+          var s = ep <= 12 ? 'S1' : 'S2';
+          var n = ep <= 12 ? ep : ep - 12;
+          return s + ' EP' + (n < 10 ? '0' + n : '' + n);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -2967,6 +2974,7 @@
         if (d && d.id === 'blue-lock') return epLabel(d, ep);
         if (d && d.id === 'jujutsu-kaisen') return epLabel(d, ep);
         if (d && d.id === 'my-hero-academia') return epLabel(d, ep);
+        if (d && d.id === 'you-and-i-are-polar-opposites') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -6988,7 +6996,21 @@
           9: { id: 'mBwWlyT-CgY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 9' },
           10: { id: 'mG31zJGeDJY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 10' },
           11: { id: 'ngGxRmOKRjg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 11' },
-          12: { id: '1uLg9scOY-g', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 12' }
+          12: { id: '1uLg9scOY-g', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 12' },
+          // v106: Season 2 added — 13/13 official EN Sub / JP Dub full episodes on Ani-One India (playlist "⟪You and I Are Polar Opposites Season 2⟫【Ani-One India】" PLPgPq89ep7eE, Sami's link), all oEmbed-verified at build time (author "Ani-One India"). Keys 1-12 = S1, 13-25 = S2 (see epLabel). S2 is COMPLETE — no partial note.
+          13: { id: 'mWH5w9Rsxlw', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 1' },
+          14: { id: 'KDKF_iapIoY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 2' },
+          15: { id: 'mC_ID98IDCA', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 3' },
+          16: { id: 'xzJh52J-zvM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 4' },
+          17: { id: 'jzTAg9WL0cM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 5' },
+          18: { id: 'Vu8pVS6SVQc', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 6' },
+          19: { id: 'V049JlUJM7o', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 7' },
+          20: { id: 'gKrxmCC21wQ', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 8' },
+          21: { id: 'Mcjap8EhADY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 9' },
+          22: { id: '-GF1yaP15aE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 10' },
+          23: { id: '34c7D-8BQ_4', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 11' },
+          24: { id: 'NNEHzVK14PI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 12' },
+          25: { id: 'Z-9YuT-SaRg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 13' }
         },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
