@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '103';
+      window.__APP_VERSION__ = '104';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2803,7 +2803,7 @@
         { id:'hannah-montana', title:'Hannah Montana', section:'hannahmontana', year:2006, rating:6.6, episodes:20, runtime:'22 min', genres:['Comedy','Family','Music'], grad:'linear-gradient(150deg,#6a1b9a,#ab47bc 55%,#f06292)', syn:'Miley Stewart lives a double life — ordinary schoolgirl by day, pop superstar Hannah Montana by night — in Disney Channel\u2019s hit family comedy. Miley Cyrus stars.', free:'Hindi dubbed — official Disney India uploads. Only 20 of 99 episodes are public on YouTube (S1 14/26, S2 6/29); the rest are private or not uploaded.' },
         { id:'blue-lock', title:'Blue Lock', section:'bluelock', year:2022, rating:7.2, episodes:38, runtime:'24 min', genres:['Animation','Sports','Action'], grad:'linear-gradient(150deg,#0d47a1,#1565c0 55%,#42a5f5)', syn:'After Japan crashes out of the World Cup, 300 young strikers are locked in the ruthless Blue Lock program to forge the ultimate egoist striker. Yoichi Isagi must fight to survive — or lose his football career forever.', free:'All 38 episodes (Season 1 + Season 2) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
         { id:'jujutsu-kaisen', title:'Jujutsu Kaisen', section:'jujutsukaisen', year:2020, rating:8.6, episodes:47, runtime:'24 min', genres:['Animation','Action','Supernatural'], keywords:'jujutsu kaisen jjk yuji sukuna gojo megumi nobara', grad:'linear-gradient(150deg,#2b0a0a,#6d1a1a 55%,#b91c1c)', syn:'Yuji Itadori swallows a cursed finger and becomes the vessel of the legendary curse Ryomen Sukuna. To protect humanity, he joins Tokyo Jujutsu High, where alongside Megumi Fushiguro and Nobara Kugisaki — and under the strongest sorcerer, Satoru Gojo — he battles deadly cursed spirits.', free:'All 47 episodes (Season 1, 24 + Season 2, 23) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed. Season 2: Hidden Inventory arc EP25–29 + Shibuya Incident arc EP30–47.' },
-        { id:'my-hero-academia', title:'My Hero Academia', section:'myheroacademia', year:2016, rating:8.6, episodes:13, runtime:'24 min', genres:['Animation','Action','Superhero'], keywords:'my hero academia mha deku midoriya all might bakugo', grad:'linear-gradient(150deg,#0b3d2e,#14532d 55%,#22c55e)', syn:'A superhero-admiring boy enrolls in a prestigious hero academy and learns what it really means to be a hero, after the strongest superhero grants him his own powers.', free:'All 13 episodes (Season 1) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
+        { id:'my-hero-academia', title:'My Hero Academia', section:'myheroacademia', year:2016, rating:8.6, episodes:38, runtime:'24 min', genres:['Animation','Action','Superhero'], keywords:'my hero academia mha deku midoriya all might bakugo', grad:'linear-gradient(150deg,#0b3d2e,#14532d 55%,#22c55e)', syn:'A superhero-admiring boy enrolls in a prestigious hero academy and learns what it really means to be a hero, after the strongest superhero grants him his own powers.', free:'All 38 episodes (Season 1, 13 + Season 2, 25) free in full on Ani-One India\u2019s YouTube channel — Hindi dubbed.' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2947,6 +2947,13 @@
           var n = ep <= 24 ? ep : ep - 24;
           return s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
+        // v104: My Hero Academia — keys 1-13 = S1, 14-38 = S2,
+        // so episodes read "S1 EP01" .. "S2 EP25".
+        if (d && d.id === 'my-hero-academia') {
+          var s = ep <= 13 ? 'S1' : 'S2';
+          var n = ep <= 13 ? ep : ep - 13;
+          return s + ' EP' + (n < 10 ? '0' + n : '' + n);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -2957,6 +2964,7 @@
         if (d && d.id === 'oh-my-emperor') return epLabel(d, ep);
         if (d && d.id === 'blue-lock') return epLabel(d, ep);
         if (d && d.id === 'jujutsu-kaisen') return epLabel(d, ep);
+        if (d && d.id === 'my-hero-academia') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -6925,6 +6933,7 @@
         },
         'my-hero-academia': {
           // v103: My Hero Academia Season 1 — 13/13 official Hindi-dubbed full episodes on Ani-One India (playlist "⟪HINDI DUB⟫ ⟪MY HERO ACADEMIA⟫" PLebNsrMbbA7g, Sami's link), all oEmbed-verified at build time (author "Ani-One India"). Ani-One is Medialink Group's licensed distributor (NOT Muse). Hindi audio. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          // v104: Season 2 added — 25/25 official Hindi-dubbed full episodes on Ani-One India (playlist "⟪HINDI DUB⟫ ⟪MY HERO ACADEMIA⟫" PLDc87VKx6bqk, Sami's link), all oEmbed-verified at build time (author "Ani-One India"). Keys 1-13 = S1, 14-38 = S2 (see epLabel). S2 is COMPLETE — no partial note.
           1: { id: 'UrWfd2XQrig', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Episode 1' },
           2: { id: 'H3_Oig0HtEo', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Episode 2' },
           3: { id: 'bCOZE2gwgE4', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Episode 3' },
@@ -6937,7 +6946,32 @@
           10: { id: '94sFPQk0Gec', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Episode 10' },
           11: { id: 'MvF8FVicL28', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Episode 11' },
           12: { id: 'qgltGPyF5HE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Episode 12' },
-          13: { id: '9F8qJbzJayo', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Episode 13' }
+          13: { id: '9F8qJbzJayo', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Episode 13' },
+          14: { id: 'tC6u6rCz3h8', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 1' },
+          15: { id: 'thWowDSEw4w', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 2' },
+          16: { id: 'bZZpqF_E9u0', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 3' },
+          17: { id: 'c9r7Hd6cxrs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 4' },
+          18: { id: '6F4yCV3LP1c', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 5' },
+          19: { id: 'ICLe9cpf4IE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 6' },
+          20: { id: 'MdQzUgYyehY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 7' },
+          21: { id: 'phz-kPaStPg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 8' },
+          22: { id: 'Rq4XCyatsRY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 9' },
+          23: { id: 'khp5sU7auJg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 10' },
+          24: { id: 'rFUnXKUe2bY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 11' },
+          25: { id: 'yQrt8ruf9wY', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 12' },
+          26: { id: '5j5474du7BE', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 13' },
+          27: { id: 'cDwDm7rCksI', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 14' },
+          28: { id: '7Oe-rUZ-5KU', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 15' },
+          29: { id: '15ccwwDKsyM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 16' },
+          30: { id: '10uSdIsBLG4', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 17' },
+          31: { id: '-mDSUtvoRqM', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 18' },
+          32: { id: 'hmKr3mTwMw4', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 19' },
+          33: { id: 's6v0D-Ho97w', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 20' },
+          34: { id: 'eF9AEgnzq3U', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 21' },
+          35: { id: 'k9pswsODj3Q', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 22' },
+          36: { id: '7-DwNL-I44Y', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 23' },
+          37: { id: 'g3h6QoHWSRg', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 24' },
+          38: { id: '6CDL3DOZdLs', kind: 'full', label: 'Ani-One India \u00b7 Full Episode \u00b7 Hindi Dub \u00b7 Season 2 Episode 25' }
         },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
