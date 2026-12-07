@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '112';
+      window.__APP_VERSION__ = '113';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">118 dramas</span>
+            <span id="statTotal">119 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2373,6 +2373,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="dandadan" type="button">DAN DA DAN</button>
         <button class="tab" role="tab" aria-selected="false" data-section="idatenjump" type="button">Idaten Jump</button>
         <button class="tab" role="tab" aria-selected="false" data-section="attackontitan" type="button">Attack on Titan</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="bakugan" type="button">Bakugan Battle Brawlers</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2815,6 +2816,8 @@
         { id:'idaten-jump', title:'Idaten Jump', section:'idatenjump', year:2005, rating:7.4, episodes:52, runtime:'24 min', genres:['Animation','Action','Adventure','Sports'], keywords:'idaten jump idaten mtb flame kaiser', grad:'linear-gradient(150deg,#0d47a1,#1565c0 55%,#ff8f00)', syn:'Sho Yamato loves mountain biking — until a race with rival Gabu warps him and his friends into the X-Zone, a mysterious world where riders settle everything in Idaten Battles on their MTB bikes. To get home, they must win the battles and collect ten gold emblems.', note:'Episodes are fan uploads — not official. (No official full Hindi episodes on YouTube; from the \u201cIdaten Jump All Episodes In Hindi\u201d fan playlist. The playlist\u2019s 12th video is dead/private and is not counted.)' },
         // v110: Attack on Titan (Sami's link) — Season 1, 25/25, English dub, official distributor "Anime Manga Official" (channel UCsOtSH0C-hdkaFFDKAxb-jw), all oEmbed-verified at build time (author "Anime Manga Official"). Playlist: "Full Anime | The entire first season of "Attack on Titan" Ep.1~25 (English Dub)" — description says the content is distributed with prior permission from the rights holders, available for a limited time only (until Oct 26, 2027). REPLACES the aborted Hindi v110: only EP1–EP3 of the Hindi dub are Muse Hindi Dub (BD-playable); EP4–EP25 are Muse India (India-only) and Sami declined the partial ("Thak, lagbe na"). Do NOT use any Muse India / Muse Hindi Dub ID here. Rating 8.6 MAL (8.57, ~3,078,740 users). v110 update: Season 3, 22/22 (real EP38–59), [English Sub], official Muse Asia, mapped to keys 26–47 — S2 EN-sub is Muse India (India-only) so S2 stays out; the Roar of Awakening movie recaps it. S4 EN-sub is also Muse India — stays out. In FEF + Shuffle.
         { id:'attack-on-titan', title:'Attack on Titan', section:'attackontitan', year:2013, rating:8.6, episodes:94, runtime:'24 min', genres:['Animation','Action','Drama','Fantasy'], keywords:'attack on titan aot eren mikasa armin', grad:'linear-gradient(150deg,#1a1a1a,#7f1d1d 55%,#b45309)', syn:'Humanity lives behind three great walls, safe from the giant Titans that devour people — until the Colossal Titan kicks a hole in Wall Maria. Young Eren Yeager watches his home fall and vows to wipe out every last Titan, joining the Survey Corps to fight back.', free:'All 4 seasons. Season 1 English dub; Seasons 2\u20134 English sub (Japanese audio). Season 4 includes the Final Chapter specials. Season 1 is available for a limited time (until Oct 26, 2027, per the uploader).' },
+        // v113: Bakugan Battle Brawlers (Sami's link) — Season 1, 52/52, English dub, FAN uploads from "Cartoon Power Up" (playlist "BAKUGAN BATTLE BRAWLERS | Full Episodes | SEASON 1-8" PLiih4uqcEp-3Hjaqk81c76VQLCTIPq16j). Sami chose "English fan diye add koro" (2026-12-07). 0 official full episodes of the 2007 series on YouTube (official Bakugan channel only has Battle Planet reboot full episodes + classic clips). All 52 IDs oEmbed-verified at build time (author "Cartoon Power Up"). Later seasons (New Vestroia etc.) also sit in the same playlist but were NOT added — Sami asked for Battle Brawlers S1 only. Rating 6.5 MAL (6.52, ~74,000 users). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+        { id:'bakugan-battle-brawlers', title:'Bakugan Battle Brawlers', section:'bakugan', year:2007, rating:6.5, episodes:52, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'bakugan battle brawlers dan drago', grad:'linear-gradient(150deg,#7b1e1e,#c62828 55%,#ff8f00)', syn:'When mysterious cards fall from the sky, Dan Kuso and his friends discover the Bakugan — powerful creatures that battle in a game that turns out to be very real. With his partner Drago, Dan must master the game and stop the masked Masquerade from destroying Vestroia.', note:'Episodes are fan uploads — not official. (No official full episodes of the 2007 series on YouTube; from the \u201cBAKUGAN BATTLE BRAWLERS | Full Episodes | SEASON 1-8\u201d fan playlist by Cartoon Power Up. Later seasons were not added.)' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2908,7 +2911,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -7291,6 +7294,61 @@
           93: { id: '8OAB84cFNeA', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 34' },
           94: { id: 'VXP63_hAHPU', kind: 'full', label: 'Muse Asia · Full Episode · EN Sub / JP Dub · Season 4 Episode 35' }
         },
+        'bakugan-battle-brawlers': {
+          // v113: Bakugan Battle Brawlers (2007) — Season 1, 52/52 fan-uploaded English-dubbed full episodes from Sami's link, playlist "BAKUGAN BATTLE BRAWLERS | Full Episodes | SEASON 1-8" PLiih4uqcEp-3Hjaqk81c76VQLCTIPq16j (fan channel "Cartoon Power Up"). Sami chose "English fan diye add koro" (2026-12-07). 0 official full episodes of the 2007 series on YouTube (official Bakugan channel only has Battle Planet reboot full episodes + classic clips). All 52 IDs oEmbed-verified at build time (200, author "Cartoon Power Up"). Later seasons (New Vestroia etc.) also sit in the same playlist but were NOT added — Sami asked for Battle Brawlers S1 only. Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: 'KO1ZniSk8QM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 1' },
+          2: { id: 'DgfXLUeJDsE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 2' },
+          3: { id: 'ff8Ta4FH3_0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 3' },
+          4: { id: 'Fcgg_VxN9eo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 4' },
+          5: { id: '2F6yrr2Ubig', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 5' },
+          6: { id: 'u-WAHcsPMtc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 6' },
+          7: { id: 'CSPkpzqHEEY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 7' },
+          8: { id: 'ntIfB-2XL2I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 8' },
+          9: { id: 'YEtpqS5cpNE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 9' },
+          10: { id: 'qkhgeN4-TvQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 10' },
+          11: { id: '-3B9_s1SoO0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 11' },
+          12: { id: 'Nn7TBQBdIeI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 12' },
+          13: { id: 'NvBv2tw7I60', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 13' },
+          14: { id: '1_ZPXsIPPI8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 14' },
+          15: { id: 'wlmQUVZIbI0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 15' },
+          16: { id: 'drebhNC4MEc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 16' },
+          17: { id: '_L_oWcbokQ0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 17' },
+          18: { id: 'KYdEa4LLV8U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 18' },
+          19: { id: 'SXzJ2SUPxbc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 19' },
+          20: { id: '3vB867KQFfo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 20' },
+          21: { id: 'r0EPwLDzFws', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 21' },
+          22: { id: '75LwwYsVAo0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 22' },
+          23: { id: 'pAqehXriUIM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 23' },
+          24: { id: 'Ez4Mh0LUkFo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 24' },
+          25: { id: '8Hdo1L71vzQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 25' },
+          26: { id: 'hWE4U8D3S5g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 26' },
+          27: { id: 'gS5txO5tE2Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 27' },
+          28: { id: 'c-9EAtbzKA4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 28' },
+          29: { id: 'PCnXzf7xxj0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 29' },
+          30: { id: 'vudm4MhWkkY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 30' },
+          31: { id: 'mUm2T6PTIx8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 31' },
+          32: { id: 'pIJA7LcMpgQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 32' },
+          33: { id: 'cTUlNq-B2f0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 33' },
+          34: { id: 'V3GuGaXG5c8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 34' },
+          35: { id: 'GZZhIFu4egk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 35' },
+          36: { id: 'jj5ZcZk5Cnk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 36' },
+          37: { id: 'diIhrTFB5EY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 37' },
+          38: { id: '1HBohwnkmIw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 38' },
+          39: { id: 'ohtaI8JuZyY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 39' },
+          40: { id: 'dnMVzDnJPxQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 40' },
+          41: { id: 'BAVG6IT7OP8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 41' },
+          42: { id: 'fXQI4HE6saU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 42' },
+          43: { id: 'mQsczXwKxz4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 43' },
+          44: { id: 'E4CK09Y-qFU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 44' },
+          45: { id: 'jv4Msj9dPU4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 45' },
+          46: { id: 'sJBOtMLV2dU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 46' },
+          47: { id: '-cTFzz4UtL8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 47' },
+          48: { id: 'zb8Ea39lbsw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 48' },
+          49: { id: 'R_ZVVDu52MM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 49' },
+          50: { id: 'ck0zpTr0Id4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 50' },
+          51: { id: 'ynkRTYHsgDQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 51' },
+          52: { id: 'b-hzt1JD4_M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Cartoon Power Up \u00b7 Full Episode \u00b7 Episode 52' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -9830,6 +9888,7 @@
           html += catBlock('DAN DA DAN', list.filter(function(d){ return d.section==='dandadan'; }), 'dandadan');
           html += catBlock('Idaten Jump', list.filter(function(d){ return d.section==='idatenjump'; }), 'idatenjump');
           html += catBlock('Attack on Titan', list.filter(function(d){ return d.section==='attackontitan'; }), 'attackontitan');
+          html += catBlock('Bakugan Battle Brawlers', list.filter(function(d){ return d.section==='bakugan'; }), 'bakugan');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
