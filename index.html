@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '108';
+      window.__APP_VERSION__ = '109';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">116 dramas</span>
+            <span id="statTotal">117 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2371,6 +2371,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="polaropposites" type="button">You and I Are Polar Opposites</button>
         <button class="tab" role="tab" aria-selected="false" data-section="spyxfamily" type="button">SPY x FAMILY</button>
         <button class="tab" role="tab" aria-selected="false" data-section="dandadan" type="button">DAN DA DAN</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="idatenjump" type="button">Idaten Jump</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab" role="tab" aria-selected="false" data-section="turkish" type="button">Turkish</button>
@@ -2810,6 +2811,7 @@
         { id:'you-and-i-are-polar-opposites', title:'You and I Are Polar Opposites', section:'polaropposites', year:2026, rating:8.3, episodes:25, runtime:'24 min', genres:['Animation','Romance','Comedy'], keywords:'you and i are polar opposites polar opposites seihantai', grad:'linear-gradient(150deg,#880e4f,#d81b60 55%,#f48fb1)', syn:'A heartwarming romantic comedy about two classmates who couldn\u2019t be more different — one energetic and expressive, the other calm and reserved. As their worlds collide, small everyday moments slowly turn into meaningful connections.', free:'All 25 episodes (Season 1, 12 + Season 2, 13) free in full on Ani-One India\u2019s YouTube channel — English subtitles, Japanese audio.' },
         { id:'spy-x-family', title:'SPY x FAMILY', section:'spyxfamily', year:2022, rating:8.4, episodes:50, runtime:'24 min', genres:['Animation','Action','Comedy'], keywords:'spy x family spy family anya loid yor forger', grad:'linear-gradient(150deg,#1c3a2a,#2f5d3a 55%,#7fb069)', syn:'Master spy Twilight must build a fake family for his mission — so he adopts Anya, a little girl who can read minds, and marries Yor, a woman who is secretly an assassin. None of them knows the others\u2019 secrets — except Anya, who knows everything.', free:'All 50 episodes (Season 1, 25 + Season 2, 12 + Season 3, 13) free in full on Muse Asia\u2019s YouTube channel — English subtitles, Japanese audio.' },
         { id:'dan-da-dan', title:'DAN DA DAN', section:'dandadan', year:2024, rating:8.4, episodes:24, runtime:'24 min', genres:['Animation','Action','Comedy','Supernatural'], keywords:'dan da dan dandadan momo okarun', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#f59e0b)', syn:'High schooler Momo, from a family of spirit mediums, meets occult geek Okarun — she believes in ghosts but not aliens, he believes in aliens but not ghosts. When both turn out real, Momo awakens a hidden power and Okarun gains a cursed power, and together they fight the paranormal forces threatening their world.', free:'All 24 episodes (Season 1, 12 + Season 2, 12) free in full on Muse Asia\u2019s YouTube channel — English subtitles, Japanese audio.' },
+        { id:'idaten-jump', title:'Idaten Jump', section:'idatenjump', year:2005, rating:7.4, episodes:52, runtime:'24 min', genres:['Animation','Action','Adventure','Sports'], keywords:'idaten jump idaten mtb flame kaiser', grad:'linear-gradient(150deg,#0d47a1,#1565c0 55%,#ff8f00)', syn:'Sho Yamato loves mountain biking — until a race with rival Gabu warps him and his friends into the X-Zone, a mysterious world where riders settle everything in Idaten Battles on their MTB bikes. To get home, they must win the battles and collect ten gold emblems.', note:'Episodes are fan uploads — not official. (No official full Hindi episodes on YouTube; from the \u201cIdaten Jump All Episodes In Hindi\u201d fan playlist. The playlist\u2019s 12th video is dead/private and is not counted.)' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-elemagika', title:'Paddle Pop Elemagika', section:'paddlepop', year:2010, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#0d47a1,#1976d2 55%,#ffca28)', syn:'Max and his friends hunt for the four Elemental Crystals before the Shadow Master can claim them.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
         { id:'paddle-pop-begins', title:'Paddle Pop Begins', section:'paddlepop', year:2011, rating:7.5, episodes:11, runtime:'22 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#7b1fa2,#f57c00 55%,#ffd54f)', syn:'Young Max discovers his destiny as the Lion of the Light and sets out to stop the Shadow Master — the origin story of Paddle Pop.', free:'All 11 episodes free in full on Paddlepop SG\u2019s official YouTube channel — English audio.' },
@@ -2898,7 +2900,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -7118,6 +7120,61 @@
           23: { id: 'FQcyHuSbX_0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 11' },
           24: { id: 'r2RJyhMPkgs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Season 2 Episode 12' }
         },
+        'idaten-jump': {
+          // v109: Idaten Jump (2005) — 52/52 fan-uploaded Hindi-dubbed full episodes from Sami's link, playlist "Idaten Jump All Episodes In Hindi" PLNEimsLEIzwBrPc5mrUWAyjZ_f_pP8Nd9 (fan channel "by Nishant Bhagat"). Sami chose "Fan hishebe add koro" (2026-12-07). 0 official full Hindi episodes on YouTube (Hungama TV aired the Hindi dub on TV but never uploaded episodes). All 52 IDs oEmbed-verified at build time (200). Keys are mapped by EPISODE NUMBER from the video titles / Hindi-dub numbering (Watcho), NOT by playlist position: keys 1-11 = playlist positions 1-11 (EP1-EP11); playlist position 12 (AqaN2HnsMA4) is DEAD (oEmbed 404, title "None") and is EXCLUDED — it has no episode number; keys 12-52 = playlist positions 13-53 (EP12 "A Dream Come True" through EP52 "Awakening The World!"). Playlist positions 54-56 are junk (two AMV tributes + a Spider-Man review) and are EXCLUDED. Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: 'uQKLHyJE7Ws', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 1' },
+          2: { id: 'iT3RrVu4P9o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 2' },
+          3: { id: 'poKDRNvI7J0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 3' },
+          4: { id: 'SCTdWV4U-eA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 4' },
+          5: { id: 'i037z6vjAEk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 5' },
+          6: { id: '8eEm7K9ZvJI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 6' },
+          7: { id: 'Y4fwzyCZwWI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 7' },
+          8: { id: 'lzrjciH4TXo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 8' },
+          9: { id: '0304Dk1ZjRo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 9' },
+          10: { id: 'cufW_YXGi9Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 10' },
+          11: { id: 'J74IvlIMGkg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 11' },
+          12: { id: 'id-kFiODwjA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 12' },
+          13: { id: 'rpo0HaUzDgA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 13' },
+          14: { id: 'wOs3OtiSfKg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 14' },
+          15: { id: 'V8VM60O9kpw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 15' },
+          16: { id: 'ozxAHkk7IDo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 16' },
+          17: { id: 'Gkl6Dm1h98o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 17' },
+          18: { id: '9-yS6BFgrE4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 18' },
+          19: { id: 'ShOOFDg775s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 19' },
+          20: { id: 'WmGCra5hang', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 20' },
+          21: { id: 'ht7TwYQ-odU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 21' },
+          22: { id: 'I1FVRFvMSXs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 22' },
+          23: { id: '2EopBzckFGA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 23' },
+          24: { id: '4dsVnFsJ7cY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 24' },
+          25: { id: 'dLuoSHc57Ec', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 25' },
+          26: { id: 'avdWo8xsYqw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 26' },
+          27: { id: 'Icxe_Vaa4Wk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 27' },
+          28: { id: 'zm6UtA5arms', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 28' },
+          29: { id: 'UbmmB_cAlxI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 29' },
+          30: { id: 'nh2jDhiHxqc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 30' },
+          31: { id: '894lLZmHYFA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 31' },
+          32: { id: 'gYRj56CC1c4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 32' },
+          33: { id: 'o5_83FIHZOM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 33' },
+          34: { id: 'TorCOsc3Gv4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 34' },
+          35: { id: 'UduxLj-yEyM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 35' },
+          36: { id: '2-gGIngtMco', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 36' },
+          37: { id: 'TWJg-q1pCJ8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 37' },
+          38: { id: 'jQDxZUf4aSk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 38' },
+          39: { id: 'PH4EkMD-n90', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 39' },
+          40: { id: 'LI3i3V43ivg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 40' },
+          41: { id: 'AB07F2gcQNU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 41' },
+          42: { id: 'oxkVj7Xkj28', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 42' },
+          43: { id: '6C4qsr6Eye8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 43' },
+          44: { id: 'YZ3ISMzMSpQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 44' },
+          45: { id: '9c0QTb_XW7s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 45' },
+          46: { id: 'Z4hqBLvm8-c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 46' },
+          47: { id: 'blZN3PUnl00', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 47' },
+          48: { id: 'sweOgx665dI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 48' },
+          49: { id: 'qVtzhuiMXLQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 49' },
+          50: { id: 'L4VxFZNYWKY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 50' },
+          51: { id: 'sMBYewqnkHk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 51' },
+          52: { id: 'F0LX5nfpP34', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Fan upload \u00b7 Hindi dubbed \u00b7 Episode 52' }
+        },
         'paddle-pop-kombatei': {
           // v69: Paddle Pop Kombatei (2009) — 13/13 official, Paddle Pop Philippines. The research brief said EP9 (mawpJITbmu8) was dead, but re-verification at build time found it PUBLIC (508s, 11 formats, age_limit 0) — so Kombatei is complete 13/13 and IS in FULL_EPISODE_DRAMAS. Titles are just "episode N" — labels are "Episode N". ~8 min each.
           1: { id: '7jhlB7N-SBc', kind: 'full', label: 'Paddle Pop Philippines · Full Episode · Episode 1' },
@@ -9653,6 +9710,7 @@
           html += catBlock('You and I Are Polar Opposites', list.filter(function(d){ return d.section==='polaropposites'; }), 'polaropposites');
           html += catBlock('SPY x FAMILY', list.filter(function(d){ return d.section==='spyxfamily'; }), 'spyxfamily');
           html += catBlock('DAN DA DAN', list.filter(function(d){ return d.section==='dandadan'; }), 'dandadan');
+          html += catBlock('Idaten Jump', list.filter(function(d){ return d.section==='idatenjump'; }), 'idatenjump');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Turkish', list.filter(function(d){ return d.section==='turkish'; }), 'turkish');
