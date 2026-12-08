@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '166';
+      window.__APP_VERSION__ = '167';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2916,7 +2916,8 @@
         // v143: Martin Mystery (Sami asked "Add Martin Mystery", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh, 2026-12-08) — 66/66 official English full episodes on the show's own channel @MartinMysteryChannel (UCUnRaNn03gkEmseKy-SqsEg). All 66 IDs oEmbed-verified at build time (66/66, 0 failures, author "Martin Mystery", title carries matching Season/Episode); durations 1277-1608s (~22 min, S1E17 1581s and S3E07 1608s slightly longer). Keys 1-26 = S1 EP01-26, 27-52 = S2 EP01-26, 53-66 = S3 EP01-14. Season split follows the OFFICIAL CHANNEL (S1 26 / S2 26 / S3 14); TVMaze/Wikipedia list S2 14 / S3 26 with a different episode order — the channel's numbering is internally consistent (same split on its French singles) and matches the video titles, so the app uses it. French singles (same 66, 1308s), 2-episode compilations (~2500s) and the alternate "EPISODE ONE" upload of S1 EP1 were NOT added. Rating 7.5 IMDb (TVMaze 6.2, show 16444). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'martin-mystery', title:'Martin Mystery', section:'martinmystery', year:2003, rating:7.5, episodes:66, runtime:'22 min', genres:['Animation','Action','Mystery'], keywords:'martin mystery diana lombard java billy the center paranormal supernatural slime monster martin mystere', grad:'linear-gradient(150deg,#0b1f14,#166534 55%,#a855f7)', syn:'Martin Mystery and his stepsister Diana \u2014 two mismatched teenagers working undercover for The Center \u2014 investigate the weirdest paranormal enigmas, from slime monsters to alien invasions, with their caveman friend Java and the tiny alien Billy at their side.', free:'All 66 episodes (Seasons 1\u20133) free in full on Martin Mystery\u2019s official YouTube channel \u2014 English audio. Episode order and season split follow the official channel (S1 26 / S2 26 / S3 14); TVMaze/Wikipedia list a different split (S2 14 / S3 26).' },
         // v144: Winx Club (Sami asked "Also Add Winx Club", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh, 2026-12-08) — 155 official English full episodes on the official Winx Club channel @WinxClub (UCNq_98Jas6jHzbkPaI08cXQ): S1 25/26 + S2-S6 26/26, from the six official "FULL EPISODES" playlists. S1 EP12 "Miss Magix" is NOT in the official S1 playlist (confirmed twice) and no official standalone upload exists — the only standalone "Miss Magix" found is from a lookalike channel "Winx Club" (UCkZbElV6y-2QPhjSNOHclBQ), NOT the official channel, so it was NOT added; the official "Binge-Watching: Season 1, Episodes 10-11-12" compilation was also NOT added. S7/S8 NOT added (S7 playlist has 33 videos, S8 only 23 — need title-level checks first). No Hindi full-episode run exists on YouTube — English official only. Rating 6.4 IMDb (TVMaze 7.1, show 5883). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
-        { id:'winx-club', title:'Winx Club', section:'winxclub', year:2004, rating:6.4, episodes:155, runtime:'22 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'winx club bloom stella flora musa tecna layla aisha alfea magix trix rainbow iginio straffi', grad:'linear-gradient(150deg,#831843,#ec4899 55%,#f9a8d4)', syn:'Bloom discovers she is a fairy and enrols at Alfea College for Fairies \u2014 joining Stella, Flora, Musa and Tecna to form the Winx Club, defending the magical dimension of Magix from the wicked Trix.', free:'155 episodes (Seasons 1\u20136) free in full on Winx Club\u2019s official YouTube channel \u2014 English audio. Season 1 EP12 \u201cMiss Magix\u201d is not on the official playlist, so Season 1 has 25 of 26 episodes.' },
+        // v167: Winx Club Seasons 7 + 8 (Sami: "add kro shob", 2026-12-08) — S7 26/26 + S8 26/26 = +52 official English full episodes on the official Winx Club channel @WinxClub (UCNq_98Jas6jHzbkPaI08cXQ), extending the v144 entry 155 -> 207 episodes. Title-level re-check of the full 1,357-video channel listing (2026-12-08) confirmed S7/S8 26/26 each as FULL EPISODE singles — the earlier 33/23 playlist counts were wrong. All 52 IDs oEmbed-verified at build time (52/52, 0 failures, author "Winx Club Official", title carries matching Season/Episode); durations 1232-1413s (~21-24 min). Keys 156-181 = S7 EP01-26, 182-207 = S8 EP01-26. S7 has six duplicated pairs (E1, E2, E3, E13, E17, E20) — one canonical "FULL EPISODE | ... | Season 7 Episode N" upload picked per episode; the alternate "[FULL]" / "[FULL EPISODE HQ]" uploads NOT used. Multi-episode "Binge-Watching" compilations NOT added. S1 EP12 "Miss Magix" still missing (no official standalone). BD playback UNPROVEN (public videos, no geo block) — Sami's EP1 tap-test still owed. Rating 6.4 IMDb. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        { id:'winx-club', title:'Winx Club', section:'winxclub', year:2004, rating:6.4, episodes:207, runtime:'22 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'winx club bloom stella flora musa tecna layla aisha alfea magix trix rainbow iginio straffi', grad:'linear-gradient(150deg,#831843,#ec4899 55%,#f9a8d4)', syn:'Bloom discovers she is a fairy and enrols at Alfea College for Fairies \u2014 joining Stella, Flora, Musa and Tecna to form the Winx Club, defending the magical dimension of Magix from the wicked Trix.', free:'207 episodes (Seasons 1\u20138) free in full on Winx Club\u2019s official YouTube channel \u2014 English audio. Season 1 EP12 \u201cMiss Magix\u201d is not on the official playlist, so Season 1 has 25 of 26 episodes.' },
         // v145: Assassination Classroom (Sami chose it from the verified anime batch, 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh, 2026-12-08) — S1 22/22 + S2 25/25 = 47/47 official full episodes on Muse India (channel "Muse India", "[Hindi Dub] Assassination Classroom Season N - Episode NN"). All 47 IDs oEmbed-verified at build time (47/47, 0 failures, author "Muse India"); IDs from ~/workspace/exports/drama-free-world-next-batch/ids.json (verified 2026-12-08 ~06:10 UTC, 120/120 across the batch). Geo: Sami tap-tested EP1 wEhnJXEsgH8 "Play hoy" in Bangladesh — BD playback PROVEN on his phone (Muse India Hindi DOES play in BD for these three batch titles, unlike HxH Hindi EP99-148 / SPY Hindi). Rating 8.1 MAL (S1 8.071, ~1.32M users, MAL id 24833; TVMaze 7.7, show 4907). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'assassination-classroom', title:'Assassination Classroom', section:'assassinationclassroom', year:2015, rating:8.1, episodes:47, runtime:'23 min', genres:['Animation','Action','Comedy'], keywords:'assassination classroom koro sensei nagisa karma kayano ansatsu kyoushitsu kunugigaoka', grad:'linear-gradient(150deg,#14532d,#16a34a 55%,#facc15)', syn:'Class 3-E of Kunugigaoka Junior High gets a new teacher \u2014 a yellow octopus-like creature who destroyed most of the moon and promises to do the same to Earth, unless his students can assassinate him before graduation.', free:'All 47 episodes free in full on Muse India\u2019s official YouTube channel \u2014 Hindi dubbed.' },
         // v146: One Punch Man (Sami chose "S3 shoho 36 ta", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh, 2026-12-08) — S1 12/12 + S2 12/12 + S3 12/12 = 36/36 official full episodes on Muse India (channel "Muse India", "[Hindi Dub] One-Punch Man - Episode NN (SxEyy)"). All 36 IDs oEmbed-verified at build time (36/36, 0 failures, author "Muse India", title carries matching Episode/SxEyy); S3 EP3 T5u0YRKsqUA verified "[Hindi Dub] One-Punch Man - Episode 27 (S3E03)" — the AniLove "unresolved" flag on S3 EP3 is stale. IDs from ~/workspace/exports/drama-free-world-next-batch/ids.json (verified 2026-12-08 ~06:10 UTC, 120/120 across the batch). Geo: Sami tap-tested EP1 sl8LwAqFOvo "Play hoy" in Bangladesh — BD playback PROVEN on his phone (Muse India Hindi DOES play in BD for these three batch titles, unlike HxH Hindi EP99-148 / SPY Hindi). Rating 8.5 MAL (S1 8.471, ~2.44M users, MAL id 30276; TVMaze 8.0, show 4201). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
@@ -3319,6 +3320,8 @@
         // missing from the official playlist, so key 12 = S1 EP13),
         // keys 26-51 = S2, 52-77 = S3, 78-103 = S4, 104-129 = S5,
         // 130-155 = S6, so episodes read "S1 EP01" .. "S6 EP26".
+        // v167: keys 156-181 = S7, 182-207 = S8, so episodes read
+        // "S1 EP01" .. "S8 EP26".
         if (d && d.id === 'winx-club') {
           var s14, n14;
           if (ep <= 25) { s14 = 'S1'; n14 = ep <= 11 ? ep : ep + 1; }
@@ -3326,7 +3329,9 @@
           else if (ep <= 77) { s14 = 'S3'; n14 = ep - 51; }
           else if (ep <= 103) { s14 = 'S4'; n14 = ep - 77; }
           else if (ep <= 129) { s14 = 'S5'; n14 = ep - 103; }
-          else { s14 = 'S6'; n14 = ep - 129; }
+          else if (ep <= 155) { s14 = 'S6'; n14 = ep - 129; }
+          else if (ep <= 181) { s14 = 'S7'; n14 = ep - 155; }
+          else { s14 = 'S8'; n14 = ep - 181; }
           return s14 + ' EP' + (n14 < 10 ? '0' + n14 : '' + n14);
         }
         // v145: Assassination Classroom — keys 1-22 = S1, 23-47 = S2,
@@ -9592,6 +9597,58 @@
           153: { id: 'EC5adEk-cWY', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 24' },
           154: { id: 'wsonT9rK2es', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 25' },
           155: { id: 'KlaKora-pBI', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 26' },
+          156: { id: 'M5jJw-Ht96g', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 1' },
+          157: { id: '2NCRXSg34o4', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 2' },
+          158: { id: 'BgjBl9KDmD8', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 3' },
+          159: { id: 'xRjaSimjtyE', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 4' },
+          160: { id: 'CDEy76sKaRE', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 5' },
+          161: { id: 'PcS_5SoHEDk', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 6' },
+          162: { id: '54DKB_fVwNU', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 7' },
+          163: { id: 'KbTJ5QRWxf4', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 8' },
+          164: { id: 'D9M1kEVdUYg', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 9' },
+          165: { id: 'sAdGCt9s1EE', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 10' },
+          166: { id: '70fSGSkDGzE', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 11' },
+          167: { id: 'lK4-VtGFGcM', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 12' },
+          168: { id: '3IdLGFXjawU', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 13' },
+          169: { id: 'fNWN4iA0Yo4', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 14' },
+          170: { id: 'eu0_uZAVpIw', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 15' },
+          171: { id: 'vzfTNjNlR7M', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 16' },
+          172: { id: 'THWsM6z1gxw', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 17' },
+          173: { id: 'fz1OVKYJHMU', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 18' },
+          174: { id: 'FlXojNuh5dQ', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 19' },
+          175: { id: '8n19UnEUNug', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 20' },
+          176: { id: 'da-C13Gmd10', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 21' },
+          177: { id: 'MUALWD_AqBM', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 22' },
+          178: { id: '3BV_tJ1TZYA', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 23' },
+          179: { id: 'aG1F-VUAAPs', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 24' },
+          180: { id: 'vrCCli488b4', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 25' },
+          181: { id: 'QxX1UBX5AI0', kind: 'full', label: 'Winx Club · Full Episode · Season 7 Episode 26' },
+          182: { id: 'FeRiJVsRBqY', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 1' },
+          183: { id: 'aSI4eKcaSAU', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 2' },
+          184: { id: '5ZF0mWjxdv0', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 3' },
+          185: { id: '_7hSTWFEprY', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 4' },
+          186: { id: 'odBShY5MPDU', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 5' },
+          187: { id: 'iuusAONokmk', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 6' },
+          188: { id: '0JzEgP_W8A0', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 7' },
+          189: { id: 'cUrTWjvR7VY', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 8' },
+          190: { id: 's9UNhIlOSSY', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 9' },
+          191: { id: 'ryNjm84riIo', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 10' },
+          192: { id: '8RpoPmj-EnA', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 11' },
+          193: { id: 'snzhP49gEZo', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 12' },
+          194: { id: 'XFP0IiQVX_E', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 13' },
+          195: { id: 'ebcn4Taqcd8', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 14' },
+          196: { id: 'cMGf24FB3Xo', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 15' },
+          197: { id: 'AKnCgkxJ6b4', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 16' },
+          198: { id: 'SeueWupFkUM', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 17' },
+          199: { id: 'etQ5Pucgbb4', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 18' },
+          200: { id: 'PTxkYucROzM', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 19' },
+          201: { id: '0zyzf9ku2fU', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 20' },
+          202: { id: 'fTS9yiSRzSs', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 21' },
+          203: { id: 'RMbmffA1PBc', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 22' },
+          204: { id: 'FoGmrLAU4Xo', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 23' },
+          205: { id: 'LlQ8aIQXmIQ', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 24' },
+          206: { id: 'SncpEddAnfE', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 25' },
+          207: { id: 'qQLoUmp3te4', kind: 'full', label: 'Winx Club · Full Episode · Season 8 Episode 26' },
         },
         // v145: Assassination Classroom (2015-16) — Sami chose it from the verified anime batch (2026-12-08) and tap-tested EP1 "Play hoy" in Bangladesh (2026-12-08 14:36 +06). S1 22/22 + S2 25/25 = 47/47 official full episodes on Muse India ("[Hindi Dub] Assassination Classroom Season N - Episode NN"). All 47 IDs oEmbed-verified at build time (47/47, 0 failures, author "Muse India", title carries matching Season/Episode). Keys 1-22 = S1 EP01-22; keys 23-47 = S2 EP01-25. Geo: Sami tap-tested EP1 wEhnJXEsgH8 "Play hoy" in Bangladesh — BD playback PROVEN. Rating 8.1 MAL (S1 8.071, ~1.32M users, MAL id 24833; TVMaze 7.7, show 4907). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         'assassination-classroom': {
