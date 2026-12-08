@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '125';
+      window.__APP_VERSION__ = '126';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">129 dramas</span>
+            <span id="statTotal">130 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2359,6 +2359,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="monsuno" type="button">Monsuno</button>
         <button class="tab" role="tab" aria-selected="false" data-section="beyblade" type="button">Beyblade</button>
         <button class="tab" role="tab" aria-selected="false" data-section="doraemon" type="button">Doraemon</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="streetfighter" type="button">Street Fighter</button>
         <button class="tab" role="tab" aria-selected="false" data-section="pokemon" type="button">Pokemon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mrbean" type="button">Mr. Bean</button>
         <button class="tab" role="tab" aria-selected="false" data-section="supastrikas" type="button">Supa Strikas</button>
@@ -2798,6 +2799,8 @@
         // separate TVMaze rating, so the franchise rating is used.
         { id:'pokemon-horizons', title:'Pokemon Horizons: The Series', section:'pokemon', year:2023, rating:7.4, episodes:45, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0b3d2e,#1d7a5c 55%,#7cd1a8)', syn:'Liko and Roy set off on an adventure with the Rising Volt Tacklers, chasing the mystery of Liko\u2019s pendant and the legendary Pok\u00e9mon Terapagos.', free:'All 45 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
         { id:'pokemon-xyz', title:'Pokemon the Series: XYZ', section:'pokemon', year:2016, rating:7.4, episodes:48, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#3d0b0b,#8c1d1d 55%,#d14f4f)', syn:'Ash and his friends continue their Kalos journey, facing Team Flare and the mysterious Zygarde — with Ash-Greninja\u2019s new power.', free:'All 48 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
+        // v126: Pokemon the Series: XY + Kalos Quest (Sami chose "Hae, add koro", 2026-12-08) — 97/97 official, Pokémon Asia Official (Hindi), all oEmbed-verified at build time (author "Pokémon Asia Official (Hindi)", titles "Pokémon the Series: XY [|] एपिसोड N"). Keys 1-48 = XY Season 17 (EP1-48, last "Bonnie for the Defense!" per Bulbapedia S17), keys 49-97 = Kalos Quest Season 18 (EP1-49). Channel numbers continuously 1-97; EP1-34 titles use "XY एपिसोड N" (no pipe), EP35-97 use "XY | एपिसोड N". Durations 1273-1473s (~21-24 min). AniLove marks the title "listed-complete" (channel season boundaries vs broadcast runs) — presented as 97 official Hindi episodes, not a certified broadcast season. Geo: US-blocked but Bangladesh explicitly on the allowlist (EP1 qvMitRMiczs allowlist includes BD); Sami's EP1 tap-test still owed. Completes the Kalos story: XY -> Kalos Quest -> XYZ (48 eps, in the app since v59). Rating 7.4 = TVMaze Pokémon show rating (show 590), same as the other Pokemon seasons. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Poster: official TVMaze Kalos Quest season art (418/1045274.jpg, 327x460, upscaled 1.53x, slightly soft) — the TVMaze S17 image is a manga volume cover, not anime art, so it was NOT used.
+        { id:'pokemon-xy-kalos-quest', title:'Pokemon the Series: XY', section:'pokemon', year:2013, rating:7.4, episodes:97, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'pokemon xy kalos quest ash pikachu serena clemont bonnie', grad:'linear-gradient(150deg,#0b1e4a,#1d4ed8 55%,#f43f5e)', syn:'Ash arrives in the Kalos region with Pikachu, joined by Serena, Clemont and Bonnie — chasing Gym Badges, Mega Evolution and the Kalos League, from XY Season 17 into Kalos Quest Season 18.', free:'All 97 episodes (XY Season 17 + Kalos Quest Season 18) free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
         { id:'pokemon-ultimate-journeys', title:'Pokemon Ultimate Journeys', section:'pokemon', year:2022, rating:7.4, episodes:54, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0b2a4a,#1e6fb8 55%,#e8c33d)', syn:'Ash competes in the World Coronation Series, aiming to become the world\u2019s greatest Pok\u00e9mon Master, while Goh continues his quest to catch every Pok\u00e9mon.', free:'All 54 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
         // v61: Pokemon Diamond and Pearl S10 — 51/51 official, Pokémon Asia Official (Hindi), all oEmbed-verified at build time. Real count is 51, not 52 — TVMaze's 52nd S10 entry is the movie Pokémon: Rise of Darkrai (episode number None), not an episode. Battle Dimension (S11) added in v120 as a 35/52 partial at Sami's choice (EP36-52 not yet uploaded).
         { id:'pokemon-diamond-and-pearl', title:'Pokemon Diamond and Pearl', section:'pokemon', year:2006, rating:7.4, episodes:51, runtime:'22 min', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#1a2b3c,#4a7ba6 55%,#c8d8e8)', syn:'Ash, Dawn and Brock journey through the Sinnoh region, chasing Gym Badges and the Grand Festival — with Pikachu and Piplup by their side.', free:'All 51 episodes free in full on Pok\u00e9mon Asia Official (Hindi)\u2019s YouTube channel — Hindi dubbed.' },
@@ -2895,7 +2898,9 @@
         // v107: SPY x FAMILY CODE: White (Sami's link) — full movie, official Muse Asia, EN Sub / JP Dub, oEmbed-verified at build time (author "Muse Asia", title "SPY x FAMILY CODE: White [English Sub]"). IS in the movies section; NOT counted in drama episodes, FEF or Shuffle.
         { id:'spy-x-family-code-white', title:'SPY x FAMILY CODE: White', section:'spyxfamily', year:2023, rating:8.1, episodes:1, movie:true, runtime:'1h 50m', genres:['Animation','Action','Comedy'], grad:'linear-gradient(150deg,#0b3d3a,#0f766e 55%,#2dd4bf)', syn:'The Forgers head off on a winter family trip — but Loid\u2019s mission, Yor\u2019s cooking and Anya\u2019s curiosity collide into a wild adventure. The first SPY x FAMILY movie. Directed by Takashi Katagiri.', free:'Full movie free on Muse Asia\u2019s YouTube channel — English subtitles, Japanese audio.' },
         // v110: Attack on Titan Season 2 the Movie: Roar of Awakening (Sami's link) — full movie, official distributor Anime Manga Official (same channel as the S1 episodes), oEmbed-verified at build time (author "Anime Manga Official", title "Full Movie | Attack on Titan Season 2 the Movie: Roar of Awakening (English Dub)", 7150s). The S2 recap compilation movie (Clash of the Titans arc). Poster is a 2:3 blurred-fill rebuild of the video's official Japanese movie key-art maxres thumbnail (no true 2:3 poster found). Rating 8.0 MAL (7.99, ~28,840 users). IS in the movies section; NOT counted in drama episodes, FEF or Shuffle.
-        { id:'attack-on-titan-roar-of-awakening', title:'Attack on Titan Season 2 the Movie: Roar of Awakening', section:'attackontitan', year:2018, rating:8.0, episodes:1, movie:true, runtime:'1h 59m', genres:['Animation','Action','Drama'], grad:'linear-gradient(150deg,#0d0d12,#4a0d0d 55%,#991b1b)', syn:'The second season retold as a feature film: after the Colossal Titan appears inside Wall Rose, Eren and the Survey Corps face the Beast Titan — and a shocking truth about the Titans hiding within the walls themselves. A recap of Season 2, the Clash of the Titans arc.', free:'Full movie free on Anime Manga Official\u2019s YouTube channel — English dubbed.' }
+        { id:'attack-on-titan-roar-of-awakening', title:'Attack on Titan Season 2 the Movie: Roar of Awakening', section:'attackontitan', year:2018, rating:8.0, episodes:1, movie:true, runtime:'1h 59m', genres:['Animation','Action','Drama'], grad:'linear-gradient(150deg,#0d0d12,#4a0d0d 55%,#991b1b)', syn:'The second season retold as a feature film: after the Colossal Titan appears inside Wall Rose, Eren and the Survey Corps face the Beast Titan — and a shocking truth about the Titans hiding within the walls themselves. A recap of Season 2, the Clash of the Titans arc.', free:'Full movie free on Anime Manga Official\u2019s YouTube channel — English dubbed.' },
+        // v126: Street Fighter II: The Animated Movie (Sami's link, 2026-12-08; Sami tap-tested: "Play hoy" in Bangladesh) — full movie, official licensed AVOD upload on CONtv (Cineverse/Cinedigm), English dub, oEmbed-verified at build time (author "CONtv", title "Street Fighter II: The Animated Movie | Full Anime Feature (English Dub)", 6043s = 1h 40m 43s vs official runtime 101-102 min). NOT a fan upload. Rating 7.2 MAL (MAL id 1362) / 7.2 IMDb. Directed by Gisabur\u014d Sugii, studio Group TAC, Capcom. Poster is a 2:3 blurred-fill rebuild of the video's official movie key-art maxres thumbnail (Ryu vs the stone face, logo intact — no true 2:3 poster used). IS in the movies section; NOT counted in drama episodes, FEF or Shuffle.
+        { id:'street-fighter-ii-animated-movie', title:'Street Fighter II: The Animated Movie', section:'streetfighter', year:1994, rating:7.2, episodes:1, movie:true, runtime:'1h 41m', genres:['Animation','Action','Martial Arts'], grad:'linear-gradient(150deg,#1a0505,#7f1d1d 55%,#f59e0b)', syn:'Ryu and Ken — the world\u2019s greatest street fighters — are hunted by M. Bison\u2019s Shadaloo organisation, which wants their power for its Psycho Drive. A landmark 1994 anime film from Capcom\u2019s fighting game. Directed by Gisabur\u014d Sugii.', free:'Full movie free on CONtv\u2019s YouTube channel — English dubbed.' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -2928,7 +2933,9 @@
         // v107: CODE: White — full movie, official Muse Asia, EN Sub / JP Dub, oEmbed-verified at build time.
         'spy-x-family-code-white': { id:'sCfNDQmoxkA', kind:'full', label:'Muse Asia · SPY x FAMILY CODE: White' },
         // v110: Roar of Awakening — full movie, official distributor Anime Manga Official, English dub, oEmbed-verified at build time.
-        'attack-on-titan-roar-of-awakening': { id:'PvvQZInIagQ', kind:'full', label:'Anime Manga Official · Attack on Titan Season 2 the Movie: Roar of Awakening' }
+        'attack-on-titan-roar-of-awakening': { id:'PvvQZInIagQ', kind:'full', label:'Anime Manga Official · Attack on Titan Season 2 the Movie: Roar of Awakening' },
+        // v126: Street Fighter II: The Animated Movie — full movie, official CONtv (licensed AVOD), English dub, oEmbed-verified at build time. Sami tap-tested: PLAYS in Bangladesh.
+        'street-fighter-ii-animated-movie': { id:'r0QEhffS8WE', kind:'full', label:'CONtv · Street Fighter II: The Animated Movie' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -2938,7 +2945,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3093,6 +3100,14 @@
           var t = n <= 14 ? n : n <= 31 ? n + 1 : n + 2;
           return 'S2 EP' + (t < 10 ? '0' + t : '' + t);
         }
+        // v126: Pokemon XY + Kalos Quest — keys 1-48 = S1 (XY),
+        // keys 49-97 = S2 (Kalos Quest), so episodes read
+        // "S1 EP01" .. "S2 EP49".
+        if (d && d.id === 'pokemon-xy-kalos-quest') {
+          var s = ep <= 48 ? 'S1' : 'S2';
+          var n3 = ep <= 48 ? ep : ep - 48;
+          return s + ' EP' + (n3 < 10 ? '0' + n3 : '' + n3);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3115,6 +3130,7 @@
         if (d && d.id === 'ultimate-spider-man') return epLabel(d, ep);
         if (d && d.id === 'fairy-tail') return epLabel(d, ep);
         if (d && d.id === 'blue-dragon') return epLabel(d, ep);
+        if (d && d.id === 'pokemon-xy-kalos-quest') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -6658,6 +6674,106 @@
           47: { id: 'qFX0b0I3sGA', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
           48: { id: 'LIpLwdGoEDo', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' }
         },
+        'pokemon-xy-kalos-quest': {
+          // v126: Pokemon the Series: XY + Kalos Quest — 97/97 official, Pokémon Asia Official (Hindi), all oEmbed-verified at build time (author + episode number in title). Keys 1-48 = XY S17, keys 49-97 = Kalos Quest S18. Geo: US-blocked but Bangladesh explicitly on the allowlist. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'qvMitRMiczs', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          2: { id: 'gdAR5cHigsU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          3: { id: '8CCoOriaYAU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          4: { id: 'l-VcoNHnjMM', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          5: { id: 'KFyKopEZe-o', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          6: { id: '20XHdpKao_Q', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          7: { id: '9kQIXfp1Veg', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          8: { id: 'NNZuk3c6rd0', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          9: { id: 'nIq1IXcVw54', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          10: { id: 'peJ5lLoX1gU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          11: { id: 'O3RGzC25c3s', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          12: { id: 'X_N2--zf5YM', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          13: { id: '1C45gDzCRxM', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          14: { id: 'lZpxd6wnFQY', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          15: { id: 'D2I_6RPsNXU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          16: { id: 'i6-Rh_cYdrg', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          17: { id: 'S12iTvLaRsg', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          18: { id: 'U6rzyjGbs1s', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          19: { id: 'CP3cybOk2Ts', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          20: { id: 'aCMQGuxZ6qc', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          21: { id: 'xkkZ76Kvu90', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          22: { id: '2ka0PVZQppU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          23: { id: 'J6itJdaNhkw', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          24: { id: '1qLyrdwXNbU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          25: { id: 'HH0c6zjPTkY', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          26: { id: 'qG55qT4IGzI', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          27: { id: 'KD4_0u3m3rE', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          28: { id: 'T7a16ccefqc', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          29: { id: 'JQ-RStX0Tf4', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          30: { id: 'Foe2DvvMr_4', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          31: { id: '-IVVMSUEdVw', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          32: { id: 'He1D2JToouY', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          33: { id: 'NsvE_3kROMI', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          34: { id: 'HVl88TwM1YQ', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          35: { id: 'xFJuEvf9ol8', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          36: { id: 'sak4Qaxy-Zs', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          37: { id: 't-lHC51J0f4', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          38: { id: 'BHSA61fEZDs', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          39: { id: '4f6Q-rWzi8I', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          40: { id: '7cyFuSQqS58', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          41: { id: 'DwCYUrkTkNs', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          42: { id: '9oqwOAUn6WM', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          43: { id: 'Bxj1TsrYRP4', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          44: { id: 'hRdM_R1OW1s', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          45: { id: 'dqOT3jUTiEI', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          46: { id: 'f0YuCqHuHbI', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          47: { id: 'zR2epPsp4iI', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          48: { id: '_B9OFoVqwHM', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          49: { id: 'BgDc9RyKljQ', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          50: { id: 'RWNrUGELaUg', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          51: { id: 'U52uINkP4H8', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          52: { id: 'GuQGgVUpXUc', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          53: { id: '7yYHYc_RzF0', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          54: { id: 'gnenDYBM__A', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          55: { id: 'jZly-Cp0O68', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          56: { id: 'Z0R1FlduPOc', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          57: { id: 'Osfy3k3Jdy8', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          58: { id: '7wQRhuwHq0c', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          59: { id: 'cQRsLVNyFDo', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          60: { id: 'NP8taU1FOgg', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          61: { id: 'Lgwt4x5L2MU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          62: { id: 'UIf4t2FvI3I', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          63: { id: 'Gg2fG2UGPlE', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          64: { id: 'rvt6mfaLvJw', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          65: { id: '88SHpXwLuas', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          66: { id: 'rOjAxgcJdRQ', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          67: { id: 'RD_5ntPR20s', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          68: { id: '6_n1H_UcgRc', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          69: { id: 'lIjaL_14LHs', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          70: { id: 'fCQ5mxAP30s', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          71: { id: 'xyhLgqNmkNQ', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          72: { id: 'XDpOLtRJlgg', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          73: { id: 'ondaB2s_Vno', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          74: { id: 'v7e4_kV_ixk', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          75: { id: 'sqRKDVD3w60', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          76: { id: 'jFpa20l6oRw', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          77: { id: 'to5VE7sGU1o', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          78: { id: 'qaOppyrsLqY', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          79: { id: 'loT4bixrGhA', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          80: { id: 'ErtdsmEQaXU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          81: { id: 'bU3DHpPPcPc', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          82: { id: '939oN6pDMzQ', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          83: { id: 'MJrNkY2wKA4', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          84: { id: 'aqlUffWYwig', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          85: { id: 'kYwDR6HMKK4', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          86: { id: 'RcRspP74waI', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          87: { id: 'slI9CSDRtng', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          88: { id: 'Hr7RgMz3wlM', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          89: { id: 'FKH4s01IWpk', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          90: { id: 'S9s8iCzU8Us', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          91: { id: 's25vS30N-8E', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          92: { id: 'Yn4yxNdwk7U', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          93: { id: 'q2ihtxBRzc0', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          94: { id: 'obCAnQVp-Ck', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          95: { id: 'y3U-y325r5w', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          96: { id: 'C4E8ath-ukU', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
+          97: { id: '1GjbO889dg4', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' }
+        },
         'pokemon-ultimate-journeys': {
           // v59: Pokemon Ultimate Journeys — 54/54 official, Pokémon Asia Official (Hindi), all oEmbed-verified at build time.
           1: { id: 'xD9SqHc6pow', kind: 'full', label: 'Pokémon Asia Official (Hindi) · Full Episode · Hindi dubbed' },
@@ -8725,7 +8841,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -10751,12 +10867,14 @@
               var mq0dor = mq0.filter(function(m){ return m.section==='doraemon'; });
               var mq0spy = mq0.filter(function(m){ return m.section==='spyxfamily'; });
               var mq0aot = mq0.filter(function(m){ return m.section==='attackontitan'; });
+              var mq0sf = mq0.filter(function(m){ return m.section==='streetfighter'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mq0dor.length) mhtml0 += movieSectionBlock('Doraemon', mq0dor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
               if (mq0spy.length) mhtml0 += movieSectionBlock('SPY x FAMILY Movie', mq0spy);
               if (mq0aot.length) mhtml0 += movieSectionBlock('Attack on Titan Movie', mq0aot);
+              if (mq0sf.length) mhtml0 += movieSectionBlock('Street Fighter Movie', mq0sf);
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -10769,6 +10887,12 @@
           if (state.section === 'doraemon') {
             var dm0 = MOVIES.filter(function(m){ return m.section==='doraemon' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (dm0.length) { document.getElementById('resultCount').textContent = dm0.length + (dm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Doraemon', dm0, 'full films on YouTube — Hindi dubbed by fans, not official uploads.'); return; }
+          }
+          // v126: Street Fighter is a movie-only section (no DRAMAS
+          // entries), so its tab renders here, mirroring Doraemon.
+          if (state.section === 'streetfighter') {
+            var sm0 = MOVIES.filter(function(m){ return m.section==='streetfighter' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (sm0.length) { document.getElementById('resultCount').textContent = sm0.length + (sm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Street Fighter Movie', sm0); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -10840,6 +10964,7 @@
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.', 'doraemon');
           html += movieSectionBlock('SPY x FAMILY Movie', MOVIES.filter(function(m){ return m.section==='spyxfamily'; }), null, 'spyxfamily');
           html += movieSectionBlock('Attack on Titan Movie', MOVIES.filter(function(m){ return m.section==='attackontitan'; }), null, 'attackontitan');
+          html += movieSectionBlock('Street Fighter Movie', MOVIES.filter(function(m){ return m.section==='streetfighter'; }), null, 'streetfighter');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -10865,11 +10990,13 @@
               var mqdor = mq.filter(function(m){ return m.section==='doraemon'; });
               var mqspy = mq.filter(function(m){ return m.section==='spyxfamily'; });
               var mqaot = mq.filter(function(m){ return m.section==='attackontitan'; });
+              var mqsf = mq.filter(function(m){ return m.section==='streetfighter'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
               if (mqspy.length) el.innerHTML += movieSectionBlock('SPY x FAMILY Movie', mqspy);
               if (mqaot.length) el.innerHTML += movieSectionBlock('Attack on Titan Movie', mqaot);
+              if (mqsf.length) el.innerHTML += movieSectionBlock('Street Fighter Movie', mqsf);
             }
           }
         }
