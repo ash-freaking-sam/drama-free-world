@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '124';
+      window.__APP_VERSION__ = '125';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">130 dramas</span>
+            <span id="statTotal">129 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2379,7 +2379,6 @@
         <button class="tab" role="tab" aria-selected="false" data-section="dinosaurking" type="button">Dinosaur King</button>
         <button class="tab" role="tab" aria-selected="false" data-section="ultimatespiderman" type="button">Ultimate Spider-Man</button>
         <button class="tab" role="tab" aria-selected="false" data-section="fairytail" type="button">Fairy Tail</button>
-        <button class="tab" role="tab" aria-selected="false" data-section="inazumaeleven" type="button">Inazuma Eleven</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2841,8 +2840,7 @@
         { id:'ultimate-spider-man', title:'Ultimate Spider-Man', section:'ultimatespiderman', year:2012, rating:7.2, episodes:101, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'ultimate spider-man peter parker miles morales venom', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#1d4ed8)', syn:'Teenager Peter Parker joins S.H.I.E.L.D. and trains alongside Nova, White Tiger, Power Man and Iron Fist \u2014 balancing school, friends and battles against Green Goblin, Venom, Doctor Octopus and the Sinister Six, with Miles Morales joining the team in later seasons.', free:'Seasons 1\u20133 complete (26 episodes each) + Season 4 episodes 1\u201323, free in full on Marvel HQ\u2019s official YouTube channel \u2014 English audio. Season 4 episodes 24\u201326 are not officially on YouTube.' },
         // v118: Fairy Tail (Sami's playlist link, 2026-12-08) — 328/328 official full episodes on Muse Asia (playlist PLwLSw1_eDZl2VQRIahDF73hnkdPjNRYnu, "Fairy Tail [English Sub]"). All 328 IDs oEmbed-verified at build time (200, author "Muse Asia"). S1 48, S2 24, S3 28, S4 25, S5 25, S6 25, S7 90, S8 12, S9 51 — mapped by the uploader's S/E labels in the titles. Geo: US-blocked but Bangladesh is explicitly on the allowlist (per YouTube's own error message listing BD among the allowed countries); Sami's tap-test was requested in parallel. Rating 7.8 IMDb (MAL 7.57, TVMaze 7.7). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'fairy-tail', title:'Fairy Tail', section:'fairytail', year:2009, rating:7.8, episodes:328, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'fairy tail natsu lucy gray erza', grad:'linear-gradient(150deg,#7f1d1d,#ea580c 55%,#f59e0b)', syn:'Celestial wizard Lucy Heartfilia joins the Fairy Tail guild and teams up with fire dragon slayer Natsu Dragneel, Happy, Gray and Erza \u2014 taking on jobs, battling dark guilds and protecting their found family across 328 episodes, from 2009 to the Final Season in 2019.', free:'All 328 episodes (Seasons 1\u20139, 2009\u20132019), free in full on Muse Asia\u2019s official YouTube channel \u2014 English subtitles, Japanese audio.' },
-        // v123: Inazuma Eleven (Sami: "Add inazuma eleven", chose "Original 127 ta add koro", 2026-12-08) — 127/127 official English-dubbed full episodes on Arait Multimedia's official UK channel "Arait Play English" (UCRBkqWC92z9C1cIG1VS7qGA, uploads UURBkqWC92z9C1cIG1VS7qGA — channel + video descriptions: "Welcome to the official channel of Inazuma Eleven for the UK", "distributed in Europe by Arait Multimedia"). S1 = EP1-26, S2 = EP27-67, S3 = EP68-127 (the channel's own season split). All 127 IDs oEmbed-verified at build time (200, author "Arait Play English"); durations 1306-1375s (~22 min). EP1 2_ox6x-1Z-Q plays from the VM (no geo-block seen); Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed. GO (45/47, EP19+EP33 missing) and Ares (26/26) on the same channel were NOT added — Sami chose Original only. Rating 7.8 MAL (7.781, ~146,756 users, MAL id 5231; TVMaze 7.1). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
-        { id:'inazuma-eleven', title:'Inazuma Eleven', section:'inazumaeleven', year:2008, rating:7.8, episodes:127, runtime:'22 min', genres:['Animation','Sports','Action'], keywords:'inazuma eleven endou mark evans gouenji raimon soccer football', grad:'linear-gradient(150deg,#0a2a5e,#1d4ed8 55%,#facc15)', syn:'Mark Evans (Mamoru Endou), captain of Raimon Junior High\u2019s nearly-disbanded soccer club, sets out to rebuild the team \u2014 recruiting the brilliant striker Axel Blaze (Shuuya Gouenji) and his friends to take on the Football Frontier, the mysterious Aliea Academy, and finally the world stage at the Football Frontier International.', free:'All 127 episodes (Seasons 1\u20133, 2008\u20132011), free in full on Arait Multimedia\u2019s official UK YouTube channel \u2014 English dubbed. (The channel describes itself as \u201cthe official channel of Inazuma Eleven for the UK\u201d.)' },
+        // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
         // v119: Beyblade Shogun Steel (Sami said "Beyblade Shogun Steel add kro", 2026-12-08) — 26/26 fan-uploaded English-dubbed full episodes from fan channel "Brian Leon 2001" (UCaQGjwWSAxo5D-ovKj_FbYA). Sami's explicit per-title fan exception, same as Bakugan/Idaten Jump/Ryukendo. 0 official full episodes of Shogun Steel on YouTube (the official Beyblade channel only has the intro). All 26 IDs oEmbed-verified at build time (200, author "Brian Leon 2001"); spot-checked durations EP1 1300s, EP13 1340s, EP26 1336s (~22 min, full episodes). Fallback source (not used): Blader's Spirit (UCFuuzZ9hWxzdSLsVCaKhgPw) has the same 26 English-dub episodes. The English version has 26 episodes; the Japanese original (Metal Fight Beyblade Zero-G) ran 38. Rating 6.1 MAL (6.06, ~9,190 users, MAL id 13231). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -2940,7 +2938,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', inazumaeleven:'Inazuma Eleven', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3085,14 +3083,6 @@
           var n = ep <= 48 ? ep : ep <= 72 ? ep - 48 : ep <= 100 ? ep - 72 : ep <= 125 ? ep - 100 : ep <= 150 ? ep - 125 : ep <= 175 ? ep - 150 : ep <= 265 ? ep - 175 : ep <= 277 ? ep - 265 : ep - 277;
           return 'S' + s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
-        // v123: Inazuma Eleven — keys 1-26 = S1, 27-67 = S2,
-        // 68-127 = S3, so episodes read "S1 EP01" .. "S3 EP60"
-        // (the official channel's own season split).
-        if (d && d.id === 'inazuma-eleven') {
-          var s = ep <= 26 ? 1 : ep <= 67 ? 2 : 3;
-          var n = ep <= 26 ? ep : ep <= 67 ? ep - 26 : ep - 67;
-          return 'S' + s + ' EP' + (n < 10 ? '0' + n : '' + n);
-        }
         // v124: Blue Dragon — keys 1-51 = S1, keys 52-98 = S2 with
         // TRUE S2 numbers: keys 52-65 = S2 EP01-14, keys 66-82 =
         // S2 EP16-32 (EP15 missing), keys 83-98 = S2 EP34-49
@@ -3124,7 +3114,6 @@
         if (d && d.id === 'dinosaur-king') return epLabel(d, ep);
         if (d && d.id === 'ultimate-spider-man') return epLabel(d, ep);
         if (d && d.id === 'fairy-tail') return epLabel(d, ep);
-        if (d && d.id === 'inazuma-eleven') return epLabel(d, ep);
         if (d && d.id === 'blue-dragon') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
@@ -8165,136 +8154,7 @@
           327: { id: 'g756VNQhq4A', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 50' },
           328: { id: 'RGtCiEkHJPY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 51' }
         },
-        'inazuma-eleven': {
-          // v123: Inazuma Eleven (2008-2011) — 127/127 official English-dubbed full episodes on Arait Multimedia's official UK channel "Arait Play English" (UCRBkqWC92z9C1cIG1VS7qGA; uploads playlist UURBkqWC92z9C1cIG1VS7qGA). S1 EP1-26, S2 EP27-67, S3 EP68-127 (the channel's own season split, from its description). All 127 IDs oEmbed-verified at build time (200, author "Arait Play English"). Durations 1306-1375s (~22 min). EP1 "Let's play soccer!" (2_ox6x-1Z-Q) … EP127 "A kick-off towards tomorrow!" (pmb6CdGXsiA). Geo: EP1 plays from the VM (no geo-block seen); Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Rating 7.8 MAL (7.781, ~146,756 users).
-          1: { id: '2_ox6x-1Z-Q', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 1' },
-          2: { id: 'pPXsiAk-hz4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 2' },
-          3: { id: 'B4lZETwHfRc', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 3' },
-          4: { id: 'Z1_b4ydVhH0', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 4' },
-          5: { id: 'I7Z0P4cdcBM', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 5' },
-          6: { id: 'ToImCIUkO_8', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 6' },
-          7: { id: '93a7KMV7xuw', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 7' },
-          8: { id: 'f3tbYBP23wM', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 8' },
-          9: { id: 'SgSd1321pMU', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 9' },
-          10: { id: 'W_bZA5k3IzQ', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 10' },
-          11: { id: 'pLu2lFJQLSA', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 11' },
-          12: { id: 'JObKln35Cp4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 12' },
-          13: { id: '82_JHxkWJ8M', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 13' },
-          14: { id: '8hTDdLJtDEo', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 14' },
-          15: { id: '-4wCd3WzCh8', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 15' },
-          16: { id: 'KJJWnxTVQBo', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 16' },
-          17: { id: 'a8AvRuq6IAY', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 17' },
-          18: { id: 'HU_DliD-m8U', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 18' },
-          19: { id: 'hq4R1HAGwNA', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 19' },
-          20: { id: '-OwqsFUBg6s', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 20' },
-          21: { id: 'xbKSTCAq9XE', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 21' },
-          22: { id: 'r6xLb3CAim8', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 22' },
-          23: { id: 'G_ApGT_IGKE', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 23' },
-          24: { id: '_g-v31uPzRs', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 24' },
-          25: { id: 'Jj71TbqCYAc', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 25' },
-          26: { id: 'hRC8Ga_irio', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 1 Episode 26' },
-          27: { id: '8wCyPEjA2Xc', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 27' },
-          28: { id: 'fPi8b2xAVqo', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 28' },
-          29: { id: 'JnoLM_jGK0k', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 29' },
-          30: { id: 'y6pmQ3BbCj0', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 30' },
-          31: { id: 'ZMU8DRqxLnA', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 31' },
-          32: { id: 'swzrSj2RKws', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 32' },
-          33: { id: 'G_Hi8v0mE_s', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 33' },
-          34: { id: 'Lhtn3Mtejww', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 34' },
-          35: { id: 'LKZp3W01D4s', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 35' },
-          36: { id: 'weKWEgIXj4k', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 36' },
-          37: { id: '8BvU-DTAzx4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 37' },
-          38: { id: 'ZJKxEnwy3is', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 38' },
-          39: { id: '88IS9nXFz94', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 39' },
-          40: { id: 'rgQzqDgn61I', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 40' },
-          41: { id: 'HsPT5xR_W9U', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 41' },
-          42: { id: 'fr3ImtIutG4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 42' },
-          43: { id: 'hwo0G7JVYEk', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 43' },
-          44: { id: 'T6wj80_NaCs', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 44' },
-          45: { id: 'Ta9b1JCvGn0', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 45' },
-          46: { id: 'O9yg5zSBjqk', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 46' },
-          47: { id: 'BK8AXnnDXaY', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 47' },
-          48: { id: 'MhnRp62S_xE', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 48' },
-          49: { id: '-Dw25opVaz4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 49' },
-          50: { id: 'GYqppg5z15Y', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 50' },
-          51: { id: '0dvhuuAfcu0', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 51' },
-          52: { id: 'jk0QeTTxWRU', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 52' },
-          53: { id: 'VwHlES3JtDM', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 53' },
-          54: { id: 'IK-kKVpBmsM', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 54' },
-          55: { id: 'RFt4-oxSr4Q', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 55' },
-          56: { id: '_AjX-acziks', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 56' },
-          57: { id: 'rJgLwse4xko', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 57' },
-          58: { id: '1WPl-GQA0_8', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 58' },
-          59: { id: 'p2NY-smnVD4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 59' },
-          60: { id: 'msCNzc9Th1s', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 60' },
-          61: { id: 'sKDUPpsjYWk', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 61' },
-          62: { id: 'giLuuCdBKpE', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 62' },
-          63: { id: 'q7I4QkmDcK8', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 63' },
-          64: { id: '-KiwfhWWGwA', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 64' },
-          65: { id: '5ivjCmN34-w', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 65' },
-          66: { id: 'PtHA8C9JmvU', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 66' },
-          67: { id: 'tmPr6tZ9M1s', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 2 Episode 67' },
-          68: { id: 'aKcSo1YQSU4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 68' },
-          69: { id: 'c-9km3XYZ3c', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 69' },
-          70: { id: 'MoNCDlwTjls', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 70' },
-          71: { id: 'Rw0vxDjtQZ0', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 71' },
-          72: { id: 'gF111YP-_ak', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 72' },
-          73: { id: 'LebRRYM0YJA', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 73' },
-          74: { id: 'QDkuWnhyrGA', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 74' },
-          75: { id: 'laGe0i36b40', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 75' },
-          76: { id: 'C6IHY5Xed40', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 76' },
-          77: { id: 'jpCIKk8vdV4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 77' },
-          78: { id: 'DM4HgJg118w', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 78' },
-          79: { id: 'D7ic4mz0O_0', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 79' },
-          80: { id: 'e1n4dzncCwc', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 80' },
-          81: { id: 'EzrifSbpOPQ', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 81' },
-          82: { id: 'DXQ1WKhfPlM', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 82' },
-          83: { id: 'VAgqKBlOP0g', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 83' },
-          84: { id: 'O4JYXpz7eH4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 84' },
-          85: { id: 'nLpqmgAOr2Q', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 85' },
-          86: { id: 'mI4oZuKXB50', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 86' },
-          87: { id: 'BILZkV1ZRJg', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 87' },
-          88: { id: 't7Vk7A8Gw3w', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 88' },
-          89: { id: 'c73ldustWmY', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 89' },
-          90: { id: 'KJgB3Lryvm8', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 90' },
-          91: { id: 'r2MWQ6Lirv0', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 91' },
-          92: { id: 'KR46-of_EdQ', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 92' },
-          93: { id: 'e7WIfj7-HyU', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 93' },
-          94: { id: 'l3AqIQfzax8', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 94' },
-          95: { id: 'rezIFnoPUq4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 95' },
-          96: { id: 'DEYTsX95rhE', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 96' },
-          97: { id: 'P3MBhoeZ9PU', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 97' },
-          98: { id: 'Jzze3fth16w', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 98' },
-          99: { id: 'b-dkP5PzQZg', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 99' },
-          100: { id: 'mNAen4a9F8E', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 100' },
-          101: { id: 'ihIizEAonFE', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 101' },
-          102: { id: '15wWhyME5rM', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 102' },
-          103: { id: 'BDDSyu8L4Gg', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 103' },
-          104: { id: 'kYPDuikx6JU', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 104' },
-          105: { id: '3bHfjwtwjUs', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 105' },
-          106: { id: 'Nf6hgnUAR_0', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 106' },
-          107: { id: 'h9QRiAOPG8o', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 107' },
-          108: { id: '8UmbHptJ4Y4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 108' },
-          109: { id: 'GYR7y6g_T1I', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 109' },
-          110: { id: 'CZ2QBs3PKZM', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 110' },
-          111: { id: 'QO1QV3bbLA0', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 111' },
-          112: { id: 'anBi68V2q9s', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 112' },
-          113: { id: 'zvKegwC5NwQ', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 113' },
-          114: { id: 'giMd_kI7Mc4', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 114' },
-          115: { id: 'IXFdtjaMX_E', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 115' },
-          116: { id: 'GwkPXtMRM4c', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 116' },
-          117: { id: 'pE7AaF20PaQ', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 117' },
-          118: { id: 'T4AUhqKLw98', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 118' },
-          119: { id: 'GDXEXshzleo', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 119' },
-          120: { id: 'vsRfPk5xpNw', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 120' },
-          121: { id: 'z31dKRqt7pc', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 121' },
-          122: { id: 'ze7MN-rJLjc', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 122' },
-          123: { id: 'qI9Uhh8i2K0', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 123' },
-          124: { id: 'IJGC1ho37Es', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 124' },
-          125: { id: 'e3aTIPnnNZo', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 125' },
-          126: { id: '__GF6x_mkXo', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 126' },
-          127: { id: 'pmb6CdGXsiA', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 127' }
-        },
+        // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
           1: { id: '3LIwG2g9pqc', kind: 'full', fan: true, fanKind: 'Fan upload', label: '@Mattyk-Action \u00b7 Full Episode \u00b7 Season 1 Episode 1' },
@@ -8865,7 +8725,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'inazuma-eleven'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -10970,7 +10830,6 @@
           html += catBlock('Dinosaur King', list.filter(function(d){ return d.section==='dinosaurking'; }), 'dinosaurking');
           html += catBlock('Ultimate Spider-Man', list.filter(function(d){ return d.section==='ultimatespiderman'; }), 'ultimatespiderman');
           html += catBlock('Fairy Tail', list.filter(function(d){ return d.section==='fairytail'; }), 'fairytail');
-          html += catBlock('Inazuma Eleven', list.filter(function(d){ return d.section==='inazumaeleven'; }), 'inazumaeleven');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
