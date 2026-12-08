@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '147';
+      window.__APP_VERSION__ = '148';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">151 dramas</span>
+            <span id="statTotal">152 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2400,6 +2400,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="assassinationclassroom" type="button">Assassination Classroom</button>
         <button class="tab" role="tab" aria-selected="false" data-section="onepunchman" type="button">One Punch Man</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mobpsycho100" type="button">Mob Psycho 100</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="overlord" type="button">Overlord</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2905,6 +2906,8 @@
         { id:'one-punch-man', title:'One Punch Man', section:'onepunchman', year:2015, rating:8.5, episodes:36, runtime:'24 min', genres:['Animation','Action','Comedy'], keywords:'one punch man saitama genos garou king tatsumaki fubuki bang hero association caped baldy', grad:'linear-gradient(150deg,#78350f,#f59e0b 55%,#ef4444)', syn:'Saitama is a hero for fun \u2014 so strong he defeats any enemy with a single punch, and so bored by it that he searches for a worthy opponent. With his cyborg disciple Genos at his side, he climbs the ranks of the Hero Association while monsters and villains keep underestimating the plain-looking man in the yellow suit.', free:'All 36 episodes (Seasons 1\u20133) free in full on Muse India\u2019s official YouTube channel \u2014 Hindi dubbed.' },
         // v147: Mob Psycho 100 (the last of the verified anime batch, 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh, 2026-12-08) — S1 12/12 + S2 13/13 + S3 12/12 = 37/37 official full episodes on Muse India (channel "Muse India", "[Hindi Dub] Mob Psycho 100 [II/III] - Episode NN"). All 37 IDs oEmbed-verified at build time (37/37, 0 failures, author "Muse India", title carries matching Episode); IDs from ~/workspace/exports/drama-free-world-next-batch/ids.json (verified 2026-12-08 ~06:10 UTC, 120/120 across the batch). Geo: Sami tap-tested EP1 eZ_rS0vj2Hg "Play hoy" in Bangladesh — BD playback PROVEN on his phone (Muse India Hindi DOES play in BD for these three batch titles, unlike HxH Hindi EP99-148 / SPY Hindi). Rating 8.5 MAL (S1 8.491, ~1.44M users, MAL id 32182; TVMaze 7.6, show 18260). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
 { id:'mob-psycho-100', title:'Mob Psycho 100', section:'mobpsycho100', year:2016, rating:8.5, episodes:37, runtime:'24 min', genres:['Animation','Action','Comedy'], keywords:'mob psycho 100 shigeo kageyama reigen dimple esper psychic', grad:'linear-gradient(150deg,#831843,#ec4899 55%,#7c3aed)', syn:'Shigeo "Mob" Kageyama is an ordinary-looking middle schooler with extraordinary psychic powers \u2014 powers he suppresses so he can live a normal life. Under his self-proclaimed psychic master Reigen, he exorcises evil spirits for pocket change while his emotional meter climbs toward 100%.', free:'All 37 episodes (Seasons 1\u20133) free in full on Muse India\u2019s official YouTube channel \u2014 Hindi dubbed.' },
+        // v148: Overlord (Sami tap-tested all 9 Ani-One hunt EP1s "Shobgulai play hoise" in Bangladesh, 2026-12-08; chose "add everything" except Girls' Last Tour) — S1 13/13 + S2 13/13 + S3 13/13 + S4 13/13 = 52/52 official full episodes on Ani-One India (channel "Ani-One India", "[HINDI DUB] OVERLORD [II/III/IV] - Episode NN"). All 52 IDs oEmbed-verified at build time (52/52, 0 failures, author "Ani-One India", title carries matching Episode); IDs from AniLove India watch pages aniloveindia.com/watch/overlord-season-N-hindi/M/. Geo: Sami tap-tested EP1 xA69sCrsyto "play hoise" in Bangladesh — BD playback PROVEN on his phone. Rating 7.9 MAL (S1 7.88; TVMaze 7.6, show 4270). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+{ id:'overlord', title:'Overlord', section:'overlord', year:2015, rating:7.9, episodes:52, runtime:'24 min', genres:['Animation','Action','Fantasy'], keywords:'overlord ainz ooal gown momonga nazarick albedo shalltear', grad:'linear-gradient(150deg,#0f172a,#7c3aed 55%,#b91c1c)', syn:'When the VR game Yggdrasil shuts down, guild master Momonga finds himself trapped inside it as his skeletal avatar, Ainz Ooal Gown — now ruler of the Great Tomb of Nazarick in a new world. With his loyal guardians at his side, he sets out to find other players and make the name of Ainz Ooal Gown known across the land.', free:'All 52 episodes (Seasons 1–4) free in full on Ani-One India’s official YouTube channel — Hindi dubbed.' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -3007,7 +3010,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', assassinationclassroom:'Assassination Classroom', onepunchman:'One Punch Man', mobpsycho100:'Mob Psycho 100', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', assassinationclassroom:'Assassination Classroom', onepunchman:'One Punch Man', mobpsycho100:'Mob Psycho 100', overlord:'Overlord', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3292,6 +3295,13 @@
           var n17 = ep <= 12 ? ep : ep <= 25 ? ep - 12 : ep - 25;
           return s17 + ' EP' + (n17 < 10 ? '0' + n17 : '' + n17);
         }
+        // v148: Overlord — keys 1-13 = S1, 14-26 = S2, 27-39 = S3, 40-52 = S4,
+        // so episodes read "S1 EP01" .. "S4 EP13".
+        if (d && d.id === 'overlord') {
+          var s18 = ep <= 13 ? 'S1' : ep <= 26 ? 'S2' : ep <= 39 ? 'S3' : 'S4';
+          var n18 = ep <= 13 ? ep : ep <= 26 ? ep - 13 : ep <= 39 ? ep - 26 : ep - 39;
+          return s18 + ' EP' + (n18 < 10 ? '0' + n18 : '' + n18);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3329,6 +3339,7 @@
         if (d && d.id === 'assassination-classroom') return epLabel(d, ep);
         if (d && d.id === 'one-punch-man') return epLabel(d, ep);
         if (d && d.id === 'mob-psycho-100') return epLabel(d, ep);
+        if (d && d.id === 'overlord') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -9633,6 +9644,61 @@
           36: { id: '9cNuPH6f8sw', kind: 'full', label: 'Muse India · Full Episode · Season 3 Episode 11' },
           37: { id: 'D-_bDoxSjf0', kind: 'full', label: 'Muse India · Full Episode · Season 3 Episode 12' },
         },
+        // v148: Overlord (2015-22) — first of the 8-title Ani-One hunt queue (Sami tap-tested all 9 EP1s "Shobgulai play hoise" in Bangladesh, 2026-12-08; Girls' Last Tour excluded by his choice). S1 13/13 + S2 13/13 + S3 13/13 + S4 13/13 = 52/52 official full episodes on Ani-One India ("[HINDI DUB] OVERLORD [II/III/IV] - Episode NN"). All 52 IDs oEmbed-verified at build time (52/52, 0 failures, author "Ani-One India", title carries matching Episode). Keys 1-13 = S1 EP01-13; keys 14-26 = S2 EP01-13; keys 27-39 = S3 EP01-13; keys 40-52 = S4 EP01-13. Geo: Sami tap-tested EP1 xA69sCrsyto "play hoise" in Bangladesh — BD playback PROVEN. Rating 7.9 MAL (S1 7.88; TVMaze 7.6, show 4270). The 2024 film "The Sacred Kingdom" is NOT on the channel and was NOT added. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        'overlord': {
+          1: { id: 'xA69sCrsyto', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 1' },
+          2: { id: 'j85KwqvLN_I', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 2' },
+          3: { id: '8QKLAEXSWaA', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 3' },
+          4: { id: 'eh9h8sou4MA', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 4' },
+          5: { id: 'owxGDIqyDks', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 5' },
+          6: { id: '0fIx9tsJv4g', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 6' },
+          7: { id: 'KJZyxVEvsas', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 7' },
+          8: { id: '4xeqsorJqo0', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 8' },
+          9: { id: 'BSWOXSwCEN4', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 9' },
+          10: { id: 'SBeQP5d5tt8', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 10' },
+          11: { id: 'WsK3J1b0PdY', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 11' },
+          12: { id: 'qUjkzN9WzxQ', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 12' },
+          13: { id: 'X8Rr4toZPbQ', kind: 'full', label: 'Ani-One India · Full Episode · Season 1 Episode 13' },
+          14: { id: '7aqZjq2wNJc', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 1' },
+          15: { id: 'FKFfsar7CUM', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 2' },
+          16: { id: '9230A-yzzHs', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 3' },
+          17: { id: 'H281cPeIs6Y', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 4' },
+          18: { id: 'h2bxN2sYDTE', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 5' },
+          19: { id: 't7huOXLcfms', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 6' },
+          20: { id: 'ihuyY-qhKDk', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 7' },
+          21: { id: 'aIrHEc3JFnU', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 8' },
+          22: { id: 'FMQPU3V0bqI', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 9' },
+          23: { id: '2jOepaUXLEs', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 10' },
+          24: { id: 'NKmGIFtwfn8', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 11' },
+          25: { id: '15azeloKdkc', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 12' },
+          26: { id: 'crlqYXpMlF4', kind: 'full', label: 'Ani-One India · Full Episode · Season 2 Episode 13' },
+          27: { id: 't9x1fPIDHxY', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 1' },
+          28: { id: '5T1v0VWDWjM', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 2' },
+          29: { id: 'Dks4QtISC0o', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 3' },
+          30: { id: 'UL-SMT4rFao', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 4' },
+          31: { id: 'FR5-se-XscA', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 5' },
+          32: { id: 'kH1uz8bJI28', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 6' },
+          33: { id: '-XcYUtiG4gU', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 7' },
+          34: { id: 'eS_VSva0gA4', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 8' },
+          35: { id: 'RtGYV5FUEdc', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 9' },
+          36: { id: 'eGSyYefzl98', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 10' },
+          37: { id: 'J_-glCxnHuw', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 11' },
+          38: { id: 'smoc5D2K8oI', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 12' },
+          39: { id: 'esnInyeAgQQ', kind: 'full', label: 'Ani-One India · Full Episode · Season 3 Episode 13' },
+          40: { id: '6fb1auBgIAU', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 1' },
+          41: { id: 'J2eYAAzssxk', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 2' },
+          42: { id: 'd_Den4PD0gk', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 3' },
+          43: { id: 'b8PnHUoAxEw', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 4' },
+          44: { id: 'NyG5yI-tvHc', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 5' },
+          45: { id: 'YLNMBPQ61ZY', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 6' },
+          46: { id: 'KnTp3vlr47k', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 7' },
+          47: { id: 'YXGzAJvkY3o', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 8' },
+          48: { id: '-CILg9jBRpQ', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 9' },
+          49: { id: 'Blz6-JmxtMM', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 10' },
+          50: { id: 'ggwGYhuXW0o', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 11' },
+          51: { id: 'CrsufXV9Qao', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 12' },
+          52: { id: 'sgM64z1H3dA', kind: 'full', label: 'Ani-One India · Full Episode · Season 4 Episode 13' },
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -10204,7 +10270,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force', 'martin-mystery', 'winx-club', 'assassination-classroom', 'one-punch-man', 'mob-psycho-100'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force', 'martin-mystery', 'winx-club', 'assassination-classroom', 'one-punch-man', 'mob-psycho-100', 'overlord'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -12337,6 +12403,7 @@
           html += catBlock('Assassination Classroom', list.filter(function(d){ return d.section==='assassinationclassroom'; }), 'assassinationclassroom');
           html += catBlock('One Punch Man', list.filter(function(d){ return d.section==='onepunchman'; }), 'onepunchman');
           html += catBlock('Mob Psycho 100', list.filter(function(d){ return d.section==='mobpsycho100'; }), 'mobpsycho100');
+          html += catBlock('Overlord', list.filter(function(d){ return d.section==='overlord'; }), 'overlord');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
