@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '143';
+      window.__APP_VERSION__ = '144';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">147 dramas</span>
+            <span id="statTotal">148 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2396,6 +2396,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="galactikfootball" type="button">Galactik Football</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenridergavv" type="button">Kamen Rider Gavv</button>
         <button class="tab" role="tab" aria-selected="false" data-section="martinmystery" type="button">Martin Mystery</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="winxclub" type="button">Winx Club</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2893,6 +2894,8 @@
         { id:'kamen-rider-gavv', title:'Kamen Rider Gavv', section:'kamenridergavv', year:2024, rating:8.2, episodes:50, runtime:'23 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'kamen rider gavv shoma granute gochizo valen vram bitter gavv bake sugoi jalwa hindi tokusatsu', grad:'linear-gradient(150deg,#4c1d95,#7c3aed 55%,#facc15)', syn:'Shoma, a young man from another world who loves snacks, becomes Kamen Rider Gavv with a mouth-like belt and the Gochizo \u2014 tiny monsters born from sweets \u2014 to protect humans from the Granutes, who kidnap people to make dark snacks.', note:'Fan upload \u2014 Hindi dub; full 50-episode series. No official full episodes on YouTube.' },
         // v143: Martin Mystery (Sami asked "Add Martin Mystery", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh, 2026-12-08) — 66/66 official English full episodes on the show's own channel @MartinMysteryChannel (UCUnRaNn03gkEmseKy-SqsEg). All 66 IDs oEmbed-verified at build time (66/66, 0 failures, author "Martin Mystery", title carries matching Season/Episode); durations 1277-1608s (~22 min, S1E17 1581s and S3E07 1608s slightly longer). Keys 1-26 = S1 EP01-26, 27-52 = S2 EP01-26, 53-66 = S3 EP01-14. Season split follows the OFFICIAL CHANNEL (S1 26 / S2 26 / S3 14); TVMaze/Wikipedia list S2 14 / S3 26 with a different episode order — the channel's numbering is internally consistent (same split on its French singles) and matches the video titles, so the app uses it. French singles (same 66, 1308s), 2-episode compilations (~2500s) and the alternate "EPISODE ONE" upload of S1 EP1 were NOT added. Rating 7.5 IMDb (TVMaze 6.2, show 16444). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'martin-mystery', title:'Martin Mystery', section:'martinmystery', year:2003, rating:7.5, episodes:66, runtime:'22 min', genres:['Animation','Action','Mystery'], keywords:'martin mystery diana lombard java billy the center paranormal supernatural slime monster martin mystere', grad:'linear-gradient(150deg,#0b1f14,#166534 55%,#a855f7)', syn:'Martin Mystery and his stepsister Diana \u2014 two mismatched teenagers working undercover for The Center \u2014 investigate the weirdest paranormal enigmas, from slime monsters to alien invasions, with their caveman friend Java and the tiny alien Billy at their side.', free:'All 66 episodes (Seasons 1\u20133) free in full on Martin Mystery\u2019s official YouTube channel \u2014 English audio. Episode order and season split follow the official channel (S1 26 / S2 26 / S3 14); TVMaze/Wikipedia list a different split (S2 14 / S3 26).' },
+        // v144: Winx Club (Sami asked "Also Add Winx Club", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh, 2026-12-08) — 155 official English full episodes on the official Winx Club channel @WinxClub (UCNq_98Jas6jHzbkPaI08cXQ): S1 25/26 + S2-S6 26/26, from the six official "FULL EPISODES" playlists. S1 EP12 "Miss Magix" is NOT in the official S1 playlist (confirmed twice) and no official standalone upload exists — the only standalone "Miss Magix" found is from a lookalike channel "Winx Club" (UCkZbElV6y-2QPhjSNOHclBQ), NOT the official channel, so it was NOT added; the official "Binge-Watching: Season 1, Episodes 10-11-12" compilation was also NOT added. S7/S8 NOT added (S7 playlist has 33 videos, S8 only 23 — need title-level checks first). No Hindi full-episode run exists on YouTube — English official only. Rating 6.4 IMDb (TVMaze 7.1, show 5883). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        { id:'winx-club', title:'Winx Club', section:'winxclub', year:2004, rating:6.4, episodes:155, runtime:'22 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'winx club bloom stella flora musa tecna layla aisha alfea magix trix rainbow iginio straffi', grad:'linear-gradient(150deg,#831843,#ec4899 55%,#f9a8d4)', syn:'Bloom discovers she is a fairy and enrols at Alfea College for Fairies \u2014 joining Stella, Flora, Musa and Tecna to form the Winx Club, defending the magical dimension of Magix from the wicked Trix.', free:'155 episodes (Seasons 1\u20136) free in full on Winx Club\u2019s official YouTube channel \u2014 English audio. Season 1 EP12 \u201cMiss Magix\u201d is not on the official playlist, so Season 1 has 25 of 26 episodes.' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -2995,7 +2998,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3245,6 +3248,20 @@
           var n13 = ep <= 26 ? ep : (ep <= 52 ? ep - 26 : ep - 52);
           return s13 + ' EP' + (n13 < 10 ? '0' + n13 : '' + n13);
         }
+        // v144: Winx Club — keys 1-25 = S1 (EP12 "Miss Magix"
+        // missing from the official playlist, so key 12 = S1 EP13),
+        // keys 26-51 = S2, 52-77 = S3, 78-103 = S4, 104-129 = S5,
+        // 130-155 = S6, so episodes read "S1 EP01" .. "S6 EP26".
+        if (d && d.id === 'winx-club') {
+          var s14, n14;
+          if (ep <= 25) { s14 = 'S1'; n14 = ep <= 11 ? ep : ep + 1; }
+          else if (ep <= 51) { s14 = 'S2'; n14 = ep - 25; }
+          else if (ep <= 77) { s14 = 'S3'; n14 = ep - 51; }
+          else if (ep <= 103) { s14 = 'S4'; n14 = ep - 77; }
+          else if (ep <= 129) { s14 = 'S5'; n14 = ep - 103; }
+          else { s14 = 'S6'; n14 = ep - 129; }
+          return s14 + ' EP' + (n14 < 10 ? '0' + n14 : '' + n14);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3278,6 +3295,7 @@
         if (d && d.id === 'sonic-boom') return epLabel(d, ep);
         if (d && d.id === 'rimba-racer') return epLabel(d, ep);
         if (d && d.id === 'martin-mystery') return epLabel(d, ep);
+        if (d && d.id === 'winx-club') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -9295,6 +9313,164 @@
           65: { id: 'PNoUxv3sYSg', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 13' },
           66: { id: 'hshGIB3QQtA', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 14' },
         },
+        // v144: Winx Club (2004-) — Sami asked "Also Add Winx Club" (2026-12-08) and tap-tested EP1 "Play hoy" in Bangladesh (2026-12-08 14:11 +06). 155 official English full episodes on the official Winx Club channel @WinxClub (UCNq_98Jas6jHzbkPaI08cXQ), from the six official "FULL EPISODES" playlists (S1 PL8emVvNIujHioWpdEDkzZCATUO0wqeLL8, S2 PL8emVvNIujHiFg1NvKRopg7l04wJtRiv0, S3 PL8emVvNIujHinD4daVZ1DoxVfMpiy-_YI, S4 PL8emVvNIujHgWvz2V9IvC3h0zaUFRs_lE, S5 PL8emVvNIujHilVvr1n8Mnw7YTqF_tVdZb, S6 PL8emVvNIujHjb3KmPmhp1hilcZrhwwJpN). 151/155 IDs oEmbed-verified at build time (151/151, 0 failures, author "Winx Club Official", title carries matching Season/Episode); the other 4 (S2 EP18 Vyetiel6PAQ, S2 EP21 kGnq7Qq40kc, S2 EP26 VGY9ONiWEn8, S4 EP14 GC80PWNr0l4) returned oEmbed "Unauthorized" after 151 rapid calls (rate-limit artifact) but yt-dlp confirms them public with matching titles, uploader "Winx Club Official" and full durations (~1400s). S1 EP12 "Miss Magix" is NOT in the official S1 playlist (confirmed twice) and no official standalone upload exists — the only standalone "Miss Magix" found is from a lookalike channel "Winx Club" (UCkZbElV6y-2QPhjSNOHclBQ), NOT the official channel, so it was NOT added; the official "Binge-Watching: Season 1, Episodes 10-11-12" compilation was also NOT added. Keys 1-25 = S1 (key 12 = S1 EP13), 26-51 = S2, 52-77 = S3, 78-103 = S4, 104-129 = S5, 130-155 = S6. S7/S8 NOT added (S7 playlist has 33 videos, S8 only 23 — need title-level checks first). No Hindi full-episode run exists on YouTube (CN Hindi dub mostly lost; ETV Bal Bharat Hindi dub not on official YouTube) — English official only. Rating 6.4 IMDb (TVMaze 7.1, show 5883). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        'winx-club': {
+          1: { id: '_ENiRpspMhw', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 1' },
+          2: { id: '1IsDvZTjCWU', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 2' },
+          3: { id: 'gQhbXnA2bq8', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 3' },
+          4: { id: 'ZJYwo9v9UVA', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 4' },
+          5: { id: 'qe4BQjS-Qys', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 5' },
+          6: { id: 'bx1iFEk50jQ', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 6' },
+          7: { id: '2T_HvAkYh5M', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 7' },
+          8: { id: 'tV8gpAQhljk', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 8' },
+          9: { id: '1_9sFSptURU', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 9' },
+          10: { id: 'oyOIqeVjjjI', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 10' },
+          11: { id: 'pQ1L-34BTdY', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 11' },
+          12: { id: 'Npym-zwa8OQ', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 13' },
+          13: { id: 'hMvIhprMdTo', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 14' },
+          14: { id: '32n4eZTaDog', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 15' },
+          15: { id: 'g9bHo1yMu_k', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 16' },
+          16: { id: 'VimmxGmWamA', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 17' },
+          17: { id: '55TFqJSEbwI', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 18' },
+          18: { id: 'mY1GkwnFDrg', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 19' },
+          19: { id: '9mFj0uBmu44', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 20' },
+          20: { id: 'hQ6hNI6K1X4', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 21' },
+          21: { id: 'lRujNHbPlFU', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 22' },
+          22: { id: 'PWSohxu6X1I', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 23' },
+          23: { id: 'YegINObGYZE', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 24' },
+          24: { id: 'gm5ZNK71AfE', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 25' },
+          25: { id: 'GQ8xI1wYxwg', kind: 'full', label: 'Winx Club · Full Episode · Season 1 Episode 26' },
+          26: { id: 'o9JrGxKTH9k', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 1' },
+          27: { id: 'ztdzDrYt-hM', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 2' },
+          28: { id: 'QFc9VjDM-_0', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 3' },
+          29: { id: '-kE-G6DEL0c', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 4' },
+          30: { id: 'FIoubeA2gnU', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 5' },
+          31: { id: '3XHa7I_rGgc', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 6' },
+          32: { id: 'lLIKL6FgsBM', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 7' },
+          33: { id: 'tyvdQBNIm2w', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 8' },
+          34: { id: 'ZIxBYlj_ngI', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 9' },
+          35: { id: 'OaCVFEaV74U', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 10' },
+          36: { id: 'mq02D-6CiRI', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 11' },
+          37: { id: 'Q1twjd1kGXU', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 12' },
+          38: { id: 'z7fVm6D-B34', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 13' },
+          39: { id: 'PnI0jEuXqrg', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 14' },
+          40: { id: 'bpGqIHk9OF4', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 15' },
+          41: { id: '8r2SiKxAOcE', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 16' },
+          42: { id: 'yZBxixInsOs', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 17' },
+          43: { id: 'Vyetiel6PAQ', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 18' },
+          44: { id: 'ZiwQ_0yxH1M', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 19' },
+          45: { id: 'MJ--0zivfsk', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 20' },
+          46: { id: 'kGnq7Qq40kc', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 21' },
+          47: { id: 'OftL8VHnCFg', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 22' },
+          48: { id: 'pTrIr9IthIk', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 23' },
+          49: { id: 's2yFYDgyZ2Y', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 24' },
+          50: { id: 'pZHvbe0-mbY', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 25' },
+          51: { id: 'VGY9ONiWEn8', kind: 'full', label: 'Winx Club · Full Episode · Season 2 Episode 26' },
+          52: { id: 'sfpNdehe1jY', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 1' },
+          53: { id: 'x-BZhgcQN28', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 2' },
+          54: { id: 'KSmALFTYxto', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 3' },
+          55: { id: '82FToQUIcFg', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 4' },
+          56: { id: '1p_5WvACIhs', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 5' },
+          57: { id: 'hXzSJayns44', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 6' },
+          58: { id: 'lkWK8un-s6A', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 7' },
+          59: { id: 'PtovieCLPi0', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 8' },
+          60: { id: 'E2qLbGl69Fg', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 9' },
+          61: { id: 'C7PL4a_QG5s', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 10' },
+          62: { id: 'ceIcD3MHKKc', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 11' },
+          63: { id: 'vob5AwCpF-I', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 12' },
+          64: { id: 'fiI7uODH3R8', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 13' },
+          65: { id: '4VdWjGp8fB0', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 14' },
+          66: { id: 'ZRsWS_MWkU0', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 15' },
+          67: { id: 'XxBSCujFPDQ', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 16' },
+          68: { id: '2B5sE8s9yJc', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 17' },
+          69: { id: 'idsWVtJjTI4', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 18' },
+          70: { id: 'JqCSg0vLKE4', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 19' },
+          71: { id: '4Uylj1Z7Cas', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 20' },
+          72: { id: 'Hcuvt-oA0ks', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 21' },
+          73: { id: '_7EKHDXaHzw', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 22' },
+          74: { id: 'wbUyhjYOiUI', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 23' },
+          75: { id: 'kVrIlxhNjWA', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 24' },
+          76: { id: '6UT90TFEWhk', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 25' },
+          77: { id: '5JOyCuddYZk', kind: 'full', label: 'Winx Club · Full Episode · Season 3 Episode 26' },
+          78: { id: 'ecsSxTU7RBU', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 1' },
+          79: { id: 'yyytpw1Mm6c', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 2' },
+          80: { id: 'Aw3L29xQVaM', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 3' },
+          81: { id: 'IIUCT5FdTrA', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 4' },
+          82: { id: 'pHzXirpv8ds', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 5' },
+          83: { id: '57vertc9Fuw', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 6' },
+          84: { id: '3aRHOAra8ZE', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 7' },
+          85: { id: '2WVVT-hzEn0', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 8' },
+          86: { id: '6RVzBuEBzqA', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 9' },
+          87: { id: 'fiZVSAw6BuQ', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 10' },
+          88: { id: 'dMhgw0QRKhg', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 11' },
+          89: { id: 'XC-WrXf5UZU', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 12' },
+          90: { id: 'hfhW7_0hUIQ', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 13' },
+          91: { id: 'GC80PWNr0l4', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 14' },
+          92: { id: 'oJEASR59Fp8', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 15' },
+          93: { id: 'y70wL2HvWKg', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 16' },
+          94: { id: 'IMwRuMGAcns', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 17' },
+          95: { id: 'bfouhvaw4M0', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 18' },
+          96: { id: 'NelKfWbdFrY', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 19' },
+          97: { id: 'iSUVOgNwIaI', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 20' },
+          98: { id: 'IoasrjdQvA4', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 21' },
+          99: { id: 'xhnBI_UUaQI', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 22' },
+          100: { id: 'Jczcrd5Q__E', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 23' },
+          101: { id: 'GDV035XtptE', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 24' },
+          102: { id: '_Kr661dF0SE', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 25' },
+          103: { id: 'gPDxPQjqC9I', kind: 'full', label: 'Winx Club · Full Episode · Season 4 Episode 26' },
+          104: { id: 'nOsgCLGJ0ZM', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 1' },
+          105: { id: 'L7Ii528TqIo', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 2' },
+          106: { id: 'cmgcaAVSxxs', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 3' },
+          107: { id: '95Q7WAQMVqs', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 4' },
+          108: { id: 'h-m5hdk7990', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 5' },
+          109: { id: '5J_tv3HbyF8', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 6' },
+          110: { id: 'Dmy0IEwFd4A', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 7' },
+          111: { id: 'oqYJTzOtofk', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 8' },
+          112: { id: 'kJRju31Ph6A', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 9' },
+          113: { id: 'XaWU3nEd1Zo', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 10' },
+          114: { id: 'rDc-vP1aWK4', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 11' },
+          115: { id: 'BrIfy7AhiwQ', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 12' },
+          116: { id: 'o3JZ7Brdxi8', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 13' },
+          117: { id: 'ZBUjtTq1i-Q', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 14' },
+          118: { id: 'uZziXiSi-8c', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 15' },
+          119: { id: 'E7y-yooR6GA', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 16' },
+          120: { id: '6VDWIiburrg', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 17' },
+          121: { id: 'a5Ez66nVKms', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 18' },
+          122: { id: 'IyHj7zLo9pQ', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 19' },
+          123: { id: 'VTBExTAazM8', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 20' },
+          124: { id: '2YfS54YD-BM', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 21' },
+          125: { id: 'Xnr8sc0DZuc', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 22' },
+          126: { id: 'e_ksao4RREE', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 23' },
+          127: { id: 'RVMm4QQXSu0', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 24' },
+          128: { id: 'iaLPDQ9NNFw', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 25' },
+          129: { id: 'mgNaQ79BNUk', kind: 'full', label: 'Winx Club · Full Episode · Season 5 Episode 26' },
+          130: { id: '2T5OSQu9LY8', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 1' },
+          131: { id: 'bKvouXe24es', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 2' },
+          132: { id: 'I4P5c7u5UMk', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 3' },
+          133: { id: 'IHXj_r-l_rk', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 4' },
+          134: { id: 'koXWpc55OB8', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 5' },
+          135: { id: '1KxIWlUugE4', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 6' },
+          136: { id: '5BFr8vsDvyo', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 7' },
+          137: { id: '1Yk8KopjUzg', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 8' },
+          138: { id: 'cDmzrug-ubE', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 9' },
+          139: { id: '41ZP2DY0Z60', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 10' },
+          140: { id: '4I57MAHWvfE', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 11' },
+          141: { id: '4CyfGyA1_KA', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 12' },
+          142: { id: '_Y_OQbo2beY', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 13' },
+          143: { id: 'p6ykvbf6Gqo', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 14' },
+          144: { id: 'pR3fgXPjSQI', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 15' },
+          145: { id: '0b6BmC01tNE', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 16' },
+          146: { id: 'kmPq_vCM_n4', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 17' },
+          147: { id: 'n_vI1CduFh0', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 18' },
+          148: { id: 'BLLkJgFigQQ', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 19' },
+          149: { id: 'pyZ2NTPc6gM', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 20' },
+          150: { id: 'MXxPtEp6YYk', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 21' },
+          151: { id: 'ifmakbd5PE4', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 22' },
+          152: { id: 'AWU6AD7sTpA', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 23' },
+          153: { id: 'EC5adEk-cWY', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 24' },
+          154: { id: 'wsonT9rK2es', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 25' },
+          155: { id: 'KlaKora-pBI', kind: 'full', label: 'Winx Club · Full Episode · Season 6 Episode 26' },
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -9866,7 +10042,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force', 'martin-mystery'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force', 'martin-mystery', 'winx-club'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
