@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '135';
+      window.__APP_VERSION__ = '136';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">140 dramas</span>
+            <span id="statTotal">141 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2390,6 +2390,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="hulksmash" type="button">Hulk &amp; The Agents of S.M.A.S.H.</button>
         <button class="tab" role="tab" aria-selected="false" data-section="earthsmightiestheroes" type="button">Avengers: Earth&rsquo;s Mightiest Heroes</button>
         <button class="tab" role="tab" aria-selected="false" data-section="spectacularspiderman" type="button">The Spectacular Spider-Man</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="rescueforce" type="button">Tomica Hero: Rescue Force</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2873,6 +2874,8 @@
         { id:'earths-mightiest-heroes', title:'Avengers: Earth\'s Mightiest Heroes', section:'earthsmightiestheroes', year:2010, rating:8.3, episodes:10, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'avengers earth mightiest heroes iron man captain america thor hulk hawkeye ant-man wasp black panther marvel', grad:'linear-gradient(150deg,#1e3a8a,#2563eb 55%,#dc2626)', syn:'Iron Man, Thor, Hulk, Captain America, Ant-Man and Wasp unite as the Avengers after 74 villains break out of prison — taking on Loki, the Masters of Evil, Ultron, Galactus and more.', free:'Only 10 of 52 episodes are officially on YouTube \u2014 9 from Season 1 and the Season 2 finale, free in full on Marvel HQ\u2019s official YouTube channel \u2014 English audio. The rest of the series is not officially on YouTube.' },
         // v135: The Spectacular Spider-Man (Sami: "Spectacular Spider-Man (19, fan)", 2026-12-08; tap-tested EP1: "Play hoy" in Bangladesh) — 19/26 FAN full episodes on Throwback Toons (channel UC_Uds2DkeWyMhpdSSKw-e8Q, titles "<Episode name> | The Spectacular Spider-Man | FULL EPISODE | S<n>E<m>"). All 19 IDs oEmbed-verified at build time (19/19, 0 failures, author "Throwback Toons"); durations 1339-1405s (~22-23 min). Keys 1-8 = S1 (E01, E03, E06, E07, E08, E11, E12, E13); keys 9-19 = S2 (E01, E02, E04, E05, E07, E08, E09, E10, E11, E12, E13). Missing 7 (S1 E02/E04/E05/E09/E10, S2 E03/E06) exist only as parted chunks on RetroFunTV — NOT added. Hall Of Heroes / Indoor Recess uploads are duplicates of the same episodes — not double-counted. NO official full episodes on YouTube (Sony/Disney+ only). Rating 8.4 IMDb (TVMaze 7.2, show 4490). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
         { id:'spectacular-spider-man', title:'The Spectacular Spider-Man', section:'spectacularspiderman', year:2008, rating:8.4, episodes:19, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'spectacular spider-man peter parker gwen stacy harry osborn venom green goblin doctor octopus sandman marvel', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#1d4ed8)', syn:'Sixteen-year-old Peter Parker juggles high school, homework and a secret life as Spider-Man \u2014 facing the Green Goblin, Doctor Octopus, Venom, Sandman and the rest of his greatest villains.', note:'Fan upload \u2014 19 of 26 episodes; S1 E02/E04/E05/E09/E10 and S2 E03/E06 not available as full episodes. No official full episodes on YouTube.' },
+        // v136: Tomica Hero: Rescue Force (Sami: "Japanese + English sub (49 ta) add koro", 2026-12-08) — 48 episode keys, FAN full episodes on Baazigar Gaming (channel UCIWszZKTHhPV7ZLn_r_26_A, titles "rescue force Episode N"). All 48 keys oEmbed-verified at build time (48/48, 0 failures, author "Baazigar Gaming"); durations 1465-1504s (~25 min), EP26+27 combined video 2993s. Keys 1-24 = EP01-24; keys 25-26 = EP26+EP27 (one combined video, two keys share the ID — Hidden Love EP03/04 precedent); keys 27-48 = EP28-49. Missing: EP25, EP50, EP51. "Episode 53 Final Episode" (1194s) is NOT EP51 — frame inspection shows the Mach Train MOVIE title card ("The Explosive Movie!") at 0:60 — EXCLUDED. Duplicates excluded: the second EP07 and EP08 uploads. Japanese audio with hardcoded English subtitles — VERIFIED from a downloaded EP1 frame ("This world is connected by vast kindness" over the opening song). NOT the Korean-dub Recoil Machine run (Sami declined it) and NOT the VOICE OF VIISHU Hindi run (only 3 full episodes). Rating 7.0 IMDb (TMDB 7.7, MyDramaList 7.6). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+        { id:'tomica-hero-rescue-force', title:'Tomica Hero: Rescue Force', section:'rescueforce', year:2008, rating:7.0, episodes:48, runtime:'25 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'tomica hero rescue force r1 r2 r3 r4 hikaru todoroki rescue police tokusatsu neo terror', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#fbbf24)', syn:'Five young elites form Rescue Force, a special unit that explosively suppresses super-disasters with high-tech vehicles and rescue tools \u2014 protecting people from the disasters engineered by the evil Neo Terror.', note:'Fan upload \u2014 Japanese audio with English subtitles; EP25, EP50 and EP51 not available as full episodes. No official full episodes on YouTube.' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -2975,7 +2978,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3195,6 +3198,13 @@
           if (ep <= 8) { var s1 = [1,3,6,7,8,11,12,13][ep - 1]; return 'S1 EP' + (s1 < 10 ? '0' + s1 : '' + s1); }
           var s2 = [1,2,4,5,7,8,9,10,11,12,13][ep - 9]; return 'S2 EP' + (s2 < 10 ? '0' + s2 : '' + s2);
         }
+        // v136: Tomica Hero: Rescue Force — keys 1-24 = EP01-24,
+        // keys 25-26 = EP26-27 (one combined video), keys 27-48 =
+        // EP28-49, so episodes read "S1 EP01" .. "S1 EP49" with
+        // EP25/EP50/EP51 skipped.
+        if (d && d.id === 'tomica-hero-rescue-force') {
+          var rf = ep + (ep >= 25 ? 1 : 0); return 'S1 EP' + (rf < 10 ? '0' + rf : '' + rf);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3224,6 +3234,7 @@
         if (d && d.id === 'hulk-smash') return epLabel(d, ep);
         if (d && d.id === 'earths-mightiest-heroes') return epLabel(d, ep);
         if (d && d.id === 'spectacular-spider-man') return epLabel(d, ep);
+        if (d && d.id === 'tomica-hero-rescue-force') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -8872,6 +8883,57 @@
           18: { id: 'a9u0_maOWh4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 12' },
           19: { id: 'hITBf70iOt4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 13' }
         },
+        'tomica-hero-rescue-force': {
+          // v136: Tomica Hero: Rescue Force (Sami: "Japanese + English sub (49 ta) add koro", 2026-12-08) — 48 episode keys, FAN full episodes on Baazigar Gaming (channel UCIWszZKTHhPV7ZLn_r_26_A). All 48 keys oEmbed-verified at build time (48/48, 0 failures, author "Baazigar Gaming"); durations 1465-1504s (~25 min). Keys 1-24 = EP01-24; keys 25-26 = EP26+EP27 (one combined video, 2993s); keys 27-48 = EP28-49. Missing: EP25, EP50, EP51. "Episode 53 Final Episode" is the Mach Train MOVIE, not EP51 — EXCLUDED. Rating 7.0 IMDb (TMDB 7.7). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: 'XEEghiXvxys', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 1' },
+          2: { id: 'N8qXMC48NlA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 2' },
+          3: { id: 'FJ6I-jckO8Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 3' },
+          4: { id: '6hTW8SOxLE8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 4' },
+          5: { id: 'fOCKEYgA19g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 5' },
+          6: { id: 'L8uOWR2Nf8g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 6' },
+          7: { id: 'cFD07qm_qIk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 7' },
+          8: { id: '1g3_eqWXL0Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 8' },
+          9: { id: 'KrBZQdfYX_U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 9' },
+          10: { id: 'kwsbZgDQ6uM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 10' },
+          11: { id: 'M1qSk07A3_U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 11' },
+          12: { id: '6EpQwT4GZ2g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 12' },
+          13: { id: 'EIJHya6-2NU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 13' },
+          14: { id: 'lFy7WIAFeZQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 14' },
+          15: { id: 'mre70fAkeGc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 15' },
+          16: { id: 'HIEkxNtRc7c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 16' },
+          17: { id: 'nZ8I6gWkOoY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 17' },
+          18: { id: 'z-AXXE8-pNI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 18' },
+          19: { id: 'xX58ftUEXI4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 19' },
+          20: { id: '7nbp68SxvOc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 20' },
+          21: { id: 'e0kx8BQAPMM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 21' },
+          22: { id: '9oatstvzpAc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 22' },
+          23: { id: 'gNx-bihYM-c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 23' },
+          24: { id: 'IiXlC0qHt9Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 24' },
+          25: { id: 'aJPdBLmL2Y8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 26 (EP26+EP27 in one video)' },
+          26: { id: 'aJPdBLmL2Y8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 27 (EP26+EP27 in one video \u2014 EP27 starts ~25 min in)' },
+          27: { id: 'u4B2PmMsNGY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 28' },
+          28: { id: '5aTWuQk0_-M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 29' },
+          29: { id: '8sgvZALTZ1U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 30' },
+          30: { id: '1XW8O5Wiyhc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 31' },
+          31: { id: 'ophdr-T2Ucg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 32' },
+          32: { id: 'o6GXqsyD-eQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 33' },
+          33: { id: 'WoFZOhBuFZ8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 34' },
+          34: { id: 'CbH6KJU9JZw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 35' },
+          35: { id: 'SNa-QclskO4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 36' },
+          36: { id: 'Xhk3pZqqdQ8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 37' },
+          37: { id: 'H9wCs1ukVqs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 38' },
+          38: { id: 'QXVGUlopzAw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 39' },
+          39: { id: 'oPWmDyx0eq8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 40' },
+          40: { id: 'IU5MNWAj5vs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 41' },
+          41: { id: 'vk_vdJaBnLI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 42' },
+          42: { id: 'w6WsUIxIQ2U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 43' },
+          43: { id: 'QlhzLvnGBp4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 44' },
+          44: { id: 'DITkeehkbVk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 45' },
+          45: { id: '3wKz9IVVU08', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 46' },
+          46: { id: 'ZeftSR7B8X4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 47' },
+          47: { id: '5HHX_O5Gcno', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 48' },
+          48: { id: '3KsOReIU71Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Baazigar Gaming \\u00b7 Full Episode \\u00b7 Episode 49' }
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -11566,6 +11628,7 @@
           html += catBlock('Hulk & The Agents of S.M.A.S.H.', list.filter(function(d){ return d.section==='hulksmash'; }), 'hulksmash');
           html += catBlock('Avengers: Earth\'s Mightiest Heroes', list.filter(function(d){ return d.section==='earthsmightiestheroes'; }), 'earthsmightiestheroes');
           html += catBlock('The Spectacular Spider-Man', list.filter(function(d){ return d.section==='spectacularspiderman'; }), 'spectacularspiderman');
+          html += catBlock('Tomica Hero: Rescue Force', list.filter(function(d){ return d.section==='rescueforce'; }), 'rescueforce');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
