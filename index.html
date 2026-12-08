@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '123';
+      window.__APP_VERSION__ = '124';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">129 dramas</span>
+            <span id="statTotal">130 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2380,6 +2380,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="ultimatespiderman" type="button">Ultimate Spider-Man</button>
         <button class="tab" role="tab" aria-selected="false" data-section="fairytail" type="button">Fairy Tail</button>
         <button class="tab" role="tab" aria-selected="false" data-section="inazumaeleven" type="button">Inazuma Eleven</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
@@ -2842,6 +2843,8 @@
         { id:'fairy-tail', title:'Fairy Tail', section:'fairytail', year:2009, rating:7.8, episodes:328, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'fairy tail natsu lucy gray erza', grad:'linear-gradient(150deg,#7f1d1d,#ea580c 55%,#f59e0b)', syn:'Celestial wizard Lucy Heartfilia joins the Fairy Tail guild and teams up with fire dragon slayer Natsu Dragneel, Happy, Gray and Erza \u2014 taking on jobs, battling dark guilds and protecting their found family across 328 episodes, from 2009 to the Final Season in 2019.', free:'All 328 episodes (Seasons 1\u20139, 2009\u20132019), free in full on Muse Asia\u2019s official YouTube channel \u2014 English subtitles, Japanese audio.' },
         // v123: Inazuma Eleven (Sami: "Add inazuma eleven", chose "Original 127 ta add koro", 2026-12-08) — 127/127 official English-dubbed full episodes on Arait Multimedia's official UK channel "Arait Play English" (UCRBkqWC92z9C1cIG1VS7qGA, uploads UURBkqWC92z9C1cIG1VS7qGA — channel + video descriptions: "Welcome to the official channel of Inazuma Eleven for the UK", "distributed in Europe by Arait Multimedia"). S1 = EP1-26, S2 = EP27-67, S3 = EP68-127 (the channel's own season split). All 127 IDs oEmbed-verified at build time (200, author "Arait Play English"); durations 1306-1375s (~22 min). EP1 2_ox6x-1Z-Q plays from the VM (no geo-block seen); Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed. GO (45/47, EP19+EP33 missing) and Ares (26/26) on the same channel were NOT added — Sami chose Original only. Rating 7.8 MAL (7.781, ~146,756 users, MAL id 5231; TVMaze 7.1). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'inazuma-eleven', title:'Inazuma Eleven', section:'inazumaeleven', year:2008, rating:7.8, episodes:127, runtime:'22 min', genres:['Animation','Sports','Action'], keywords:'inazuma eleven endou mark evans gouenji raimon soccer football', grad:'linear-gradient(150deg,#0a2a5e,#1d4ed8 55%,#facc15)', syn:'Mark Evans (Mamoru Endou), captain of Raimon Junior High\u2019s nearly-disbanded soccer club, sets out to rebuild the team \u2014 recruiting the brilliant striker Axel Blaze (Shuuya Gouenji) and his friends to take on the Football Frontier, the mysterious Aliea Academy, and finally the world stage at the Football Frontier International.', free:'All 127 episodes (Seasons 1\u20133, 2008\u20132011), free in full on Arait Multimedia\u2019s official UK YouTube channel \u2014 English dubbed. (The channel describes itself as \u201cthe official channel of Inazuma Eleven for the UK\u201d.)' },
+        // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
+        { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
         // v119: Beyblade Shogun Steel (Sami said "Beyblade Shogun Steel add kro", 2026-12-08) — 26/26 fan-uploaded English-dubbed full episodes from fan channel "Brian Leon 2001" (UCaQGjwWSAxo5D-ovKj_FbYA). Sami's explicit per-title fan exception, same as Bakugan/Idaten Jump/Ryukendo. 0 official full episodes of Shogun Steel on YouTube (the official Beyblade channel only has the intro). All 26 IDs oEmbed-verified at build time (200, author "Brian Leon 2001"); spot-checked durations EP1 1300s, EP13 1340s, EP26 1336s (~22 min, full episodes). Fallback source (not used): Blader's Spirit (UCFuuzZ9hWxzdSLsVCaKhgPw) has the same 26 English-dub episodes. The English version has 26 episodes; the Japanese original (Metal Fight Beyblade Zero-G) ran 38. Rating 6.1 MAL (6.06, ~9,190 users, MAL id 13231). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
         { id:'beyblade-shogun-steel', title:'Beyblade Shogun Steel', section:'shogunsteel', year:2012, rating:6.1, episodes:26, runtime:'22 min', genres:['Animation','Action'], keywords:'beyblade shogun steel zero g zyro', grad:'linear-gradient(150deg,#450a0a,#dc2626 55%,#f97316)', syn:'Seven years after Gingka Hagane\u2019s battles, a new blader named Zyro Kurogane arrives with his Samurai Ifrit \u2014 and the Zero-G Beyblade era begins. With Kite, Eight and Ren at his side, Zyro takes on the DNA organization and the mysterious Kuroyami in high-speed Synchrome battles.', note:'Episodes are fan uploads \u2014 not official. (No official full episodes of Shogun Steel on YouTube; from the fan channel \u201cBrian Leon 2001\u201d, English dubbed. The English version has 26 episodes; the Japanese original ran 38.)' },
         { id:'paddle-pop-kombatei', title:'Paddle Pop Kombatei', section:'paddlepop', year:2009, rating:7.5, episodes:13, runtime:'8 min', genres:['Animation','Adventure','Family'], grad:'linear-gradient(150deg,#1a1a2e,#0f3460 55%,#e94560)', syn:'Max the lion and his friends take on the Shadow Master and his dark army in the first Paddle Pop adventure series.', free:'All 13 episodes free in full on Paddle Pop Philippines\u2019s official YouTube channel — English audio.' },
@@ -2937,7 +2940,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', inazumaeleven:'Inazuma Eleven', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', inazumaeleven:'Inazuma Eleven', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3090,6 +3093,16 @@
           var n = ep <= 26 ? ep : ep <= 67 ? ep - 26 : ep - 67;
           return 'S' + s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
+        // v124: Blue Dragon — keys 1-51 = S1, keys 52-98 = S2 with
+        // TRUE S2 numbers: keys 52-65 = S2 EP01-14, keys 66-82 =
+        // S2 EP16-32 (EP15 missing), keys 83-98 = S2 EP34-49
+        // (EP33, EP50, EP51 missing).
+        if (d && d.id === 'blue-dragon') {
+          if (ep <= 51) return 'S1 EP' + (ep < 10 ? '0' + ep : '' + ep);
+          var n = ep - 51;
+          var t = n <= 14 ? n : n <= 31 ? n + 1 : n + 2;
+          return 'S2 EP' + (t < 10 ? '0' + t : '' + t);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3112,6 +3125,7 @@
         if (d && d.id === 'ultimate-spider-man') return epLabel(d, ep);
         if (d && d.id === 'fairy-tail') return epLabel(d, ep);
         if (d && d.id === 'inazuma-eleven') return epLabel(d, ep);
+        if (d && d.id === 'blue-dragon') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -8281,6 +8295,107 @@
           126: { id: '__GF6x_mkXo', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 126' },
           127: { id: 'pmb6CdGXsiA', kind: 'full', label: 'Arait Play English \u00b7 Full Episode \u00b7 Season 3 Episode 127' }
         },
+        'blue-dragon': {
+          // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: '3LIwG2g9pqc', kind: 'full', fan: true, fanKind: 'Fan upload', label: '@Mattyk-Action \u00b7 Full Episode \u00b7 Season 1 Episode 1' },
+          2: { id: 'pAmIO0uL3aI', kind: 'full', fan: true, fanKind: 'Fan upload', label: '@Mattyk-Action \u00b7 Full Episode \u00b7 Season 1 Episode 2' },
+          3: { id: '6_PQgYiJX30', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 3' },
+          4: { id: '92a2QgD5bIc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 4' },
+          5: { id: 'WKdSpPXrzUg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 5' },
+          6: { id: 'NmQANGmJxs4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 6' },
+          7: { id: 'BhLceRE7Yyg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 7' },
+          8: { id: '0l9_tLsgl78', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 8' },
+          9: { id: 'DRhb9JTpyMg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 9' },
+          10: { id: 'GvDYMrV7dPk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 10' },
+          11: { id: 'gvvajziT97k', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 11' },
+          12: { id: 'PcjfQ1eo8ac', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 12' },
+          13: { id: '2WZieh9oRp4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 13' },
+          14: { id: 'yBONMR8BW2o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 14' },
+          15: { id: 'dBgrARVdNuQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 15' },
+          16: { id: 'RKUSON4KnkU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 16' },
+          17: { id: 'DsJXODbRQyo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 17' },
+          18: { id: 'ZQWSt7XOSgA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 18' },
+          19: { id: 'wm4N21Kuqq8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 19' },
+          20: { id: '3Fcftv_VdII', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 20' },
+          21: { id: '-uZAXLyhvA0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 21' },
+          22: { id: 's5FW8TBRIyY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 22' },
+          23: { id: 'sP9xDYiJy-c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 23' },
+          24: { id: 'mjI3yabaIKc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 24' },
+          25: { id: 'JtdxMVEvhs4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 25' },
+          26: { id: 'NyqGt74awGo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 26' },
+          27: { id: 'RFPfy5kguTo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 27' },
+          28: { id: 'ZUhptsPVzGw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 28' },
+          29: { id: 'H-EAwWkpFBY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 29' },
+          30: { id: 'rj5kM-beaQ8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 30' },
+          31: { id: 'Tz_evc9Twew', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 31' },
+          32: { id: 'QGI8QFij5RM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 32' },
+          33: { id: 'GBqyoGz3hXE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 33' },
+          34: { id: 'kz7qWj2gnKA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 34' },
+          35: { id: 'Lb3myY5ogGA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 35' },
+          36: { id: 'ixIy7FiBuGo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 36' },
+          37: { id: 'IkB-WTOIxGg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 37' },
+          38: { id: 'KqutWDQrVho', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 38' },
+          39: { id: 'Dm7aha7rgb4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 39' },
+          40: { id: '200U6VnVCCY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 40' },
+          41: { id: '89AAiFBOuCg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 41' },
+          42: { id: 'sWKXIwGHr00', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 42' },
+          43: { id: '3Lm93zYzqRk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 43' },
+          44: { id: 'xOrz5w-HI0w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 44' },
+          45: { id: 'MTqI-4Xv-hQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 45' },
+          46: { id: '8bX-DorJgEg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 46' },
+          47: { id: 'VSlUjuVqJCM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 47' },
+          48: { id: '9yxMZBh8MmA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 48' },
+          49: { id: 'vLdfYxd2Fno', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 49' },
+          50: { id: 'TKKYFnmvKes', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 50' },
+          51: { id: '6nrmUpQZWHg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 1 Episode 51' },
+          52: { id: 'ziJSKJpzLe4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 1' },
+          53: { id: 'Db6VGrdGJOU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 2' },
+          54: { id: 'cwKMneXa9So', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 3' },
+          55: { id: 'MH87l0FVzrs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 4' },
+          56: { id: 'jTaEnk9S2y8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 5' },
+          57: { id: 'IkZfywplVDg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 6' },
+          58: { id: 'xE2uTN3ED5g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 7' },
+          59: { id: 'Z_tDMDo1BhM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 8' },
+          60: { id: 'b0_sQZMDu5g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 9' },
+          61: { id: 'TQGordnN5Ws', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 10' },
+          62: { id: 'lkNK97lByr4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 11' },
+          63: { id: '-5a7yOGNBTk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 12' },
+          64: { id: 'n1GlCn-IfJA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 13' },
+          65: { id: 'hXDJ9VK3lXU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 14' },
+          66: { id: 'Q6UAoD1G4yA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 16' },
+          67: { id: 'h_jkOBuuZhI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 17' },
+          68: { id: '3nVuhZCyEG8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 18' },
+          69: { id: '01aQVWBiPx8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 19' },
+          70: { id: 'pW6awiQu6D8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 20' },
+          71: { id: 'BLX3ewoG5Wk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 21' },
+          72: { id: 'Pf3a2CmRPUA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 22' },
+          73: { id: 'eym85NWg6CU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 23' },
+          74: { id: '6HcdHWBbR4I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 24' },
+          75: { id: '48mAkk2hNH4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 25' },
+          76: { id: 'lYTe8lp-96U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 26' },
+          77: { id: 'bBmljxcqR9Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 27' },
+          78: { id: 'dobbXscf2Is', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 28' },
+          79: { id: 'ObZQJt_rA0w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 29' },
+          80: { id: 'UbmyCUtZo-o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 30' },
+          81: { id: 'hIgPQ0ZE8FE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 31' },
+          82: { id: 'PYS113Qpgjg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 32' },
+          83: { id: '-ME-Nm2S7jA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 34' },
+          84: { id: 'FNxoIxNakTo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 35' },
+          85: { id: 'O3QPJAE9pVo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 36' },
+          86: { id: 'Naus4SAMO20', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 37' },
+          87: { id: 'VStNAj0QT9I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 38' },
+          88: { id: 'Ab_D97cih3A', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 39' },
+          89: { id: 'GpSoOZy5q50', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 40' },
+          90: { id: 'EFZUBwK6oqk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 41' },
+          91: { id: '4hooaBzeq4E', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 42' },
+          92: { id: 'c8Z9KaD_ZkM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 43' },
+          93: { id: 'zv9DMsJwvtw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 44' },
+          94: { id: 'ec275Vskd0A', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 45' },
+          95: { id: 'fdoC2Vwwc-I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 46' },
+          96: { id: 'UVtxuS3A6tQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 47' },
+          97: { id: 'gCZfqKDQpPQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 48' },
+          98: { id: '2xEwFleiM_M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'RPG Madman \u00b7 Full Episode \u00b7 Season 2 Episode 49' }
+        },
         'beyblade-shogun-steel': {
           // v119: Beyblade Shogun Steel (2012) — 26/26 fan-uploaded English-dubbed full episodes from Sami's choice, fan channel "Brian Leon 2001" (UCaQGjwWSAxo5D-ovKj_FbYA). Sami said "Beyblade Shogun Steel add kro" (2026-12-08) — explicit per-title fan exception, same as Bakugan/Idaten Jump/Ryukendo. 0 official full episodes of Shogun Steel on YouTube (official Beyblade channel only has the intro). All 26 IDs oEmbed-verified at build time (200, author "Brian Leon 2001"); spot-checked durations EP1 1300s, EP13 1340s, EP26 1336s (~22 min). Fallback source (not used): Blader's Spirit (UCFuuzZ9hWxzdSLsVCaKhgPw) has the same 26 English-dub episodes. The English version has 26 episodes; the Japanese original (Metal Fight Beyblade Zero-G) ran 38. Entries carry kind 'full' + fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Rating 6.1 MAL (6.06, ~9,190 users, MAL id 13231).
           1: { id: '7UKIGozKPQY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Brian Leon 2001 \u00b7 Full Episode \u00b7 Episode 1' },
@@ -10856,6 +10971,7 @@
           html += catBlock('Ultimate Spider-Man', list.filter(function(d){ return d.section==='ultimatespiderman'; }), 'ultimatespiderman');
           html += catBlock('Fairy Tail', list.filter(function(d){ return d.section==='fairytail'; }), 'fairytail');
           html += catBlock('Inazuma Eleven', list.filter(function(d){ return d.section==='inazumaeleven'; }), 'inazumaeleven');
+          html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
