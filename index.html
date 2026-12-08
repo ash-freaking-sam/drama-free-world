@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '126';
+      window.__APP_VERSION__ = '127';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">130 dramas</span>
+            <span id="statTotal">131 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2380,6 +2380,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="dinosaurking" type="button">Dinosaur King</button>
         <button class="tab" role="tab" aria-selected="false" data-section="ultimatespiderman" type="button">Ultimate Spider-Man</button>
         <button class="tab" role="tab" aria-selected="false" data-section="fairytail" type="button">Fairy Tail</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="hunterxhunter" type="button">Hunter x Hunter</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2843,6 +2844,8 @@
         { id:'ultimate-spider-man', title:'Ultimate Spider-Man', section:'ultimatespiderman', year:2012, rating:7.2, episodes:101, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'ultimate spider-man peter parker miles morales venom', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#1d4ed8)', syn:'Teenager Peter Parker joins S.H.I.E.L.D. and trains alongside Nova, White Tiger, Power Man and Iron Fist \u2014 balancing school, friends and battles against Green Goblin, Venom, Doctor Octopus and the Sinister Six, with Miles Morales joining the team in later seasons.', free:'Seasons 1\u20133 complete (26 episodes each) + Season 4 episodes 1\u201323, free in full on Marvel HQ\u2019s official YouTube channel \u2014 English audio. Season 4 episodes 24\u201326 are not officially on YouTube.' },
         // v118: Fairy Tail (Sami's playlist link, 2026-12-08) — 328/328 official full episodes on Muse Asia (playlist PLwLSw1_eDZl2VQRIahDF73hnkdPjNRYnu, "Fairy Tail [English Sub]"). All 328 IDs oEmbed-verified at build time (200, author "Muse Asia"). S1 48, S2 24, S3 28, S4 25, S5 25, S6 25, S7 90, S8 12, S9 51 — mapped by the uploader's S/E labels in the titles. Geo: US-blocked but Bangladesh is explicitly on the allowlist (per YouTube's own error message listing BD among the allowed countries); Sami's tap-test was requested in parallel. Rating 7.8 IMDb (MAL 7.57, TVMaze 7.7). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'fairy-tail', title:'Fairy Tail', section:'fairytail', year:2009, rating:7.8, episodes:328, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'fairy tail natsu lucy gray erza', grad:'linear-gradient(150deg,#7f1d1d,#ea580c 55%,#f59e0b)', syn:'Celestial wizard Lucy Heartfilia joins the Fairy Tail guild and teams up with fire dragon slayer Natsu Dragneel, Happy, Gray and Erza \u2014 taking on jobs, battling dark guilds and protecting their found family across 328 episodes, from 2009 to the Final Season in 2019.', free:'All 328 episodes (Seasons 1\u20139, 2009\u20132019), free in full on Muse Asia\u2019s official YouTube channel \u2014 English subtitles, Japanese audio.' },
+        // v127: Hunter x Hunter (2011) (Sami: "English sub 148 add koro", 2026-12-08) — 148/148 official full episodes on Muse Asia (playlist PLwLSw1_eDZl2SdSro00Nvg38MQUf-5ZL8, "HUNTER×HUNTER - Episode NNN [English Sub]"). All 148 IDs oEmbed-verified at build time (200, author "Muse Asia"). Single season of 148, mapped by episode number. The playlist also carries 2 movies (Phantom Rouge, The Last Mission) — NOT added, Sami chose the series only. Geo: Bangladesh is explicitly on the allowlist (YouTube's own error message; verified on EP1 and EP100); Sami's tap-test requested in parallel. Hindi NOT used: Hindi EP1-98 is on Muse Hindi Dub (BD-playable) but EP99-148 is Muse India only (India-only, blocked in BD) — Sami chose the complete EN-sub run over the Hindi partial. Rating 9.0 MAL (MAL id 11061). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        { id:'hunter-x-hunter', title:'Hunter x Hunter', section:'hunterxhunter', year:2011, rating:9.0, episodes:148, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'hunter x hunter gon killua kurapika leorio hisoka', grad:'linear-gradient(150deg,#052e16,#16a34a 55%,#facc15)', syn:'Twelve-year-old Gon Freecss sets out to become a Hunter and find his father — passing the Hunter Exam with Killua, Kurapika and Leorio, then facing Hisoka, the Phantom Troupe and the Chimera Ants across 148 episodes.', free:'All 148 episodes free in full on Muse Asia\u2019s official YouTube channel \u2014 English subtitles, Japanese audio.' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -2945,7 +2948,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -8270,6 +8273,157 @@
           327: { id: 'g756VNQhq4A', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 50' },
           328: { id: 'RGtCiEkHJPY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Season 9 Episode 51' }
         },
+        'hunter-x-hunter': {
+          // v127: Hunter x Hunter (2011) — 148/148 official full episodes on Muse Asia (playlist PLwLSw1_eDZl2SdSro00Nvg38MQUf-5ZL8, "HUNTER×HUNTER - Episode NNN [English Sub]", uploader "Muse Asia"). All 148 IDs oEmbed-verified at build time (200, author "Muse Asia"). Single season, keys 1-148 = EP001-EP148. The playlist's 2 movies (Phantom Rouge, The Last Mission) NOT added. Geo: Bangladesh explicitly on the allowlist (verified on EP1 and EP100); Sami's tap-test requested in parallel. Hindi IDs NOT used (EP99-148 Muse India only). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Rating 9.0 MAL.
+          1: { id: '7YGFRsPMUSQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 001' },
+          2: { id: 'IIdFTUYVrhU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 002' },
+          3: { id: 'dg4eCXdO_wY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 003' },
+          4: { id: 'OE8dKWpup-4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 004' },
+          5: { id: '1gjoZHmrVYo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 005' },
+          6: { id: 'QbNB2497JUI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 006' },
+          7: { id: 'z8OpFTUuFTw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 007' },
+          8: { id: 'bGi0DzGIZ9I', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 008' },
+          9: { id: 'wChg_K7BeOE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 009' },
+          10: { id: 'KA5h36Feb44', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 010' },
+          11: { id: 'brgAyjbmpik', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 011' },
+          12: { id: 'IqLo2nfIcm8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 012' },
+          13: { id: 'eolq9olxgdo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 013' },
+          14: { id: '4P2IFe3kbsk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 014' },
+          15: { id: 'EEkZlYwiDsA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 015' },
+          16: { id: 'Zlv-SSEytPM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 016' },
+          17: { id: 'GH9zRdvJXJ0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 017' },
+          18: { id: '6lw5uTsiafs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 018' },
+          19: { id: 'FFcEdh50_C8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 019' },
+          20: { id: '07WbgPIdyuY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 020' },
+          21: { id: '42GCnSTt6dA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 021' },
+          22: { id: 'qwOy9IL3C9g', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 022' },
+          23: { id: 'KMxMuiF05u4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 023' },
+          24: { id: '5xSu-LxrGNI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 024' },
+          25: { id: 'up-vty2yQGA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 025' },
+          26: { id: 'rxD2sWJ30RA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 026' },
+          27: { id: '7GHyVqyeqQI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 027' },
+          28: { id: 'Wjx8M_UIS3w', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 028' },
+          29: { id: 'm-ZvrH2oUk8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 029' },
+          30: { id: 'TzNwy6UomCM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 030' },
+          31: { id: 'Rwj9cZmgvcI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 031' },
+          32: { id: 'tBfgPQvExj0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 032' },
+          33: { id: 'SYLZ-M9Gvzk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 033' },
+          34: { id: 'gZaMFWjPkwo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 034' },
+          35: { id: 'XLQZJVe-iw8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 035' },
+          36: { id: 'rZkiPFutNr4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 036' },
+          37: { id: 'yCSS1VwFZu0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 037' },
+          38: { id: 'uLJ5IeTyKa4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 038' },
+          39: { id: 'MwqTpNo1eiA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 039' },
+          40: { id: 'fFJqh68AflI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 040' },
+          41: { id: 'az2-8rthdcU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 041' },
+          42: { id: 'IzKacsV1aA8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 042' },
+          43: { id: 'G7us-c9opyM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 043' },
+          44: { id: '6dcGq7gMXKE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 044' },
+          45: { id: '-SqzFxUajTw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 045' },
+          46: { id: 'RcordTUny1U', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 046' },
+          47: { id: 'sVHotQrIfy8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 047' },
+          48: { id: '42cmtcdeskI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 048' },
+          49: { id: 'oo3Cv_lRgXM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 049' },
+          50: { id: 'gpWzfy2d71U', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 050' },
+          51: { id: 'sM2WsfU1Gsg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 051' },
+          52: { id: 'nvqU5pjsUfs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 052' },
+          53: { id: '0l2gtajbRG8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 053' },
+          54: { id: 'Hg8t3zvIq1Q', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 054' },
+          55: { id: 'P8Vcn3fk6yQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 055' },
+          56: { id: 'pZaPdss_yMY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 056' },
+          57: { id: 'm4F6Oopoqz8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 057' },
+          58: { id: 'Y-9TkrcP33M', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 058' },
+          59: { id: 'z2xOdGncRwI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 059' },
+          60: { id: 'k4AdAufM87o', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 060' },
+          61: { id: 'pGDhr5TEoFg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 061' },
+          62: { id: 'qe5kp7vk3As', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 062' },
+          63: { id: 'rKTFlz-v_4g', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 063' },
+          64: { id: 'bqFutpKLze4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 064' },
+          65: { id: '47tiRP_LI90', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 065' },
+          66: { id: 'UOMTA9fdX6k', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 066' },
+          67: { id: 'MhpxX1QQsBg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 067' },
+          68: { id: 'EHAJcQGxl1Q', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 068' },
+          69: { id: 'S7Md2oN3L9c', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 069' },
+          70: { id: 'C1dIp-1igPc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 070' },
+          71: { id: 'xExWTqExkBE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 071' },
+          72: { id: 'zMgnMmNWWW4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 072' },
+          73: { id: 'GjYO1-HZrpw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 073' },
+          74: { id: 'nMzzxv9irbw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 074' },
+          75: { id: '1uwCvnStHUU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 075' },
+          76: { id: 'CPtL9TzjA9U', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 076' },
+          77: { id: 'vvNpR9UBvas', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 077' },
+          78: { id: '9ZoPCb62rlk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 078' },
+          79: { id: 'zZX5RFaDP7o', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 079' },
+          80: { id: 'RcY7bFdqSIQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 080' },
+          81: { id: 'MpvlqOx5jSU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 081' },
+          82: { id: 'z2upriaASec', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 082' },
+          83: { id: 'xJ3Wf4c1cHo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 083' },
+          84: { id: 'ht9l7DCwObc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 084' },
+          85: { id: 'SZjOcpWnFJs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 085' },
+          86: { id: 'kQXa5RK0WHY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 086' },
+          87: { id: 'ni9-y6ayuTc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 087' },
+          88: { id: 'aGGsNw7PGzM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 088' },
+          89: { id: 'wiTcyUSYDw8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 089' },
+          90: { id: '8ahR95BMcyo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 090' },
+          91: { id: 'KeWNth6jqQQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 091' },
+          92: { id: 'Oqe5Xg027Ho', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 092' },
+          93: { id: 'ic30JjRPKN4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 093' },
+          94: { id: 'glcICIPUS_A', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 094' },
+          95: { id: 'ZNLdBPDILS4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 095' },
+          96: { id: 'TxX6S-OK-_I', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 096' },
+          97: { id: 'DfjoM6IvFU0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 097' },
+          98: { id: 'oe9u_unvSFs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 098' },
+          99: { id: 'LjLzPBC8nuE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 099' },
+          100: { id: '4KWtz3dzS9I', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 100' },
+          101: { id: 'xmLa3Qh6gxQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 101' },
+          102: { id: '3gzcuJ4i6MI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 102' },
+          103: { id: 'B80BZRAi4-w', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 103' },
+          104: { id: 'nJIIfo11Tic', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 104' },
+          105: { id: 'KUX8txFfcEc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 105' },
+          106: { id: 'gs5ItpNvavQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 106' },
+          107: { id: 'FvaglX4V2w4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 107' },
+          108: { id: 'I993pyK0t9g', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 108' },
+          109: { id: 'wuWgMS0EMwY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 109' },
+          110: { id: 'i_RGhfe4OF4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 110' },
+          111: { id: 'y8Qv6T1VBCg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 111' },
+          112: { id: '_PMFp4NRli4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 112' },
+          113: { id: 'ndh65bJMAng', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 113' },
+          114: { id: '9q-HPg5EWks', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 114' },
+          115: { id: 'NZTvKS6RgVg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 115' },
+          116: { id: '9YazKq03nZo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 116' },
+          117: { id: 'Rhxi2ocBfW0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 117' },
+          118: { id: 'AtjT3n2qxWg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 118' },
+          119: { id: 'xZwL2oBUBHs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 119' },
+          120: { id: 'TmFxVah5yWU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 120' },
+          121: { id: 'tOIFiwacdJ0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 121' },
+          122: { id: 'qGOsnOKUYNY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 122' },
+          123: { id: 'dyJMNkX0iDc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 123' },
+          124: { id: 'xZ6-d_QwcCQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 124' },
+          125: { id: 'TUixdgdil_g', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 125' },
+          126: { id: 'KsVkhW1L25c', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 126' },
+          127: { id: '9nUaOLw42Ek', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 127' },
+          128: { id: 'YMR98HdZinw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 128' },
+          129: { id: 'E2JK08Hhb34', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 129' },
+          130: { id: 'TTTs4zMatpM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 130' },
+          131: { id: 'yNppFVuHc-A', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 131' },
+          132: { id: 'Df_jC2z0bmo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 132' },
+          133: { id: 'm4UjmhQqbWY', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 133' },
+          134: { id: 'Oyt9R7_t3Xo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 134' },
+          135: { id: 'nxs0SRnswlQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 135' },
+          136: { id: 'azIWSWUyvac', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 136' },
+          137: { id: 'G93rAetVcL8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 137' },
+          138: { id: 'EPwscAo0s1E', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 138' },
+          139: { id: 'uuDGMTimz1M', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 139' },
+          140: { id: 'z9oLS3ZuF8Q', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 140' },
+          141: { id: 'wE7Nnl4D9lk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 141' },
+          142: { id: 'pNWfy1KmPys', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 142' },
+          143: { id: 'Pi8ywmimWL0', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 143' },
+          144: { id: 'uVqismnBlN8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 144' },
+          145: { id: 'nyu8CjdLA6I', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 145' },
+          146: { id: 'z3mQNQv4y_Y', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 146' },
+          147: { id: 'WorPtiPKW1g', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 147' },
+          148: { id: 'K_vxoM-PpCg', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 Episode 148' }
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -8841,7 +8995,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -10954,6 +11108,7 @@
           html += catBlock('Dinosaur King', list.filter(function(d){ return d.section==='dinosaurking'; }), 'dinosaurking');
           html += catBlock('Ultimate Spider-Man', list.filter(function(d){ return d.section==='ultimatespiderman'; }), 'ultimatespiderman');
           html += catBlock('Fairy Tail', list.filter(function(d){ return d.section==='fairytail'; }), 'fairytail');
+          html += catBlock('Hunter x Hunter', list.filter(function(d){ return d.section==='hunterxhunter'; }), 'hunterxhunter');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
