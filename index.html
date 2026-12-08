@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '132';
+      window.__APP_VERSION__ = '133';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">137 dramas</span>
+            <span id="statTotal">138 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2387,6 +2387,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="ragnacrimson" type="button">Ragna Crimson</button>
         <button class="tab" role="tab" aria-selected="false" data-section="irumakun" type="button">Iruma-kun</button>
         <button class="tab" role="tab" aria-selected="false" data-section="avengersassemble" type="button">Avengers Assemble</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="hulksmash" type="button">Hulk &amp; The Agents of S.M.A.S.H.</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2864,6 +2865,8 @@
         { id:'iruma-kun', title:'Welcome to Demon School! Iruma-kun', section:'irumakun', year:2019, rating:7.7, episodes:44, runtime:'24 min', genres:['Animation','Comedy','Fantasy'], keywords:'iruma-kun iruma demon school sullivan clara asmodeus amerie babyls', grad:'linear-gradient(150deg,#4a044e,#c026d3 55%,#f0abfc)', syn:'Fourteen-year-old Iruma Suzuki is sold to the demon Sullivan, who adopts him as his grandson and enrolls him in the demon school Babyls \u2014 where he must hide the fact that he is human. With his friends Clara and Asmodeus, Iruma climbs the ranks of the demon world.', free:'All 44 episodes (Season 1, 23 + Season 2, 21) free in full on Muse Hindi Dub\u2019s official YouTube channel \u2014 Hindi dubbed.' },
         // v132: Avengers Assemble (Sami's own playlist link, 2026-12-08: "Add THIS"; EP1 tap-tested "Play hoy" in Bangladesh) — S1 26/26 + S3 26/26 + S4 26/26 + S5 21/23 = 99/126 official full episodes on Marvel HQ (channel UCxwitsUVNzwS5XBSC5UQV8Q, user playlist PLr_UAhQSlwSViOALgwdo7lLcl9n5Kp69Y). All 99 IDs oEmbed-verified at build time (99/99, 0 failures, author "Marvel HQ"); durations 1326-1330s (~22 min). Keys 1-26 = S1, 27-52 = S3 (no S2 — the playlist's 26 S2 entries are dead/private videos, NOT added), 53-78 = S4, 79-99 = S5 EP01-17 + EP20-23 (EP18 "Bashenga" 710s and EP19 "King Breaker: Part One" 568s are trimmed uploads, not full episodes — NOT added). S4 E15 is a full-length flashback episode (Marvel HQ title "...Assemble", 1328s) — included as S4 E15. Geo: Sami tap-tested EP1 LYT1qVX4lTI "Play hoy" in Bangladesh. Rating 7.0 IMDb (TVMaze 7.6, show 2540). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'avengers-assemble', title:'Avengers Assemble', section:'avengersassemble', year:2013, rating:7.0, episodes:99, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'avengers assemble iron man captain america thor hulk black widow hawkeye falcon black panther marvel', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#f59e0b)', syn:'Iron Man, Captain America, Thor, Hulk, Black Widow, Hawkeye and Falcon unite as the Avengers — taking on Red Skull, Thanos, Ultron and more, with Black Panther leading the team in the final season.', free:'Seasons 1, 3, 4 and 5 (99 episodes) free in full on Marvel HQ\u2019s official YouTube channel \u2014 English audio. Season 2 is not officially on YouTube; Season 5 episodes 18 and 19 are trimmed uploads, not full episodes, and are not included.' },
+        // v133: Hulk & The Agents of S.M.A.S.H. (Sami: "Check kro Marvel HQ channel r ki ache / Paile add dio full episode", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh) — S1 26/26 + S2 25/26 = 51/52 official full episodes on Marvel HQ (channel UCxwitsUVNzwS5XBSC5UQV8Q, uploads list re-fetched at build time). All 51 IDs oEmbed-verified at build time (51/51, 0 failures, author "Marvel HQ"); durations 1327-1331s (~22 min). Keys 1-26 = S1, 27-51 = S2 EP01-03 + EP05-26 (S2 EP04 "Fear Itself" 1044s is a trimmed upload, not a full episode — NOT added). S1 E4 "The Collector" uploaded twice — kept -qBUiYGuv1Q (1329s). S1 "The Hunted" (cY68tdS10LY) is mislabelled S1 E25 by the uploader; mapped to E23 by title per TVMaze ("Planet Leader" nZuopFVj7fk is the real S1 E25). Geo: Sami tap-tested EP1 lIeT2ZhdQcs "Play hoy" in Bangladesh. Rating 6.1 IMDb (TVMaze 6.2, show 3193). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        { id:'hulk-smash', title:'Hulk & The Agents of S.M.A.S.H.', section:'hulksmash', year:2013, rating:6.1, episodes:51, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'hulk agents of smash she-hulk red hulk a-bomb skaar marvel', grad:'linear-gradient(150deg,#14532d,#16a34a 55%,#84cc16)', syn:'Hulk teams up with She-Hulk, Red Hulk, A-Bomb and Skaar as the Agents of S.M.A.S.H. — taking on threats too big for the Avengers, from the Collector and Galactus to the Leader and the Maestro.', free:'Seasons 1 and 2 (51 episodes) free in full on Marvel HQ\u2019s official YouTube channel \u2014 English audio. Season 2 episode 4, "Fear Itself", is a trimmed upload, not a full episode, and is not included.' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -2966,7 +2969,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3159,6 +3162,17 @@
           var t8 = n8 <= 17 ? n8 : n8 + 2;
           return 'S5 EP' + (t8 < 10 ? '0' + t8 : '' + t8);
         }
+        // v133: Hulk & The Agents of S.M.A.S.H. — keys 1-26 = S1,
+        // 27-51 = S2 with TRUE S2 numbers: keys 27-29 = S2 EP01-03,
+        // keys 30-51 = S2 EP05-26 (EP04 "Fear Itself" is a trimmed
+        // upload, 1044s vs ~1329s — excluded), so episodes read
+        // "S1 EP01" .. "S2 EP26".
+        if (d && d.id === 'hulk-smash') {
+          if (ep <= 26) return 'S1 EP' + (ep < 10 ? '0' + ep : '' + ep);
+          var n9 = ep - 26;
+          var t9 = n9 <= 3 ? n9 : n9 + 1;
+          return 'S2 EP' + (t9 < 10 ? '0' + t9 : '' + t9);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3185,6 +3199,7 @@
         if (d && d.id === 'mushoku-tensei') return epLabel(d, ep);
         if (d && d.id === 'iruma-kun') return epLabel(d, ep);
         if (d && d.id === 'avengers-assemble') return epLabel(d, ep);
+        if (d && d.id === 'hulk-smash') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -8744,6 +8759,60 @@
           98: { id: 'bae4FuYyPto', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 5 Episode 22' },
           99: { id: '76qQx2Zer2M', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 5 Episode 23' }
         },
+        'hulk-smash': {
+          // v133: Hulk & The Agents of S.M.A.S.H. (Sami: "Check kro Marvel HQ channel r ki ache / Paile add dio full episode", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh) — S1 26/26 + S2 25/26 = 51/52 official full episodes on Marvel HQ (channel UCxwitsUVNzwS5XBSC5UQV8Q, uploads list re-fetched at build time). All 51 IDs oEmbed-verified at build time (51/51, 0 failures, author "Marvel HQ"); durations 1327-1331s (~22 min). Keys 1-26 = S1, 27-51 = S2 EP01-03 + EP05-26 (S2 EP04 "Fear Itself" 1044s is a trimmed upload, not a full episode — NOT added). S1 E4 "The Collector" uploaded twice — kept -qBUiYGuv1Q (1329s). S1 "The Hunted" (cY68tdS10LY) is mislabelled S1 E25 by the uploader; mapped to E23 by title per TVMaze ("Planet Leader" nZuopFVj7fk is the real S1 E25). Geo: Sami tap-tested EP1 lIeT2ZhdQcs "Play hoy" in Bangladesh. Rating 6.1 IMDb (TVMaze 6.2, show 3193). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'lIeT2ZhdQcs', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 1' },
+          2: { id: 'gpalmJ6WZIc', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 2' },
+          3: { id: 'u1k8RQ0tSkk', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 3' },
+          4: { id: '-qBUiYGuv1Q', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 4' },
+          5: { id: '5fcmIH6W35I', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 5' },
+          6: { id: 'KA5VHd2g9PM', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 6' },
+          7: { id: 'vwQopQTb2BU', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 7' },
+          8: { id: 'o5TVjwAUdvM', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 8' },
+          9: { id: 'atgUyTK8mQw', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 9' },
+          10: { id: '9C74EF7iHOk', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 10' },
+          11: { id: 'xrVc727Xax8', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 11' },
+          12: { id: 'mRRO9_Nb4KU', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 12' },
+          13: { id: 'kZlpjlUMXCs', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 13' },
+          14: { id: 'guQaVgi9OIU', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 14' },
+          15: { id: 'qFzVLX1EaIw', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 15' },
+          16: { id: '7lZqoWAmj74', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 16' },
+          17: { id: 'JGz1Ag9X5rU', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 17' },
+          18: { id: 'BxV_6zz_VHs', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 18' },
+          19: { id: 'DYpU8WzvOs4', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 19' },
+          20: { id: '5B0W-vKXLQ0', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 20' },
+          21: { id: '-ztd6L-_1U8', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 21' },
+          22: { id: 'Wojcsvdjov0', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 22' },
+          23: { id: 'cY68tdS10LY', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 23' },
+          24: { id: '2bD4oPLQ37g', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 24' },
+          25: { id: 'nZuopFVj7fk', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 25' },
+          26: { id: 'Mjw9PLcKISM', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 1 Episode 26' },
+          27: { id: 'HC_LhzisccU', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 1' },
+          28: { id: 'W6ILBFcA_Cc', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 2' },
+          29: { id: 'bLXU-5NZ8rg', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 3' },
+          30: { id: '3pWgbI1C5Us', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 5' },
+          31: { id: 'SciqFQgCbpE', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 6' },
+          32: { id: 'xfPbB3ky_zE', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 7' },
+          33: { id: 'SIq0kwABclI', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 8' },
+          34: { id: 'G0DQCYys3Wc', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 9' },
+          35: { id: 'KbO_nKpqB24', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 10' },
+          36: { id: 'twjh6dFaZEw', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 11' },
+          37: { id: 'knfjlLwfZ1w', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 12' },
+          38: { id: '1rjOCxtlW6U', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 13' },
+          39: { id: 'Dzv7Thnj_3I', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 14' },
+          40: { id: '-lPOsNEeq9M', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 15' },
+          41: { id: 'ahCcMJEzK2E', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 16' },
+          42: { id: '4lIB8MAd10A', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 17' },
+          43: { id: 'ud6eGYN1Hh8', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 18' },
+          44: { id: 'Tjsz1zkLFNg', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 19' },
+          45: { id: 'z9xTudq6xrA', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 20' },
+          46: { id: '7iePsn1D7X0', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 21' },
+          47: { id: '4iO88CM2cUM', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 22' },
+          48: { id: 'hwBh1BRtFqw', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 23' },
+          49: { id: 'sEM4nLOgy7s', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 24' },
+          50: { id: 'o1d9onaQDMs', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 25' },
+          51: { id: '-UVonr4rDaI', kind: 'full', label: 'Marvel HQ \u00b7 Full Episode \u00b7 Season 2 Episode 26' }
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -9315,7 +9384,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -11435,6 +11504,7 @@
           html += catBlock('Ragna Crimson', list.filter(function(d){ return d.section==='ragnacrimson'; }), 'ragnacrimson');
           html += catBlock('Iruma-kun', list.filter(function(d){ return d.section==='irumakun'; }), 'irumakun');
           html += catBlock('Avengers Assemble', list.filter(function(d){ return d.section==='avengersassemble'; }), 'avengersassemble');
+          html += catBlock('Hulk & The Agents of S.M.A.S.H.', list.filter(function(d){ return d.section==='hulksmash'; }), 'hulksmash');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
