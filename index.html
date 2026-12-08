@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '128';
+      window.__APP_VERSION__ = '129';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">132 dramas</span>
+            <span id="statTotal">133 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2382,6 +2382,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="fairytail" type="button">Fairy Tail</button>
         <button class="tab" role="tab" aria-selected="false" data-section="hunterxhunter" type="button">Hunter x Hunter</button>
         <button class="tab" role="tab" aria-selected="false" data-section="tokyorevengers" type="button">Tokyo Revengers</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="mushokutensei" type="button">Mushoku Tensei</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2849,6 +2850,8 @@
         { id:'hunter-x-hunter', title:'Hunter x Hunter', section:'hunterxhunter', year:2011, rating:9.0, episodes:148, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'hunter x hunter gon killua kurapika leorio hisoka', grad:'linear-gradient(150deg,#052e16,#16a34a 55%,#facc15)', syn:'Twelve-year-old Gon Freecss sets out to become a Hunter and find his father — passing the Hunter Exam with Killua, Kurapika and Leorio, then facing Hisoka, the Phantom Troupe and the Chimera Ants across 148 episodes.', free:'All 148 episodes free in full on Muse Asia\u2019s official YouTube channel \u2014 English subtitles, Japanese audio.' },
         // v128: Tokyo Revengers S1 (Sami chose "Tokyo Revengers", 2026-12-08) — 24/24 official full episodes on Muse Hindi Dub (channel UCA9nLwuoOjfMJMNt6fG5Rlw, "[Hindi Dub] Tokyo Revengers - Episode NN"). All 24 IDs oEmbed-verified at build time (200, author "Muse Hindi Dub"). Single season, keys 1-24 = EP01-EP24, durations ~1422-1428s (~24 min). Geo: US-blocked but Bangladesh explicitly on the allowlist (YouTube's own error message; verified on EP1). Rating 7.8 MAL (7.811, ~788,400 users, MAL id 42249). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'tokyo-revengers', title:'Tokyo Revengers', section:'tokyorevengers', year:2021, rating:7.8, episodes:24, runtime:'24 min', genres:['Animation','Action','Drama'], keywords:'tokyo revengers takemichi mikey draken toman hinata', grad:'linear-gradient(150deg,#1e1b4b,#7c3aed 55%,#c084fc)', syn:'Washed-up 26-year-old Takemichi Hanagaki learns his middle-school girlfriend Hinata was killed by the Tokyo Manji Gang — then suddenly travels 12 years back in time. To save her, he must climb the ranks of the gang and change its future.', free:'All 24 episodes (Season 1) free in full on Muse Hindi Dub\u2019s official YouTube channel \u2014 Hindi dubbed.' },
+        // v129: Mushoku Tensei: Jobless Reincarnation (Sami chose "Mushoku Tensei" / "Next add", 2026-12-08) — S1 23/23 + S2 25/25 = 48/48 official full episodes on Muse Hindi Dub (channel UCA9nLwuoOjfMJMNt6fG5Rlw, "[Hindi Dub] Mushoku Tensei: Jobless Reincarnation [- Season 2] - Episode NN"). All 48 IDs oEmbed-verified at build time (48/48, 0 failures, 0 number mismatches, author "Muse Hindi Dub"). Geo: Bangladesh explicitly on the allowlist (verified on S1 EP1 and S2 EP1). Rating 8.3 MAL (8.32, ~995,000 users, MAL id 39535; TVMaze 7.3). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        { id:'mushoku-tensei', title:'Mushoku Tensei: Jobless Reincarnation', section:'mushokutensei', year:2021, rating:8.3, episodes:48, runtime:'24 min', genres:['Animation','Fantasy','Adventure'], keywords:'mushoku tensei rudeus roxy eris sylphie jobless reincarnation', grad:'linear-gradient(150deg,#0c2b33,#0f766e 55%,#5eead4)', syn:'A 34-year-old shut-in dies and wakes up reborn as a baby in a world of swords and magic. Determined to live this second life without regrets, Rudeus Greyrat masters magic as a child prodigy — and his journey takes him across the world with Roxy, Sylphie and Eris.', free:'All 48 episodes (Season 1, 23 + Season 2, 25) free in full on Muse Hindi Dub\u2019s official YouTube channel \u2014 Hindi dubbed.' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -2951,7 +2954,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3114,6 +3117,14 @@
           var n3 = ep <= 48 ? ep : ep - 48;
           return s + ' EP' + (n3 < 10 ? '0' + n3 : '' + n3);
         }
+        // v129: Mushoku Tensei — keys 1-23 = S1 EP01-23,
+        // keys 24-48 = S2 EP00-24 (S2 opens with Episode 00),
+        // so episodes read "S1 EP01" .. "S2 EP24".
+        if (d && d.id === 'mushoku-tensei') {
+          if (ep <= 23) return 'S1 EP' + (ep < 10 ? '0' + ep : '' + ep);
+          var n4 = ep - 24;
+          return 'S2 EP' + (n4 < 10 ? '0' + n4 : '' + n4);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3137,6 +3148,7 @@
         if (d && d.id === 'fairy-tail') return epLabel(d, ep);
         if (d && d.id === 'blue-dragon') return epLabel(d, ep);
         if (d && d.id === 'pokemon-xy-kalos-quest') return epLabel(d, ep);
+        if (d && d.id === 'mushoku-tensei') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -8454,6 +8466,57 @@
           23: { id: 'k32Pcd1hZto', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Episode 23' },
           24: { id: 'g_K20D8UD3k', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Episode 24' }
         },
+        'mushoku-tensei': {
+          // v129: Mushoku Tensei: Jobless Reincarnation (Sami chose "Mushoku Tensei" / "Next add", 2026-12-08) — S1 23/23 + S2 25/25 = 48/48 official full episodes on Muse Hindi Dub (channel UCA9nLwuoOjfMJMNt6fG5Rlw, uploads UUA9nLwuoOjfMJMNt6fG5Rlw, "[Hindi Dub] Mushoku Tensei: Jobless Reincarnation [- Season 2] - Episode NN"). All 48 IDs oEmbed-verified at build time (48/48, 0 failures, 0 number mismatches, author "Muse Hindi Dub"); durations 1420-1436s (~24 min). Keys 1-23 = S1 EP01-23; keys 24-48 = S2 EP00-24 (S2 opens with Episode 00). Geo: US-blocked but Bangladesh explicitly on the allowlist (YouTube's own error message; verified on S1 EP1 and S2 EP1). Rating 8.3 MAL (8.32, ~995,000 users, MAL id 39535; TVMaze 7.3). The S1 OVA ("Eris the Goblin Slayer", OHz9CHyE_7o) exists on the same channel but was NOT added — Sami chose S1+S2 only. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: '_eP2RM7FGK0', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 1' },
+          2: { id: '4SBbhbxLV-4', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 2' },
+          3: { id: 'rJrVyUHypS8', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 3' },
+          4: { id: 'GiQ89S4BflI', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 4' },
+          5: { id: '-Uuw3Sq60Ck', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 5' },
+          6: { id: 'Plxmnh4gcbg', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 6' },
+          7: { id: 'x41wOqiU7jM', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 7' },
+          8: { id: '-vkf2ATRxMI', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 8' },
+          9: { id: 'rP2SAyZd0Hk', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 9' },
+          10: { id: 'Y8Ra8cc34bg', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 10' },
+          11: { id: 'V_NX_HC-9RI', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 11' },
+          12: { id: 'wYgaSXayc24', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 12' },
+          13: { id: '8n_YkGlGtO0', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 13' },
+          14: { id: 'oIRdTBKW6gk', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 14' },
+          15: { id: 'ZvUOKqb33Cw', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 15' },
+          16: { id: '4PJT6zu14Ag', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 16' },
+          17: { id: 'QGhT4VSn0ww', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 17' },
+          18: { id: 'dVFoIOGLuX0', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 18' },
+          19: { id: '9zgb-4rK2qk', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 19' },
+          20: { id: 'BUqyXK1zABU', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 20' },
+          21: { id: 'Z8GtjZAIfzA', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 21' },
+          22: { id: '9ntB5VCO96o', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 22' },
+          23: { id: '_3kgDwUFP3Y', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 1 Episode 23' },
+          24: { id: 'VhiZzyp7QPs', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 0' },
+          25: { id: 'QaKgic-E-UQ', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 1' },
+          26: { id: 'FVxEdI9ijd4', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 2' },
+          27: { id: 'ffeLQf96KfA', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 3' },
+          28: { id: '8acVwEhjQoM', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 4' },
+          29: { id: 'LPBxj6_r430', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 5' },
+          30: { id: '4wt3Y8Rnvr4', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 6' },
+          31: { id: 'cJkw7woAw0o', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 7' },
+          32: { id: 'p8BG44gzkZE', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 8' },
+          33: { id: '5naM4ndXshw', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 9' },
+          34: { id: 'aK9toDFP0uU', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 10' },
+          35: { id: 'olbmwELW4Go', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 11' },
+          36: { id: 'N7bbJUkuLno', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 12' },
+          37: { id: '86Nr5w16xqw', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 13' },
+          38: { id: '9WpjEJEAq6w', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 14' },
+          39: { id: 'PnWG_qgohHE', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 15' },
+          40: { id: 'Iza31rycpHw', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 16' },
+          41: { id: '3G7ftfd-024', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 17' },
+          42: { id: 'Xt0VXhnxUQs', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 18' },
+          43: { id: 'BEUQBL39Ue0', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 19' },
+          44: { id: 'Dx4VRqCQvq4', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 20' },
+          45: { id: 'gYt5ECvE6_E', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 21' },
+          46: { id: 'iYPiLPJUwso', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 22' },
+          47: { id: 'x9WUE-JXjpo', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 23' },
+          48: { id: 'XcHvx5oTM1s', kind: 'full', label: 'Muse Hindi Dub \u00b7 Full Episode \u00b7 Season 2 Episode 24' }
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -9025,7 +9088,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -11140,6 +11203,7 @@
           html += catBlock('Fairy Tail', list.filter(function(d){ return d.section==='fairytail'; }), 'fairytail');
           html += catBlock('Hunter x Hunter', list.filter(function(d){ return d.section==='hunterxhunter'; }), 'hunterxhunter');
           html += catBlock('Tokyo Revengers', list.filter(function(d){ return d.section==='tokyorevengers'; }), 'tokyorevengers');
+          html += catBlock('Mushoku Tensei', list.filter(function(d){ return d.section==='mushokutensei'; }), 'mushokutensei');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
