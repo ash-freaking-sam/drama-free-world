@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '141';
+      window.__APP_VERSION__ = '142';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">145 dramas</span>
+            <span id="statTotal">146 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2791,6 +2791,8 @@
         { id:'power-rangers-super-megaforce', title:'Power Rangers Super Megaforce', section:'prangers', year:2014, rating:7.1, episodes:20, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#0d2b28,#1d7a6e 55%,#4fc9b8)', syn:'The Megaforce Rangers unlock the legendary Super Megaforce powers — the keys of every Ranger team before them — to face Prince Vekar and the Armada fleet in the final battle for Earth.', free:'All 20 episodes free in full on Power Rangers\u2019 official YouTube channel — original English audio.' },
         { id:'power-rangers-dino-fury', title:'Power Rangers Dino Fury', section:'prangers', year:2021, rating:7.1, episodes:21, runtime:'22 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#0d2b1a,#1d7a3e 55%,#8fd14f)', syn:'After a 65-million-year sleep, the Sporix beasts awaken — and five new Rangers with dinosaur powers rise to stop the evil Void Knight.', note:'Episodes are fan uploads — not official. (Full episodes are not on Power Rangers\u2019 official YouTube channel.)' },
         { id:'power-rangers-cosmic-fury', title:'Power Rangers Cosmic Fury', section:'prangers', year:2023, rating:7.1, episodes:10, runtime:'26 min', genres:['Action','Adventure','Sci-Fi'], grad:'linear-gradient(150deg,#120d2b,#3b1d7a 55%,#7a4fd1)', syn:'The Dino Fury Rangers take the fight into space as the Cosmic Fury team, facing the Squid and the return of Lord Zedd.', note:'Episodes are fan uploads — not official. (Cosmic Fury streams on Netflix; full episodes are not on Power Rangers\u2019 official YouTube channel.)' },
+        // v142: Power Rangers Wild Force (2002, 40/40) — Sami sent the playlist himself ("Add", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh) — all 40 episodes official full episodes on Power Rangers' official YouTube channel, every ID oEmbed-verified at build time (40/40, 0 failures).
+        { id:'power-rangers-wild-force', title:'Power Rangers Wild Force', section:'prangers', year:2002, rating:6.2, episodes:40, runtime:'21 min', genres:['Action','Adventure','Sci-Fi'], keywords:'power rangers wild force cole taylor max danny alyssa merrick lunar wolf forever red animarium wild zords orgs', grad:'linear-gradient(150deg,#0d2b12,#3d7a1d 55%,#c9d14f)', syn:'Cole Evans, a young man raised in the jungle, discovers the Animarium — a floating island in the sky, home to the legendary Wild Zords. The Zords choose five young heroes to become the Wild Force Rangers and stop the ancient Orgs from destroying nature.', free:'Complete season 40/40 free in full on Power Rangers\u2019 official YouTube channel — original English audio. Includes \u2018Forever Red\u2019, the 10th-anniversary team-up of ten Red Rangers.' },
         // v54: Monsuno S1+S2 — full episodes on FamilyTime's licensed
         // YouTube channel (Questar AVOD; Amazon lists Monsuno's Studio
         // as "familytime"). Season 3 (13 eps) has no official YouTube
@@ -6482,6 +6484,49 @@
           9: { id: 'iFXkpFYDaRI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
           10: { id: 'Q_TUgP8cj_s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'wizmedia · Fan upload' },
         },
+        'power-rangers-wild-force': {
+          // v142: Power Rangers Wild Force (2002) — Sami sent the playlist himself ("Add", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh) — 40/40 official full episodes on Power Rangers' official YouTube channel (playlist PLbt09tWqepBQvw1WFSN3ZtwcHg3H0Qzfa, 40 entries, no dead/junk). All 40 IDs oEmbed-verified at build time (40/40, 0 failures, author "Power Rangers Official", title carries matching E-number); durations 1251-1290s (~21 min). Keys 1-40 = E01-E40. E34 is "Forever Red", the 10th-anniversary team-up. Geo: Sami tap-tested EP1 xJZyODnVefQ "Play hoy" in Bangladesh. Rating 6.2 IMDb (the brief's ~7.0 estimate was wrong; the other PR entries use the 7.1 show-level rating — Wild Force uses its verified season rating). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'xJZyODnVefQ', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          2: { id: 'DB-iZIkWUo4', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          3: { id: 'vE30JGqRTlM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          4: { id: 'HF36g2YR8TM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          5: { id: 'HTdNJngOyGs', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          6: { id: '_Z3RWZfiOrk', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          7: { id: 'sAFMQI63W0w', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          8: { id: '82rnu2y_Kc0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          9: { id: 'A-DeGnQnxxE', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          10: { id: 'NYEfDANS7R4', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          11: { id: 'ulQgUNxZmy8', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          12: { id: 'I8_d4jikctM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          13: { id: 'V9idbucnQVk', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          14: { id: 'qvojbGPkUfQ', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          15: { id: 'FYr181063NY', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          16: { id: 'MyT9Hi9B_ak', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          17: { id: 'D8Z-mKof7TU', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          18: { id: 'RdVNIRNNMos', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          19: { id: 'LZW1yoE2VSA', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          20: { id: 'CDGbXU7ZIKQ', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          21: { id: 'YUF8rpDYIRs', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          22: { id: 'egrTVa3O6zk', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          23: { id: 'gkAi-GALKlw', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          24: { id: 'HwVcouTJBGM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          25: { id: 'teo2DNKHh4M', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          26: { id: 'Hb_SnTVVZbM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          27: { id: 'hNcHQhdRCOs', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          28: { id: 'vtrahuNfhok', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          29: { id: 'nMHksfKdFwM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          30: { id: 'NDNAz6KWtmw', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          31: { id: 'x_5WMCvArWw', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          32: { id: 'LX5z05I4O1o', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          33: { id: 'F4jWPcS1Tmc', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          34: { id: '-cHadutGIRA', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          35: { id: '2cRmIbRfOfI', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          36: { id: 'xtSK_SgvzjQ', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          37: { id: 'Kd3vC0lL9C4', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          38: { id: 'cQfMlhzH3Iw', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          39: { id: 'fWfCH3q2cb0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          40: { id: 'eTWMoibNmv4', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+        },
         'ryukendo': {
           // v112: Hindi dub, keys 1-40 = real EP13-EP52
           // (MEME LAND fan channel; EP19 from Shambhu Ali).
@@ -9740,7 +9785,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
