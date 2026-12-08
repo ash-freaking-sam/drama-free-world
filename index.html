@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '205';
+      window.__APP_VERSION__ = '206';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2314,7 +2314,7 @@
              The static src is Hidden Love EP1; renderHero() swaps it
              per slide via setBackdropImg(), which falls back to
              hqdefault, then the poster, if maxres is unavailable. -->
-        <img class="hero-backdrop" id="heroBackdrop" src="https://i.ytimg.com/vi/voCcuTGDqhk/maxresdefault.jpg" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='assets/posters/hidden-love.jpg'" />
+        <img class="hero-backdrop" id="heroBackdrop" fetchpriority="high" src="https://i.ytimg.com/vi/voCcuTGDqhk/maxresdefault.jpg" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='assets/posters/hidden-love.jpg'" />
         <div class="hero-body">
           <div class="hero-kicker" id="heroKicker">Featured · C-Drama</div>
           <h1 id="heroTitle">Hidden Love</h1>
@@ -13619,10 +13619,16 @@
       // The top 10 dramas by the app's own rating, ties broken by
       // title so the order is stable. Real data only — the ranks
       // come straight from DRAMAS, nothing invented.
+      // v206: the catalog is static at runtime, so sort the Top 10
+      // once and reuse it — render() + openDrama() + renderHero()
+      // used to re-sort all 201 dramas on every call.
+      var TOP10_CACHE = null;
       function top10List() {
-        return DRAMAS.slice().sort(function(a, b) {
+        if (TOP10_CACHE) return TOP10_CACHE;
+        TOP10_CACHE = DRAMAS.slice().sort(function(a, b) {
           return (b.rating - a.rating) || a.title.localeCompare(b.title);
         }).slice(0, 10);
+        return TOP10_CACHE;
       }
       function isTop10(id) {
         return top10List().some(function(d) { return d.id === id; });
@@ -13775,6 +13781,12 @@
 
       // v52: punctuation-insensitive search — "spd" must match "S.P.D."
       function norm(s){ return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+      // v206: search text never changes at runtime — normalize each
+      // drama's title / genres / keywords ONCE here instead of
+      // re-running norm() (regex + join) on every drama on every
+      // render and every search keystroke. The filters below read
+      // these fields, falling back to norm() if one is missing.
+      DRAMAS.forEach(function(d){ d._nt = norm(d.title); d._ng = norm(d.genres.join(' ')); d._nk = norm(d.keywords || ''); });
       function render() {
         tvThumbRows = false; // v89: only the TV home-rows branch below opts into thumbnails
         var q = state.query.trim().toLowerCase();
@@ -13784,7 +13796,7 @@
           if (state.section === 'lusi' && LUSI_IDS.indexOf(d.id) === -1) return false;
           if (state.section !== 'home' && state.section !== 'mylist' && state.section !== 'lusi' && d.section !== state.section) return false;
           if (state.era !== 'all' && eraOf(d) !== state.era) return false;
-          if (q && norm(d.title).indexOf(nq) === -1 && norm(d.genres.join(' ')).indexOf(nq) === -1 && norm(d.keywords || '').indexOf(nq) === -1) return false;
+          if (q && (d._nt || norm(d.title)).indexOf(nq) === -1 && (d._ng || norm(d.genres.join(' '))).indexOf(nq) === -1 && (d._nk || norm(d.keywords || '')).indexOf(nq) === -1) return false;
           return true;
         });
         if (state.sort === 'rating') list.sort(function(a,b){ return b.rating - a.rating; });
@@ -14777,7 +14789,12 @@
       function doSearch() { state.query = document.getElementById('searchInput').value; render(); document.getElementById('catalog').scrollIntoView({ behavior:'smooth', block:'start' }); }
       document.getElementById('searchBtn').addEventListener('click', doSearch);
       document.getElementById('searchInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') doSearch(); });
-      document.getElementById('searchInput').addEventListener('input', function(e){ state.query = e.target.value; render(); });
+      // v206: typing re-rendered the whole catalog (a full innerHTML
+      // rebuild of ~450 cards) on EVERY keystroke. Debounce 150ms so
+      // a fast typist pays for one render, not one per letter. Enter
+      // / the search button still search instantly (doSearch).
+      var headerSearchTimer = null;
+      document.getElementById('searchInput').addEventListener('input', function(e){ state.query = e.target.value; if (headerSearchTimer) clearTimeout(headerSearchTimer); headerSearchTimer = setTimeout(function(){ headerSearchTimer = null; render(); }, 150); });
       // ---------- Full-screen search view (v17, native-app style) ----------
       // The header search bar is hidden in app mode, so the magnifier
       // icon opens this dedicated view instead: big input on top,
@@ -14796,7 +14813,7 @@
           return;
         }
         var hits = DRAMAS.filter(function(d) {
-          return norm(d.title).indexOf(nq) !== -1 || norm(d.genres.join(' ')).indexOf(nq) !== -1 || norm(d.keywords || '').indexOf(nq) !== -1;
+          return (d._nt || norm(d.title)).indexOf(nq) !== -1 || (d._ng || norm(d.genres.join(' '))).indexOf(nq) !== -1 || (d._nk || norm(d.keywords || '')).indexOf(nq) !== -1;
         });
         if (!hits.length) {
           box.innerHTML = '<p class="search-view-hint">No dramas match “' + esc(raw) + '”. Try another title.</p>';
@@ -14828,10 +14845,14 @@
         renderSearchResults();
         searchViewInput.focus();
       });
+      // v206: same debounce as the header search — the results grid
+      // used to rebuild on every keystroke.
+      var searchViewTimer = null;
       searchViewInput.addEventListener('input', function() {
         state.query = searchViewInput.value;
         document.getElementById('searchInput').value = searchViewInput.value;
-        renderSearchResults();
+        if (searchViewTimer) clearTimeout(searchViewTimer);
+        searchViewTimer = setTimeout(function(){ searchViewTimer = null; renderSearchResults(); }, 150);
       });
       searchViewInput.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeSearchView(); });
       // Voice search (v27, YouTube-style): the mic fills the query
@@ -15587,6 +15608,11 @@
         var band = (dir === 'left' || dir === 'right') ? 40 : 120;
         var best = null, bestScore = Infinity;
         var i, b, x, y, dx, dy, primary, cross, score;
+        // v206: measure each candidate ONCE per keypress and keep the
+        // centre points — the fallback pass below used to call
+        // getBoundingClientRect() on every candidate a second time,
+        // and each call forces layout on a ~450-card DOM.
+        var rects = [];
         for (i = 0; i < els.length; i++) {
           if (els[i] === cur) continue;
           // v86: Down never lands on a section header — a header
@@ -15597,6 +15623,7 @@
           if (dir === 'down' && els[i].hasAttribute && els[i].hasAttribute('data-section-open')) continue;
           b = els[i].getBoundingClientRect();
           x = b.left + b.width / 2; y = b.top + b.height / 2;
+          rects.push({ el: els[i], x: x, y: y });
           dx = x - cx; dy = y - cy;
           if (dir === 'left') { if (dx >= -4) continue; primary = -dx; cross = Math.abs(dy); }
           else if (dir === 'right') { if (dx <= 4) continue; primary = dx; cross = Math.abs(dy); }
@@ -15610,18 +15637,18 @@
         if (dir === 'left' || dir === 'right') return null; // caller tries the row wrap
         // Up/Down: no same-column candidate - fall back to the
         // nearest element in that direction, any column.
+        // (v206: reuses the centre points measured in the first pass
+        // above — no second round of getBoundingClientRect calls.)
         bestScore = Infinity;
-        for (i = 0; i < els.length; i++) {
-          if (els[i] === cur) continue;
+        for (i = 0; i < rects.length; i++) {
           // v86: same header skip as the banded pass (Down only).
-          if (dir === 'down' && els[i].hasAttribute && els[i].hasAttribute('data-section-open')) continue;
-          b = els[i].getBoundingClientRect();
-          x = b.left + b.width / 2; y = b.top + b.height / 2;
+          if (dir === 'down' && rects[i].el.hasAttribute && rects[i].el.hasAttribute('data-section-open')) continue;
+          x = rects[i].x; y = rects[i].y;
           dx = x - cx; dy = y - cy;
           if (dir === 'up') { if (dy >= -4) continue; primary = -dy; cross = Math.abs(dx); }
           else { if (dy <= 4) continue; primary = dy; cross = Math.abs(dx); }
           score = primary + cross * 2.2;
-          if (score < bestScore) { bestScore = score; best = els[i]; }
+          if (score < bestScore) { bestScore = score; best = rects[i].el; }
         }
         return best;
       }
