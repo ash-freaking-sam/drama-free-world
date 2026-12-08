@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '198';
+      window.__APP_VERSION__ = '199';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">194 dramas</span>
+            <span id="statTotal">195 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -3024,6 +3024,8 @@
         { id:'fairy-tail-100-years-quest', title:'Fairy Tail: 100 Years Quest', section:'fairytail100yq', year:2024, rating:7.6, episodes:25, runtime:'23 min', genres:['Animation','Action','Adventure','Comedy','Fantasy'], keywords:'fairy tail 100 years quest natsu lucy gray erza wendy happy ignia muse asia', grad:'linear-gradient(150deg,#3d0c02,#b91c1c 55%,#f97316)', syn:'Natsu, Lucy, Happy and the rest of Team Natsu take on the legendary 100 Years Quest \u2014 a job no wizard has completed in over a century \u2014 travelling to the northern continent of Guiltina, where five immensely powerful Dragon Gods await, each rivalling Acnologia himself.', free:'All 25 episodes free in full on Muse Asia\u2019s official YouTube channel \u2014 English subtitles, Japanese audio.' },
         // v198: The Seven Deadly Sins — FOURTH of Sami's action-fantasy Top 10. Sami said "Shob" (2026-12-08 19:40 +06) for all 10 action-fantasy titles, in ranked order: Made in Abyss -> Slime -> Fairy Tail: 100 Years Quest -> The Seven Deadly Sins -> Cells at Work! (EN-sub) -> Sugar Apple Fairy Tale -> Goblin Slayer -> The Genius Prince's Guide -> Tearmoon Empire -> Talentless Nana. Action-fantasy research (~/workspace/exports/drama-free-world-action-fantasy-research/NOTES.md) ranked it #4 — 76 eps, MAL 7.59 (S1), BD-proven. S1 24/24 + S2 24/24 + S3 24/24 + SP 4/4 = 76/76 official full episodes on Muse Asia (S1 "The Seven Deadly Sins - Episode NN [English Sub]"; S2 "Revival of the Commandments - Episode NN [English Sub]"; S3 "Imperial Wrath of the Gods - Episode NN [English Sub]"; SP "Signs of Holy War - Episode NN [English Sub]"). Keys 1-24 = S1 EP01-24 (EP1 ZJnq_vgwNkM, EP24 PcCS9PoGBgQ); keys 25-48 = S2 EP01-24 (EP25 5FAHSWfHLRk, EP48 cZZky61aTO0); keys 49-72 = S3 EP01-24 (EP49 CzOxO8Bnmmo, EP72 afapqZRqpvg); keys 73-76 = SP EP01-04 (EP73 kc7wOutsTmk, EP76 0BSsc4EdP9M). All 76 IDs oEmbed-verified at build time (76/76, 0 failures, author "Muse Asia", title carries matching season + episode + "[English Sub]"). Build-time note: the research map (big_titles_counts.json "sds") was scrambled — its keys mixed S1/S2/S3/SP IDs — so the true map was rebuilt from the Muse Asia uploads dump (museasia_uploads_new.txt, 13,199 videos) and every ID re-verified live (same lesson as v196 Slime: never trust a research map's audio label). The 4 [Complete Series] compilations were NOT added. Season 4 (Dragon's Judgement) is ABSENT from Muse Asia — NOT added. Rating 7.6 MAL (S1 7.59, research-verified 2026-12-08; Jikan/MAL API unreachable from the VM at build time, same as v162/v190/v195/v196; MAL id 23755 S1; TVMaze show 8524). PG-13. Geo: BD-PROVEN — EP1 yt-dlp geo error re-verified at build time, allowlist explicitly includes Bangladesh. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Poster: official TVMaze S1 key art 30/75802.jpg (680x1000, Meliodas centre + Elizabeth, Diane, Ban, King, Gowther, Hawk, title logo intact), centre-cropped 2:3 to 500x750 (sha 864863d373cb) + thumb 280x420 (sha a8bf5156e0d1), visually verified; deployed under the id-based name the-seven-deadly-sins.jpg (the v179/v181 lesson). NOTE: TVMaze's first-listed poster 282/707000.jpg is the Dragon's Judgement (S4) key art — NOT used, since S4 is not in the app.
         { id:'the-seven-deadly-sins', title:'The Seven Deadly Sins', section:'sevenddeadlysins', year:2014, rating:7.6, episodes:76, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'seven deadly sins nanatsu no taizai meliodas elizabeth ban king diane gowther merlin escanor hawk muse asia', grad:'linear-gradient(150deg,#1a0b2e,#6d28d9 55%,#f59e0b)', syn:'Meliodas, captain of the disbanded Seven Deadly Sins, reunites his legendary knights to save the Kingdom of Liones from the Holy Knights who framed them \u2014 a quest that grows into a war against demons, goddesses and the Demon King\u2019s own commandments.', free:'All 76 episodes (Season 1, 24 + Season 2: Revival of the Commandments, 24 + Season 3: Imperial Wrath of the Gods, 24 + the 4-episode Signs of Holy War special) free in full on Muse Asia\u2019s official YouTube channel \u2014 English subtitles, Japanese audio. Season 4 (Dragon\u2019s Judgement) is not on Muse Asia and is not included.' },
+        // v199: Cells at Work! — FIFTH of Sami's action-fantasy Top 10. Sami said "Shob" (2026-12-08 19:40 +06) for all 10 action-fantasy titles, in ranked order: Made in Abyss -> Slime -> Fairy Tail: 100 Years Quest -> The Seven Deadly Sins -> Cells at Work! (EN-sub) -> Sugar Apple Fairy Tale -> Goblin Slayer -> The Genius Prince's Guide -> Tearmoon Empire -> Talentless Nana. Action-fantasy research (~/workspace/exports/drama-free-world-action-fantasy-research/NOTES.md) ranked it #5 — 34 eps, MAL 7.54 (S1) / 7.38 (CODE BLACK), BD-proven. S1 13/13 + S2 8/8 + CODE BLACK 13/13 = 34/34 official full episodes on Muse Asia (S1 "Cells at Work! - Episode NN (S1ENN) [English Sub]"; S2 "Cells at Work!! - Episode NN (S2ENN) [English Sub]"; CB "Cells at Work! CODE BLACK - Episode NN [English Sub]"). Keys 1-13 = S1 EP01-13 (EP1 Nu6SsBBHXXk, EP13 ylcBIyMcQfk); keys 14-21 = S2 EP01-08 (EP14 yYuDq7FCW3A, EP21 S5amCZVqy0M); keys 22-34 = CODE BLACK EP01-13 (EP22 gD2fx4XNmCc, EP34 wnOpnDn3PAA). All 34 IDs oEmbed-verified at build time (34/34, 0 failures, author "Muse Asia", title carries matching season + episode + "[English Sub]") — research map was clean this time, NO dub mix-up (unlike the v196 Slime map) and NO season scramble (unlike the v198 7DS map). The Hindi version on Muse India is BD-blocked (Sami tap-test 2026-12-08 17:49) and was REMOVED in v170 — this EN-sub run is separate; NO Hindi IDs used. Rating 7.5 MAL (S1 7.54, CODE BLACK 7.38, research-verified 2026-12-08; Jikan/MAL API unreachable from the VM at build time, same as v162/v190/v195-v198; TVMaze show 36915, rating 7.3). PG-13. Geo: BD-PROVEN — EP1 yt-dlp geo error re-verified at build time, allowlist explicitly includes Bangladesh. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Poster: the v169/v170-era official S2 key art (Red Blood Cell AE3803 centre + White Blood Cell U-1146, Killer T Cell, Macrophage, Platelets), already 500x750 + thumb 280x420, visually re-verified at build time; re-deployed under the id-based name cells-at-work.jpg (the v179/v181 lesson).
+        { id:'cells-at-work', title:'Cells at Work!', section:'cellsatwork', year:2018, rating:7.5, episodes:34, runtime:'24 min', genres:['Animation','Action','Comedy'], keywords:'cells at work hataraku saibou red blood cell ae3803 white blood cell u-1146 platelet killer t cell macrophage code black muse asia', grad:'linear-gradient(150deg,#450a0a,#b91c1c 55%,#ef4444)', syn:'Inside the human body, 37.2 trillion cells work around the clock to keep you alive \u2014 Red Blood Cell AE3803 delivers oxygen, White Blood Cell U-1146 fights invading germs, and the Platelets, Killer T Cells and Macrophages each do their part in a body always one crisis away from disaster. CODE BLACK follows the same cells in a body pushed to its limits \u2014 overworked, stressed and falling apart.', free:'All 34 episodes (Season 1, 13 + Season 2, 8 + Cells at Work! CODE BLACK, 13) free in full on Muse Asia\u2019s official YouTube channel \u2014 English subtitles, Japanese audio. This is the English-subtitled run \u2014 the Hindi version was removed in v170 because it does not play in Bangladesh.' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -3274,6 +3276,14 @@
           var n = ep <= 24 ? ep : (ep <= 48 ? ep - 24 : (ep <= 72 ? ep - 48 : ep - 72));
           return s + ' EP' + (n < 10 ? '0' + n : '' + n);
         }
+        // v199: Cells at Work! — keys 1-13 = S1, 14-21 = S2,
+        // 22-34 = CODE BLACK, so episodes read "S1 EP01" .. "S2 EP08",
+        // "CB EP01" .. "CB EP13".
+        if (d && d.id === 'cells-at-work') {
+          var s = ep <= 13 ? 'S1' : (ep <= 21 ? 'S2' : 'CB');
+          var n = ep <= 13 ? ep : (ep <= 21 ? ep - 13 : ep - 21);
+          return s + ' EP' + (n < 10 ? '0' + n : '' + n);
+        }
         // v107: SPY x FAMILY — keys 1-25 = S1, 26-37 = S2;
         // v108: keys 38-50 = S3, so episodes read
         // "S1 EP01" .. "S3 EP13".
@@ -3514,6 +3524,7 @@
         if (d && d.id === 'made-in-abyss') return epLabel(d, ep);
         if (d && d.id === 'that-time-i-got-reincarnated-as-a-slime') return epLabel(d, ep);
         if (d && d.id === 'the-seven-deadly-sins') return epLabel(d, ep);
+        if (d && d.id === 'cells-at-work') return epLabel(d, ep);
         if (d && d.id === 'attack-on-titan') return epLabel(d, ep);
         if (d && d.id === 'ryukendo') return epLabel(d, ep);
         if (d && d.id === 'scooby-doo-mystery-incorporated') return epLabel(d, ep);
@@ -11045,6 +11056,43 @@
           75: { id: 'mjYMGX5XAqA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 75' },
           76: { id: '0BSsc4EdP9M', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 76' },
         },
+        'cells-at-work': {
+          // v199: Cells at Work! (2018-2021) — S1 13/13 + S2 8/8 + CODE BLACK 13/13 = 34/34 official full episodes on Muse Asia, all oEmbed-verified at build time (34/34, author "Muse Asia", title carries matching season + episode + "[English Sub]"). Keys 1-13 = S1 EP01-13; keys 14-21 = S2 EP01-08; keys 22-34 = CODE BLACK EP01-13. The Hindi version was REMOVED in v170 (BD-blocked) — NO Hindi IDs used. Rating 7.5 MAL (S1 7.54 / CODE BLACK 7.38). PG-13. Geo: BD-PROVEN — EP1 allowlist explicitly includes Bangladesh. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'Nu6SsBBHXXk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 1' },
+          2: { id: 'Rs4_E9VlagQ', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 2' },
+          3: { id: 'zEWo8vUf_uU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 3' },
+          4: { id: '7wvxTbnjYlA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 4' },
+          5: { id: 'q9_1264BM7o', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 5' },
+          6: { id: 'hQ3PZFeanyk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 6' },
+          7: { id: 'PnixZVZvxtk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 7' },
+          8: { id: 'W6L0PJO4EcE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 8' },
+          9: { id: 'c7oFYwlJfo8', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 9' },
+          10: { id: 'PFerXj1PW-Q', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 10' },
+          11: { id: 'Om_i6R9_FqI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 11' },
+          12: { id: 'DKIiStcY0WU', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 12' },
+          13: { id: 'ylcBIyMcQfk', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 13' },
+          14: { id: 'yYuDq7FCW3A', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 14' },
+          15: { id: 'gdIzctKWSZw', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 15' },
+          16: { id: 'Bubhia3aW7A', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 16' },
+          17: { id: '5ZctxfD7NGo', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 17' },
+          18: { id: 'bazP3sY-oDM', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 18' },
+          19: { id: 'q6CtFNikX-c', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 19' },
+          20: { id: 'rzq98R7f00M', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 20' },
+          21: { id: 'S5amCZVqy0M', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 21' },
+          22: { id: 'gD2fx4XNmCc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 22' },
+          23: { id: 'rvu84WssOco', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 23' },
+          24: { id: 'CCN6SyX8TWI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 24' },
+          25: { id: 'lDHRyntjkJA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 25' },
+          26: { id: 'JjE_g8fytjI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 26' },
+          27: { id: 'TfR15ecwPis', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 27' },
+          28: { id: 'GyprWO_MZrs', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 28' },
+          29: { id: 'HhQpK94M9tI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 29' },
+          30: { id: '5N6pBCrOMpA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 30' },
+          31: { id: '_-qqv4cc71w', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 31' },
+          32: { id: 'd5ldL8qhQlc', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 32' },
+          33: { id: 'GqUY4VgR6B4', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 33' },
+          34: { id: 'wnOpnDn3PAA', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 34' },
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -11616,7 +11664,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force', 'martin-mystery', 'winx-club', 'assassination-classroom', 'one-punch-man', 'mob-psycho-100', 'overlord', 'tamons-b-side', 'takopis-original-sin', 'iroduku', 'ossan-newbie-adventurer', 'alderamin-on-the-sky', 'saiyuki-reload-zeroin', 'petals-of-reincarnation', 'classroom-of-a-black-cat-and-a-witch', 'moriarty-the-patriot', 'hyouka', 'beelzebub', 'school-babysitters', 'blast-of-tempest', 'dark-gathering', 'ushio-and-tora', 'welcome-to-the-outcasts-restaurant', 'campfire-cooking', 'skeleton-knight', 'easygoing-territory-defense', 'i-parry-everything', 'junji-ito-collection', 'appraiser-class', 'reborn-to-master-the-blade', 'dr-stone', 'wrong-way-to-use-healing-magic', 'the-unwanted-undead-adventurer', 'kemono-jihen', 'accel-world', 'sabikui-bisco', 'black-bullet', 'elaina', 'aquatope-on-white-sand', 'super-cub', 'cautious-hero', 'rooster-fighter', 'mao', 'beast-tamer', 'no-guns-life', 'made-in-abyss', 'that-time-i-got-reincarnated-as-a-slime', 'fairy-tail-100-years-quest', 'the-seven-deadly-sins'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force', 'martin-mystery', 'winx-club', 'assassination-classroom', 'one-punch-man', 'mob-psycho-100', 'overlord', 'tamons-b-side', 'takopis-original-sin', 'iroduku', 'ossan-newbie-adventurer', 'alderamin-on-the-sky', 'saiyuki-reload-zeroin', 'petals-of-reincarnation', 'classroom-of-a-black-cat-and-a-witch', 'moriarty-the-patriot', 'hyouka', 'beelzebub', 'school-babysitters', 'blast-of-tempest', 'dark-gathering', 'ushio-and-tora', 'welcome-to-the-outcasts-restaurant', 'campfire-cooking', 'skeleton-knight', 'easygoing-territory-defense', 'i-parry-everything', 'junji-ito-collection', 'appraiser-class', 'reborn-to-master-the-blade', 'dr-stone', 'wrong-way-to-use-healing-magic', 'the-unwanted-undead-adventurer', 'kemono-jihen', 'accel-world', 'sabikui-bisco', 'black-bullet', 'elaina', 'aquatope-on-white-sand', 'super-cub', 'cautious-hero', 'rooster-fighter', 'mao', 'beast-tamer', 'no-guns-life', 'made-in-abyss', 'that-time-i-got-reincarnated-as-a-slime', 'fairy-tail-100-years-quest', 'the-seven-deadly-sins', 'cells-at-work'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -13794,6 +13842,7 @@
           html += catBlock('That Time I Got Reincarnated as a Slime', list.filter(function(d){ return d.section==='slime'; }), 'slime');
           html += catBlock('Fairy Tail: 100 Years Quest', list.filter(function(d){ return d.section==='fairytail100yq'; }), 'fairytail100yq');
           html += catBlock('The Seven Deadly Sins', list.filter(function(d){ return d.section==='sevenddeadlysins'; }), 'sevenddeadlysins');
+          html += catBlock('Cells at Work!', list.filter(function(d){ return d.section==='cellsatwork'; }), 'cellsatwork');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
@@ -13888,6 +13937,9 @@
         // v198: The Seven Deadly Sins — the 4-episode Signs of Holy War
         // special ("SP EP01" ..) is its own season group, not S4.
         if (/^SP\s/.test(l)) return 'SP';
+        // v199: Cells at Work! — the 13-episode CODE BLACK run
+        // ("CB EP01" ..) is its own season group, not S3.
+        if (/^CB\s/.test(l)) return 'CB';
         return 1;
       }
       // v93: the label overlaid on an episode thumbnail, Netflix
@@ -13901,6 +13953,9 @@
         // v198: The Seven Deadly Sins special — "SP EP01" .. "SP EP04".
         var msp = /^SP\s+EP0*(\d+)$/.exec(l);
         if (msp) return 'SP: E' + msp[1];
+        // v199: Cells at Work! CODE BLACK — "CB EP01" .. "CB EP13".
+        var mcb = /^CB\s+EP0*(\d+)$/.exec(l);
+        if (mcb) return 'CB: E' + mcb[1];
         return 'E' + ep;
       }
       // v94: per-episode synopses (Phase 1 — TVMaze only). The
@@ -14152,7 +14207,7 @@
           if (groups.length > 1) {
             document.getElementById('detailEpHeading').textContent = 'Episodes & More';
             pills.innerHTML = groups.map(function(g) {
-              return '<button class="season-pill" type="button" data-season-jump="' + g.s + '">' + (g.s === 'SP' ? 'Special' : 'Season ' + g.s) + ' — ' + g.count + ' episodes</button>';
+              return '<button class="season-pill" type="button" data-season-jump="' + g.s + '">' + (g.s === 'SP' ? 'Special' : g.s === 'CB' ? 'CODE BLACK' : 'Season ' + g.s) + ' — ' + g.count + ' episodes</button>';
             }).join('');
             pills.hidden = false;
           } else {
