@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '139';
+      window.__APP_VERSION__ = '140';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">144 dramas</span>
+            <span id="statTotal">145 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2394,6 +2394,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="sonicboom" type="button">Sonic Boom</button>
         <button class="tab" role="tab" aria-selected="false" data-section="rimbaracer" type="button">Rimba Racer</button>
         <button class="tab" role="tab" aria-selected="false" data-section="galactikfootball" type="button">Galactik Football</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="kamenridergavv" type="button">Kamen Rider Gavv</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2885,6 +2886,8 @@
         { id:'rimba-racer', title:'Rimba Racer', section:'rimbaracer', year:2017, rating:8.4, episodes:14, runtime:'22 min', genres:['Animation','Action','Comedy'], keywords:'rimba racer tag meika tamira axle meelo sonny khalid racing malaysia glue studios', grad:'linear-gradient(150deg,#0f766e,#14b8a6 55%,#f59e0b)', syn:'Tag, a gifted young racer from the Rimba tribe, enters the high-stakes RGP championship \u2014 duelling rival drivers, dodging sabotage and chasing the title in this Malaysian CGI action-comedy.', free:'Only 14 of 26 episodes are officially on YouTube in English \u2014 Season 1 EP1\u20134 and Season 2 EP1\u201310, free in full on Rimba Racer\u2019s official YouTube channels \u2014 English audio. The rest of the series is not officially on YouTube in English.' },
         // v139: Galactik Football Season 1 (Sami sent the playlist himself, "Add", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh) — 26/26 official full episodes on Galactik Football's official YouTube channel (playlist PL0kQA61Pa8_698rg6OhfGZ2pzGuyxLqOa). All 26 IDs oEmbed-verified at build time (26/26, 0 failures, author "Galactik Football"); durations 1260-1329s (~21-22 min). The 2 duplicate alternate uploads ("The Cup (S01E26)" and "Blackmail S01E23") were NOT added as extra episodes. S2/S3 not in this playlist. Rating 7.7 IMDb (TVMaze 6.0, show 4093). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'galactik-football', title:'Galactik Football', section:'galactikfootball', year:2006, rating:7.7, episodes:26, runtime:'26 min', genres:['Animation','Action','Adventure'], keywords:'galactik football snow kids darch roxanne tian mei ahito thran rocket micro-ice flux akillian gaumont', grad:'linear-gradient(150deg,#0c4a6e,#0284c7 55%,#e0f2fe)', syn:'In the far future, the Snow Kids \u2014 a rookie team from the frozen planet Akillian \u2014 fight to restore their home world\u2019s glory in the Galactik Football Cup, powered by the mysterious energy known as the Flux.', free:'Season 1 complete 26/26 free in full on Galactik Football\u2019s official YouTube channel \u2014 English audio.' },
+        // v140: Kamen Rider Gavv (2024-25) — Sami sent EP1 himself ("Add", 2026-12-08 13:19 +06) and tap-tested EP1 "Play hoy" in Bangladesh (2026-12-08 13:20 +06). 50/50 Hindi-dub FAN full episodes on Sugoi Jalwa (channel UCBPIoEjacB-ClqPvyQZMvtg). All 50 IDs oEmbed-verified at build time (50/50, 0 failures, author "Sugoi Jalwa"); durations 1237-1390s (~21-23 min). Hindi dub confirmed by YouTube language metadata (hi). Rating 8.2 IMDb (MyDramaList 8.1). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+        { id:'kamen-rider-gavv', title:'Kamen Rider Gavv', section:'kamenridergavv', year:2024, rating:8.2, episodes:50, runtime:'23 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'kamen rider gavv shoma granute gochizo valen vram bitter gavv bake sugoi jalwa hindi tokusatsu', grad:'linear-gradient(150deg,#4c1d95,#7c3aed 55%,#facc15)', syn:'Shoma, a young man from another world who loves snacks, becomes Kamen Rider Gavv with a mouth-like belt and the Gochizo \u2014 tiny monsters born from sweets \u2014 to protect humans from the Granutes, who kidnap people to make dark snacks.', note:'Fan upload \u2014 Hindi dub; full 50-episode series. No official full episodes on YouTube.' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -2987,7 +2990,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -9113,6 +9116,59 @@
           25: { id: 'hhuE66N2i8o', kind: 'full', label: 'Galactik Football \\u00b7 Full Episode \\u00b7 Season 1 Episode 25' },
           26: { id: 'DqaP-1Ik3to', kind: 'full', label: 'Galactik Football \\u00b7 Full Episode \\u00b7 Season 1 Episode 26' },
         },
+        'kamen-rider-gavv': {
+          // v140: Kamen Rider Gavv (2024-25) — Sami sent EP1 himself ("Add", 2026-12-08 13:19 +06) and tap-tested EP1 "Play hoy" in Bangladesh (2026-12-08 13:20 +06). 50/50 Hindi-dub FAN full episodes on Sugoi Jalwa (channel UCBPIoEjacB-ClqPvyQZMvtg, 511 uploads; titles "<Hindi title> | Kamen Rider Gavv | Ep N | Full Episode"). All 50 IDs oEmbed-verified at build time (50/50, 0 failures, author "Sugoi Jalwa", title carries matching Ep number); durations 1237-1390s (~21-23 min). Keys 1-50 = EP01-50. EP1 uses the upload Sami tap-tested; the duplicate second uploads of EP1 and EP48/EP49/EP50 were NOT added as extra episodes. "The Fighting Feast" clips (~550-730s) and "The Binge Edition" compilations (~2600-2777s, 2 episodes each) are NOT single episodes — NOT added. The Cyborg 009 movie on the same channel is not Gavv — NOT added. Hindi dub CONFIRMED by YouTube language metadata (hi) on EP1 and EP25. Geo: Sami tap-tested EP1 "Play hoy" in Bangladesh — BD playback PROVEN on his phone. Rating 8.2 IMDb (MyDramaList 8.1; TVMaze has no entry). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: '0UDK9o3ghcA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 1' },
+          2: { id: 'G-cfxEMVMUU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 2' },
+          3: { id: 'lyBmgK9KOgU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 3' },
+          4: { id: 'c6RQiaPxUJk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 4' },
+          5: { id: 'lfy2X9taLho', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 5' },
+          6: { id: '7dq7vbCP_I0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 6' },
+          7: { id: 'wJ4aAaMywps', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 7' },
+          8: { id: '42ul9zvMQeQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 8' },
+          9: { id: '3ZVRVF6ddEI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 9' },
+          10: { id: 'zxqwtt684Vc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 10' },
+          11: { id: 'qkvaqb-kxqk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 11' },
+          12: { id: '5COVrhXF6XI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 12' },
+          13: { id: 'a3EQ9UjhnkE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 13' },
+          14: { id: 'gBz5GAT0AKc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 14' },
+          15: { id: 'O1uD3F2fcLY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 15' },
+          16: { id: 'CbREJx-LnUg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 16' },
+          17: { id: 'PNqhvhY9X5M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 17' },
+          18: { id: 'LcMBN7UFCx8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 18' },
+          19: { id: 'NupdWi5l1zA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 19' },
+          20: { id: 'qQMtRP0ukT8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 20' },
+          21: { id: 'a1LT7K5zTGg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 21' },
+          22: { id: 'ANVH69m2EHw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 22' },
+          23: { id: 'T26c995FvgA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 23' },
+          24: { id: 'LKsfJ8XhI9s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 24' },
+          25: { id: 'rqzuL-w8z5Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 25' },
+          26: { id: 'Y_Maj_47Quk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 26' },
+          27: { id: 'qfN6ophJosw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 27' },
+          28: { id: 'Pg41rfng9As', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 28' },
+          29: { id: 'yCPlaFY30wA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 29' },
+          30: { id: 't0HnX1um8m0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 30' },
+          31: { id: 'Pzzqtpr-Fpw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 31' },
+          32: { id: 'eV5QjN4-3P8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 32' },
+          33: { id: 'geR9sPMGnGc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 33' },
+          34: { id: '_dzqctpCFYE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 34' },
+          35: { id: '_SWczxjfzO4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 35' },
+          36: { id: '3YYVKBCfiJQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 36' },
+          37: { id: '_VXCjk-SzY4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 37' },
+          38: { id: 'w_UtPa3Fu0I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 38' },
+          39: { id: 'H0_rK25KfJE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 39' },
+          40: { id: 'XwK6aouC1Wo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 40' },
+          41: { id: 'ESMjRJCccDE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 41' },
+          42: { id: 'snAk6WVB-4w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 42' },
+          43: { id: 'TYufxMwajdw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 43' },
+          44: { id: 'tIT8_H5naqs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 44' },
+          45: { id: 'c5oDBhb9_lo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 45' },
+          46: { id: 'jAjj5XziExo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 46' },
+          47: { id: 'uWQzN7FxfQ8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 47' },
+          48: { id: 'NwlrIqzXBx8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 48' },
+          49: { id: '9tU4H0TL2Qc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 49' },
+          50: { id: 'gwSJNL-2RE8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 50' },
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -11811,6 +11867,7 @@
           html += catBlock('Sonic Boom', list.filter(function(d){ return d.section==='sonicboom'; }), 'sonicboom');
           html += catBlock('Rimba Racer', list.filter(function(d){ return d.section==='rimbaracer'; }), 'rimbaracer');
           html += catBlock('Galactik Football', list.filter(function(d){ return d.section==='galactikfootball'; }), 'galactikfootball');
+          html += catBlock('Kamen Rider Gavv', list.filter(function(d){ return d.section==='kamenridergavv'; }), 'kamenridergavv');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
