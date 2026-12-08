@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '134';
+      window.__APP_VERSION__ = '135';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">139 dramas</span>
+            <span id="statTotal">140 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2389,6 +2389,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="avengersassemble" type="button">Avengers Assemble</button>
         <button class="tab" role="tab" aria-selected="false" data-section="hulksmash" type="button">Hulk &amp; The Agents of S.M.A.S.H.</button>
         <button class="tab" role="tab" aria-selected="false" data-section="earthsmightiestheroes" type="button">Avengers: Earth&rsquo;s Mightiest Heroes</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="spectacularspiderman" type="button">The Spectacular Spider-Man</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2870,6 +2871,8 @@
         { id:'hulk-smash', title:'Hulk & The Agents of S.M.A.S.H.', section:'hulksmash', year:2013, rating:6.1, episodes:51, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'hulk agents of smash she-hulk red hulk a-bomb skaar marvel', grad:'linear-gradient(150deg,#14532d,#16a34a 55%,#84cc16)', syn:'Hulk teams up with She-Hulk, Red Hulk, A-Bomb and Skaar as the Agents of S.M.A.S.H. — taking on threats too big for the Avengers, from the Collector and Galactus to the Leader and the Maestro.', free:'Seasons 1 and 2 (51 episodes) free in full on Marvel HQ\u2019s official YouTube channel \u2014 English audio. Season 2 episode 4, "Fear Itself", is a trimmed upload, not a full episode, and is not included.' },
         // v134: Avengers: Earth's Mightiest Heroes (Sami: "Dekho toh Avengers Earth Mightiest Heroes Ache nki full episode", 2026-12-08; chose "10 ta add koro") — 10/52 official full episodes on Marvel HQ (channel UCxwitsUVNzwS5XBSC5UQV8Q, titled "<Episode name> | Avengers: End Games!" — the uploads-list grep for "Mightiest" missed them). All 10 IDs oEmbed-verified at build time (10/10, 0 failures, author "Marvel HQ"); durations 1419-1461s (~24 min). Keys 1-5 = S1 EP01-05, keys 6-9 = S1 EP08-11, key 10 = S2 EP26 "Finale". The other 42 episodes (S1 E6-E7, E12-E26, S2 E1-E25) exist only as short clips (119-302s) on Marvel HQ — NOT added. Geo: BD playback UNPROVEN — Sami has not tap-tested EP1 yet; parent will ask him after the build. Rating 8.3 IMDb (TVMaze 8.0, show 671). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'earths-mightiest-heroes', title:'Avengers: Earth\'s Mightiest Heroes', section:'earthsmightiestheroes', year:2010, rating:8.3, episodes:10, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'avengers earth mightiest heroes iron man captain america thor hulk hawkeye ant-man wasp black panther marvel', grad:'linear-gradient(150deg,#1e3a8a,#2563eb 55%,#dc2626)', syn:'Iron Man, Thor, Hulk, Captain America, Ant-Man and Wasp unite as the Avengers after 74 villains break out of prison — taking on Loki, the Masters of Evil, Ultron, Galactus and more.', free:'Only 10 of 52 episodes are officially on YouTube \u2014 9 from Season 1 and the Season 2 finale, free in full on Marvel HQ\u2019s official YouTube channel \u2014 English audio. The rest of the series is not officially on YouTube.' },
+        // v135: The Spectacular Spider-Man (Sami: "Spectacular Spider-Man (19, fan)", 2026-12-08; tap-tested EP1: "Play hoy" in Bangladesh) — 19/26 FAN full episodes on Throwback Toons (channel UC_Uds2DkeWyMhpdSSKw-e8Q, titles "<Episode name> | The Spectacular Spider-Man | FULL EPISODE | S<n>E<m>"). All 19 IDs oEmbed-verified at build time (19/19, 0 failures, author "Throwback Toons"); durations 1339-1405s (~22-23 min). Keys 1-8 = S1 (E01, E03, E06, E07, E08, E11, E12, E13); keys 9-19 = S2 (E01, E02, E04, E05, E07, E08, E09, E10, E11, E12, E13). Missing 7 (S1 E02/E04/E05/E09/E10, S2 E03/E06) exist only as parted chunks on RetroFunTV — NOT added. Hall Of Heroes / Indoor Recess uploads are duplicates of the same episodes — not double-counted. NO official full episodes on YouTube (Sony/Disney+ only). Rating 8.4 IMDb (TVMaze 7.2, show 4490). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+        { id:'spectacular-spider-man', title:'The Spectacular Spider-Man', section:'spectacularspiderman', year:2008, rating:8.4, episodes:19, runtime:'22 min', genres:['Animation','Action','Adventure'], keywords:'spectacular spider-man peter parker gwen stacy harry osborn venom green goblin doctor octopus sandman marvel', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#1d4ed8)', syn:'Sixteen-year-old Peter Parker juggles high school, homework and a secret life as Spider-Man \u2014 facing the Green Goblin, Doctor Octopus, Venom, Sandman and the rest of his greatest villains.', note:'Fan upload \u2014 19 of 26 episodes; S1 E02/E04/E05/E09/E10 and S2 E03/E06 not available as full episodes. No official full episodes on YouTube.' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -2972,7 +2975,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3184,6 +3187,14 @@
           if (ep <= 9) { var n10 = ep + 2; return 'S1 EP' + (n10 < 10 ? '0' + n10 : '' + n10); }
           return 'S2 EP26';
         }
+        // v135: The Spectacular Spider-Man — keys 1-8 = S1 with
+        // TRUE numbers [1,3,6,7,8,11,12,13], keys 9-19 = S2 with
+        // TRUE numbers [1,2,4,5,7,8,9,10,11,12,13], so episodes
+        // read "S1 EP01" .. "S2 EP13".
+        if (d && d.id === 'spectacular-spider-man') {
+          if (ep <= 8) { var s1 = [1,3,6,7,8,11,12,13][ep - 1]; return 'S1 EP' + (s1 < 10 ? '0' + s1 : '' + s1); }
+          var s2 = [1,2,4,5,7,8,9,10,11,12,13][ep - 9]; return 'S2 EP' + (s2 < 10 ? '0' + s2 : '' + s2);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3212,6 +3223,7 @@
         if (d && d.id === 'avengers-assemble') return epLabel(d, ep);
         if (d && d.id === 'hulk-smash') return epLabel(d, ep);
         if (d && d.id === 'earths-mightiest-heroes') return epLabel(d, ep);
+        if (d && d.id === 'spectacular-spider-man') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -8838,6 +8850,28 @@
           9: { id: '3-9wETVSwOY', kind: 'full', label: 'Marvel HQ \\u00b7 Full Episode \\u00b7 Season 1 Episode 11' },
           10: { id: 'Ss-4Yb9bZcg', kind: 'full', label: 'Marvel HQ \\u00b7 Full Episode \\u00b7 Season 2 Episode 26' }
         },
+        'spectacular-spider-man': {
+          // v135: The Spectacular Spider-Man (Sami: "Spectacular Spider-Man (19, fan)", 2026-12-08; tap-tested EP1: "Play hoy" in Bangladesh) — 19/26 FAN full episodes on Throwback Toons (channel UC_Uds2DkeWyMhpdSSKw-e8Q). All 19 IDs oEmbed-verified at build time (19/19, 0 failures, author "Throwback Toons"); durations 1339-1405s (~22-23 min). Keys 1-8 = S1 (E01, E03, E06, E07, E08, E11, E12, E13); keys 9-19 = S2 (E01, E02, E04, E05, E07, E08, E09, E10, E11, E12, E13). Missing 7 exist only as parted chunks — NOT added. Rating 8.4 IMDb (TVMaze 7.2, show 4490). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: 'AWoaQXTH6mg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 1 Episode 1' },
+          2: { id: 'T41datw-v0o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 1 Episode 3' },
+          3: { id: 'SRlz35RVf_o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 1 Episode 6' },
+          4: { id: 'E4-lRF3yWMo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 1 Episode 7' },
+          5: { id: 'G4yaGdOj06Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 1 Episode 8' },
+          6: { id: 's-J9Ri4pXsA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 1 Episode 11' },
+          7: { id: 'XoWlUObnQtA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 1 Episode 12' },
+          8: { id: 'wwlFxJaiTto', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 1 Episode 13' },
+          9: { id: '8MXmv_5kywg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 1' },
+          10: { id: 'LgxToOpu81w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 2' },
+          11: { id: 'v5BAepc249Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 4' },
+          12: { id: 'PZLZAxSI7_E', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 5' },
+          13: { id: 'mIyw2AUdeJo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 7' },
+          14: { id: 'Q6icIBtdHD0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 8' },
+          15: { id: 'CJERLDqBuHk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 9' },
+          16: { id: 'xgr_nnbWYE0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 10' },
+          17: { id: 'QHxxn6jm3YA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 11' },
+          18: { id: 'a9u0_maOWh4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 12' },
+          19: { id: 'hITBf70iOt4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Throwback Toons \\u00b7 Full Episode \\u00b7 Season 2 Episode 13' }
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -11531,6 +11565,7 @@
           html += catBlock('Avengers Assemble', list.filter(function(d){ return d.section==='avengersassemble'; }), 'avengersassemble');
           html += catBlock('Hulk & The Agents of S.M.A.S.H.', list.filter(function(d){ return d.section==='hulksmash'; }), 'hulksmash');
           html += catBlock('Avengers: Earth\'s Mightiest Heroes', list.filter(function(d){ return d.section==='earthsmightiestheroes'; }), 'earthsmightiestheroes');
+          html += catBlock('The Spectacular Spider-Man', list.filter(function(d){ return d.section==='spectacularspiderman'; }), 'spectacularspiderman');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
