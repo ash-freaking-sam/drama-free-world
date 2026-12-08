@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '142';
+      window.__APP_VERSION__ = '143';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">146 dramas</span>
+            <span id="statTotal">147 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2395,6 +2395,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="rimbaracer" type="button">Rimba Racer</button>
         <button class="tab" role="tab" aria-selected="false" data-section="galactikfootball" type="button">Galactik Football</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenridergavv" type="button">Kamen Rider Gavv</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="martinmystery" type="button">Martin Mystery</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2890,6 +2891,8 @@
         { id:'galactik-football', title:'Galactik Football', section:'galactikfootball', year:2006, rating:7.7, episodes:26, runtime:'26 min', genres:['Animation','Action','Adventure'], keywords:'galactik football snow kids darch roxanne tian mei ahito thran rocket micro-ice flux akillian gaumont', grad:'linear-gradient(150deg,#0c4a6e,#0284c7 55%,#e0f2fe)', syn:'In the far future, the Snow Kids \u2014 a rookie team from the frozen planet Akillian \u2014 fight to restore their home world\u2019s glory in the Galactik Football Cup, powered by the mysterious energy known as the Flux.', free:'Season 1 complete 26/26 free in full on Galactik Football\u2019s official YouTube channel \u2014 English audio.' },
         // v140: Kamen Rider Gavv (2024-25) — Sami sent EP1 himself ("Add", 2026-12-08 13:19 +06) and tap-tested EP1 "Play hoy" in Bangladesh (2026-12-08 13:20 +06). 50/50 Hindi-dub FAN full episodes on Sugoi Jalwa (channel UCBPIoEjacB-ClqPvyQZMvtg). All 50 IDs oEmbed-verified at build time (50/50, 0 failures, author "Sugoi Jalwa"); durations 1237-1390s (~21-23 min). Hindi dub confirmed by YouTube language metadata (hi). Rating 8.2 IMDb (MyDramaList 8.1). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
         { id:'kamen-rider-gavv', title:'Kamen Rider Gavv', section:'kamenridergavv', year:2024, rating:8.2, episodes:50, runtime:'23 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'kamen rider gavv shoma granute gochizo valen vram bitter gavv bake sugoi jalwa hindi tokusatsu', grad:'linear-gradient(150deg,#4c1d95,#7c3aed 55%,#facc15)', syn:'Shoma, a young man from another world who loves snacks, becomes Kamen Rider Gavv with a mouth-like belt and the Gochizo \u2014 tiny monsters born from sweets \u2014 to protect humans from the Granutes, who kidnap people to make dark snacks.', note:'Fan upload \u2014 Hindi dub; full 50-episode series. No official full episodes on YouTube.' },
+        // v143: Martin Mystery (Sami asked "Add Martin Mystery", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh, 2026-12-08) — 66/66 official English full episodes on the show's own channel @MartinMysteryChannel (UCUnRaNn03gkEmseKy-SqsEg). All 66 IDs oEmbed-verified at build time (66/66, 0 failures, author "Martin Mystery", title carries matching Season/Episode); durations 1277-1608s (~22 min, S1E17 1581s and S3E07 1608s slightly longer). Keys 1-26 = S1 EP01-26, 27-52 = S2 EP01-26, 53-66 = S3 EP01-14. Season split follows the OFFICIAL CHANNEL (S1 26 / S2 26 / S3 14); TVMaze/Wikipedia list S2 14 / S3 26 with a different episode order — the channel's numbering is internally consistent (same split on its French singles) and matches the video titles, so the app uses it. French singles (same 66, 1308s), 2-episode compilations (~2500s) and the alternate "EPISODE ONE" upload of S1 EP1 were NOT added. Rating 7.5 IMDb (TVMaze 6.2, show 16444). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        { id:'martin-mystery', title:'Martin Mystery', section:'martinmystery', year:2003, rating:7.5, episodes:66, runtime:'22 min', genres:['Animation','Action','Mystery'], keywords:'martin mystery diana lombard java billy the center paranormal supernatural slime monster martin mystere', grad:'linear-gradient(150deg,#0b1f14,#166534 55%,#a855f7)', syn:'Martin Mystery and his stepsister Diana \u2014 two mismatched teenagers working undercover for The Center \u2014 investigate the weirdest paranormal enigmas, from slime monsters to alien invasions, with their caveman friend Java and the tiny alien Billy at their side.', free:'All 66 episodes (Seasons 1\u20133) free in full on Martin Mystery\u2019s official YouTube channel \u2014 English audio. Episode order and season split follow the official channel (S1 26 / S2 26 / S3 14); TVMaze/Wikipedia list a different split (S2 14 / S3 26).' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -2992,7 +2995,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3234,6 +3237,14 @@
           var n12 = ep <= 4 ? ep : ep - 4;
           return s + ' EP' + (n12 < 10 ? '0' + n12 : '' + n12);
         }
+        // v143: Martin Mystery — keys 1-26 = S1 EP01-26, keys 27-52 =
+        // S2 EP01-26, keys 53-66 = S3 EP01-14 (official channel split),
+        // so episodes read "S1 EP01" .. "S3 EP14".
+        if (d && d.id === 'martin-mystery') {
+          var s13 = ep <= 26 ? 'S1' : (ep <= 52 ? 'S2' : 'S3');
+          var n13 = ep <= 26 ? ep : (ep <= 52 ? ep - 26 : ep - 52);
+          return s13 + ' EP' + (n13 < 10 ? '0' + n13 : '' + n13);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3266,6 +3277,7 @@
         if (d && d.id === 'tomica-hero-rescue-force') return epLabel(d, ep);
         if (d && d.id === 'sonic-boom') return epLabel(d, ep);
         if (d && d.id === 'rimba-racer') return epLabel(d, ep);
+        if (d && d.id === 'martin-mystery') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -9214,6 +9226,75 @@
           49: { id: '9tU4H0TL2Qc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 49' },
           50: { id: 'gwSJNL-2RE8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Sugoi Jalwa · Full Episode · Episode 50' },
         },
+        'martin-mystery': {
+          // v143: Martin Mystery (2003-2006) — Sami asked "Add Martin Mystery" (2026-12-08) and tap-tested EP1 "Play hoy" in Bangladesh (2026-12-08). 66/66 official English full episodes on the show's own channel @MartinMysteryChannel (UCUnRaNn03gkEmseKy-SqsEg), titles "<Episode title> - Season N, Episode M - FULL EPISODE". All 66 IDs oEmbed-verified at build time (66/66, 0 failures, author "Martin Mystery"); durations 1277-1608s (~22 min). Keys 1-26 = S1 EP01-26 (EP1 "It Came from the Bog" 17iQpMcmuhY, EP26 "You Do Voodoo" 8uodtdZK880); keys 27-52 = S2 EP01-26 (EP1 "They Came from Outer Space: Part 1" L1UeYnCblZE, EP26 "Night Of The Scarecrow" IZQSRxEGyl0); keys 53-66 = S3 EP01-14 (EP1 "Day Of The Shadows: Part II" BwQucKGSEsc, EP14 "It's Alive: Part 2" hshGIB3QQtA). Season split follows the official channel (S1 26 / S2 26 / S3 14); TVMaze (show 16444) lists S2 14 / S3 26 with a different episode order. French singles, 2-episode compilations and the alternate "EPISODE ONE" upload of S1 EP1 were NOT added. Geo: Sami tap-tested EP1 17iQpMcmuhY "Play hoy" in Bangladesh. Rating 7.5 IMDb (TVMaze 6.2). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: '17iQpMcmuhY', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 1' },
+          2: { id: 'JGBw8-YU0NU', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 2' },
+          3: { id: '8urzd0iLTxg', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 3' },
+          4: { id: '3S7tpT4JQNk', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 4' },
+          5: { id: 'L2NznxhTxmM', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 5' },
+          6: { id: 'duWI0RN_XgM', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 6' },
+          7: { id: 'lsRma2bIbVI', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 7' },
+          8: { id: 'Krr_A3O1NzE', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 8' },
+          9: { id: 'ckFhR542U9M', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 9' },
+          10: { id: 'z45UeSqLJco', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 10' },
+          11: { id: '-J7yvBKm_h8', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 11' },
+          12: { id: 'CJRNYBChIZ4', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 12' },
+          13: { id: 'YFy45jVeYzg', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 13' },
+          14: { id: '65WQV_GDuGo', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 14' },
+          15: { id: 'sTyOnLiMaX0', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 15' },
+          16: { id: 'qcMyg-DIP_4', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 16' },
+          17: { id: 'vTh4EYH_A2o', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 17' },
+          18: { id: 'SqP_EqJSTYs', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 18' },
+          19: { id: 'rofdHPVx_fs', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 19' },
+          20: { id: 'gOSEXPbBMQQ', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 20' },
+          21: { id: 'JcE4G6yM3pY', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 21' },
+          22: { id: 'CQknYhiDTwk', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 22' },
+          23: { id: 'wkFdBRKfrp0', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 23' },
+          24: { id: 'jqa3IScSB_U', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 24' },
+          25: { id: 'a3Bhkw9zTDc', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 25' },
+          26: { id: '8uodtdZK880', kind: 'full', label: 'Martin Mystery · Full Episode · Season 1 Episode 26' },
+          27: { id: 'L1UeYnCblZE', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 1' },
+          28: { id: 'QkUNKdRCjYU', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 2' },
+          29: { id: 'DtWevV4Kxt0', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 3' },
+          30: { id: '_u9_N02s0H0', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 4' },
+          31: { id: 'btmGBvGWHDc', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 5' },
+          32: { id: '1xZrwsjPCPc', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 6' },
+          33: { id: '70DawV86GlM', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 7' },
+          34: { id: 'N81glPJGe8A', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 8' },
+          35: { id: 'y30zWF64xkM', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 9' },
+          36: { id: 'j41xAVXdHWs', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 10' },
+          37: { id: 'arBIUkKe8kU', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 11' },
+          38: { id: 'xv0AAjJ_DLI', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 12' },
+          39: { id: '6OA9jP3jVNU', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 13' },
+          40: { id: 'ftr7CKwEZTc', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 14' },
+          41: { id: '_JtKN1DhkBY', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 15' },
+          42: { id: 'lZWviO42-IE', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 16' },
+          43: { id: 'COQ2fjfUyWY', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 17' },
+          44: { id: 'pcBxi4XFBUw', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 18' },
+          45: { id: 'If0DgOohis8', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 19' },
+          46: { id: 'qz2Ny1TDkHE', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 20' },
+          47: { id: 'ezHzOiMv9gE', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 21' },
+          48: { id: 'rEcCpO0UHYw', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 22' },
+          49: { id: '2VPjL52i1B8', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 23' },
+          50: { id: 'RHlO8N_2w84', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 24' },
+          51: { id: '57yjeOm-tFQ', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 25' },
+          52: { id: 'IZQSRxEGyl0', kind: 'full', label: 'Martin Mystery · Full Episode · Season 2 Episode 26' },
+          53: { id: 'BwQucKGSEsc', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 1' },
+          54: { id: 'gsuUpj1XC78', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 2' },
+          55: { id: 'pP1ANM0FSbc', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 3' },
+          56: { id: 'yJsJugAWswE', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 4' },
+          57: { id: 'NUeAkqjt_kQ', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 5' },
+          58: { id: 'C37McFdd3zs', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 6' },
+          59: { id: '0B7MMY-Rsio', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 7' },
+          60: { id: '-5VUpeEZK8Y', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 8' },
+          61: { id: 'JbAlrc96zko', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 9' },
+          62: { id: '-acmkWE_o3c', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 10' },
+          63: { id: 'O5NwlgnJGlc', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 11' },
+          64: { id: 'kXn1mfhVhuI', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 12' },
+          65: { id: 'PNoUxv3sYSg', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 13' },
+          66: { id: 'hshGIB3QQtA', kind: 'full', label: 'Martin Mystery · Full Episode · Season 3 Episode 14' },
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -9785,7 +9866,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force', 'martin-mystery'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -11913,6 +11994,7 @@
           html += catBlock('Rimba Racer', list.filter(function(d){ return d.section==='rimbaracer'; }), 'rimbaracer');
           html += catBlock('Galactik Football', list.filter(function(d){ return d.section==='galactikfootball'; }), 'galactikfootball');
           html += catBlock('Kamen Rider Gavv', list.filter(function(d){ return d.section==='kamenridergavv'; }), 'kamenridergavv');
+          html += catBlock('Martin Mystery', list.filter(function(d){ return d.section==='martinmystery'; }), 'martinmystery');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
