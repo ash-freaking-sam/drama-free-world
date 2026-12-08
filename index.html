@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '137';
+      window.__APP_VERSION__ = '138';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2328,7 +2328,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">142 dramas</span>
+            <span id="statTotal">143 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2392,6 +2392,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="spectacularspiderman" type="button">The Spectacular Spider-Man</button>
         <button class="tab" role="tab" aria-selected="false" data-section="rescueforce" type="button">Tomica Hero: Rescue Force</button>
         <button class="tab" role="tab" aria-selected="false" data-section="sonicboom" type="button">Sonic Boom</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="rimbaracer" type="button">Rimba Racer</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bluedragon" type="button">Blue Dragon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
@@ -2879,6 +2880,8 @@
         { id:'tomica-hero-rescue-force', title:'Tomica Hero: Rescue Force', section:'rescueforce', year:2008, rating:7.0, episodes:48, runtime:'25 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'tomica hero rescue force r1 r2 r3 r4 hikaru todoroki rescue police tokusatsu neo terror', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#fbbf24)', syn:'Five young elites form Rescue Force, a special unit that explosively suppresses super-disasters with high-tech vehicles and rescue tools \u2014 protecting people from the disasters engineered by the evil Neo Terror.', note:'Fan upload \u2014 Japanese audio with English subtitles; EP25, EP50 and EP51 not available as full episodes. No official full episodes on YouTube.' },
         // v137: Sonic Boom (Sami's own playlist link, 2026-12-08: "Add"; EP1 tap-tested "Play hoy" in Bangladesh) — S1 52/52 + S2 52/52 = 104/104 official full episodes on NCircle Entertainment (channel UCDvtBarZLVTPYVNZV8FFI3Q, user playlist PLhBC-fzusE1GS-mWTlX-rAS74tNAvcNYd by VannaMontana106). All 52 video IDs oEmbed-verified at build time (52/52, 0 failures, author "NCircle Entertainment"); each video 1379-1380s (~23 min) holds TWO 11-min episodes. Pairing mapped from each video's description "Episodes:" line cross-checked against TVMaze show 489 (104 total). The 1 dead playlist entry is an extra slot, NOT an episode video. Rating 6.9 IMDb (TVMaze 4.6, show 489). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
         { id:'sonic-boom', title:'Sonic Boom', section:'sonicboom', year:2014, rating:6.9, episodes:104, runtime:'11 min', genres:['Animation','Action','Comedy'], keywords:'sonic boom sonic tails amy knuckles sticks dr eggman sega', grad:'linear-gradient(150deg,#1e3a8a,#2563eb 55%,#38bdf8)', syn:'Sonic and his friends Tails, Amy, Knuckles and Sticks take on Dr. Eggman in the village — high-speed chases, wild inventions and non-stop laughs in this CGI comedy adventure.', free:'All 104 episodes (Season 1, 52 + Season 2, 52) free in full on NCircle Entertainment\u2019s official YouTube channel \u2014 English audio. Each video holds 2 episodes (11 min each).' },
+        // v138: Rimba Racer (Sami chose "Official 14 add koro", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh) — 14/26 official English full episodes on Rimba Racer's official YouTube channels (S1 EP1-4 on @RimbaRacer; S2 EP1-10 = overall EP14-23 on @RimbaRacerOfficial). All 14 IDs oEmbed-verified at build time (14/14, 0 failures, author "Rimba Racer"); durations 1336-1467s (~22-24 min). Missing official English: S1 EP5-13 (only 3-part "Lap" splits) and S2 EP24-26; Malay dubs, the compilation and fan sources NOT used. Rating 8.4 IMDb (TVMaze show 74183). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+        { id:'rimba-racer', title:'Rimba Racer', section:'rimbaracer', year:2017, rating:8.4, episodes:14, runtime:'22 min', genres:['Animation','Action','Comedy'], keywords:'rimba racer tag meika tamira axle meelo sonny khalid racing malaysia glue studios', grad:'linear-gradient(150deg,#0f766e,#14b8a6 55%,#f59e0b)', syn:'Tag, a gifted young racer from the Rimba tribe, enters the high-stakes RGP championship \u2014 duelling rival drivers, dodging sabotage and chasing the title in this Malaysian CGI action-comedy.', free:'Only 14 of 26 episodes are officially on YouTube in English \u2014 Season 1 EP1\u20134 and Season 2 EP1\u201310, free in full on Rimba Racer\u2019s official YouTube channels \u2014 English audio. The rest of the series is not officially on YouTube in English.' },
         // v125: the 2008 soccer-anime entry REMOVED (Sami: "Remove kore dao", 2026-12-08) — S1 EP01-03 all confirmed geo-blocked in Bangladesh; whole run unwatchable for Sami. No alternative full English-dub run on YouTube.
         // v124: Blue Dragon (Sami: "Add Blue Dragon", chose "S1 51 + S2 47 (fan) add koro", 2026-12-08) — S1 51/51 + S2 47/51 English-dubbed FAN uploads. No official full episodes on YouTube (VIZ Media; Tubi/Pluto only); no Hindi dub of the anime. S1 EP1-2 @Mattyk-Action, rest RPG Madman. All 98 IDs oEmbed-verified at build time (98/98, authors "@Mattyk-Action" x2, "RPG Madman" x96). S2 EP15/EP33/EP50/EP51 exist only as parted clips — not added. Rating 6.4 MAL (6.42, ~29,900 users, MAL id 2142). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Bangladesh playback NOT yet proven — Sami's EP1 tap-test still owed.
         { id:'blue-dragon', title:'Blue Dragon', section:'bluedragon', year:2007, rating:6.4, episodes:98, runtime:'24 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'blue dragon shu jiro kluke bouquet zola shadow gran kingdom', grad:'linear-gradient(150deg,#0a1e5e,#1d4ed8 55%,#38bdf8)', syn:'Shu is a boy from the village of Talta who dreams of adventure \u2014 until the Gran Kingdom attacks and he awakens the legendary Blue Dragon, a shadow of immense power. With his friends Jiro, Kluke and Bouquet, and the mysterious Zola, Shu sets out to stop the tyrant Nene and free the world from the Gran Kingdom\u2019s grip.', note:'English dub (fan upload) \u2014 S1 complete 51/51; S2 47/51 (EP15, EP33, EP50, EP51 not available as full episodes). No official full episodes on YouTube.' },
@@ -2981,7 +2984,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { kdrama:'K-Drama', cdrama:'C-Drama', jdrama:'J-Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', pokemon:'Pokemon', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', bluelock:'Blue Lock', jujutsukaisen:'Jujutsu Kaisen', myheroacademia:'My Hero Academia', polaropposites:'You and I Are Polar Opposites', spyxfamily:'SPY x FAMILY', dandadan:'DAN DA DAN', idatenjump:'Idaten Jump', attackontitan:'Attack on Titan', bakugan:'Bakugan Battle Brawlers', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', dinosaurking:'Dinosaur King', ultimatespiderman:'Ultimate Spider-Man', fairytail:'Fairy Tail', hunterxhunter:'Hunter x Hunter', tokyorevengers:'Tokyo Revengers', mushokutensei:'Mushoku Tensei', zom100:'Zom 100', ragnacrimson:'Ragna Crimson', irumakun:'Iruma-kun', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', bluedragon:'Blue Dragon', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', turkish:'Turkish', phdrama:'Philippines', pkdrama:'Pakistan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3215,6 +3218,14 @@
           var n11 = ep <= 52 ? ep : ep - 52;
           return s + ' EP' + (n11 < 10 ? '0' + n11 : '' + n11);
         }
+        // v138: Rimba Racer — keys 1-4 = S1 EP01-04, keys 5-14 =
+        // S2 EP01-10 (overall EP14-23), so episodes read
+        // "S1 EP01" .. "S2 EP10".
+        if (d && d.id === 'rimba-racer') {
+          var s = ep <= 4 ? 'S1' : 'S2';
+          var n12 = ep <= 4 ? ep : ep - 4;
+          return s + ' EP' + (n12 < 10 ? '0' + n12 : '' + n12);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3246,6 +3257,7 @@
         if (d && d.id === 'spectacular-spider-man') return epLabel(d, ep);
         if (d && d.id === 'tomica-hero-rescue-force') return epLabel(d, ep);
         if (d && d.id === 'sonic-boom') return epLabel(d, ep);
+        if (d && d.id === 'rimba-racer') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -9052,6 +9064,23 @@
           103: { id: 'XiyCFO1pL0U', kind: 'full', label: 'NCircle Entertainment \\u00b7 Full Episode \\u00b7 Season 2 Episode 51' },
           104: { id: 'XiyCFO1pL0U', kind: 'full', label: 'NCircle Entertainment \\u00b7 Full Episode \\u00b7 Season 2 Episode 52 (2 episodes in one video \u2014 EP52 starts ~11 min in)' },
         },
+        'rimba-racer': {
+          // v138: Rimba Racer (Sami chose "Official 14 add koro", 2026-12-08; EP1 tap-tested "Play hoy" in Bangladesh) — 14/26 official English full episodes on Rimba Racer's official YouTube channels (S1 EP1-4 on @RimbaRacer UCTMXSP2Pf5u2nCzS0cA3oow; S2 EP1-10 = overall EP14-23 on @RimbaRacerOfficial UC_hIm8ZLBh-0zdvrkI0vR6w). All 14 IDs oEmbed-verified at build time (14/14, 0 failures, author "Rimba Racer"); durations 1336-1467s (~22-24 min). Keys 1-4 = S1 EP01-04, keys 5-14 = S2 EP01-10. Missing official English: S1 EP5-13 (only 3-part "Lap" splits — NOT added) and S2 EP24-26; Malay dubs, the 6121s compilation and fan sources NOT used. Geo: Sami tap-tested EP1 DMf1PuPLa54 "Play hoy" in Bangladesh. Rating 8.4 IMDb (TVMaze show 74183, no rating). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'DMf1PuPLa54', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 1 Episode 1' },
+          2: { id: 'bKz0BdkXttg', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 1 Episode 2' },
+          3: { id: '9l0mTPNUV18', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 1 Episode 3' },
+          4: { id: 'QmOsyK-UBJA', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 1 Episode 4' },
+          5: { id: 'PvyBKgE69bk', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 2 Episode 1' },
+          6: { id: 'cEPcYTChDNA', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 2 Episode 2' },
+          7: { id: '5cOnuTbyYJ0', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 2 Episode 3' },
+          8: { id: 'ktFQr6ITz-M', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 2 Episode 4' },
+          9: { id: '1wGyKBCrDLo', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 2 Episode 5' },
+          10: { id: 'umC6Pab92PU', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 2 Episode 6' },
+          11: { id: 'pOg2BdDwcQw', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 2 Episode 7' },
+          12: { id: 'dnvDqhyIkYo', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 2 Episode 8' },
+          13: { id: 'SneWCf-HPgc', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 2 Episode 9' },
+          14: { id: 'GoZ6X41lfK0', kind: 'full', label: 'Rimba Racer \\u00b7 Full Episode \\u00b7 Season 2 Episode 10' },
+        },
         // v125: the removed entry's episode block REMOVED — all 127 episode mappings deleted (geo-blocked in Bangladesh).
         'blue-dragon': {
           // v124: Blue Dragon (2007-2009) — S1 51/51 + S2 "Trials of the Seven Shadows" 47/51, English-dubbed FAN uploads (Sami chose "S1 51 + S2 47 (fan) add koro", 2026-12-08). NO official full episodes on YouTube (VIZ Media; streams on Tubi/Pluto TV only); no Hindi dub of the anime on YouTube. S1 EP1-2 from "@Mattyk-Action" (UCKdUdNX6UbOSLszjDjbX8uA), S1 EP3-51 + all of S2 from "RPG Madman" (UClPWlZhf1bafQEXL2TRRLIw). Keys 1-51 = S1 EP01-51; keys 52-98 = S2 with TRUE numbers: S2 EP01-14, EP16-32, EP34-49 (EP15, EP33, EP50, EP51 exist only as parted clips and were NOT added). All 98 IDs oEmbed-verified at build time (98/98, 0 failures; authors "@Mattyk-Action" x2, "RPG Madman" x96); durations ~1312-1490s (~22-24 min). Rating 6.4 MAL (6.42-6.43, ~29,900 users, MAL id 2142). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
@@ -9623,7 +9652,7 @@
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
@@ -11748,6 +11777,7 @@
           html += catBlock('The Spectacular Spider-Man', list.filter(function(d){ return d.section==='spectacularspiderman'; }), 'spectacularspiderman');
           html += catBlock('Tomica Hero: Rescue Force', list.filter(function(d){ return d.section==='rescueforce'; }), 'rescueforce');
           html += catBlock('Sonic Boom', list.filter(function(d){ return d.section==='sonicboom'; }), 'sonicboom');
+          html += catBlock('Rimba Racer', list.filter(function(d){ return d.section==='rimbaracer'; }), 'rimbaracer');
           html += catBlock('Blue Dragon', list.filter(function(d){ return d.section==='bluedragon'; }), 'bluedragon');
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
