@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '214';
+      window.__APP_VERSION__ = '215';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -1130,7 +1130,12 @@
          reflows. The .rail-expanded class is set by JS
          (focusin/focusout) as well as :focus-within, so the state
          is deterministic on the TV WebView. */
-      body.tv-mode .tv-sidebar { transition: width .18s ease; }
+      /* v215: no width transition - animating the rail width forces
+         a layout on every frame of the 180ms animation on the slow
+         TV WebView, and the button rects shift mid-flight while the
+         user is already pressing the next key. The rail still
+         expands (labels appear), just instantly. */
+      body.tv-mode .tv-sidebar { transition: none; }
       body.tv-mode .tv-sidebar:focus-within,
       body.tv-mode .tv-sidebar:hover { width: 230px; align-items: stretch; padding: 16px 10px; }
       /* The class form is identical but kept in its own rule: the
@@ -14816,9 +14821,13 @@
         syncTvSidebar();
       }
       function scrollAppTop() {
+        // v215: guard Element.scrollTo - it does not exist on very
+        // old TV WebViews (or jsdom), and an unguarded call throws
+        // inside goSection, which would skip the focus restore that
+        // runs after it and strand the remote on <body>.
         var m = document.querySelector('main');
-        if (m) m.scrollTo({ top: 0, behavior: 'smooth' });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (m) { if (m.scrollTo) m.scrollTo({ top: 0, behavior: 'smooth' }); else m.scrollTop = 0; }
+        if (window.scrollTo) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       function scrollCatalogIntoView() {
         var c = document.getElementById('catalog');
@@ -14897,6 +14906,20 @@
           if (sv && !sv.hidden) closeSearchView();
           if (nav === 'home') state.era = 'all';
           goSection(nav === 'home' ? 'home' : nav, true);
+          // v215: goSection re-renders the grid, which destroys the
+          // focused card and strands the remote on <body> (the next
+          // arrow press then jumped to els[0] and yanked the page to
+          // the top). On TV, land the focus on the new view's first
+          // card (or the hero Play button on Home); on an empty list
+          // (My List / History) stay on the rail button itself.
+          tvRailReturn = null;
+          if (document.body.classList.contains('tv-mode')) {
+            var rf = null;
+            if (nav === 'home') rf = document.getElementById('heroPlayBtn');
+            if (!rf) rf = document.querySelector('.poster-card');
+            if (!rf) rf = btn;
+            if (rf) rf.focus();
+          }
         });
       });
       // v96: expanding rail — mirror the focused state in a class
@@ -14917,7 +14940,16 @@
       // v214: the rail now also carries Anime + Drama shortcuts (data-tv-nav, handled by the generic handler above);
       document.addEventListener('click', function(e) {
         var head = e.target && e.target.closest ? e.target.closest('[data-section-open]') : null;
-        if (head) goSection(head.getAttribute('data-section-open'), true);
+        if (head) {
+          goSection(head.getAttribute('data-section-open'), true);
+          // v215: same focus restore as the rail handler - the
+          // header is destroyed by render(), so without this the
+          // remote strands on <body> after opening a section.
+          if (document.body.classList.contains('tv-mode')) {
+            var hf = document.querySelector('.poster-card');
+            if (hf) hf.focus();
+          }
+        }
       });
       syncTvSidebar();
       // Era filters
@@ -15348,6 +15380,13 @@
         // here now, exactly like 'Back' / keyCode 4.
         var isBack = e.key === 'Escape' || e.key === 'BrowserBack' || e.key === 'Back' || e.key === 'GoBack' || e.key === 'Cancel' || e.keyCode === 10009 || e.keyCode === 461 || e.keyCode === 4 || e.keyCode === 27 || e.keyCode === 8 || e.key === 'Backspace';
         if (!isBack) return;
+        // v215: a held Back key fires repeated keydowns - the 2nd
+        // repeat used to disarm the exit and pass through to the TV
+        // / APK, so holding Back exited the app on what felt like
+        // ONE press (Sami: "Back dillei ber hoye jay"). Repeats are
+        // consumed and ignored: only a fresh, deliberate press can
+        // arm the exit or complete it (two deliberate presses).
+        if (e.repeat) { e.preventDefault(); return; }
         var ae = document.activeElement;
         var tag = ae && ae.tagName;
         // v26: in true fullscreen, TV Back exits fullscreen only —
@@ -15519,6 +15558,12 @@
         if (!document.body.classList.contains('tv-mode')) return;
         var isMedia = e.key === 'MediaPlayPause' || e.key === 'MediaPlay' || e.key === 'MediaPause' ||
           e.key === 'Play' || e.key === 'Pause' || e.keyCode === 179;
+        // v215: holding OK re-fired .click() on every repeat (double
+        // opens, repeated section switches, play/pause stutter).
+        // Repeats are consumed; only a fresh press activates. Arrow
+        // repeats are untouched - seek scrub and fast scrolling need
+        // them, and they live in a separate handler.
+        if (e.repeat && (isMedia || tvIsOk(e))) { e.preventDefault(); return; }
         if (isMedia) {
           if (!playerDlg.open || !playerEnd.hidden) return;
           e.preventDefault();
@@ -15562,7 +15607,15 @@
         // v86: a focused section header (TV home) opens that
         // section's full grid — the header is a div, not a button,
         // so it needs its own branch.
-        if (ae && ae.hasAttribute && ae.hasAttribute('data-section-open')) { goSection(ae.getAttribute('data-section-open'), true); return; }
+        if (ae && ae.hasAttribute && ae.hasAttribute('data-section-open')) {
+          goSection(ae.getAttribute('data-section-open'), true);
+          // v215: the header is destroyed by render() - land the
+          // focus on the new grid's first card (same as the click
+          // path), or the remote strands on <body>.
+          var hf215 = document.querySelector('.poster-card');
+          if (hf215) hf215.focus();
+          return;
+        }
         // Nothing focusable under the finger: in the player OK
         // toggles play/pause (the video area, or no focus at all).
         if (playerDlg.open && playerEnd.hidden) togglePlay();
@@ -15700,6 +15753,15 @@
           // v38: the big centre play button is invisible while the
           // video plays, so it must never take the remote's focus.
           if (el.id === 'playerCenterBtn') return false;
+          // v215: on TV the header toolbar (search input + search /
+          // Surprise buttons) is NOT a remote target. Right/Up from
+          // the Home rail button used to land in the search text
+          // field, where Left/Right are caret keys and nothing
+          // visibly moves (Sami: "Home tarpor r jay na"), and the
+          // els[0] fallback after any re-render yanked the page to
+          // the top into the search box. Search stays reachable via
+          // the rail's Search button (full-screen search view).
+          if (document.body.classList.contains('tv-mode') && el.closest && el.closest('.toolbar')) return false;
           // v95: the episode Watch links are not remote targets —
           // the whole row is the play control (tabindex 0) and the
           // link is tabindex -1 for mouse/touch only. Leaving the
@@ -15743,6 +15805,10 @@
       function tvGeometric(cur, els, dir) {
         var r = cur.getBoundingClientRect();
         var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        // v215: whether the current focus is on the rail - Up/Down
+        // from content must never target a rail button (see below),
+        // but Up/Down along the rail itself still walks the buttons.
+        var curOnRail = !!(cur.closest && cur.closest('#tvSidebar'));
         // v72: first pass stays in the same row (Left/Right) or the
         // same column (Up/Down). Without the band, a far-away
         // element diagonally up-right (e.g. the dialog x from an
@@ -15764,6 +15830,15 @@
           // cost two presses. Headers stay reachable: Up from a
           // row's own cards lands on its header (nearest above).
           if (dir === 'down' && els[i].hasAttribute && els[i].hasAttribute('data-section-open')) continue;
+          // v215: Up/Down from content never lands on a rail button.
+          // The rail is fixed, so its buttons sit at fixed viewport
+          // heights while the content scrolls - Down from a
+          // left-edge chip or card used to jump SIDEWAYS onto a rail
+          // button instead of down to the next row (reproduced: the
+          // "All eras" chip -> History). The rail is a Left/Right
+          // destination only; when focus is already on the rail,
+          // Up/Down still walks the rail buttons.
+          if ((dir === 'up' || dir === 'down') && !curOnRail && els[i].closest && els[i].closest('#tvSidebar')) continue;
           b = els[i].getBoundingClientRect();
           x = b.left + b.width / 2; y = b.top + b.height / 2;
           rects.push({ el: els[i], x: x, y: y });
@@ -15786,6 +15861,9 @@
         for (i = 0; i < rects.length; i++) {
           // v86: same header skip as the banded pass (Down only).
           if (dir === 'down' && rects[i].el.hasAttribute && rects[i].el.hasAttribute('data-section-open')) continue;
+          // v215: same rail skip as the banded pass - Up/Down from
+          // content never targets a rail button.
+          if ((dir === 'up' || dir === 'down') && !curOnRail && rects[i].el.closest && rects[i].el.closest('#tvSidebar')) continue;
           x = rects[i].x; y = rects[i].y;
           dx = x - cx; dy = y - cy;
           if (dir === 'up') { if (dy >= -4) continue; primary = -dy; cross = Math.abs(dx); }
@@ -15901,6 +15979,13 @@
         }
         return false; // anything else: generic geometric navigation.
       }
+      // v215: return-focus memory - when the remote moves onto the
+      // rail from a content card, remember that card; Right from the
+      // rail returns to exactly that card instead of the
+      // geometrically nearest element (which can be a different row
+      // after a scroll). Cleared when walking along the rail or when
+      // a rail button opens a new view.
+      var tvRailReturn = null;
       // v86: rail navigation helpers. The left rail is a fixed
       // column at the screen's left edge, so the geometry above
       // cannot always reach it: tvRailNearest picks the rail button
@@ -15952,7 +16037,12 @@
         // sliders are exempt — handled below.
         var isField = (tag === 'INPUT' || tag === 'TEXTAREA') && ae !== playerSeek && ae !== playerVol;
         if (isField && (dir === 'left' || dir === 'right')) return;
-        if (tag === 'SELECT' && (dir === 'up' || dir === 'down')) return;
+        // v215: the old SELECT fall-through is gone. Up/Down on the
+        // sort select used to fall to the browser, which cycled the
+        // sort option (and re-rendered the grid, stranding focus)
+        // while the focus never moved - the remote felt stuck.
+        // Up/Down now moves the focus like any other control; the
+        // select stays changeable by mouse / touch.
         // Volume slider: Up/Down steps the volume natively (a range
         // input steps on Up/Down too). Left/Right walks the bar -
         // if Left/Right stepped the volume here, the bar walk would
@@ -15972,7 +16062,20 @@
         var els = tvFocusables(scope);
         if (!els.length) return;
         var cur = ae;
-        if (!cur || els.indexOf(cur) === -1) { els[0].focus(); tvReveal(els[0]); return; }
+        if (!cur || els.indexOf(cur) === -1) {
+          // v215: focus was lost (a re-render destroyed the focused
+          // element). On the home page, go back to the remembered
+          // card first, else the hero Play button - never els[0],
+          // which used to be the search box and yanked the page to
+          // the top. Inside a dialog, stay inside it (els[0]).
+          var lost = null;
+          if (!scope) {
+            if (tvRailReturn && document.contains(tvRailReturn) && tvIsShown(tvRailReturn)) lost = tvRailReturn;
+            else { var hp = document.getElementById('heroPlayBtn'); if (hp && tvIsShown(hp)) lost = hp; }
+          }
+          if (!lost) lost = els[0];
+          lost.focus(); tvReveal(lost); return;
+        }
         // v95: inside the detail dialog, Up/Down walks the episode
         // list in DOM order (Netflix-style linear list navigation).
         // The geometric search cannot be trusted here: an episode
@@ -16031,9 +16134,24 @@
           var rail = document.querySelectorAll('#tvSidebar .tv-side-btn');
           if (rail.length) best = tvRailNearest(cur, rail);
         }
-        if (!best && dir === 'right' && onRail && !scope) best = tvRailRight(cur, els);
+        if (!best && dir === 'right' && onRail && !scope) {
+          // v215: Right from the rail returns to the exact card the
+          // remote came from (return-focus memory); only if that
+          // card is gone (view changed) fall back to the nearest
+          // content element.
+          if (tvRailReturn && document.contains(tvRailReturn) && tvIsShown(tvRailReturn)) best = tvRailReturn;
+          else best = tvRailRight(cur, els);
+        }
         if (!best && (dir === 'right' || dir === 'left') && !(dir === 'left' && onRail)) best = tvWrap(cur, els, dir);
-        if (best) { best.focus(); tvReveal(best); }
+        if (best) {
+          // v215: track rail entry / exit so Right from the rail can
+          // return to the exact card (above). Walking along the rail
+          // forgets the stale card.
+          var bestOnRail = !!(best.closest && best.closest('#tvSidebar'));
+          if (bestOnRail && !onRail) tvRailReturn = cur;
+          else if (bestOnRail && onRail) tvRailReturn = null;
+          best.focus(); tvReveal(best);
+        }
       });
 
       render();
