@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '258';
+      window.__APP_VERSION__ = '259';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2379,6 +2379,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="beyblade" type="button">Beyblade</button>
         <button class="tab" role="tab" aria-selected="false" data-section="dbz" type="button">Dragon Ball Z</button>
         <button class="tab" role="tab" aria-selected="false" data-section="dbgt" type="button">Dragon Ball GT</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="dbsuper" type="button">Dragon Ball Super</button>
         <button class="tab" role="tab" aria-selected="false" data-section="doraemon" type="button">Doraemon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="streetfighter" type="button">Street Fighter</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mrbean" type="button">Mr. Bean</button>
@@ -3144,7 +3145,13 @@
         { id:'dbgt-black-star-saga', title:'Dragon Ball GT: Black Star Dragon Ball Saga', section:'dbgt', year:1996, rating:6.5, episodes:1, movie:true, runtime:'3h 0m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0f172a,#4338ca 55%,#fbbf24)', syn:'The Black Star Dragon Balls scatter across the universe \u2014 and Goku, turned back into a child, must find them with Pan and Trunks before the Earth is destroyed. The whole Black Star Dragon Ball saga (EP1\u201316) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
         { id:'dbgt-baby-saga', title:'Dragon Ball GT: Baby Saga', section:'dbgt', year:1996, rating:6.5, episodes:1, movie:true, runtime:'2h 25m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#450a0a,#dc2626 55%,#fda4af)', syn:'The Tuffle parasite Baby takes over Vegeta and turns Earth\u2019s people against Goku \u2014 only Super Saiyan 4 can stop him. The whole Baby saga (EP17\u201340) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
         { id:'dbgt-super-17-saga', title:'Dragon Ball GT: Super 17 Saga', section:'dbgt', year:1996, rating:6.5, episodes:1, movie:true, runtime:'59m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#1c1917,#c2410c 55%,#fdba74)', syn:'Android 17 joins forces with his Hell Fighter counterpart to become Super 17 \u2014 and Goku must return from Hell to stop him. The whole Super 17 saga (EP41\u201347) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
-        { id:'dbgt-shadow-dragon-saga', title:'Dragon Ball GT: Shadow Dragon Saga', section:'dbgt', year:1996, rating:6.5, episodes:1, movie:true, runtime:'2h 54m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#09090b,#7f1d1d 55%,#f87171)', syn:'The Dragon Balls\u2019 misuse births the seven Shadow Dragons, and Omega Shenron threatens the universe \u2014 Goku and Vegeta fuse into Super Saiyan 4 Gogeta for the final battle. The whole Shadow Dragon saga (EP48\u201364) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' }
+        { id:'dbgt-shadow-dragon-saga', title:'Dragon Ball GT: Shadow Dragon Saga', section:'dbgt', year:1996, rating:6.5, episodes:1, movie:true, runtime:'2h 54m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#09090b,#7f1d1d 55%,#f87171)', syn:'The Dragon Balls\u2019 misuse births the seven Shadow Dragons, and Omega Shenron threatens the universe \u2014 Goku and Vegeta fuse into Super Saiyan 4 Gogeta for the final battle. The whole Shadow Dragon saga (EP48\u201364) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        // v259: Dragon Ball Super arc movie cuts (Sami chose "Arc movie hishebe add koro", 2026-12-09; Battle of Gods movie tap-tested "Play hoy" in Bangladesh) — 5 entries: the first two arcs ARE the films themselves (Battle of Gods, Resurrection 'F') retelling those arcs; the other three are FAN-made arc edits (English dub), heavily abridged. NOT the episode-by-episode run and NOT official uploads. No numbered full-episode run of Super exists on YouTube in any language (0/131; only EP131 JP+EN-sub exists, isolated). Mixed sources (4 channels). All 5 IDs oEmbed-verified at build time (200, author matches) + yt-dlp (age_limit 0, not live; durations match the videos). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section (own 'dbsuper' section); NOT counted in drama episodes or FEF. Posters: all 5 are 2:3 blurred-fill rebuilds of each video's own thumbnail (visually verified arc-correct). Rating 7.5 is the series' MAL rating (7.47, no per-arc rating exists).
+        { id:'dbsuper-battle-of-gods', title:'Dragon Ball Super: Battle of Gods', section:'dbsuper', year:2015, rating:7.5, episodes:1, movie:true, runtime:'1h 45m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#3b0764,#7c3aed 55%,#fbbf24)', syn:'The God of Destruction Beerus wakes and seeks the Super Saiyan God \u2014 Goku must reach a new level to save Earth. The Battle of Gods arc (EP1\u201314) as the film itself, English dub. Not the episode-by-episode run.', free:'Full movie free on DragonBallFan\u2019s YouTube channel \u2014 English dub; fan upload of the film, not an official upload.', watchNote:'English dub \u00b7 Movie' },
+        { id:'dbsuper-resurrection-f', title:'Dragon Ball Super: Resurrection \'F\'', section:'dbsuper', year:2015, rating:7.5, episodes:1, movie:true, runtime:'1h 29m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#422006,#a16207 55%,#fde68a)', syn:'Frieza returns, trained and golden \u2014 Goku and Vegeta must master Super Saiyan Blue to stop him. The Resurrection \'F\' arc (EP15\u201327) as the film itself, English dub. Not the episode-by-episode run.', free:'Full movie free on the Psycho Genesis YouTube channel \u2014 English dub; fan upload of the film, not an official upload.', watchNote:'English dub \u00b7 Movie' },
+        { id:'dbsuper-universe-6', title:'Dragon Ball Super: Universe 6 Tournament', section:'dbsuper', year:2015, rating:7.5, episodes:1, movie:true, runtime:'1h 0m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#111827,#4f46e5 55%,#a5b4fc)', syn:'Universe 6 challenges Universe 7 \u2014 Goku faces Hit, the assassin who can skip time. The Universe 6 Tournament arc (EP28\u201346) as one fan-made movie cut, English dub, heavily abridged. Not the episode-by-episode run.', free:'Full arc cut free on the jason power YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbsuper-goku-black', title:'Dragon Ball Super: Goku Black', section:'dbsuper', year:2015, rating:7.5, episodes:1, movie:true, runtime:'1h 19m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#18181b,#be185d 55%,#f9a8d4)', syn:'A dark Goku appears and Future Trunks returns to warn of Zamasu \u2014 the darkest arc of Super. The Goku Black arc (EP47\u201376) as one fan-made movie cut, English dub, heavily abridged. Not the episode-by-episode run.', free:'Full arc cut free on the Justin\'s Den YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbsuper-tournament-of-power', title:'Dragon Ball Super: Tournament of Power', section:'dbsuper', year:2015, rating:7.5, episodes:1, movie:true, runtime:'3h 1m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0c4a6e,#0284c7 55%,#fde047)', syn:'Eighty fighters, eight universes, one survivor \u2014 Goku unlocks Ultra Instinct in the Tournament of Power. The Universe Survival arc (EP77\u2013131) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full arc cut free on the MHM ANIME Asia YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3193,7 +3200,12 @@
         'dbgt-black-star-saga': { id:'86d5NYIH0Eo', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema · Dragon Ball GT: Black Star Dragon Ball Saga | FULL MOVIE EDIT' },
         'dbgt-baby-saga': { id:'9QCzyQX9K34', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema · Dragon Ball GT: Baby Vegeta Saga | FULL MOVIE EDIT' },
         'dbgt-super-17-saga': { id:'HR9NHsH6Hnw', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema · Dragon Ball GT: Super 17 Saga | FULL MOVIE EDIT' },
-        'dbgt-shadow-dragon-saga': { id:'M-YWpbTQL_s', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema · Dragon Ball GT: Shadow Dragon Saga | FULL MOVIE EDIT' }
+        'dbgt-shadow-dragon-saga': { id:'M-YWpbTQL_s', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema · Dragon Ball GT: Shadow Dragon Saga | FULL MOVIE EDIT' },
+        'dbsuper-battle-of-gods': { id:'jUFpiL9PEvE', kind:'full', fan:true, fanKind:'Fan upload', label:'DragonBallFan · Dragon Ball Super: Battle of Gods (English Dub)' },
+        'dbsuper-resurrection-f': { id:'QlcLgARUOR0', kind:'full', fan:true, fanKind:'Fan upload', label:'Psycho Genesis · Dragon Ball Super: Resurrection \'F\' (English Dub)' },
+        'dbsuper-universe-6': { id:'DxjqjQfTbdg', kind:'full', fan:true, fanKind:'Fan upload', label:'jason power · Dragon Ball Super: Universe 6 Tournament (English Dub)' },
+        'dbsuper-goku-black': { id:'f7otoP_KQOE', kind:'full', fan:true, fanKind:'Fan upload', label:'Justin\'s Den · The Entire Goku Black Arc | Dragon Ball Super Anime' },
+        'dbsuper-tournament-of-power': { id:'DZxcWXtesEU', kind:'full', fan:true, fanKind:'Fan upload', label:'MHM ANIME Asia · Tournament Of Power Full Movie Eng Dub' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -3203,7 +3215,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -15671,6 +15683,7 @@
               var mq0mh = mq0.filter(function(m){ return m.section==='matthatter'; });
               var mq0dbz = mq0.filter(function(m){ return m.section==='dbz'; });
               var mq0dbgt = mq0.filter(function(m){ return m.section==='dbgt'; });
+              var mq0dbsuper = mq0.filter(function(m){ return m.section==='dbsuper'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
@@ -15682,6 +15695,7 @@
               if (mq0mh.length) mhtml0 += movieSectionBlock('Matt Hatter Chronicles Movie', mq0mh, 'full film on YouTube — English audio; fan upload, not an official upload.');
               if (mq0dbz.length) mhtml0 += movieSectionBlock('Dragon Ball Z', mq0dbz, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.');
               if (mq0dbgt.length) mhtml0 += movieSectionBlock('Dragon Ball GT', mq0dbgt, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.');
+              if (mq0dbsuper.length) mhtml0 += movieSectionBlock('Dragon Ball Super', mq0dbsuper, 'arc cuts and films on YouTube — English dub; fan uploads, not official.');
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -15726,6 +15740,12 @@
           if (state.section === 'dbgt') {
             var dgm0 = MOVIES.filter(function(m){ return m.section==='dbgt' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (dgm0.length) { document.getElementById('resultCount').textContent = dgm0.length + (dgm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Dragon Ball GT', dgm0, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.'); return; }
+          }
+          // v259: Dragon Ball Super is a movie-only section (no DRAMAS
+          // entries), so its tab renders here, mirroring Dragon Ball GT.
+          if (state.section === 'dbsuper') {
+            var dsm0 = MOVIES.filter(function(m){ return m.section==='dbsuper' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (dsm0.length) { document.getElementById('resultCount').textContent = dsm0.length + (dsm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Dragon Ball Super', dsm0, 'arc cuts and films on YouTube — English dub; fan uploads, not official.'); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -15800,6 +15820,7 @@
           html += movieSectionBlock('Matt Hatter Chronicles Movie', MOVIES.filter(function(m){ return m.section==='matthatter'; }), 'full film on YouTube — English audio; fan upload, not an official upload.', 'matthatter');
           html += movieSectionBlock('Dragon Ball Z', MOVIES.filter(function(m){ return m.section==='dbz'; }), 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.', 'dbz');
           html += movieSectionBlock('Dragon Ball GT', MOVIES.filter(function(m){ return m.section==='dbgt'; }), 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.', 'dbgt');
+          html += movieSectionBlock('Dragon Ball Super', MOVIES.filter(function(m){ return m.section==='dbsuper'; }), 'arc cuts and films on YouTube — English dub; fan uploads, not official.', 'dbsuper');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -15838,6 +15859,7 @@
               var mqmh = mq.filter(function(m){ return m.section==='matthatter'; });
               var mqdbz = mq.filter(function(m){ return m.section==='dbz'; });
               var mqdbgt = mq.filter(function(m){ return m.section==='dbgt'; });
+              var mqdbsuper = mq.filter(function(m){ return m.section==='dbsuper'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -15848,6 +15870,7 @@
               if (mqmh.length) el.innerHTML += movieSectionBlock('Matt Hatter Chronicles Movie', mqmh, 'full film on YouTube — English audio; fan upload, not an official upload.');
               if (mqdbz.length) el.innerHTML += movieSectionBlock('Dragon Ball Z', mqdbz, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.');
               if (mqdbgt.length) el.innerHTML += movieSectionBlock('Dragon Ball GT', mqdbgt, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.');
+              if (mqdbsuper.length) el.innerHTML += movieSectionBlock('Dragon Ball Super', mqdbsuper, 'arc cuts and films on YouTube — English dub; fan uploads, not official.');
             }
           }
         }
