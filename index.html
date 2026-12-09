@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '248';
+      window.__APP_VERSION__ = '249';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -13479,6 +13479,14 @@
       var tvStallTimer = null; // v87: fires if one stall lasts more than ~3s (was ~5s)
       var tvStallTimer2 = null; // v87: fires if one stall lasts more than ~10s — steps down a second rung
       var tvStallStepped = 0; // v87: rungs already stepped down for the current stall
+      var tvStallTimer3 = null; // v249: fires ~15s into a stall — seek nudge to unstick a wedged segment fetch
+      var tvStallTimer4 = null; // v249: fires ~10s after the nudge — reload the same video at the current time
+      var tvStallTimer5 = null; // v249: fires ~10s after the reload — "connection too slow" toast, then stop (never loops)
+      var tvStallRecovered = 0; // v249: recovery already done for the current stall — 0 none, 1 nudged, 2 reloaded; reset when playback resumes or the video changes
+      var tvStallKey = ''; // v249: drama:episode the stall timers belong to — a timer never fires for another video
+      var tvWatchdogTimer = null; // v249: 5s interval watching currentTime while PLAYING (silent stalls)
+      var tvWatchdogLastTime = -1; // v249: currentTime seen on the last watchdog tick
+      var tvWatchdogLastSeen = 0; // v249: Date.now() of the last watchdog tick
       var tvStepUpTimer = null; // v89: fires after 60s of smooth playback — step up one rung toward 720p
       function tvClearStepUp() { if (tvStepUpTimer) { clearTimeout(tvStepUpTimer); tvStepUpTimer = null; } }
       var tvCapPending = false; // fresh player on TV still needs the quality target (re-)applied
@@ -13488,8 +13496,26 @@
         tvClearStepUp(); // v89: a pause/end/cued/new video ends the smooth-playback run
         if (tvStallTimer) { clearTimeout(tvStallTimer); tvStallTimer = null; }
         if (tvStallTimer2) { clearTimeout(tvStallTimer2); tvStallTimer2 = null; }
+        tvClearStallRecovery(); // v249: a pause/end/cued/new video also ends any recovery in flight
+        tvClearWatchdog(); // v249: nothing is playing now — the silent-stall watch stops too
         tvBufferStart = 0;
         tvStallStepped = 0;
+      }
+      // v249: clear the recovery timers (nudge / reload / slow
+      // toast) and give the next stall a fresh recovery budget.
+      function tvClearStallRecovery() {
+        if (tvStallTimer3) { clearTimeout(tvStallTimer3); tvStallTimer3 = null; }
+        if (tvStallTimer4) { clearTimeout(tvStallTimer4); tvStallTimer4 = null; }
+        if (tvStallTimer5) { clearTimeout(tvStallTimer5); tvStallTimer5 = null; }
+        tvStallRecovered = 0;
+        tvStallKey = '';
+      }
+      // v249: stop the silent-stall watchdog interval and forget
+      // its baseline — the next PLAYING re-arms it from scratch.
+      function tvClearWatchdog() {
+        if (tvWatchdogTimer) { clearInterval(tvWatchdogTimer); tvWatchdogTimer = null; }
+        tvWatchdogLastTime = -1;
+        tvWatchdogLastSeen = 0;
       }
       // v88: explicit screen wake lock (TV only). Sami's TV went
       // idle to its ambient/screensaver screen while a video was
@@ -13611,10 +13637,16 @@
         // after ~5s of buffering (was ~10s) — a slow connection
         // must not sit buffering at 720p; it steps down one rung.
         // Only mid-playback stalls count for the fast path.
+        // v249: the step-downs were the whole recovery — after
+        // them a wedged player sat buffering forever (Sami: Scooby
+        // S1E17 buffered at 4:42 and never played again). A stall
+        // that is still buffering ~15s in now gets a seek nudge,
+        // then a reload at the same position (see below).
         if (!tvIsOn() || tvQualityManual) return;
         tvClearStepUp(); // v89: a stall resets the 60s smooth-playback timer
         if (tvStallTimer || tvStallTimer2) return; // already counting this stall
         if (!tvBufferStart) tvBufferStart = Date.now();
+        tvStallKey = tvStallCurrentKey(); // v249: these timers belong to this video only
         var wait = playerPlayedOnce ? 3000 : 5000; // v88: initial-load stall steps down after ~5s (was ~10s)
         tvStallTimer = setTimeout(function() {
           tvStallTimer = null;
@@ -13623,7 +13655,7 @@
           if (st !== window.YT.PlayerState.BUFFERING) { tvBufferStart = 0; return; }
           tvBufferStamps = [];
           tvStepDownQuality(1);
-          if (!playerPlayedOnce) { tvBufferStart = 0; return; } // initial load: one rung only
+          if (!playerPlayedOnce) { tvBufferStart = 0; tvStallArmNudge(10000, tvStallKey); return; } // v249: initial load — one rung, then the nudge at ~15s
           tvStallStepped = 1;
           tvStallTimer2 = setTimeout(function() {
             tvStallTimer2 = null;
@@ -13631,12 +13663,14 @@
             try { st2 = (ytPlayer && ytPlayer.getPlayerState) ? ytPlayer.getPlayerState() : ''; } catch (e) {}
             if (st2 === window.YT.PlayerState.BUFFERING) { tvStepDownQuality(1); tvStallStepped = 2; }
             tvBufferStart = 0;
+            tvStallArmNudge(5000, tvStallKey); // v249: nudge at ~15s (3s + 7s + 5s)
           }, 7000);
         }, wait);
       }
       function tvNoteBufferEnd() {
         if (tvStallTimer) { clearTimeout(tvStallTimer); tvStallTimer = null; }
         if (tvStallTimer2) { clearTimeout(tvStallTimer2); tvStallTimer2 = null; }
+        tvClearStallRecovery(); // v249: the stall is over — a later stall gets its own nudge + reload
         if (!tvBufferStart || !tvIsOn() || tvQualityManual || !playerPlayedOnce) { tvBufferStart = 0; tvStallStepped = 0; return; }
         var stallMs = Date.now() - tvBufferStart;
         tvBufferStart = 0;
@@ -13651,6 +13685,125 @@
         if (stallMs >= 10000) { var n2 = 2 - stepped; if (n2 > 0) tvStepDownQuality(n2); return; }
         if (stallMs >= 3000) { var n1 = 1 - stepped; if (n1 > 0) tvStepDownQuality(n1); return; }
         if (tvBufferStamps.length >= 2) tvStepDownQuality(1);
+      }
+      // v249: stall recovery — the step-downs are only a quality
+      // suggestion, and on an old TV WebView a wedged segment
+      // fetch never unsticks itself, so a stall that outlasts
+      // them needs a real kick. One nudge (a tiny seek forces a
+      // fresh segment fetch) and, if that fails, one reload at
+      // the same position. Never more than one of each per stall,
+      // never a loop: after the reload the only further step is a
+      // toast telling the viewer to press Play to retry.
+      function tvStallCurrentKey() { return playerCurrent ? (playerCurrent.id + ':' + playerCurrent.ep) : ''; }
+      function tvStallVideoId() {
+        var v = currentVideo();
+        if (!v) return '';
+        if (v.parts && v.parts.length) return v.parts[playerPartIndex] || v.parts[0];
+        return v.id || '';
+      }
+      function tvStallArmNudge(delay, key) {
+        if (tvStallTimer3) { clearTimeout(tvStallTimer3); tvStallTimer3 = null; }
+        tvStallTimer3 = setTimeout(function() {
+          tvStallTimer3 = null;
+          if (tvStallRecovered !== 0) return; // already nudged/reloaded this stall — never loop
+          if (!tvIsOn() || playerMode !== 'api' || !ytPlayer || !ytPlayerReady || !playerCurrent) return;
+          if (tvStallCurrentKey() !== key) return; // a different video loaded meanwhile
+          var st3 = '';
+          try { st3 = ytPlayer.getPlayerState(); } catch (e) {}
+          if (st3 !== window.YT.PlayerState.BUFFERING) return; // playing again — stall over
+          tvStallRecoverNudge();
+        }, delay);
+      }
+      function tvStallRecoverNudge() {
+        if (!tvIsOn() || playerMode !== 'api' || !ytPlayer || !ytPlayerReady || !playerCurrent) return false;
+        if (tvStallRecovered !== 0) return false;
+        var t = 0;
+        try { t = ytPlayer.getCurrentTime() || 0; } catch (e) {}
+        try { ytPlayer.seekTo(Math.max(0, t + 0.1), true); } catch (e) {}
+        try { ytPlayer.playVideo(); } catch (e) {}
+        tvStallRecovered = 1;
+        seekSettleUntil = Date.now() + 700; // the nudge is a seek — the watchdog gets the same grace period
+        toast('Buffering… retrying');
+        tvStallArmReload();
+        return true;
+      }
+      function tvStallArmReload() {
+        if (tvStallTimer4) { clearTimeout(tvStallTimer4); tvStallTimer4 = null; }
+        var key = tvStallCurrentKey();
+        var vid = tvStallVideoId();
+        tvStallTimer4 = setTimeout(function() {
+          tvStallTimer4 = null;
+          if (tvStallRecovered !== 1) return;
+          if (!tvIsOn() || playerMode !== 'api' || !ytPlayer || !ytPlayerReady || !playerCurrent) return;
+          if (tvStallCurrentKey() !== key) return; // a different video loaded meanwhile
+          var st = '';
+          try { st = ytPlayer.getPlayerState(); } catch (e) {}
+          if (st === window.YT.PlayerState.PLAYING) { tvStallRecovered = 0; return; } // playing again — stall over
+          var t = 0;
+          try { t = ytPlayer.getCurrentTime() || 0; } catch (e) {}
+          // Resume where it stopped, at the target quality — a
+          // manual pick is respected (tvQualityTarget returns it).
+          try { ytPlayer.loadVideoById({ videoId: vid, startSeconds: Math.max(0, t), suggestedQuality: tvQualityTarget() }); } catch (e2) {}
+          tvStallRecovered = 2;
+          tvStallArmSlowToast();
+        }, 10000);
+      }
+      function tvStallArmSlowToast() {
+        if (tvStallTimer5) { clearTimeout(tvStallTimer5); tvStallTimer5 = null; }
+        var key = tvStallCurrentKey();
+        tvStallTimer5 = setTimeout(function() {
+          tvStallTimer5 = null;
+          if (tvStallRecovered !== 2) return;
+          if (!tvIsOn() || !playerCurrent) return;
+          if (tvStallCurrentKey() !== key) return; // a different video loaded meanwhile
+          var st = '';
+          try { st = (ytPlayer && ytPlayer.getPlayerState) ? ytPlayer.getPlayerState() : ''; } catch (e) {}
+          if (st === window.YT.PlayerState.PLAYING) { tvStallRecovered = 0; return; } // playing again — stall over
+          toast('Connection too slow — press Play to retry');
+        }, 10000);
+      }
+      // v249: silent-stall watchdog — on some old TV WebViews the
+      // player stops advancing while the API state still says
+      // PLAYING, so no BUFFERING event ever fires and the stall
+      // timers never start. While playing, check every 5s whether
+      // currentTime moved; a frozen position is a stall and gets
+      // the same nudge-then-reload recovery. Never fires while
+      // paused (state is not PLAYING then), while seeking (the
+      // 700ms seek-settling window, plus a grace period), when
+      // the video ended, when a menu or the end screen is open,
+      // or when the player is closed (playerCurrent null).
+      function tvArmWatchdog() {
+        tvClearWatchdog();
+        if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady || !playerCurrent) return;
+        tvWatchdogLastTime = -1;
+        tvWatchdogLastSeen = 0;
+        tvWatchdogTimer = setInterval(function() {
+          if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady || !playerCurrent) return;
+          var st = '';
+          try { st = ytPlayer.getPlayerState(); } catch (e) {}
+          if (st !== window.YT.PlayerState.PLAYING) return; // paused / buffering / ended: the stall timers or tvResetStall own those
+          if (!playerEnd.hidden) return; // end screen up
+          if (playerQualityMenu.classList.contains('open') || playerSpeedMenu.classList.contains('open') || document.querySelector('.player-sleep-menu.open')) return; // a menu is open
+          var t = -1;
+          try { t = ytPlayer.getCurrentTime(); } catch (e) {}
+          if (t < 0) return;
+          var now = Date.now();
+          if (now < seekSettleUntil + 500) { tvWatchdogLastTime = t; tvWatchdogLastSeen = now; return; } // a seek just happened — grace period
+          if (tvWatchdogLastTime < 0) { tvWatchdogLastTime = t; tvWatchdogLastSeen = now; return; }
+          if (t - tvWatchdogLastTime > 0.25) {
+            // Advancing — a stall that ended on its own: cancel
+            // any pending reload and give the next stall a fresh
+            // recovery budget.
+            tvWatchdogLastTime = t; tvWatchdogLastSeen = now;
+            if (tvStallTimer4) { clearTimeout(tvStallTimer4); tvStallTimer4 = null; }
+            if (tvStallTimer5) { clearTimeout(tvStallTimer5); tvStallTimer5 = null; }
+            tvStallRecovered = 0;
+            return;
+          }
+          // Frozen for a full 5s window while PLAYING — a silent stall.
+          tvWatchdogLastTime = t; tvWatchdogLastSeen = now;
+          if (tvStallRecovered === 0) tvStallRecoverNudge();
+        }, 5000);
       }
       // v89: step UP after 60s of smooth playback — the mirror of
       // the step-down. A low start (from the quality memory, or
@@ -14152,6 +14305,7 @@
         // previous video does not carry over.
         playerPlayedOnce = false;
         captionsNoTrackToasted = false; // v81: the "no subtitles" toast may fire again for the new video
+        captionsApplied = false; captionsRetryCount = 0; // v249: fresh caption attempt for the new video
         tvResetStall();
         playerWrap.classList.remove('player-fallback');
         playerFrame.style.display = 'none';
@@ -14241,6 +14395,8 @@
               tvNoteBufferEnd();
               playerPlayedOnce = true;
               tvArmStepUp(); // v89: 60s of smooth playback from here steps up one rung toward 720p
+              tvArmWatchdog(); // v249: watch for silent stalls (frozen currentTime while PLAYING)
+              if (captionsOn && !captionsApplied && !captionsRetryTimer) applyCaptions(); // v249: the caption track list may only appear once playback starts — re-try it here
               // If the onReady seek did not take (video had not cued
               // yet), seek once now from the saved position.
               if (playerResumePending > 0) {
@@ -14488,12 +14644,18 @@
       // silently fail. Now the code reads the video's real caption
       // track list and picks the best one — English first, else
       // the first available track (including auto-captions) — and
-      // retries once after a short delay if the list is not ready
-      // yet. If the video has no captions at all, a toast says so
+      // retries up to 3 times (1.2s, then +2s, then +3s) if the
+      // list is not ready yet. On a slow TV WebView the first
+      // attempts can all miss the track list, so only after the
+      // last retry fails is the video declared subtitle-free.
+      // If the video has no captions at all, a toast says so
       // instead of silently doing nothing.
       var captionsOn = false;
       var captionsRetryTimer = null;
       var captionsNoTrackToasted = false; // toast once per video
+      var captionsApplied = false; // v249: a track was successfully applied for this video
+      var captionsRetryCount = 0; // v249: retries used for this video (max 3)
+      var CAPTIONS_RETRY_DELAYS = [1200, 2000, 3000]; // v249: backoff between caption retries
       function pickCaptionTrack() {
         var list = null;
         try { list = ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
@@ -14513,12 +14675,18 @@
           var track = pickCaptionTrack();
           if (track) {
             try { ytPlayer.setOption('captions', 'track', { languageCode: track.languageCode }); } catch (e2) {}
+            captionsApplied = true; // v249: a track is on for this video
             return;
           }
-          // Track list not ready yet (module still loading): try
-          // once more shortly after; if the video truly has no
-          // captions, say so instead of silently doing nothing.
+          // Track list not ready yet (module still loading): retry
+          // up to 3 times — 1.2s, then +2s, then +3s. On a slow
+          // TV WebView the first attempts can all miss the list
+          // (this video has only auto-generated en-GB captions,
+          // which appear late); only after the last retry fails is
+          // the video declared subtitle-free.
           var vid = playerCurrent ? (playerCurrent.id + ':' + playerCurrent.ep) : '';
+          var delay = CAPTIONS_RETRY_DELAYS[Math.min(captionsRetryCount, CAPTIONS_RETRY_DELAYS.length - 1)];
+          captionsRetryCount++;
           captionsRetryTimer = setTimeout(function() {
             captionsRetryTimer = null;
             if (!captionsOn || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
@@ -14526,13 +14694,15 @@
             if (now !== vid) return; // a different episode loaded meanwhile
             var t2 = null;
             try { ytPlayer.loadModule('captions'); t2 = pickCaptionTrack(); } catch (e3) {}
-            if (t2) { try { ytPlayer.setOption('captions', 'track', { languageCode: t2.languageCode }); } catch (e4) {} return; }
+            if (t2) { try { ytPlayer.setOption('captions', 'track', { languageCode: t2.languageCode }); } catch (e4) {} captionsApplied = true; return; }
+            if (captionsRetryCount < CAPTIONS_RETRY_DELAYS.length) { applyCaptions(); return; } // v249: try again
             if (!captionsNoTrackToasted) { captionsNoTrackToasted = true; toast('No subtitles available for this video'); }
-          }, 1200);
+          }, delay);
         } catch (e) {}
       }
       function setCaptions(on) {
         captionsOn = on;
+        if (on) { captionsApplied = false; captionsRetryCount = 0; } // v249: toggling CC back on restarts the retry budget
         playerCcBtn.classList.toggle('is-active', on);
         playerCcBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
         applyCaptions();
