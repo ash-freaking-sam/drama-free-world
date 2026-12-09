@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '217';
+      window.__APP_VERSION__ = '218';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2335,7 +2335,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">210 dramas</span>
+            <span id="statTotal">211 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2390,6 +2390,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab-btn" data-section="matthatter" onclick="goSection('matthatter')">Matt Hatter</button>
         <button class="tab" role="tab" aria-selected="false" data-section="doraexplorer" type="button">Dora the Explorer</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="adventuretime" type="button">Adventure Time</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3008,6 +3009,8 @@
         { id:'matt-hatter-chronicles', title:'Matt Hatter Chronicles', section:'matthatter', year:2011, rating:6.8, episodes:52, runtime:'22 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'matt hatter chronicles matt roxie gomez tenoroc multiverse coronet theatre villains cartoon network', grad:'linear-gradient(150deg,#450a0a,#b91c1c 55%,#f59e0b)', syn:'Schoolboy Matt Hatter discovers his family guards a gateway to the Multiverse at London\u2019s Coronet theatre \u2014 and with friends Roxie and Gomez he must recapture the movie villains who escape through it, before Lord Tenoroc uses them to take over the world.', note:'Fan upload \u2014 no official full episodes on YouTube (the official Platinum Films channel posts only teasers and short edits). All 52 episodes from the fan channel "Matt Hatter Chronicles - HD ENGLISH". Sami tap-tested EP1: plays in Bangladesh.' },
         // v217: Dora the Explorer — Sami asked to add it (2026-12-09 08:11 +06) and chose the 32-episode partial explicitly ("32 ta add koro", 2026-12-09 08:19 +06). American educational preschool series, Nickelodeon / Nick Jr., 2000–2019, 8 seasons, 177 episodes total. Official "Dora & Friends" channel holds only 32 individual full episodes (S2 2/26, S4 7/27, S5 4/21, S6 4/18, S7 8/19, S8 7/20; S1 and S3 have none), all 32 oEmbed-verified at build time (32/32, 0 failures, author "Dora & Friends"). Keys 1-32 map to canonical season/episode numbers (see epLabel). BD-proven by public availability (no geo error on S2E06 + S8E19). Hindi run NOT addable (0 official full episodes). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Rating 4.5 IMDb (researched, ~10,400 votes; IMDb's own page returned 202 bot-gate at build time, same as v216; TVMaze 4.7, id 6489; TMDB 7.3, id 79). Poster: official TVMaze key art 448/1121183.jpg (1280x1920, Dora + Boots + Map + Swiper, Nickelodeon logo intact), resized 2:3 to 500x750 + thumb 280x420, visually verified. Deployed under the id-based name dora-the-explorer.jpg (the v179/v181 lesson).
         { id:'dora-the-explorer', title:'Dora the Explorer', section:'doraexplorer', year:2000, rating:4.5, episodes:32, runtime:'23 min', genres:['Animation','Adventure','Educational'], keywords:'dora the explorer dora boots swiper map backpack diego nick jr nickelodeon preschool', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#f472b6)', syn:'Dora, a seven-year-old explorer, sets off on adventures with her monkey friend Boots, her talking Map and her Backpack \u2014 solving puzzles, singing songs and asking viewers for help along the way, while Swiper the fox tries to swipe their things.', note:'Only 32 of 177 episodes are on YouTube so far \u2014 Season 1 and Season 3 are missing entirely, and the other seasons are partial (S2 2, S4 7, S5 4, S6 4, S7 8, S8 7). (Official English full episodes from Dora & Friends\u2019 YouTube channel; Sami chose to add the partial now.)' },
+        // v218: Adventure Time — Sami chose it from the Cartoon Network sweep shortlist ("Adventure Time", 2026-12-09 09:09 +06) with honest counts. American animated fantasy series, Cartoon Network, 2010–2018, 10 seasons, 283 episodes total, ~11 min each. Official @AdventureTime channel holds only 18 individual full episodes (S1 1, S2 2, S3 2, S4 2, S5 2, S6 2, S7 1, S8 2, S9 2, S10 2), all 18 oEmbed-verified fresh at build time (18/18, 0 failures, author "Adventure Time"). NOTE: the sweep research claimed 19 — the 19th oEmbed entry is "Cursed Words" (otb5lIWGSiM), the 2025 Side Quests spin-off, NOT part of the 283-episode original run; excluded, and the build count is 18, not 19. Keys 1-18 map to canonical season/episode numbers (see epLabel): key 1 = S1E25 "His Hero", key 18 = S10E12 "Gumbaldia". S1E1 is NOT available; earliest available single is S1E25. 10 two-episode compilations on the channel are NOT mappable and were excluded. BD-proven by public availability (no geo error on S1E25 from the US VM). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Rating 8.6 IMDb (researched; IMDb's own page returned 202 bot-gate at build time, same as v216/v217; TMDB 8.5, id 15260; TVMaze id 290). Poster: official TVMaze key art 1/4898.jpg (Finn + Jake + Princess Bubblegum + Lady Rainicorn + BMO + Lumpy Space Princess, 497x750), resized 2:3 to 500x750 + thumb 280x420, visually verified. Deployed under the id-based name adventure-time.jpg (the v179/v181 lesson).
+        { id:'adventure-time', title:'Adventure Time', section:'adventuretime', year:2010, rating:8.6, episodes:18, runtime:'11 min', genres:['Animation','Adventure','Fantasy'], keywords:'adventure time finn jake princess bubblegum marceline ice king bmo lady rainicorn cartoon network', grad:'linear-gradient(150deg,#0369a1,#38bdf8 55%,#86efac)', syn:'Finn the human and Jake the dog \u2014 best friends in the post-apocalyptic Land of Ooo \u2014 go on surreal adventures, battle the Ice King, hang out with Princess Bubblegum and Marceline, and grow up one quest at a time.', note:'Only 18 of 283 episodes are on YouTube so far \u2014 the official Adventure Time channel has posted one or two full episodes per season (S1 1, S2 2, S3 2, S4 2, S5 2, S6 2, S7 1, S8 2, S9 2, S10 2). (Official English full episodes from the Adventure Time YouTube channel; Sami chose to add the partial now.)' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -3104,7 +3107,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3526,6 +3529,17 @@
           var dm = dora[ep-1];
           return 'S' + dm[0] + ' EP' + (dm[1] < 10 ? '0' + dm[1] : '' + dm[1]);
         }
+        // v218: Adventure Time — keys are contiguous 1-18 but the
+        // real episode numbers are gapped (only 18 of 283 are public:
+        // S1 1, S2 2, S3 2, S4 2, S5 2, S6 2, S7 1, S8 2, S9 2, S10 2),
+        // so map keys to real season/episode numbers (Art Attack /
+        // Hannah Montana / Dora pattern). S9E14 "Three Buckets" and
+        // S10E12 "Gumbaldia" use official numbering.
+        if (d && d.id === 'adventure-time') {
+          var at = [[1,25],[2,3],[2,26],[3,1],[3,25],[4,2],[4,26],[5,1],[5,49],[6,1],[6,43],[7,1],[8,1],[8,27],[9,1],[9,14],[10,1],[10,12]];
+          var am = at[ep-1];
+          return 'S' + am[0] + ' EP' + (am[1] < 10 ? '0' + am[1] : '' + am[1]);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3581,6 +3595,7 @@
         if (d && d.id === 'overlord') return epLabel(d, ep);
         if (d && d.id === 'matt-hatter-chronicles') return epLabel(d, ep);
         if (d && d.id === 'dora-the-explorer') return epLabel(d, ep);
+        if (d && d.id === 'adventure-time') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -12153,6 +12168,27 @@
           31: { id: 'sopPqpKgAnw', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 8 Episode 15' },
           32: { id: 'J4m3kjE2gUg', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 8 Episode 19' }
         },
+        'adventure-time': {
+          // v218: Adventure Time (2010-2018) — Sami chose it from the Cartoon Network sweep shortlist ("Adventure Time", 2026-12-09 09:09 +06) with honest counts. Official @AdventureTime channel holds only 18 individual full episodes of 283: S1 1, S2 2, S3 2, S4 2, S5 2, S6 2, S7 1, S8 2, S9 2, S10 2. All 18 IDs oEmbed-verified fresh at build time (18/18, 0 failures, author "Adventure Time", title carries matching episode title/season). The sweep research claimed 19 — the 19th oEmbed entry is "Cursed Words" (otb5lIWGSiM), the 2025 Side Quests spin-off, NOT the original run; excluded. Keys 1-18 map to canonical season/episode numbers (see epLabel): key 1 = S1E25 "His Hero", key 18 = S10E12 "Gumbaldia". S1E1 is NOT available. 10 two-episode compilations NOT mapped. BD-proven by public availability (no geo error on S1E25). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: 'FE3gnqyxrmE', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 1 Episode 25' },
+          2: { id: 'vtfkWKGzvww', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 2 Episode 3' },
+          3: { id: 'I4zA4x5wL7E', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 2 Episode 26' },
+          4: { id: '5rbIFP5D_qY', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 3 Episode 1' },
+          5: { id: 'YxUZ0XVgqhE', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 3 Episode 25' },
+          6: { id: 'Ugc3nt6hfu4', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 4 Episode 2' },
+          7: { id: 'MngI0m2WbbU', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 4 Episode 26' },
+          8: { id: 'fiXkapA84V0', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 5 Episode 1' },
+          9: { id: 'IF4wFIg_Uw8', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 5 Episode 49' },
+          10: { id: 'GdGEWUhzWuY', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 6 Episode 1' },
+          11: { id: 'PrQ0wewUYUo', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 6 Episode 43' },
+          12: { id: 'baJuThktd2I', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 7 Episode 1' },
+          13: { id: 'l81ovRlUuIs', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 8 Episode 1' },
+          14: { id: 'IDGu2UhaGAE', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 8 Episode 27' },
+          15: { id: 'IDA-mDdgTZM', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 9 Episode 1' },
+          16: { id: 'f0GtR9R4b7k', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 9 Episode 14' },
+          17: { id: 'Vl0_qR9L7eg', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 10 Episode 1' },
+          18: { id: 'Wi8QGu28HlU', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 10 Episode 12' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -14299,6 +14335,7 @@
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Matt Hatter Chronicles', list.filter(function(d){ return d.section==='matthatter'; }), 'matthatter');
           html += catBlock('Dora the Explorer', list.filter(function(d){ return d.section==='doraexplorer'; }), 'doraexplorer');
+          html += catBlock('Adventure Time', list.filter(function(d){ return d.section==='adventuretime'; }), 'adventuretime');
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }), null, 'jpmovies');
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.', 'beyblade');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.', 'doraemon');
