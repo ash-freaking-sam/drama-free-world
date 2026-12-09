@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '270';
+      window.__APP_VERSION__ = '271';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2348,7 +2348,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">244 dramas</span>
+            <span id="statTotal">250 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2411,6 +2411,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="adventuretime" type="button">Adventure Time</button>
         <button class="tab" role="tab" aria-selected="false" data-section="dcmetalforce" type="button">DC Metal Force</button>
         <button class="tab" role="tab" aria-selected="false" data-section="ultraman" type="button">Ultraman</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="kamenriderzeztz" type="button">Kamen Rider ZEZTZ</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3096,7 +3097,19 @@
         // v270: Power Rangers Operation Overdrive (2007, 15th season) — Sami chose it from the tokusatsu Top 8 (2026-12-10 01:31 +06, "Operation Overdrive / Mighty Morphin / Ultraman Z"), then dropped Mighty Morphin ("Mighty Morphin baad / Baki 2 ta add"). 32/32 official full episodes on Power Rangers Official (S15 E01-E32, all 22:37). All 32 IDs oEmbed-verified at build time (32/32, 0 failures, author "Power Rangers Official", title carries matching E-number) + yt-dlp spot checks (EP1/EP16/EP32: age 0, embed True, 1356s). Keys 1-32 = E01-E32. E20-E21 is "Once a Ranger", the 15th-anniversary team-up. Rating 5.5 IMDb. Geo: NOT tap-tested by Sami before build — he chose "add" after being sent the EP1 link; ask him to tap-test EP1 fTWlez1KAg8 on phone/TV. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Poster: official S15 key art (Power Rangers site, 1920x1081 — all 5 core Rangers + OPERATION OVERDRIVE logo), 2:3 blurred-fill rebuild, visually verified.
         { id:'power-rangers-operation-overdrive', title:'Power Rangers Operation Overdrive', section:'prangers', year:2007, rating:5.5, episodes:32, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], keywords:'power rangers operation overdrive mack ronny will rose dax tyzonn mercury ranger corona aurora drivemax megazord once a ranger boukenger', grad:'linear-gradient(150deg,#7f1d1d,#b91c1c 55%,#f59e0b)', syn:'Mack Hartford and four young adventurers become the Operation Overdrive Rangers, hunting the Corona Aurora jewels before Flurious, Moltor, Kamdor and Miratrix can use them to rule the world. The 15th Power Rangers season — includes "Once a Ranger", the 15th-anniversary team-up of past Rangers.', free:'Complete season 32/32 free in full on Power Rangers\u2019 official YouTube channel — original English audio. Includes \u2018Once a Ranger\u2019, the 15th-anniversary team-up of past Rangers.' },
         // v270: Ultraman Z (2020) — Sami chose it from the tokusatsu Top 8 (2026-12-10 01:31 +06). 25/25 official full episodes, ENGLISH DUB, on ULTRAMAN OFFICIAL by TSUBURAYA PROD. All 25 IDs oEmbed-verified at build time (25/25, 0 failures, author "ウルトラマン公式 ULTRAMAN OFFICIAL by TSUBURAYA PROD.", title carries matching Episode number) + yt-dlp spot checks (EP1/EP15/EP25: age 0, embed True, 25-27 min). Keys 1-25 = EP01-25. Rating 8.0 IMDb. Geo: NOT tap-tested by Sami before build — ask him to tap-test EP1 LsyN1h-0JIE on phone/TV. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Own new section 'ultraman' (SECTION_NAMES + tab button added). Poster: official Tsuburaya poster from m-78.jp (780x1100 — Ultraman Z + Geed + Haruki with Z Riser, ULTRAMAN Z logo), center-cropped to 2:3, visually verified.
-        { id:'ultraman-z', title:'Ultraman Z', section:'ultraman', year:2020, rating:8.0, episodes:25, runtime:'25 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'ultraman z haruki natsukawa zet zeta riser geed zero beliarok sevenger windom king joe storage tsuburaya', grad:'linear-gradient(150deg,#0c4a6e,#0284c7 55%,#7dd3fc)', syn:'Haruki Natsukawa, a pilot of the anti-monster robot unit STORAGE, bonds with the young Ultra warrior Z — together they fight giant monsters with the Z Riser and the powers of past Ultras. English dub, official Tsuburaya upload.', free:'Complete series 25/25 free in full on ULTRAMAN OFFICIAL by TSUBURAYA PROD.\u2019s YouTube channel — official English dub.' }
+        { id:'ultraman-z', title:'Ultraman Z', section:'ultraman', year:2020, rating:8.0, episodes:25, runtime:'25 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'ultraman z haruki natsukawa zet zeta riser geed zero beliarok sevenger windom king joe storage tsuburaya', grad:'linear-gradient(150deg,#0c4a6e,#0284c7 55%,#7dd3fc)', syn:'Haruki Natsukawa, a pilot of the anti-monster robot unit STORAGE, bonds with the young Ultra warrior Z — together they fight giant monsters with the Z Riser and the powers of past Ultras. English dub, official Tsuburaya upload.', free:'Complete series 25/25 free in full on ULTRAMAN OFFICIAL by TSUBURAYA PROD.\u2019s YouTube channel — official English dub.' },
+        // v271: Ultraman Arc (2024) — Sami chose it from the tokusatsu round-2 (newer shows) list (2026-12-10 01:39 +06, "6 number baad diye shob add deo" — #6 Mega Monster Battle movie EXCLUDED, Sami tap-tested it "play hoyna"). 25/25 official full episodes, ENGLISH DUB, on ULTRAMAN Official English Channel. All 25 IDs oEmbed-verified at build time (25/25, 0 failures, author "ULTRAMAN Official English Channel") + yt-dlp spot checks (EP1/EP15/EP25: age 0, embed True, ~25 min). Keys 1-25 = EP01-25. Rating 6.8 IMDb. Geo: NOT tap-tested by Sami before build — ask him to tap-test EP1 CSN9lJJZflc on phone/TV. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Own section 'ultraman' (shared with Ultraman Z). Poster: official English poster (Kaiju United / Tsuburaya — Ultraman Arc + Yuma, ULTRAMAN ARC logo in English), 2:3 blurred-fill rebuild, visually verified.
+        { id:'ultraman-arc', title:'Ultraman Arc', section:'ultraman', year:2024, rating:6.8, episodes:25, runtime:'25 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'ultraman arc yuma hize skip kaiju imagination arc cube tsuburaya english dub', grad:'linear-gradient(150deg,#1e3a8a,#2563eb 55%,#93c5fd)', syn:'Yuma Hize, a young investigator at SKIP, unites with the giant of light Ultraman Arc to protect Hoshimoto City from kaiju — guided by the power of imagination. English dub, official Tsuburaya upload.', free:'Complete series 25/25 free in full on ULTRAMAN Official English Channel — official English dub.' },
+        // v271: Ultraman Regulos (2023) — Sami chose it from the tokusatsu round-2 list. 6/6 official full episodes + First Mission Vol 1 & 2 (bonus prequel, keys 7-8), on ULTRAMAN OFFICIAL by TSUBURAYA PROD. (JPN/ENG audio + multi-language subs). All 8 IDs oEmbed-verified at build time (8/8, 0 failures, author "ウルトラマン公式 ULTRAMAN OFFICIAL by TSUBURAYA PROD.") + yt-dlp spot checks (EP1/EP6/FM Vol 1: age 0, embed True, 14-17 min). Keys 1-6 = EP1-6, keys 7-8 = First Mission Vol 1-2 (see epLabel). Rating 7.8 IMDb. Geo: NOT tap-tested by Sami before build — ask him to tap-test EP1 TNFdiF0Uldw on phone/TV. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Own section 'ultraman'. Poster: official Tsuburaya character poster (tf-ei.com — Regulos front and centre, REGULOS in English), center-cropped to 2:3, visually verified.
+        { id:'ultraman-regulos', title:'Ultraman Regulos', section:'ultraman', year:2023, rating:7.8, episodes:8, runtime:'15 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'ultraman regulos cosmo beast d60 leo astra dias tsuburaya first mission', grad:'linear-gradient(150deg,#450a0a,#b91c1c 55%,#f87171)', syn:'Ultraman Regulos, a warrior trained in the Cosmo Beast fighting style on planet D60, battles across the galaxy — including the two-part First Mission prequel.', free:'All 6 episodes plus First Mission Vol 1 & 2 free in full on ULTRAMAN OFFICIAL by TSUBURAYA PROD. — JPN/ENG audio with multi-language subtitles.' },
+        // v271: Kamen Rider ZEZTZ (2025) — Sami chose it from the tokusatsu round-2 list. 50/50 official full episodes, JP + EN subs, on TOEI TOKUSATSU WORLD OFFICIAL. All 50 IDs oEmbed-verified at build time (50/50, 0 failures, author "TOEI TOKUSATSU WORLD OFFICIAL") + yt-dlp spot checks (EP1/EP25/EP50: age 0, embed True, ~23:30). Playlist has 52 items = #1-#50 + 2 OP theme videos — OP videos NOT mapped. Keys 1-50 = #1-#50. Rating 8.0 IMDb (540 votes). Geo: NOT tap-tested by Sami before build — ask him to tap-test EP1 vekeGIFDFTk on phone/TV. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Own new section 'kamenriderzeztz' (SECTION_NAMES + tab button added). Poster: official Toei poster (TMDB original — Kamen Rider ZEZTZ centre, KAMEN RIDER ZEZTZ logo in English; small Chinese tagline mid-poster), resized 2:3, visually verified.
+        { id:'kamen-rider-zeztz', title:'Kamen Rider ZEZTZ', section:'kamenriderzeztz', year:2025, rating:8.0, episodes:50, runtime:'24 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'kamen rider zeztz baku yorozu dreams nightmare code zero nem zeztz driver capsem toei', grad:'linear-gradient(150deg,#052e16,#16a34a 55%,#fb7185)', syn:'Baku Yorozu, a young man who can control his own dreams, becomes a secret agent in the dream world — and with the Zeztz Driver he transforms into Kamen Rider ZEZTZ to stop the Nightmares from invading reality. Japanese audio with English subtitles.', free:'Complete series 50/50 free in full on TOEI TOKUSATSU WORLD OFFICIAL — Japanese audio with English subtitles.' },
+        // v271: Ultra Galaxy Fight: The Destined Crossroad (2022) — Sami chose it from the tokusatsu round-2 list. Prologue + 10/10 official full episodes, English dub, on ULTRAMAN OFFICIAL by TSUBURAYA PROD. All 11 IDs oEmbed-verified at build time (11/11, 0 failures, author "ウルトラマン公式 ULTRAMAN OFFICIAL by TSUBURAYA PROD.") + yt-dlp spot checks (Prologue/EP1/EP10: age 0, embed True, 13-23 min). Keys 1-10 = EP1-10, key 11 = Prologue (see epLabel). Rating 7.7 TMDB (9 votes; no solid IMDb). Geo: NOT tap-tested by Sami before build — ask him to tap-test EP1 VBNWaygImgA on phone/TV. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Own section 'ultraman'. Poster: official key art (TheTVDB — ULTRAMAN ULTRA GALAXY FIGHT THE DESTINED CROSSROAD in English), center-cropped to 2:3, visually verified.
+        { id:'ultra-galaxy-fight-destined-crossroad', title:'Ultra Galaxy Fight: The Destined Crossroad', section:'ultraman', year:2022, rating:7.7, episodes:11, runtime:'15 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'ultra galaxy fight destined crossroad ultraman zero ribut regulos absolutians tsuburaya english dub', grad:'linear-gradient(150deg,#1e1b4b,#7c3aed 55%,#c4b5fd)', syn:'The Absolutians threaten the Ultra universe — Ultraman Zero, Ribut, Regulos and heroes from every star unite for the final battle. Prologue + 10 episodes, official English dub.', free:'Prologue + all 10 episodes free in full on ULTRAMAN OFFICIAL by TSUBURAYA PROD. — official English dub.' },
+        // v271: Ultra Galaxy Fight: New Generation Heroes (2019) — Sami chose it from the tokusatsu round-2 list. 13/13 official full episodes, English dub, on ULTRAMAN OFFICIAL by TSUBURAYA PROD. — short episodes, ~4-6 min each. All 13 IDs oEmbed-verified at build time (13/13, 0 failures, author "ウルトラマン公式 ULTRAMAN OFFICIAL by TSUBURAYA PROD.") + yt-dlp spot checks (EP1/EP7/EP13: age 0, embed True, ~4-6 min). The 50:25 full compilation was NOT mapped as singles. Keys 1-13 = EP1-13. Rating 8.3 IMDb (86 votes). Geo: NOT tap-tested by Sami before build — ask him to tap-test EP1 Ou1276qvtcc on phone/TV. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Own section 'ultraman'. Poster: official key art (TMDB — ULTRAMAN ULTRA GALAXY FIGHT NEW GENERATION HEROES in English), resized 2:3, visually verified.
+        { id:'ultra-galaxy-fight-new-generation-heroes', title:'Ultra Galaxy Fight: New Generation Heroes', section:'ultraman', year:2019, rating:8.3, episodes:13, runtime:'5 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'ultra galaxy fight new generation heroes ultraman zero geed orb x ginga victory dark killer league of darkness tsuburaya english dub', grad:'linear-gradient(150deg,#451a03,#d97706 55%,#fcd34d)', syn:'The New Generation Ultras team up to fight the League of Darkness, led by Ultra Dark-Killer and his evil clones of the Ultras. Short 5-minute episodes, official English dub.', free:'Complete series 13/13 free in full on ULTRAMAN OFFICIAL by TSUBURAYA PROD. — official English dub.' },
+        // v271: Power Rangers Ninja Steel (2017) — Sami chose it from the tokusatsu round-2 list. PARTIAL 20/22 honest count: E03-E22 singles are official full episodes on Power Rangers Official; E01-E02 exist only as one 46:49 two-episode block (ltNaA1jAsoE) and an E01-E05 movie — neither mapped as singles. All 20 IDs oEmbed-verified at build time (20/20, 0 failures, author "Power Rangers Official", titles carry matching E-numbers) + yt-dlp spot checks (E03/E12/E22: age 0, embed True, ~23 min). Keys 1-20 = E03-E22 (see epLabel). Rating 5.7 IMDb. Geo: NOT tap-tested by Sami before build — ask him to tap-test E03 h2aJASev2nc on phone/TV. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool (mapped episodes only). Section 'prangers'. Poster: official Saban key art (all 5 Rangers + POWER RANGERS NINJA STEEL logo), WEBP converted, 2:3 blurred-fill rebuild, visually verified.
+        { id:'power-rangers-ninja-steel', title:'Power Rangers Ninja Steel', section:'prangers', year:2017, rating:5.7, episodes:20, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], keywords:'power rangers ninja steel brody sarah preston calvin hayley levi galvanax ninja power stars nexus prism', grad:'linear-gradient(150deg,#0f172a,#334155 55%,#f43f5e)', syn:'Five teens become the Ninja Steel Rangers, wielding Ninja Power Stars to fight the alien champion Galvanax and his warriors for the fate of Earth.', free:'20 of 22 episodes free in full on Power Rangers’ official YouTube channel — original English audio. EP1–EP2 exist only as a two-episode block and are not mapped.' }
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -3268,7 +3281,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3288,6 +3301,11 @@
         if (d && d.id === 'mr-bean' && ep === 15) return 'Special';
         if (d && d.id === 'power-rangers-megaforce' && (ep === 21 || ep === 22)) return 'Special';
         if (d && d.id === 'power-rangers-dino-fury' && (ep === 22 || ep === 23)) return 'Special';
+        // v271: Ultraman Regulos — keys 7-8 are the First Mission Vol 1 & 2 prequel videos, not Episodes 7-8.
+        if (d && d.id === 'ultraman-regulos' && ep === 7) return 'First Mission Vol 1';
+        if (d && d.id === 'ultraman-regulos' && ep === 8) return 'First Mission Vol 2';
+        // v271: Ultra Galaxy Fight: The Destined Crossroad — key 11 is the Prologue, not Episode 11.
+        if (d && d.id === 'ultra-galaxy-fight-destined-crossroad' && ep === 11) return 'Prologue';
         // v67: Art Attack — keys are contiguous 1-30 but the real
         // episode numbers are gapped (S1 only 8 of 26 are public,
         // S2 only 22 of 24), so map keys to real S1/S2 numbers.
@@ -3718,6 +3736,11 @@
           var n20 = ep <= 39 ? ep : ep - 39;
           return s20 + ' EP' + (n20 < 10 ? '0' + n20 : '' + n20);
         }
+        // v271: Power Rangers Ninja Steel — keys are contiguous 1-20 but the real episode numbers are E03-E22 (only 20 of 22 are public: E01-E02 exist only as a two-episode block), so map keys to real episode numbers (Dora / Adventure Time / DC Metal Force pattern). All S1.
+        if (d && d.id === 'power-rangers-ninja-steel') {
+          var nns = ep + 2;
+          return 'S1 EP' + (nns < 10 ? '0' + nns : '' + nns);
+        }
         // v260: Super Dragon Ball Heroes — keys 1-56 = real EP1-56,
         // grouped into 6 arcs as seasons (Prison Planet EP1-6,
         // Universal Conflict EP7-20, Universe Creation EP21-32,
@@ -3785,6 +3808,9 @@
         if (d && d.id === 'dora-the-explorer') return epLabel(d, ep);
         if (d && d.id === 'adventure-time') return epLabel(d, ep);
         if (d && d.id === 'dc-metal-force') return epLabel(d, ep);
+        if (d && d.id === 'power-rangers-ninja-steel') return epLabel(d, ep);
+        if (d && d.id === 'ultraman-regulos' && (ep === 7 || ep === 8)) return epLabel(d, ep);
+        if (d && d.id === 'ultra-galaxy-fight-destined-crossroad' && ep === 11) return epLabel(d, ep);
         if (d && d.id === 'lost-you-forever') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
@@ -13475,10 +13501,155 @@
           24: { id: 'Pd1o8_vH3_I', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 24' },
           25: { id: 'MthMU0fTQz4', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 25' }
         },
+        'ultraman-arc': {
+          // v271: Ultraman Arc (2024) — 25/25 official full episodes, ENGLISH DUB, on ULTRAMAN Official English Channel. All 25 IDs oEmbed-verified at build time (25/25, 0 failures). Keys 1-25 = EP01-25. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'CSN9lJJZflc', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 1' },
+          2: { id: '42GqVxoZkqs', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 2' },
+          3: { id: 'sB5S9mg5lP0', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 3' },
+          4: { id: 'f4m9x8XnFsU', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 4' },
+          5: { id: 'OnXIhyvrSCc', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 5' },
+          6: { id: 'E2QCoOqBlyY', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 6' },
+          7: { id: 'vn0OaqwXmy8', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 7' },
+          8: { id: 'XJltRbMTufc', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 8' },
+          9: { id: '644_SkFA_K8', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 9' },
+          10: { id: 'DU2WeHgqY7c', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 10' },
+          11: { id: 'sREZjfrIZ7s', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 11' },
+          12: { id: 'onK28-XYnIg', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 12' },
+          13: { id: 'DdbQd6u3SfY', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 13' },
+          14: { id: 'mw7vi3BFggE', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 14' },
+          15: { id: 'hTXZ9oPnb48', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 15' },
+          16: { id: 'SCqB3wpXw8k', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 16' },
+          17: { id: 'AAK81anwkRE', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 17' },
+          18: { id: 'NLfpuN3Q__0', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 18' },
+          19: { id: 'Uhvm2-WSZmA', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 19' },
+          20: { id: 'N6lJC6Piw5w', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 20' },
+          21: { id: 'DEP--VgxgZY', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 21' },
+          22: { id: 'bv3u_tadcC4', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 22' },
+          23: { id: 'DX749DBi6No', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 23' },
+          24: { id: 'b64hqlGq_Ec', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 24' },
+          25: { id: 'fsJx2xIJ15E', kind: 'full', label: 'ULTRAMAN Official English Channel · English Dub · Episode 25' }
+        },
+        'ultraman-regulos': {
+          // v271: Ultraman Regulos (2023) — 6/6 official full episodes + First Mission Vol 1 & 2 (keys 7-8), on ULTRAMAN OFFICIAL by TSUBURAYA PROD. All 8 IDs oEmbed-verified at build time (8/8, 0 failures). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'TNFdiF0Uldw', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · Episode 1' },
+          2: { id: 'vFoXOcWyPdw', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · Episode 2' },
+          3: { id: 'f1i5wu66mb8', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · Episode 3' },
+          4: { id: 'rn1Te2tSD-Y', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · Episode 4' },
+          5: { id: 'Dpk_mOUetf0', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · Episode 5' },
+          6: { id: 'vpjznpbD-aY', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · Episode 6' },
+          7: { id: '-l8RjZEFLEg', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · First Mission Vol 1' },
+          8: { id: 'zJOVL22MJfo', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · First Mission Vol 2' }
+        },
+        'kamen-rider-zeztz': {
+          // v271: Kamen Rider ZEZTZ (2025) — 50/50 official full episodes, JP + EN subs, on TOEI TOKUSATSU WORLD OFFICIAL. All 50 IDs oEmbed-verified at build time (50/50, 0 failures). The 2 OP theme videos from the playlist are NOT mapped. Keys 1-50 = #1-#50. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'vekeGIFDFTk', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 1' },
+          2: { id: 'hvpi0UKIedE', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 2' },
+          3: { id: 'rrecSDVCNQY', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 3' },
+          4: { id: 'FnsYgSAm_aE', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 4' },
+          5: { id: 'aVv2t5EHC78', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 5' },
+          6: { id: 'JTzBcSu8L8Y', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 6' },
+          7: { id: 'VMMoYLBQNu0', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 7' },
+          8: { id: '7_Zmd_55dmo', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 8' },
+          9: { id: 'z3t_rBD84Q0', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 9' },
+          10: { id: 'QugxpyujaKo', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 10' },
+          11: { id: 'UqErkcB-OXU', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 11' },
+          12: { id: 'wsPz6VE2tl4', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 12' },
+          13: { id: '_ZiYV3bgy6o', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 13' },
+          14: { id: 'UteGlfqoxDc', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 14' },
+          15: { id: '3gMYvNxAKKY', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 15' },
+          16: { id: 'DfwFjZt61EE', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 16' },
+          17: { id: '7lfNfCCSS1Q', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 17' },
+          18: { id: 'ut6KFxjg2O0', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 18' },
+          19: { id: 'taFkNxNGh0Y', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 19' },
+          20: { id: 'tVxhodOtWMI', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 20' },
+          21: { id: 'yzXUUv8mGCE', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 21' },
+          22: { id: 'TckEP28xKCk', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 22' },
+          23: { id: 'F_4XEt21Bgk', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 23' },
+          24: { id: 'Mozabjx74gM', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 24' },
+          25: { id: '9siZBbsVNpY', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 25' },
+          26: { id: 'Eu8NoHz0dtU', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 26' },
+          27: { id: 'mxlz508Kt68', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 27' },
+          28: { id: 'QYiAah8aVuw', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 28' },
+          29: { id: '3z4tT1hDro0', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 29' },
+          30: { id: 'YDG9tC0q6wc', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 30' },
+          31: { id: '547jvCuJAmc', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 31' },
+          32: { id: 'O4Wc5_iTtH0', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 32' },
+          33: { id: 't5Y8_GCEUn4', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 33' },
+          34: { id: '0pn85RGmPeQ', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 34' },
+          35: { id: 'zJco_48FxY0', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 35' },
+          36: { id: 'BNJVs5ZWIKk', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 36' },
+          37: { id: '35PffGxPc4A', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 37' },
+          38: { id: '5iNzVWOHnH4', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 38' },
+          39: { id: 'jC8141e8_Hk', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 39' },
+          40: { id: 'WmaBu23-nPQ', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 40' },
+          41: { id: 'qIUksLnRBsc', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 41' },
+          42: { id: 'G1h2MMarJS8', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 42' },
+          43: { id: '16N_SDXXG0E', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 43' },
+          44: { id: 'QVAGLKR80Ko', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 44' },
+          45: { id: 'XLtzvuVvWOU', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 45' },
+          46: { id: 'HDfglKrekTM', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 46' },
+          47: { id: 'xryxIHTZ3IA', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 47' },
+          48: { id: 'dOVpVmKXtS4', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 48' },
+          49: { id: 'RriwzfmoISU', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 49' },
+          50: { id: 'hyfSN78fsvo', kind: 'full', label: 'TOEI TOKUSATSU WORLD OFFICIAL · JP audio + EN subs · Episode 50' }
+        },
+        'ultra-galaxy-fight-destined-crossroad': {
+          // v271: Ultra Galaxy Fight: The Destined Crossroad (2022) — Prologue + 10/10 official full episodes, English dub, on ULTRAMAN OFFICIAL by TSUBURAYA PROD. All 11 IDs oEmbed-verified at build time (11/11, 0 failures). Keys 1-10 = EP1-10, key 11 = Prologue. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'VBNWaygImgA', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 1' },
+          2: { id: 'rK_hVlPEhho', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 2' },
+          3: { id: 'BECz2Ju7ZVQ', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 3' },
+          4: { id: 'bvpdK6aVxRU', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 4' },
+          5: { id: 'AOqkFblaV1A', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 5' },
+          6: { id: 'JKKVVPtYGF4', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 6' },
+          7: { id: '0swJCcmRc9Y', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 7' },
+          8: { id: 'hPwKvKDEc1s', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 8' },
+          9: { id: 'vfer0X7xnbc', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 9' },
+          10: { id: 'BBR5pZ9kPNc', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 10' },
+          11: { id: 'B-rdbV6U1z0', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Prologue' }
+        },
+        'ultra-galaxy-fight-new-generation-heroes': {
+          // v271: Ultra Galaxy Fight: New Generation Heroes (2019) — 13/13 official full episodes, English dub, on ULTRAMAN OFFICIAL by TSUBURAYA PROD. All 13 IDs oEmbed-verified at build time (13/13, 0 failures). The 50:25 full compilation was NOT mapped. Keys 1-13 = EP1-13. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool.
+          1: { id: 'Ou1276qvtcc', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 1' },
+          2: { id: 'LKT67F0DsxQ', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 2' },
+          3: { id: 'ufOna8z4MUg', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 3' },
+          4: { id: 'cBsdPxUZq4g', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 4' },
+          5: { id: 'rPVqt9JOZDg', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 5' },
+          6: { id: 'c_ASz77Cz2A', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 6' },
+          7: { id: 'LiYvKTKmtmU', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 7' },
+          8: { id: 'tzudFY8KQ-c', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 8' },
+          9: { id: 'vOrxccm_yvU', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 9' },
+          10: { id: '7fPsoWTR0K4', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 10' },
+          11: { id: 'c2L5fIpKdTY', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 11' },
+          12: { id: 'OJt-yeUsr90', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 12' },
+          13: { id: '5U6rDKGgqbk', kind: 'full', label: 'ULTRAMAN OFFICIAL by TSUBURAYA PROD. · English Dub · Episode 13' }
+        },
+        'power-rangers-ninja-steel': {
+          // v271: Power Rangers Ninja Steel (2017) — PARTIAL 20/22: E03-E22 singles, official, on Power Rangers Official. All 20 IDs oEmbed-verified at build time (20/20, 0 failures). E01-E02 only as a two-episode block — NOT mapped. Keys 1-20 = E03-E22 (see epLabel). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool (mapped episodes only).
+          1: { id: 'h2aJASev2nc', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          2: { id: 'o38P6LTlGlQ', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          3: { id: 'dV-X39_TSfY', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          4: { id: 'I4JMl3PmKCo', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          5: { id: 'VuMU2hUteg0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          6: { id: 't0qth03tHnE', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          7: { id: 'ne6efBTjA9g', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          8: { id: 'AlCIm1y2iLM', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          9: { id: 'AjcZLfqbW10', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          10: { id: 'umqSRonu1bw', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          11: { id: 'zXznYIlDW7k', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          12: { id: 'jOa2jS8BFJ0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          13: { id: 'mL6sHmTzkzs', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          14: { id: 'R-m_Y8iHYgc', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          15: { id: 'Ojwr3MRUtyc', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          16: { id: '6AWe9UMpMSE', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          17: { id: '9xm4_edpRh4', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          18: { id: 'uq0AwPapSQ0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          19: { id: 'aSd4f_F0Lko', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
+          20: { id: 'XcMEGgBWCRg', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' }
+        }
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
-      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force', 'martin-mystery', 'winx-club', 'assassination-classroom', 'one-punch-man', 'mob-psycho-100', 'overlord', 'tamons-b-side', 'takopis-original-sin', 'iroduku', 'ossan-newbie-adventurer', 'alderamin-on-the-sky', 'saiyuki-reload-zeroin', 'petals-of-reincarnation', 'classroom-of-a-black-cat-and-a-witch', 'moriarty-the-patriot', 'hyouka', 'beelzebub', 'school-babysitters', 'blast-of-tempest', 'dark-gathering', 'ushio-and-tora', 'welcome-to-the-outcasts-restaurant', 'campfire-cooking', 'skeleton-knight', 'easygoing-territory-defense', 'i-parry-everything', 'junji-ito-collection', 'appraiser-class', 'reborn-to-master-the-blade', 'dr-stone', 'wrong-way-to-use-healing-magic', 'the-unwanted-undead-adventurer', 'kemono-jihen', 'accel-world', 'sabikui-bisco', 'black-bullet', 'elaina', 'aquatope-on-white-sand', 'super-cub', 'cautious-hero', 'rooster-fighter', 'mao', 'beast-tamer', 'no-guns-life', 'made-in-abyss', 'that-time-i-got-reincarnated-as-a-slime', 'fairy-tail-100-years-quest', 'the-seven-deadly-sins', 'cells-at-work', 'sugar-apple-fairy-tale', 'goblin-slayer', 'the-genius-princes-guide', 'tearmoon-empire', 'talentless-nana', 'akame-ga-kill', 'the-double', 'ishq-murshid', 'mere-humsafar', 'classroom-of-the-elite', 'ascendance-of-a-bookworm', 'tada-never-falls-in-love', 'i-was-reincarnated-as-the-7th-prince', 'lost-you-forever', 'the-prisoner-of-beauty', 'blossoms-in-adversity', 'legend-of-zang-hai', 'amidst-a-snowstorm-of-love', 'love-of-the-divine-tree', 'my-journey-to-you', 'lighter-and-princess', 'time-and-him-are-just-right', 'skate-into-love', 'twelve-letters', 'when-we-were-young', 'a-river-runs-through-it', 'dont-disturb-my-study', 'my-calorie-boy', 'the-best-of-you-in-my-mind', 'my-huckleberry-friends', 'the-love-equations', 'stand-by-me', 'our-secret', 'my-fated-boy', 'the-heart-of-genius', 'first-romance', 'please-classmate', 'make-my-heart-smile', 'you-are-desire', 'binary-love', 'sweet-first-love', 'derailment', 'power-rangers-operation-overdrive', 'ultraman-z'];
+      var FULL_EPISODE_DRAMAS = ['hidden-love', 'the-untamed', 'nirvana-in-fire', 'go-ahead', 'love-o2o', 'go-go-squid', 'word-of-honor', 'you-are-my-glory', 'ashes-of-love', 'put-your-head-on-my-shoulder', 'a-love-so-beautiful', 'the-oath-of-love', 'the-brightest-star-in-the-sky', 'the-legend-of-anle', 'love-like-the-galaxy', 'immortal-samsara', 'the-long-ballad', 'joy-of-life', 'the-story-of-ming-lan', 'story-of-yanxi-palace', 'the-romance-of-tiger-and-rose', 'princess-agents', 'the-eternal-love', 'the-sword-and-the-brocade', 'the-kings-woman', 'the-legend-of-zhen-huan', 'ruyis-royal-love-in-the-palace', 'when-i-fly-towards-you', 'gen-z', 'maria-clara-at-ibarra', 'encantadia', 'black-rider', 'voltes-v-legacy', 'widows-war', 'humsafar', 'ehd-e-wafa', 'zindagi-gulzar-hai', 'parizaad', 'suno-chanda', 'yakeen-ka-safar', 'mere-paas-tum-ho', 'chupke-chupke', 'kabhi-main-kabhi-tum', 'secret-garden', 'tere-bin', 'eternal-love-of-dream', 'till-the-end-of-the-moon', 'i-hear-you', 'dating-in-the-kitchen', 'the-last-immortal', 'oh-my-emperor', 'prodigy-healer', 'love-better-than-immortality', 'a-female-student-arrives-at-the-imperial-college', 'please-feel-at-ease-mr-ling', 'where-the-mask-ends', 'power-rangers-samurai', 'power-rangers-super-samurai', 'power-rangers-dino-charge', 'power-rangers-dino-super-charge', 'power-rangers-spd', 'power-rangers-rpm', 'power-rangers-jungle-fury', 'power-rangers-mystic-force', 'power-rangers-megaforce', 'power-rangers-super-megaforce', 'monsuno-s1', 'monsuno-s2', 'pokemon-horizons', 'pokemon-xyz', 'pokemon-ultimate-journeys', 'pokemon-diamond-and-pearl', 'pokemon-indigo-league', 'pokemon-orange-islands', 'pokemon-xy-kalos-quest', 'mr-bean', 'supa-strikas-s1', 'supa-strikas-s2', 'supa-strikas-s3', 'supa-strikas-s4', 'supa-strikas-s5', 'supa-strikas-s6', 'supa-strikas-s7', 'wizards-of-waverly-place', 'paddle-pop-kombatei', 'paddle-pop-elemagika', 'paddle-pop-begins', 'paddle-pop-dinoterra', 'paddle-pop-magilika', 'blue-lock', 'jujutsu-kaisen', 'my-hero-academia', 'you-and-i-are-polar-opposites', 'spy-x-family', 'dan-da-dan', 'attack-on-titan', 'scooby-doo-mystery-incorporated', 'phineas-and-ferb', 'ultimate-spider-man', 'fairy-tail', 'hunter-x-hunter', 'tokyo-revengers', 'mushoku-tensei', 'zom-100', 'ragna-crimson', 'iruma-kun', 'avengers-assemble', 'hulk-smash', 'earths-mightiest-heroes', 'sonic-boom', 'rimba-racer', 'galactik-football', 'power-rangers-wild-force', 'martin-mystery', 'winx-club', 'assassination-classroom', 'one-punch-man', 'mob-psycho-100', 'overlord', 'tamons-b-side', 'takopis-original-sin', 'iroduku', 'ossan-newbie-adventurer', 'alderamin-on-the-sky', 'saiyuki-reload-zeroin', 'petals-of-reincarnation', 'classroom-of-a-black-cat-and-a-witch', 'moriarty-the-patriot', 'hyouka', 'beelzebub', 'school-babysitters', 'blast-of-tempest', 'dark-gathering', 'ushio-and-tora', 'welcome-to-the-outcasts-restaurant', 'campfire-cooking', 'skeleton-knight', 'easygoing-territory-defense', 'i-parry-everything', 'junji-ito-collection', 'appraiser-class', 'reborn-to-master-the-blade', 'dr-stone', 'wrong-way-to-use-healing-magic', 'the-unwanted-undead-adventurer', 'kemono-jihen', 'accel-world', 'sabikui-bisco', 'black-bullet', 'elaina', 'aquatope-on-white-sand', 'super-cub', 'cautious-hero', 'rooster-fighter', 'mao', 'beast-tamer', 'no-guns-life', 'made-in-abyss', 'that-time-i-got-reincarnated-as-a-slime', 'fairy-tail-100-years-quest', 'the-seven-deadly-sins', 'cells-at-work', 'sugar-apple-fairy-tale', 'goblin-slayer', 'the-genius-princes-guide', 'tearmoon-empire', 'talentless-nana', 'akame-ga-kill', 'the-double', 'ishq-murshid', 'mere-humsafar', 'classroom-of-the-elite', 'ascendance-of-a-bookworm', 'tada-never-falls-in-love', 'i-was-reincarnated-as-the-7th-prince', 'lost-you-forever', 'the-prisoner-of-beauty', 'blossoms-in-adversity', 'legend-of-zang-hai', 'amidst-a-snowstorm-of-love', 'love-of-the-divine-tree', 'my-journey-to-you', 'lighter-and-princess', 'time-and-him-are-just-right', 'skate-into-love', 'twelve-letters', 'when-we-were-young', 'a-river-runs-through-it', 'dont-disturb-my-study', 'my-calorie-boy', 'the-best-of-you-in-my-mind', 'my-huckleberry-friends', 'the-love-equations', 'stand-by-me', 'our-secret', 'my-fated-boy', 'the-heart-of-genius', 'first-romance', 'please-classmate', 'make-my-heart-smile', 'you-are-desire', 'binary-love', 'sweet-first-love', 'derailment', 'power-rangers-operation-overdrive', 'ultraman-z', 'ultraman-arc', 'ultraman-regulos', 'kamen-rider-zeztz', 'ultra-galaxy-fight-destined-crossroad', 'ultra-galaxy-fight-new-generation-heroes', 'power-rangers-ninja-steel'];
 
       // ---------- Custom player (v23) ----------
       // The video stream still comes from official YouTube (the only
