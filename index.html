@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '252';
+      window.__APP_VERSION__ = '253';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -13545,12 +13545,14 @@
       var tvStallTimer = null; // v87: fires if one stall lasts more than ~1.5s (v250: was ~3s)
       var tvStallTimer2 = null; // v87: fires if one stall lasts more than ~5s total (v250: was ~10s) — steps down a second rung
       var tvStallStepped = 0; // v87: rungs already stepped down for the current stall
-      var tvStallTimer3 = null; // v249: fires ~15s into a stall — seek nudge to unstick a wedged segment fetch
-      var tvStallTimer4 = null; // v249: fires ~10s after the nudge — reload the same video at the current time
+      var tvStallTimer3 = null; // v254: fires ~5s into a stall — seek nudge to unstick a wedged segment fetch (was ~12s)
+      var tvStallTimer4 = null; // v254: fires ~4s after the nudge — reload the same video at the current time (was 8s)
       var tvStallTimer5 = null; // v249: fires ~10s after the reload — "connection too slow" toast, then stop (never loops)
       var tvStallRecovered = 0; // v249: recovery already done for the current stall — 0 none, 1 nudged, 2 reloaded; reset when playback resumes or the video changes
+      var tvStallNudgeTime = -1; // v254: currentTime the nudge sought to — the reload stands down on PLAYING only if playback moved past this
+      var tvStallReloadTime = -1; // v254: startSeconds the reload resumed from — the slow toast stands down on PLAYING only if playback moved past this
       var tvStallKey = ''; // v249: drama:episode the stall timers belong to — a timer never fires for another video
-      var tvWatchdogTimer = null; // v249: 5s interval watching currentTime while PLAYING (silent stalls)
+      var tvWatchdogTimer = null; // v254: 4s interval watching currentTime while PLAYING (silent stalls; was 5s)
       var tvWatchdogLastTime = -1; // v249: currentTime seen on the last watchdog tick
       var tvWatchdogLastSeen = 0; // v249: Date.now() of the last watchdog tick
       var tvStepUpTimer = null; // v89: fires after 30s of smooth playback (v250: was 60s) — step up one rung toward 720p
@@ -13575,6 +13577,8 @@
         if (tvStallTimer5) { clearTimeout(tvStallTimer5); tvStallTimer5 = null; }
         tvStallRecovered = 0;
         tvStallKey = '';
+        tvStallNudgeTime = -1; // v254: a fresh stall gets a fresh nudge/reload baseline
+        tvStallReloadTime = -1;
       }
       // v249: stop the silent-stall watchdog interval and forget
       // its baseline — the next PLAYING re-arms it from scratch.
@@ -13742,7 +13746,7 @@
         // v249: the step-downs were the whole recovery — after
         // them a wedged player sat buffering forever (Sami: Scooby
         // S1E17 buffered at 4:42 and never played again). A stall
-        // that is still buffering ~12s in now gets a seek nudge,
+        // that is still buffering ~5s in now gets a seek nudge,
         // then a reload at the same position (see below).
         if (!tvIsOn() || tvQualityManual) return;
         tvClearStepUp(); // v89: a stall resets the 30s smooth-playback timer (v250: was 60s)
@@ -13757,7 +13761,7 @@
           if (st !== window.YT.PlayerState.BUFFERING) { tvBufferStart = 0; return; }
           tvBufferStamps = [];
           tvStepDownQuality(1);
-          if (!playerPlayedOnce) { tvBufferStart = 0; tvStallArmNudge(10000, tvStallKey); return; } // v249: initial load — one rung, then the nudge still at ~12s (2s + 10s, v253: was ~15s)
+          if (!playerPlayedOnce) { tvBufferStart = 0; tvStallArmNudge(3000, tvStallKey); return; } // v254: initial load — one rung, then the nudge at ~5s (2s + 3s; was ~12s)
           tvStallStepped = 1;
           tvStallTimer2 = setTimeout(function() {
             tvStallTimer2 = null;
@@ -13765,7 +13769,7 @@
             try { st2 = (ytPlayer && ytPlayer.getPlayerState) ? ytPlayer.getPlayerState() : ''; } catch (e) {}
             if (st2 === window.YT.PlayerState.BUFFERING) { tvStepDownQuality(1); tvStallStepped = 2; }
             tvBufferStart = 0;
-            tvStallArmNudge(7000, tvStallKey); // v249: nudge still at ~12s (1.5s + 3.5s + 7s, v253: was ~15s)
+            tvStallArmNudge(0, tvStallKey); // v254: nudge right after the second step-down, ~5s in (1.5s + 3.5s; was ~12s)
           }, 3500);
         }, wait);
       }
@@ -13831,6 +13835,7 @@
         tvStepDownQuality(2);
         var t = 0;
         try { t = ytPlayer.getCurrentTime() || 0; } catch (e) {}
+        tvStallNudgeTime = Math.max(0, t + 0.1); // v254: the reload stands down only if playback moves past here
         try { ytPlayer.seekTo(Math.max(0, t + 0.1), true); } catch (e) {}
         try { ytPlayer.playVideo(); } catch (e) {}
         tvStallRecovered = 1;
@@ -13850,15 +13855,26 @@
           if (tvStallCurrentKey() !== key) return; // a different video loaded meanwhile
           var st = '';
           try { st = ytPlayer.getPlayerState(); } catch (e) {}
-          if (st === window.YT.PlayerState.PLAYING) { tvStallRecovered = 0; return; } // playing again — stall over
           var t = 0;
           try { t = ytPlayer.getCurrentTime() || 0; } catch (e) {}
+          if (st === window.YT.PlayerState.PLAYING) {
+            // v254: PLAYING alone does not mean the stall is over —
+            // a silent stall also reports PLAYING while the picture
+            // is frozen. Only stand down if currentTime has actually
+            // moved past the nudge position; a frozen position still
+            // gets the reload. (Without this, a silent stall that
+            // survived the nudge never reloaded: the reload bailed,
+            // the watchdog nudged again, and the same stall was
+            // recorded twice.)
+            if (tvStallNudgeTime < 0 || t > tvStallNudgeTime + 0.5) { tvStallRecovered = 0; return; } // playing again — stall over
+          }
           // Resume where it stopped, at the target quality — a
           // manual pick is respected (tvQualityTarget returns it).
+          tvStallReloadTime = Math.max(0, t); // v254: the slow toast stands down only if playback moves past here
           try { ytPlayer.loadVideoById({ videoId: vid, startSeconds: Math.max(0, t), suggestedQuality: tvQualityTarget() }); } catch (e2) {}
           tvStallRecovered = 2;
           tvStallArmSlowToast();
-        }, 8000); // v253: reload ~8s after the nudge (was 10s) — the full stall-to-reload path is now ~20s instead of ~25s
+        }, 4000); // v254: reload ~4s after the nudge (was 8s) — the full stall-to-reload path is now ~9s instead of ~20s
       }
       function tvStallArmSlowToast() {
         if (tvStallTimer5) { clearTimeout(tvStallTimer5); tvStallTimer5 = null; }
@@ -13870,14 +13886,23 @@
           if (tvStallCurrentKey() !== key) return; // a different video loaded meanwhile
           var st = '';
           try { st = (ytPlayer && ytPlayer.getPlayerState) ? ytPlayer.getPlayerState() : ''; } catch (e) {}
-          if (st === window.YT.PlayerState.PLAYING) { tvStallRecovered = 0; return; } // playing again — stall over
+          if (st === window.YT.PlayerState.PLAYING) {
+            // v254: same silent-stall rule as the reload — PLAYING
+            // alone does not mean recovered. Only stand down if
+            // currentTime moved past the reload position; a frozen
+            // position gets the toast (recovered stays 2, so the
+            // watchdog cannot nudge this stall again).
+            var t2 = -1;
+            try { t2 = (ytPlayer && ytPlayer.getCurrentTime) ? ytPlayer.getCurrentTime() : -1; } catch (e2) {}
+            if (tvStallReloadTime < 0 || t2 > tvStallReloadTime + 0.5) { tvStallRecovered = 0; return; } // playing again — stall over
+          }
           toast('Connection too slow — press Play to retry');
         }, 10000);
       }
       // v249: silent-stall watchdog — on some old TV WebViews the
       // player stops advancing while the API state still says
       // PLAYING, so no BUFFERING event ever fires and the stall
-      // timers never start. While playing, check every 5s whether
+      // timers never start. While playing, check every 4s whether
       // currentTime moved; a frozen position is a stall and gets
       // the same nudge-then-reload recovery. Never fires while
       // paused (state is not PLAYING then), while seeking (the
@@ -13912,10 +13937,10 @@
             tvStallRecovered = 0;
             return;
           }
-          // Frozen for a full 5s window while PLAYING — a silent stall.
+          // Frozen for a full 4s window while PLAYING — a silent stall.
           tvWatchdogLastTime = t; tvWatchdogLastSeen = now;
           if (tvStallRecovered === 0) tvStallRecoverNudge();
-        }, 5000);
+        }, 4000);
       }
       // v89: step UP after 30s of smooth playback (v250: was 60s)
       // — the mirror of the step-down. A low start (from the
