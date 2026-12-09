@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '215';
+      window.__APP_VERSION__ = '216';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2335,7 +2335,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">208 dramas</span>
+            <span id="statTotal">209 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2388,6 +2388,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="shogunsteel" type="button">Beyblade Shogun Steel</button>
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
+        <button class="tab-btn" data-section="matthatter" onclick="goSection('matthatter')">Matt Hatter</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3002,6 +3003,8 @@
         { id:'ezel', title:'Ezel', section:'drama', year:2009, rating:7.5, episodes:60, runtime:'90 min', genres:['Drama','Crime','Thriller'], grad:'linear-gradient(150deg,#263238,#455a64 55%,#b0bec5)', syn:'Ezel, a young man betrayed by his closest friends and framed for a crime he did not commit, returns years later under a new identity to take his revenge — the Turkish hit Ezel, dubbed in Bangla.', note:'Episodes are Bangla-dubbed fan uploads — not official. (EP61–71 of the 71-episode series have no Bangla dub on YouTube; from the \u201cEzel Bangla\u201d channel.)' },
         // v207: The Double — FIRST of the 7 titles Sami chose (2026-12-08 22:18 +06) from the mixed anime+drama Top 10 research, in his order: The Double -> Ishq Murshid -> Mere Humsafar -> Classroom of the Elite -> Ascendance of a Bookworm -> Tada Never Falls in Love -> 7th Prince. Mixed research (~/workspace/exports/drama-free-world-new-titles-research-2/NOTES.md) ranked it #1 — 40 eps, 8.8 MDL (30,048 votes, re-verified 2026-12-08). 40/40 official full episodes on YOUKU English-Get APP now (playlist PLIPiKkS-FpK_IRCE5jKV6WuMHd3ba79JP). Keys 1-40 = EP01-40 (EP1 96bxh3ifevU, EP40 MAzC06AxBXs). All 40 IDs oEmbed-verified at build time (40/40, 0 failures, author "YOUKU English-Get APP now", title carries matching EP number). Free-status check PASSED at build time: EP23-40 still carry "[Limited Time Free]" in their titles and all 40 oEmbed-verify as public/embeddable — durations spot-checked EP1 48:28, EP23 48:35, EP40 55:58 (full episodes). Geo: PUBLIC, no geo block (BD-PROVEN by public availability). IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Poster: official TVMaze key art 521/1303630.jpg (960x1280, full cast, Wu Jinyan front-centre + Wang Xingyue, title logo intact), centre-cropped 2:3 to 500x750 (sha 7878dc4ba659) + thumb 280x420 (sha 9faf5a5266ab), visually verified. Deployed under the id-based name the-double.jpg (the v179/v181 lesson).
         { id:'the-double', title:'The Double', section:'drama', year:2024, rating:8.8, episodes:40, runtime:'50 min', genres:['Historical','Romance','Mystery'], keywords:'the double mo yu yun jian wu jinyan wang xingyue xue fangfei jiang li xiao heng revenge historical youku', grad:'linear-gradient(150deg,#0c2420,#175c46 55%,#4c9a6d)', syn:'Xue Fangfei, a magistrate\u2019s daughter who loses everything, is saved by Jiang Li \u2014 and takes on her identity to return to the capital and take revenge on the people who destroyed her, with the cunning Duke Xiao Heng as her unlikely ally.', free:'All 40 episodes free in full on YOUKU English\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
+        // v216: Matt Hatter Chronicles — Sami asked to add it (2026-12-09 07:54 +06) and chose "Fan diye add koro" (2026-12-09 07:58 +06); EP1 tap-tested "Play hoy" in Bangladesh. 4 seasons x 13 = 52/52 FAN full episodes on "Matt Hatter Chronicles - HD ENGLISH" (channel UCpL35JhQ69KZzxKcBUB2rPg, 2,870 subs, empty description — fan re-upload; the official Platinum Films channel posts only teasers and ~5-7 min edits, NO full episodes). All 52 IDs oEmbed-verified at build time (52/52, 0 failures, author "Matt Hatter Chronicles - HD ENGLISH"). The Rise of Primal TV movie (2018, 44 min) is a separate movie entry. Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Rating 6.8 IMDb (sources range 6.7-7.1; IMDb's own page returned 202 bot-gate at build time, so 6.8 is the researched consensus — Pressplay attributes 6.8 to IMDb; TMDB 7.7, id 80391; TVMaze show 40915). Poster: official TVMaze key art 183/458205.jpg (680x1000, Matt Hatter with 3D glasses, logo intact), resized 2:3 to 500x750 + thumb 280x420, visually verified. Deployed under the id-based name matt-hatter-chronicles.jpg (the v179/v181 lesson).
+        { id:'matt-hatter-chronicles', title:'Matt Hatter Chronicles', section:'matthatter', year:2011, rating:6.8, episodes:52, runtime:'22 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'matt hatter chronicles matt roxie gomez tenoroc multiverse coronet theatre villains cartoon network', grad:'linear-gradient(150deg,#450a0a,#b91c1c 55%,#f59e0b)', syn:'Schoolboy Matt Hatter discovers his family guards a gateway to the Multiverse at London\u2019s Coronet theatre \u2014 and with friends Roxie and Gomez he must recapture the movie villains who escape through it, before Lord Tenoroc uses them to take over the world.', note:'Fan upload \u2014 no official full episodes on YouTube (the official Platinum Films channel posts only teasers and short edits). All 52 episodes from the fan channel "Matt Hatter Chronicles - HD ENGLISH". Sami tap-tested EP1: plays in Bangladesh.' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -3047,7 +3050,9 @@
         // v126: Street Fighter II: The Animated Movie (Sami's link, 2026-12-08; Sami tap-tested: "Play hoy" in Bangladesh) — full movie, official licensed AVOD upload on CONtv (Cineverse/Cinedigm), English dub, oEmbed-verified at build time (author "CONtv", title "Street Fighter II: The Animated Movie | Full Anime Feature (English Dub)", 6043s = 1h 40m 43s vs official runtime 101-102 min). NOT a fan upload. Rating 7.2 MAL (MAL id 1362) / 7.2 IMDb. Directed by Gisabur\u014d Sugii, studio Group TAC, Capcom. Poster is a 2:3 blurred-fill rebuild of the video's official movie key-art maxres thumbnail (Ryu vs the stone face, logo intact — no true 2:3 poster used). IS in the movies section; NOT counted in drama episodes, FEF or Shuffle.
         { id:'street-fighter-ii-animated-movie', title:'Street Fighter II: The Animated Movie', section:'streetfighter', year:1994, rating:7.2, episodes:1, movie:true, runtime:'1h 41m', genres:['Animation','Action','Martial Arts'], grad:'linear-gradient(150deg,#1a0505,#7f1d1d 55%,#f59e0b)', syn:'Ryu and Ken — the world\u2019s greatest street fighters — are hunted by M. Bison\u2019s Shadaloo organisation, which wants their power for its Psycho Drive. A landmark 1994 anime film from Capcom\u2019s fighting game. Directed by Gisabur\u014d Sugii.', free:'Full movie free on CONtv\u2019s YouTube channel — English dubbed.' },
         // v180: Tomica Hero: Rescue Force Explosive Movie: Rescue the Mach Train! (Sami sent the movie posters 2026-12-08 18:36 +06 and tap-tested the movie link himself: "Play hoy, movie ta add koro" 2026-12-08 18:39 +06) — full movie, FAN upload on Game zone (no official full-movie upload exists anywhere; TOEI TOKUSATSU WORLD OFFICIAL has nothing), Japanese audio with HARDCODED English subtitles (verified visually from frames), oEmbed-verified at build time (author "Game zone", title "Tomica Hero Rescue Force Movie mach train", 4745s = 1h 19m 05s vs official runtime 75-78 min). The Recoil Machine cut (1:04:18, ~11 min short) and the Baazigar 19:54 cut were NOT used. Set between series EP38-EP39. Rating 7.3 (Plex audience). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section; NOT counted in drama episodes or FEF. Poster is Sami's own FIRST sent image (portrait movie poster), centre-cropped to 500x750.
-        { id:'tomica-hero-rescue-force-movie', title:'Tomica Hero: Rescue Force Explosive Movie: Rescue the Mach Train!', section:'rescueforce', year:2008, rating:7.3, episodes:1, movie:true, runtime:'1h 19m', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'tomica hero rescue force movie mach train bakuretsu r0 reiji osakabe doktor madu', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#fbbf24)', syn:'The Rescue Force faces its biggest super-disaster yet: Doktor Madu hijacks the super express Mach Train with his Metal Train, planning to use it in the most devastating disaster ever. Set between episodes 38 and 39 of the series, with guest star Hiroshi Fujioka as Reiji Osakabe / R0. Directed by Itaru Era.', free:'Full movie free on Game zone\u2019s YouTube channel — Japanese audio with hardcoded English subtitles; fan upload, not an official upload.', watchNote:'Japanese audio, hardcoded English subtitles \u00b7 Fan upload' }
+        { id:'tomica-hero-rescue-force-movie', title:'Tomica Hero: Rescue Force Explosive Movie: Rescue the Mach Train!', section:'rescueforce', year:2008, rating:7.3, episodes:1, movie:true, runtime:'1h 19m', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'tomica hero rescue force movie mach train bakuretsu r0 reiji osakabe doktor madu', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#fbbf24)', syn:'The Rescue Force faces its biggest super-disaster yet: Doktor Madu hijacks the super express Mach Train with his Metal Train, planning to use it in the most devastating disaster ever. Set between episodes 38 and 39 of the series, with guest star Hiroshi Fujioka as Reiji Osakabe / R0. Directed by Itaru Era.', free:'Full movie free on Game zone\u2019s YouTube channel — Japanese audio with hardcoded English subtitles; fan upload, not an official upload.', watchNote:'Japanese audio, hardcoded English subtitles \u00b7 Fan upload' },
+        // v216: Matt Hatter Chronicles: Rise of Primal (2018) — TV movie, FAN upload on "Matt Hatter Chronicles - HD ENGLISH" (no official full-movie upload exists anywhere; the official Platinum Films channel has only a 62s trailer), English audio, oEmbed-verified at build time (author "Matt Hatter Chronicles - HD ENGLISH", title "Matt Hatter Chronicles: TV Movie - Rise of Primal [FULL MOVIE]", 2635s = 43m 55s vs official runtime 44 min). Sami granted the fan exception for the series and tap-tested EP1 "Play hoy" in Bangladesh (2026-12-09). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section; NOT counted in drama episodes or FEF. Poster is a 2:3 blurred-fill rebuild of the video's maxres thumbnail (v110 pattern), visually verified.
+        { id:'matt-hatter-rise-of-primal', title:'Matt Hatter Chronicles: Rise of Primal', section:'matthatter', year:2018, episodes:1, movie:true, runtime:'44m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#450a0a,#b91c1c 55%,#f59e0b)', syn:'The 2018 Matt Hatter Chronicles TV movie \u2014 a feature-length adventure with Matt, Roxie and Gomez.', free:'Full movie free on Matt Hatter Chronicles - HD ENGLISH\u2019s YouTube channel — English audio; fan upload, not an official upload.', watchNote:'English audio \u00b7 Fan upload' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3084,7 +3089,9 @@
         // v126: Street Fighter II: The Animated Movie — full movie, official CONtv (licensed AVOD), English dub, oEmbed-verified at build time. Sami tap-tested: PLAYS in Bangladesh.
         'street-fighter-ii-animated-movie': { id:'r0QEhffS8WE', kind:'full', label:'CONtv · Street Fighter II: The Animated Movie' },
         // v180: Rescue Force Mach Train movie — full movie, FAN upload on Game zone, Japanese audio + hardcoded English subtitles, oEmbed-verified at build time. Sami tap-tested: PLAYS in Bangladesh.
-        'tomica-hero-rescue-force-movie': { id:'voWVWwHb5-U', kind:'full', fan:true, fanKind:'Fan upload', label:'Game zone · Tomica Hero: Rescue Force Explosive Movie: Rescue the Mach Train!' }
+        'tomica-hero-rescue-force-movie': { id:'voWVWwHb5-U', kind:'full', fan:true, fanKind:'Fan upload', label:'Game zone · Tomica Hero: Rescue Force Explosive Movie: Rescue the Mach Train!' },
+        // v216: Rise of Primal — full movie, FAN upload on "Matt Hatter Chronicles - HD ENGLISH", English audio, oEmbed-verified at build time. Sami tap-tested the series EP1: PLAYS in Bangladesh.
+        'matt-hatter-rise-of-primal': { id:'CsUQMhBFplY', kind:'full', fan:true, fanKind:'Fan upload', label:'Matt Hatter Chronicles - HD ENGLISH · Matt Hatter Chronicles: Rise of Primal' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -3094,7 +3101,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3498,6 +3505,14 @@
           var n18 = ep <= 13 ? ep : ep <= 26 ? ep - 13 : ep <= 39 ? ep - 26 : ep - 39;
           return s18 + ' EP' + (n18 < 10 ? '0' + n18 : '' + n18);
         }
+        // v216: Matt Hatter Chronicles — keys 1-13 = S1, 14-26 = S2,
+        // 27-39 = S3, 40-52 = S4, so episodes read
+        // "S1 EP01" .. "S4 EP13".
+        if (d && d.id === 'matt-hatter-chronicles') {
+          var s19 = ep <= 13 ? 'S1' : ep <= 26 ? 'S2' : ep <= 39 ? 'S3' : 'S4';
+          var n19 = ep <= 13 ? ep : ep <= 26 ? ep - 13 : ep <= 39 ? ep - 26 : ep - 39;
+          return s19 + ' EP' + (n19 < 10 ? '0' + n19 : '' + n19);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3551,6 +3566,7 @@
         if (d && d.id === 'one-punch-man') return epLabel(d, ep);
         if (d && d.id === 'mob-psycho-100') return epLabel(d, ep);
         if (d && d.id === 'overlord') return epLabel(d, ep);
+        if (d && d.id === 'matt-hatter-chronicles') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -12033,6 +12049,61 @@
           23: { id: 'YHEO3u1NcsE', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 23' },
           24: { id: 'FMRpOkN4jMI', kind: 'full', label: 'Muse Asia \u00b7 Full Episode \u00b7 EN Sub / JP Dub \u00b7 Episode 24' }
         },
+        'matt-hatter-chronicles': {
+          // v216: Matt Hatter Chronicles (2011-2015) — Sami asked to add it (2026-12-09 07:54 +06) and chose "Fan diye add koro" (2026-12-09 07:58 +06); EP1 tap-tested "Play hoy" in Bangladesh. 4 seasons x 13 = 52/52 FAN full episodes on "Matt Hatter Chronicles - HD ENGLISH" (channel UCpL35JhQ69KZzxKcBUB2rPg, 2,870 subs, empty description — fan re-upload; the official Platinum Films channel posts only teasers and ~5-7 min edits, NO full episodes). All 52 IDs oEmbed-verified at build time (52/52, 0 failures, author "Matt Hatter Chronicles - HD ENGLISH", title carries matching Episode number; EP1 has no number — known S1E1 title "Knights of the Multiverse"). Keys 1-13 = S1, 14-26 = S2, 27-39 = S3, 40-52 = S4 (canonical titles cross-checked against Wikipedia episode lists; fan titles have typos — "Minatour", "Chao's Coin", "Chime's of Chaos", "Worriors Code"). Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Rating 6.8 IMDb (sources range 6.7-7.1; IMDb's own page returned 202 bot-gate at build time, so 6.8 is the researched consensus — Pressplay attributes 6.8 to IMDb; TMDB 7.7, id 80391; TVMaze show 40915).
+          1: { id: 'U1TkPAbSl2w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 1' },
+          2: { id: 'lVdGtZpcgXw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 2' },
+          3: { id: 'pNOMEDZSYLw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 3' },
+          4: { id: 'SRyZorvwz5w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 4' },
+          5: { id: 'mLdVpQXCfDo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 5' },
+          6: { id: 'lPUW-qgmF-0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 6' },
+          7: { id: 'pGgAv0Xuwyc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 7' },
+          8: { id: 'A9WR3kV9Zt8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 8' },
+          9: { id: 'FN3w-m2N6L4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 9' },
+          10: { id: 'yONFrTUIFiI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 10' },
+          11: { id: 'EhjOdCMk4BU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 11' },
+          12: { id: 'tBLljspWolA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 12' },
+          13: { id: 'kDeS2ANLfS0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 1 Episode 13' },
+          14: { id: 'wcVeNiDcAdI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 1' },
+          15: { id: 'I8QGXXJEm9g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 2' },
+          16: { id: 'aMFKuzFVl78', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 3' },
+          17: { id: 'zIeqzKWwXXE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 4' },
+          18: { id: '22ygyOglFfk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 5' },
+          19: { id: 'HkCAhakhM8w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 6' },
+          20: { id: 'cN5kU_nKcAo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 7' },
+          21: { id: '-m5VuWPz2Fo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 8' },
+          22: { id: 'XgddRZ3MiOo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 9' },
+          23: { id: 'y6QJpxQ2LaE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 10' },
+          24: { id: 'Z1-vjC5NdMg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 11' },
+          25: { id: 'V2He8Lyu8T8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 12' },
+          26: { id: '2y6S1k80SgA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 2 Episode 13' },
+          27: { id: 'wR5PQcQxnwM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 1' },
+          28: { id: 'C8TXD7fyxBc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 2' },
+          29: { id: 'Tbg17jHSeF4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 3' },
+          30: { id: 'P15LY5nKRus', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 4' },
+          31: { id: '-JGqWDOqw8U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 5' },
+          32: { id: '7IN1fi4Lvhw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 6' },
+          33: { id: 'VwmydH02kC8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 7' },
+          34: { id: 'w-UcOWS5Jf4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 8' },
+          35: { id: 'eW8_2kxEHuY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 9' },
+          36: { id: 'zzrBM0vQWKI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 10' },
+          37: { id: 'HO3VSd2zWh4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 11' },
+          38: { id: 'UMmuf_-VWKQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 12' },
+          39: { id: 'HM8FPV_9mVg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 3 Episode 13' },
+          40: { id: 'h_1dM7hJ1xo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 1' },
+          41: { id: 'qxIedH_oD9s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 2' },
+          42: { id: 'P0rUMP1C1iA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 3' },
+          43: { id: '0HWIFyXnkeI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 4' },
+          44: { id: 'cerzgRNt3to', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 5' },
+          45: { id: 'xPMz_hGfo7Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 6' },
+          46: { id: 'hsinmUPCMz0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 7' },
+          47: { id: 'NVDQVQ4w260', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 8' },
+          48: { id: 'Eb0XL_lkygA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 9' },
+          49: { id: 'AntTS521nko', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 10' },
+          50: { id: '28Oic-HKo-o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 11' },
+          51: { id: 'YNWg9snN860', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 12' },
+          52: { id: 'IQhf1YqbMSM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 13' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -14076,6 +14147,7 @@
               var mq0aot = mq0.filter(function(m){ return m.section==='attackontitan'; });
               var mq0sf = mq0.filter(function(m){ return m.section==='streetfighter'; });
               var mq0rf = mq0.filter(function(m){ return m.section==='rescueforce'; });
+              var mq0mh = mq0.filter(function(m){ return m.section==='matthatter'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
@@ -14084,6 +14156,7 @@
               if (mq0aot.length) mhtml0 += movieSectionBlock('Attack on Titan Movie', mq0aot);
               if (mq0sf.length) mhtml0 += movieSectionBlock('Street Fighter Movie', mq0sf);
               if (mq0rf.length) mhtml0 += movieSectionBlock('Tomica Hero: Rescue Force Movie', mq0rf, 'full film on YouTube — Japanese audio with hardcoded English subtitles; fan upload, not an official upload.');
+              if (mq0mh.length) mhtml0 += movieSectionBlock('Matt Hatter Chronicles Movie', mq0mh, 'full film on YouTube — English audio; fan upload, not an official upload.');
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -14175,6 +14248,7 @@
           html += catBlock('Beyblade Shogun Steel', list.filter(function(d){ return d.section==='shogunsteel'; }), 'shogunsteel');
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
+          html += catBlock('Matt Hatter Chronicles', list.filter(function(d){ return d.section==='matthatter'; }), 'matthatter');
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }), null, 'jpmovies');
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.', 'beyblade');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.', 'doraemon');
@@ -14182,6 +14256,7 @@
           html += movieSectionBlock('Attack on Titan Movie', MOVIES.filter(function(m){ return m.section==='attackontitan'; }), null, 'attackontitan');
           html += movieSectionBlock('Street Fighter Movie', MOVIES.filter(function(m){ return m.section==='streetfighter'; }), null, 'streetfighter');
           html += movieSectionBlock('Tomica Hero: Rescue Force Movie', MOVIES.filter(function(m){ return m.section==='rescueforce'; }), 'full film on YouTube — Japanese audio with hardcoded English subtitles; fan upload, not an official upload.', 'rescueforce');
+          html += movieSectionBlock('Matt Hatter Chronicles Movie', MOVIES.filter(function(m){ return m.section==='matthatter'; }), 'full film on YouTube — English audio; fan upload, not an official upload.', 'matthatter');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -14202,6 +14277,10 @@
             if (rfm.length) el.innerHTML += movieSectionBlock('Tomica Hero: Rescue Force Movie', rfm, 'full film on YouTube — Japanese audio with hardcoded English subtitles; fan upload, not an official upload.');
           }
           }
+          if (state.section === 'matthatter') {
+            var mm = MOVIES.filter(function(m){ return m.section==='matthatter' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (mm.length) el.innerHTML += movieSectionBlock('Matt Hatter Chronicles Movie', mm, 'full film on YouTube — English audio; fan upload, not an official upload.');
+          }
           // v48: a home search also matches Japanese Movies.
           if (q && state.section === 'home') {
             var mq = MOVIES.filter(function(m) { return norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1; });
@@ -14213,6 +14292,7 @@
               var mqaot = mq.filter(function(m){ return m.section==='attackontitan'; });
               var mqsf = mq.filter(function(m){ return m.section==='streetfighter'; });
               var mqrf = mq.filter(function(m){ return m.section==='rescueforce'; });
+              var mqmh = mq.filter(function(m){ return m.section==='matthatter'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -14220,6 +14300,7 @@
               if (mqaot.length) el.innerHTML += movieSectionBlock('Attack on Titan Movie', mqaot);
               if (mqsf.length) el.innerHTML += movieSectionBlock('Street Fighter Movie', mqsf);
               if (mqrf.length) el.innerHTML += movieSectionBlock('Tomica Hero: Rescue Force Movie', mqrf, 'full film on YouTube — Japanese audio with hardcoded English subtitles; fan upload, not an official upload.');
+              if (mqmh.length) el.innerHTML += movieSectionBlock('Matt Hatter Chronicles Movie', mqmh, 'full film on YouTube — English audio; fan upload, not an official upload.');
             }
           }
         }
