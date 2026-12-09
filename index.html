@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '249';
+      window.__APP_VERSION__ = '250';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -13448,11 +13448,15 @@
       // localStorage, so the next video starts there instead of
       // re-buffering at 720p first when the connection usually
       // settles lower. Only reused if saved within the last 24h;
-      // older than that, start at 720p again. Capped at 720p —
+      // older than that, the memory is forgotten. Capped at 720p —
       // never above it, even after a manual 1080p pick. A step-up
       // (below) lets a low start climb back to 720p when the
       // connection allows, so the memory can never trap playback
       // at a low level.
+      // v250: the memory is still the ceiling for a fresh load,
+      // but the start itself is capped at 480p by tvStartTarget
+      // (below) — YouTube's own app starts low and ramps up, so
+      // a stall is never felt first.
       var TV_QUALITY_MEMORY_KEY = 'dfw_tv_quality_v1';
       var TV_QUALITY_MEMORY_MAX_AGE = 24 * 60 * 60 * 1000;
       function tvSaveQualityMemory(q) {
@@ -13473,11 +13477,23 @@
           return o.q;
         } catch (e) { return 'hd720'; }
       }
-      var tvQualityCap = tvRememberedStart(); // v89: 720p start, or the level playback last settled at (last 24h) — v87: the level the TV player SHOULD be at (720p start, downgrades, manual picks) — onPlaybackQualityChange must never overwrite this, or a drift UP would become the new target
+      // v250: YouTube-style start-low target — a fresh video
+      // starts at 480p ('large') at most, even when playback last
+      // settled at 720p. The remembered level is still honoured
+      // when it is LOWER than 480p: a connection that last settled
+      // at 360p/240p stays low. The step-up cap stays 720p, and a
+      // manual pick overrides everything (startApiPlayer skips
+      // the reset when tvQualityManual is set).
+      function tvStartTarget() {
+        var remembered = tvRememberedStart();
+        if (TV_QUALITY_LADDER.indexOf(remembered) >= TV_QUALITY_LADDER.indexOf('large')) return remembered;
+        return 'large';
+      }
+      var tvQualityCap = tvRememberedStart(); // v89: page-load value is the level playback last settled at (last 24h), capped at 720p — v250: each fresh video load re-targets it through tvStartTarget (480p at most) in startApiPlayer. v87: the level the TV player SHOULD be at (start, downgrades, manual picks) — onPlaybackQualityChange must never overwrite this, or a drift UP would become the new target
       var tvBufferStamps = []; // timestamps (ms) of mid-playback stalls, last 5 min only
       var tvBufferStart = 0; // ms when the current stall began, 0 = not stalling
-      var tvStallTimer = null; // v87: fires if one stall lasts more than ~3s (was ~5s)
-      var tvStallTimer2 = null; // v87: fires if one stall lasts more than ~10s — steps down a second rung
+      var tvStallTimer = null; // v87: fires if one stall lasts more than ~1.5s (v250: was ~3s)
+      var tvStallTimer2 = null; // v87: fires if one stall lasts more than ~5s total (v250: was ~10s) — steps down a second rung
       var tvStallStepped = 0; // v87: rungs already stepped down for the current stall
       var tvStallTimer3 = null; // v249: fires ~15s into a stall — seek nudge to unstick a wedged segment fetch
       var tvStallTimer4 = null; // v249: fires ~10s after the nudge — reload the same video at the current time
@@ -13487,7 +13503,7 @@
       var tvWatchdogTimer = null; // v249: 5s interval watching currentTime while PLAYING (silent stalls)
       var tvWatchdogLastTime = -1; // v249: currentTime seen on the last watchdog tick
       var tvWatchdogLastSeen = 0; // v249: Date.now() of the last watchdog tick
-      var tvStepUpTimer = null; // v89: fires after 60s of smooth playback — step up one rung toward 720p
+      var tvStepUpTimer = null; // v89: fires after 30s of smooth playback (v250: was 60s) — step up one rung toward 720p
       function tvClearStepUp() { if (tvStepUpTimer) { clearTimeout(tvStepUpTimer); tvStepUpTimer = null; } }
       var tvCapPending = false; // fresh player on TV still needs the quality target (re-)applied
       var playerPlayedOnce = false; // this video has played at least once (initial load buffering is not a stall)
@@ -13591,8 +13607,9 @@
         markQualityMenu(target);
       }
       // v87: steps is how many rungs to drop (default 1) — a stall
-      // past ~10s drops two rungs at once, so the TV sheds quality
-      // fast instead of buffering through two separate stalls.
+      // past ~5s (v250: was ~10s) drops two rungs at once, so the
+      // TV sheds quality fast instead of buffering through two
+      // separate stalls.
       function tvStepDownQuality(steps) {
         if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
         tvClearStepUp(); // v89: a step down ends the smooth-playback run; the next PLAYING re-arms the step-up
@@ -13630,24 +13647,26 @@
         }
       }
       function tvNoteBufferStart() {
-        // v87: the first stall now steps down after ~3s (was ~5s),
-        // and a stall past ~10s steps down a second rung — the TV
-        // must shed quality fast, before the viewer feels the stop.
+        // v87: the first stall steps down fast, before the viewer
+        // feels the stop. v250: mid-playback steps down after
+        // ~1.5s (was ~3s) and a second rung at ~5s total (was
+        // ~10s) — YouTube's app drops quality at the first sign
+        // of a stall instead of buffering through it.
         // v88: the initial load (before the first frame) steps down
-        // after ~5s of buffering (was ~10s) — a slow connection
-        // must not sit buffering at 720p; it steps down one rung.
-        // Only mid-playback stalls count for the fast path.
+        // after ~2s of buffering (v250: was ~5s) — a slow
+        // connection must not sit buffering at 480p; it steps down
+        // one rung. Only mid-playback stalls count for the fast path.
         // v249: the step-downs were the whole recovery — after
         // them a wedged player sat buffering forever (Sami: Scooby
         // S1E17 buffered at 4:42 and never played again). A stall
         // that is still buffering ~15s in now gets a seek nudge,
         // then a reload at the same position (see below).
         if (!tvIsOn() || tvQualityManual) return;
-        tvClearStepUp(); // v89: a stall resets the 60s smooth-playback timer
+        tvClearStepUp(); // v89: a stall resets the 30s smooth-playback timer (v250: was 60s)
         if (tvStallTimer || tvStallTimer2) return; // already counting this stall
         if (!tvBufferStart) tvBufferStart = Date.now();
         tvStallKey = tvStallCurrentKey(); // v249: these timers belong to this video only
-        var wait = playerPlayedOnce ? 3000 : 5000; // v88: initial-load stall steps down after ~5s (was ~10s)
+        var wait = playerPlayedOnce ? 1500 : 2000; // v250: mid-playback ~1.5s, initial load ~2s (was 3s / 5s)
         tvStallTimer = setTimeout(function() {
           tvStallTimer = null;
           var st = '';
@@ -13655,7 +13674,7 @@
           if (st !== window.YT.PlayerState.BUFFERING) { tvBufferStart = 0; return; }
           tvBufferStamps = [];
           tvStepDownQuality(1);
-          if (!playerPlayedOnce) { tvBufferStart = 0; tvStallArmNudge(10000, tvStallKey); return; } // v249: initial load — one rung, then the nudge at ~15s
+          if (!playerPlayedOnce) { tvBufferStart = 0; tvStallArmNudge(13000, tvStallKey); return; } // v249: initial load — one rung, then the nudge still at ~15s (2s + 13s)
           tvStallStepped = 1;
           tvStallTimer2 = setTimeout(function() {
             tvStallTimer2 = null;
@@ -13663,8 +13682,8 @@
             try { st2 = (ytPlayer && ytPlayer.getPlayerState) ? ytPlayer.getPlayerState() : ''; } catch (e) {}
             if (st2 === window.YT.PlayerState.BUFFERING) { tvStepDownQuality(1); tvStallStepped = 2; }
             tvBufferStart = 0;
-            tvStallArmNudge(5000, tvStallKey); // v249: nudge at ~15s (3s + 7s + 5s)
-          }, 7000);
+            tvStallArmNudge(10000, tvStallKey); // v249: nudge still at ~15s (1.5s + 3.5s + 10s)
+          }, 3500);
         }, wait);
       }
       function tvNoteBufferEnd() {
@@ -13677,13 +13696,14 @@
         tvBufferStamps.push(Date.now());
         var cutoff = Date.now() - 5 * 60 * 1000;
         tvBufferStamps = tvBufferStamps.filter(function(t) { return t >= cutoff; });
-        // v87: a stall of 3s+ steps down one rung, a stall of 10s+
-        // steps down two rungs (minus any rung the stall timers
-        // already took while the stall was running); otherwise 2+
-        // stalls within 5 minutes step down one rung.
+        // v87: a stall of 1.5s+ steps down one rung, a stall of 5s+
+        // steps down two rungs (v250: was 3s / 10s — kept in step
+        // with the faster stall timers); minus any rung the stall
+        // timers already took while the stall was running;
+        // otherwise 2+ stalls within 5 minutes step down one rung.
         var stepped = tvStallStepped; tvStallStepped = 0;
-        if (stallMs >= 10000) { var n2 = 2 - stepped; if (n2 > 0) tvStepDownQuality(n2); return; }
-        if (stallMs >= 3000) { var n1 = 1 - stepped; if (n1 > 0) tvStepDownQuality(n1); return; }
+        if (stallMs >= 5000) { var n2 = 2 - stepped; if (n2 > 0) tvStepDownQuality(n2); return; }
+        if (stallMs >= 1500) { var n1 = 1 - stepped; if (n1 > 0) tvStepDownQuality(n1); return; }
         if (tvBufferStamps.length >= 2) tvStepDownQuality(1);
       }
       // v249: stall recovery — the step-downs are only a quality
@@ -13805,21 +13825,22 @@
           if (tvStallRecovered === 0) tvStallRecoverNudge();
         }, 5000);
       }
-      // v89: step UP after 60s of smooth playback — the mirror of
-      // the step-down. A low start (from the quality memory, or
-      // after a downgrade) climbs back toward 720p when the
-      // connection allows, so the memory can never trap playback
-      // at a low level. Never above 720p, never above a manual
-      // pick, and any stall resets the 60s timer (tvNoteBufferStart
-      // clears it; the PLAYING handler re-arms it). A manual pick
-      // disables all auto changes for the session, as before.
+      // v89: step UP after 30s of smooth playback (v250: was 60s)
+      // — the mirror of the step-down. A low start (from the
+      // start-low target, or after a downgrade) climbs back toward
+      // 720p when the connection allows, so the memory can never
+      // trap playback at a low level. Never above 720p, never
+      // above a manual pick, and any stall resets the 30s timer
+      // (tvNoteBufferStart clears it; the PLAYING handler re-arms
+      // it). A manual pick disables all auto changes for the
+      // session, as before.
       function tvArmStepUp() {
         tvClearStepUp();
         if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
         var cur = tvQualityNow;
         if (!cur || cur === 'auto') { try { cur = ytPlayer.getPlaybackQuality() || 'auto'; } catch (e) {} }
         if (TV_QUALITY_LADDER.indexOf(cur) <= TV_QUALITY_LADDER.indexOf('hd720')) return; // already at (or above) 720p
-        tvStepUpTimer = setTimeout(function() { tvStepUpTimer = null; tvStepUpQuality(); }, 60000);
+        tvStepUpTimer = setTimeout(function() { tvStepUpTimer = null; tvStepUpQuality(); }, 30000);
       }
       function tvStepUpQuality() {
         if (!tvIsOn() || tvQualityManual || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
@@ -13843,7 +13864,7 @@
         tvSaveQualityMemory(next);
         markQualityMenu(next);
         toast('Quality raised to ' + (QUALITY_LABELS[next] || next));
-        tvArmStepUp(); // keep climbing toward 720p after another smooth 60s
+        tvArmStepUp(); // keep climbing toward 720p after another smooth 30s
       }
 
       // ---------- Playback speed (v26) ----------
@@ -14307,6 +14328,11 @@
         captionsNoTrackToasted = false; // v81: the "no subtitles" toast may fire again for the new video
         captionsApplied = false; captionsRetryCount = 0; // v249: fresh caption attempt for the new video
         tvResetStall();
+        // v250: YouTube-style start low — a fresh video starts at
+        // 480p at most (tvStartTarget), even when playback last
+        // settled at 720p; a lower remembered level stays low. A
+        // manual quality pick overrides this (unchanged).
+        if (tvIsOn() && !tvQualityManual) tvQualityCap = tvStartTarget();
         playerWrap.classList.remove('player-fallback');
         playerFrame.style.display = 'none';
         playerFrame.src = '';
@@ -14326,6 +14352,7 @@
             // video otherwise starts on Auto and the cap is only
             // re-asserted later, after it may already have
             // buffered at 1080p. Phones keep the plain call.
+            // v250: the target is the start-low target (480p at most).
             if (vid && tvIsOn()) ytPlayer.loadVideoById({ videoId: vid, suggestedQuality: tvQualityTarget() });
             else if (vid) ytPlayer.loadVideoById(vid);
             else ytPlayer.loadPlaylist({ listType: 'search', list: d.title + ' episode ' + ep + ' official full episode english subtitles' });
@@ -14361,10 +14388,12 @@
             try { e.target.setVolume(parseInt(playerVol.value, 10) || 100); if (playerMuted) e.target.mute(); } catch (err) {}
             try { e.target.setPlaybackRate(playerRate); } catch (err) {}
             // v81: on TV, cap the starting quality at the target
-            // (720p start — Sami asked for 720p in v83). If the
-            // TV's connection cannot sustain it, the v79 adaptive
-            // downgrade still steps quality down on buffering.
-            // The viewer can still change it from the quality menu.
+            // (v250: 480p start-low — Sami asked for 720p in v83,
+            // superseded by his 2026-12-09 ask for a YouTube-strong
+            // player that never buffers). If the TV's connection
+            // cannot sustain it, the adaptive downgrade still steps
+            // quality down on buffering. The viewer can still change
+            // it from the quality menu.
             tvCapPending = true;
             tvApplyQualityCap();
             if (captionsOn) applyCaptions();
@@ -14394,7 +14423,7 @@
               tvCapPending = false;
               tvNoteBufferEnd();
               playerPlayedOnce = true;
-              tvArmStepUp(); // v89: 60s of smooth playback from here steps up one rung toward 720p
+              tvArmStepUp(); // v89: 30s of smooth playback from here steps up one rung toward 720p (v250: was 60s)
               tvArmWatchdog(); // v249: watch for silent stalls (frozen currentTime while PLAYING)
               if (captionsOn && !captionsApplied && !captionsRetryTimer) applyCaptions(); // v249: the caption track list may only appear once playback starts — re-try it here
               // If the onReady seek did not take (video had not cued
