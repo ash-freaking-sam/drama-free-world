@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '254';
+      window.__APP_VERSION__ = '255';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -16924,6 +16924,140 @@
       // here too — before v85 only Escape / BrowserBack / 10009 /
       // 461 / Backspace were, so some remotes never reached this
       // handler at all.
+      // v255: TV Back, callable from outside the page — the v254
+      // web-only focus fix did NOT work on Sami's real Singer TV:
+      // after a video ends, ONE Back press still exits the app
+      // because the press evidently never reaches this page's
+      // keydown handler (focus inside the cross-origin YouTube
+      // iframe, or the old WebView not delivering KEYCODE_BACK to
+      // JS). The TV APK (v253+) now asks the page first via
+      // evaluateJavascript("window.dfwHandleTvBack()") instead of
+      // relying on keydown delivery at all. The layer logic lives
+      // here so the APK and the keydown handler share exactly one
+      // implementation. Returns 'handled' (a layer closed / home
+      // shown / exit armed — the app must stay) or 'exit' (the
+      // exit was already armed and this press should close the
+      // app). Safe to call twice in a row: a second call while
+      // armed returns 'exit' and never closes a second layer.
+      // Never throws: any error returns 'handled' (stay in app).
+      window.dfwHandleTvBack = function dfwHandleTvBack() {
+        try {
+          if (!document.body.classList.contains('tv-mode')) return 'handled';
+          // v255: an exit decision survives one extra call — the
+          // keydown handler and the APK both call this function for
+          // the same press (the handler passes the press through,
+          // then onBackPressed asks again), and the first call
+          // disarms the exit, so without this the second call would
+          // re-arm instead of exiting. Cleared after ~3s, like the arm.
+          if (tvExitPending) return 'exit';
+          var ae = document.activeElement;
+          var tag = ae && ae.tagName;
+          // v26: in true fullscreen, TV Back exits fullscreen only —
+          // it must not close the player as well. The next Back, in
+          // small screen, closes the player as before.
+          if (document.fullscreenElement) { tvExitDisarm(); exitTrueFullscreen(); return 'handled'; }
+          // The search view's own input: Back closes the search view.
+          if (ae === searchViewInput && !searchView.hidden) {
+            tvExitDisarm();
+            closeSearchView();
+            var f1 = document.querySelector('.poster-card');
+            if (f1) f1.focus();
+            return 'handled';
+          }
+          // Any other text field / select: blur, then focus the
+          // nearest visible control so the remote never strands.
+          if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+            tvExitDisarm();
+            ae.blur();
+            if (!tvFocusNearest(ae)) { var f2 = document.querySelector('.poster-card'); if (f2) f2.focus(); }
+            return 'handled';
+          }
+          // An open player menu closes first — not the player.
+          var openMenu = document.querySelector('.player-quality-menu.open, .player-speed-menu.open, .player-sleep-menu.open');
+          if (openMenu) {
+            tvExitDisarm();
+            openMenu.classList.remove('open');
+            var owner = openMenu.id === 'playerQualityMenu' ? playerQualityBtn :
+              openMenu.id === 'playerSpeedMenu' ? playerSpeedBtn : playerSleepBtn;
+            if (owner) { owner.focus(); tvReveal(owner); }
+            return 'handled';
+          }
+          // The full-screen search view closes next.
+          if (!searchView.hidden) {
+            tvExitDisarm();
+            closeSearchView();
+            var f3 = document.querySelector('.poster-card');
+            if (f3) f3.focus();
+            return 'handled';
+          }
+          // v87: HARD GUARD — while a video is loaded (player dialog
+          // open, Now Playing bar showing, or a video loaded in the
+          // API player at all), a Back key NEVER passes through to
+          // native and NEVER arms the exit. It always closes one layer
+          // (or is simply consumed). This runs before the dialog /
+          // mini-player branches so no later branch can leak a
+          // pass-through during playback.
+          if (playerDlg.open || miniPlayerShown() || tvVideoLoaded()) {
+            tvExitDisarm();
+            var openDlgs87 = document.querySelectorAll('dialog[open]');
+            if (openDlgs87.length) {
+              openDlgs87[openDlgs87.length - 1].close();
+              // Only return focus to the grid once every dialog is closed.
+              if (openDlgs87.length === 1) {
+                var f87 = document.querySelector('.poster-card');
+                if (f87) f87.focus();
+              }
+            } else if (miniPlayerShown()) {
+              stopMiniPlayback();
+            }
+            return 'handled';
+          }
+          // Close the TOPMOST open dialog (the player sits above the
+          // detail dialog when both are open), not the first in the DOM.
+          var openDlgs = document.querySelectorAll('dialog[open]');
+          if (openDlgs.length) {
+            tvExitDisarm();
+            openDlgs[openDlgs.length - 1].close();
+            // Only return focus to the grid once every dialog is closed.
+            if (openDlgs.length === 1) {
+              var first = document.querySelector('.poster-card');
+              if (first) first.focus();
+            }
+            return 'handled';
+          }
+          // v47: with nothing open, Back stops background playback
+          // instead of leaving the TV with audio and no visible UI.
+          if (miniPlayerShown()) { tvExitDisarm(); stopMiniPlayback(); return 'handled'; }
+          // v85: nothing left to close. Back from a section / tab view
+          // (or with a search query / era filter active) goes to the
+          // homepage instead of closing the app; Back on the homepage
+          // arms the exit on the first press and lets the second press
+          // through to the TV / APK, which closes the app.
+          if (state.section !== 'home' || state.query || state.era !== 'all') {
+            tvExitDisarm();
+            state.query = '';
+            state.era = 'all';
+            document.getElementById('searchInput').value = '';
+            if (searchViewInput) searchViewInput.value = '';
+            goSection('home', true);
+            var hb = document.getElementById('heroPlayBtn');
+            if (hb) hb.focus(); else { var fb = document.querySelector('.poster-card'); if (fb) fb.focus(); }
+            return 'handled';
+          }
+          if (tvExitArmed) {
+            tvExitDisarm();
+            tvExitPending = true;
+            if (tvExitPendingTimer) clearTimeout(tvExitPendingTimer);
+            tvExitPendingTimer = setTimeout(function() { tvExitPending = false; tvExitPendingTimer = null; }, 3000);
+            return 'exit';
+          }
+          toast('Press back again to exit');
+          tvExitArm();
+          return 'handled';
+        } catch (err) {
+          return 'handled';
+        }
+      };
       document.addEventListener('keydown', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
         // v87: every Back variant a TV remote / browser can send —
@@ -16942,115 +17076,14 @@
         // consumed and ignored: only a fresh, deliberate press can
         // arm the exit or complete it (two deliberate presses).
         if (e.repeat) { e.preventDefault(); return; }
-        var ae = document.activeElement;
-        var tag = ae && ae.tagName;
-        // v26: in true fullscreen, TV Back exits fullscreen only —
-        // it must not close the player as well. The next Back, in
-        // small screen, closes the player as before.
-        if (document.fullscreenElement) { e.preventDefault(); tvExitDisarm(); exitTrueFullscreen(); return; }
-        // The search view's own input: Back closes the search view.
-        if (ae === searchViewInput && !searchView.hidden) {
-          e.preventDefault();
-          tvExitDisarm();
-          closeSearchView();
-          var f1 = document.querySelector('.poster-card');
-          if (f1) f1.focus();
-          return;
-        }
-        // Any other text field / select: blur, then focus the
-        // nearest visible control so the remote never strands.
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
-          e.preventDefault();
-          tvExitDisarm();
-          ae.blur();
-          if (!tvFocusNearest(ae)) { var f2 = document.querySelector('.poster-card'); if (f2) f2.focus(); }
-          return;
-        }
-        // An open player menu closes first — not the player.
-        var openMenu = document.querySelector('.player-quality-menu.open, .player-speed-menu.open, .player-sleep-menu.open');
-        if (openMenu) {
-          e.preventDefault();
-          tvExitDisarm();
-          openMenu.classList.remove('open');
-          var owner = openMenu.id === 'playerQualityMenu' ? playerQualityBtn :
-            openMenu.id === 'playerSpeedMenu' ? playerSpeedBtn : playerSleepBtn;
-          if (owner) { owner.focus(); tvReveal(owner); }
-          return;
-        }
-        // The full-screen search view closes next.
-        if (!searchView.hidden) {
-          e.preventDefault();
-          tvExitDisarm();
-          closeSearchView();
-          var f3 = document.querySelector('.poster-card');
-          if (f3) f3.focus();
-          return;
-        }
-        // v87: HARD GUARD — while a video is loaded (player dialog
-        // open, Now Playing bar showing, or a video loaded in the
-        // API player at all), a Back key NEVER passes through to
-        // native and NEVER arms the exit. It always closes one layer
-        // (or is simply consumed). This runs before the dialog /
-        // mini-player branches so no later branch can leak a
-        // pass-through during playback — the v85 exit flow is kept,
-        // it just cannot trigger while a video is playing. (Sami's
-        // Singer TV kicked him out of the app mid-video; the
-        // unrecognised Back variants above are the likeliest cause,
-        // and this guard is the backstop.)
-        if (playerDlg.open || miniPlayerShown() || tvVideoLoaded()) {
-          e.preventDefault();
-          tvExitDisarm();
-          var openDlgs87 = document.querySelectorAll('dialog[open]');
-          if (openDlgs87.length) {
-            openDlgs87[openDlgs87.length - 1].close();
-            // Only return focus to the grid once every dialog is closed.
-            if (openDlgs87.length === 1) {
-              var f87 = document.querySelector('.poster-card');
-              if (f87) f87.focus();
-            }
-          } else if (miniPlayerShown()) {
-            stopMiniPlayback();
-          }
-          return;
-        }
-        // Close the TOPMOST open dialog (the player sits above the
-        // detail dialog when both are open), not the first in the DOM.
-        var openDlgs = document.querySelectorAll('dialog[open]');
-        if (openDlgs.length) {
-          e.preventDefault();
-          tvExitDisarm();
-          openDlgs[openDlgs.length - 1].close();
-          // Only return focus to the grid once every dialog is closed.
-          if (openDlgs.length === 1) {
-            var first = document.querySelector('.poster-card');
-            if (first) first.focus();
-          }
-          return;
-        }
-        // v47: with nothing open, Back stops background playback
-        // instead of leaving the TV with audio and no visible UI.
-        if (miniPlayerShown()) { e.preventDefault(); tvExitDisarm(); stopMiniPlayback(); return; }
-        // v85: nothing left to close. Back from a section / tab view
-        // (or with a search query / era filter active) goes to the
-        // homepage instead of closing the app; Back on the homepage
-        // arms the exit on the first press and lets the second press
-        // through to the TV / APK, which closes the app.
-        if (state.section !== 'home' || state.query || state.era !== 'all') {
-          e.preventDefault();
-          tvExitDisarm();
-          state.query = '';
-          state.era = 'all';
-          document.getElementById('searchInput').value = '';
-          if (searchViewInput) searchViewInput.value = '';
-          goSection('home', true);
-          var hb = document.getElementById('heroPlayBtn');
-          if (hb) hb.focus(); else { var fb = document.querySelector('.poster-card'); if (fb) fb.focus(); }
-          return;
-        }
-        if (tvExitArmed) { tvExitDisarm(); return; }
+        // v255: one shared implementation — the APK calls
+        // window.dfwHandleTvBack() directly; this handler only maps
+        // its result onto preventDefault. 'exit' is NOT
+        // preventDefaulted, so it passes through to the TV / APK
+        // and closes the app, exactly as before.
+        var res = window.dfwHandleTvBack ? window.dfwHandleTvBack() : 'handled';
+        if (res === 'exit') return;
         e.preventDefault();
-        toast('Press back again to exit');
-        tvExitArm();
       });
       // v85: exit-arm state for the homepage double-Back. The arm
       // lasts ~3s; any other key, or the timer, disarms it. The
@@ -17059,6 +17092,8 @@
       // Back keys itself (it must not disarm the press that armed).
       var tvExitArmed = false;
       var tvExitTimer = null;
+      var tvExitPending = false;
+      var tvExitPendingTimer = null;
       function tvExitArm() {
         tvExitArmed = true;
         if (tvExitTimer) clearTimeout(tvExitTimer);
@@ -17066,7 +17101,9 @@
       }
       function tvExitDisarm() {
         tvExitArmed = false;
+        tvExitPending = false;
         if (tvExitTimer) { clearTimeout(tvExitTimer); tvExitTimer = null; }
+        if (tvExitPendingTimer) { clearTimeout(tvExitPendingTimer); tvExitPendingTimer = null; }
       }
       document.addEventListener('keydown', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
