@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '218';
+      window.__APP_VERSION__ = '219';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2335,7 +2335,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">211 dramas</span>
+            <span id="statTotal">212 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2391,6 +2391,7 @@
         <button class="tab-btn" data-section="matthatter" onclick="goSection('matthatter')">Matt Hatter</button>
         <button class="tab" role="tab" aria-selected="false" data-section="doraexplorer" type="button">Dora the Explorer</button>
         <button class="tab" role="tab" aria-selected="false" data-section="adventuretime" type="button">Adventure Time</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="dcmetalforce" type="button">DC Metal Force</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3011,6 +3012,8 @@
         { id:'dora-the-explorer', title:'Dora the Explorer', section:'doraexplorer', year:2000, rating:4.5, episodes:32, runtime:'23 min', genres:['Animation','Adventure','Educational'], keywords:'dora the explorer dora boots swiper map backpack diego nick jr nickelodeon preschool', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#f472b6)', syn:'Dora, a seven-year-old explorer, sets off on adventures with her monkey friend Boots, her talking Map and her Backpack \u2014 solving puzzles, singing songs and asking viewers for help along the way, while Swiper the fox tries to swipe their things.', note:'Only 32 of 177 episodes are on YouTube so far \u2014 Season 1 and Season 3 are missing entirely, and the other seasons are partial (S2 2, S4 7, S5 4, S6 4, S7 8, S8 7). (Official English full episodes from Dora & Friends\u2019 YouTube channel; Sami chose to add the partial now.)' },
         // v218: Adventure Time — Sami chose it from the Cartoon Network sweep shortlist ("Adventure Time", 2026-12-09 09:09 +06) with honest counts. American animated fantasy series, Cartoon Network, 2010–2018, 10 seasons, 283 episodes total, ~11 min each. Official @AdventureTime channel holds only 18 individual full episodes (S1 1, S2 2, S3 2, S4 2, S5 2, S6 2, S7 1, S8 2, S9 2, S10 2), all 18 oEmbed-verified fresh at build time (18/18, 0 failures, author "Adventure Time"). NOTE: the sweep research claimed 19 — the 19th oEmbed entry is "Cursed Words" (otb5lIWGSiM), the 2025 Side Quests spin-off, NOT part of the 283-episode original run; excluded, and the build count is 18, not 19. Keys 1-18 map to canonical season/episode numbers (see epLabel): key 1 = S1E25 "His Hero", key 18 = S10E12 "Gumbaldia". S1E1 is NOT available; earliest available single is S1E25. 10 two-episode compilations on the channel are NOT mappable and were excluded. BD-proven by public availability (no geo error on S1E25 from the US VM). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Rating 8.6 IMDb (researched; IMDb's own page returned 202 bot-gate at build time, same as v216/v217; TMDB 8.5, id 15260; TVMaze id 290). Poster: official TVMaze key art 1/4898.jpg (Finn + Jake + Princess Bubblegum + Lady Rainicorn + BMO + Lumpy Space Princess, 497x750), resized 2:3 to 500x750 + thumb 280x420, visually verified. Deployed under the id-based name adventure-time.jpg (the v179/v181 lesson).
         { id:'adventure-time', title:'Adventure Time', section:'adventuretime', year:2010, rating:8.6, episodes:18, runtime:'11 min', genres:['Animation','Adventure','Fantasy'], keywords:'adventure time finn jake princess bubblegum marceline ice king bmo lady rainicorn cartoon network', grad:'linear-gradient(150deg,#0369a1,#38bdf8 55%,#86efac)', syn:'Finn the human and Jake the dog \u2014 best friends in the post-apocalyptic Land of Ooo \u2014 go on surreal adventures, battle the Ice King, hang out with Princess Bubblegum and Marceline, and grow up one quest at a time.', note:'Only 18 of 283 episodes are on YouTube so far \u2014 the official Adventure Time channel has posted one or two full episodes per season (S1 1, S2 2, S3 2, S4 2, S5 2, S6 2, S7 1, S8 2, S9 2, S10 2). (Official English full episodes from the Adventure Time YouTube channel; Sami chose to add the partial now.)' },
+        // v219: DC Metal Force — Sami chose it from the Cartoon Network sweep shortlist ("Dc Metal Force", 2026-12-09 09:09 +06) with honest counts. Cartoon Network UK animated DC shorts series, 2024, 1 season, 8 episodes total, ~7 min each. Official Cartoon Network UK channel holds only 7 individual full episodes (E1-E5, E7, E8), all 7 oEmbed-verified fresh at build time (7/7, 0 failures, author "Cartoon Network UK", titles "FULL EPISODE: <title> | DC Metal Force | Cartoon Network UK"). MISSING E6 "Batman vs The Joker!" — no English single exists anywhere; it is only inside the DC Kids pair video "FULL EPISODES 5-6" (jPLafOlz9po) and the CN UK all-episodes marathon — neither mapped. TRAP avoided: the DC Kids playlist PLVYS_RrmqvKfMZ2s3Pm01FACl_qziPksy resolves to DC Kids Latino SPANISH dubs — not used. Keys 1-7 map to canonical episode numbers (see epLabel): key 1 = E1 "Let the Games Begin!", key 7 = E8 "Galactic Conquest!". BD-proven by public availability (no geo error on EP1 from the US VM). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Rating 7.3 TMDB (only 3 votes; NO IMDb rating exists — TMDB value used, not IMDb). Poster: official TVMaze key art 575/1437872.jpg (667x1000, DC Metal Force "TECH CRASH!" comic cover: Superman centre, Joker, Wonder Woman, Lex Luthor, Batman, DC logo), resized 2:3 to 500x750 + thumb 280x420, visually verified. Deployed under the id-based name dc-metal-force.jpg (the v179/v181 lesson).
+        { id:'dc-metal-force', title:'DC Metal Force', section:'dcmetalforce', year:2024, rating:7.3, episodes:7, runtime:'7 min', genres:['Animation','Action','Superhero'], keywords:'dc metal force batman superman wonder woman joker flash green lantern lex luthor gorilla grodd brainiac cartoon network', grad:'linear-gradient(150deg,#1e3a8a,#3b82f6 55%,#f59e0b)', syn:'Batman, Superman, Wonder Woman and the Flash suit up in armoured Metal Force gear for fast, toy-box battles against the Joker, Lex Luthor, Gorilla Grodd and Brainiac \u2014 seven bite-size DC showdowns from Cartoon Network UK.', note:'Only 7 of 8 episodes are on YouTube so far \u2014 the official Cartoon Network UK channel has posted 7 of the 8 shorts (Episode 6 "Batman vs The Joker!" is not posted as a single episode). (Official English full episodes from the Cartoon Network UK YouTube channel; Sami chose to add the partial now.)' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -3107,7 +3110,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3540,6 +3543,16 @@
           var am = at[ep-1];
           return 'S' + am[0] + ' EP' + (am[1] < 10 ? '0' + am[1] : '' + am[1]);
         }
+        // v219: DC Metal Force — keys are contiguous 1-7 but the real
+        // episode numbers are gapped (only 7 of 8 are public: E1-E5,
+        // E7, E8; E6 "Batman vs The Joker!" is not posted as a single
+        // episode), so map keys to real episode numbers (Art Attack /
+        // Hannah Montana / Dora / Adventure Time pattern). All S1.
+        if (d && d.id === 'dc-metal-force') {
+          var dmf = [[1,1],[1,2],[1,3],[1,4],[1,5],[1,7],[1,8]];
+          var df = dmf[ep-1];
+          return 'S' + df[0] + ' EP' + (df[1] < 10 ? '0' + df[1] : '' + df[1]);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3596,6 +3609,7 @@
         if (d && d.id === 'matt-hatter-chronicles') return epLabel(d, ep);
         if (d && d.id === 'dora-the-explorer') return epLabel(d, ep);
         if (d && d.id === 'adventure-time') return epLabel(d, ep);
+        if (d && d.id === 'dc-metal-force') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -12187,7 +12201,17 @@
           15: { id: 'IDA-mDdgTZM', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 9 Episode 1' },
           16: { id: 'f0GtR9R4b7k', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 9 Episode 14' },
           17: { id: 'Vl0_qR9L7eg', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 10 Episode 1' },
-          18: { id: 'Wi8QGu28HlU', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 10 Episode 12' }
+          18: { id: 'Wi8QGu28HlU', kind: 'full', label: 'Adventure Time \u00b7 Full Episode \u00b7 Season 10 Episode 12' },
+        },
+        'dc-metal-force': {
+          // v219: DC Metal Force (2024) — Sami chose it from the Cartoon Network sweep shortlist ("Dc Metal Force", 2026-12-09 09:09 +06) with honest counts. Official Cartoon Network UK channel holds only 7 individual full episodes of 8: E1-E5, E7, E8. All 7 IDs oEmbed-verified fresh at build time (7/7, 0 failures, author "Cartoon Network UK", title carries matching episode title). MISSING E6 "Batman vs The Joker!" — no English single anywhere; only inside the DC Kids pair video (jPLafOlz9po) and the CN UK marathon — neither mapped. DC Kids playlist PLVYS_RrmqvKfMZ2s3Pm01FACl_qziPksy is DC Kids Latino SPANISH dubs — not used. Keys 1-7 map to canonical episode numbers (see epLabel): key 1 = E1 "Let the Games Begin!", key 7 = E8 "Galactic Conquest!". BD-proven by public availability (no geo error on EP1). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: 'GSCbI5fzg48', kind: 'full', label: 'DC Metal Force \u00b7 Full Episode \u00b7 Season 1 Episode 1' },
+          2: { id: '7d-GweXIyLY', kind: 'full', label: 'DC Metal Force \u00b7 Full Episode \u00b7 Season 1 Episode 2' },
+          3: { id: 'fE7Vg8PE-Aw', kind: 'full', label: 'DC Metal Force \u00b7 Full Episode \u00b7 Season 1 Episode 3' },
+          4: { id: 'SDqRHbdObzE', kind: 'full', label: 'DC Metal Force \u00b7 Full Episode \u00b7 Season 1 Episode 4' },
+          5: { id: 'wx3rssNp-0c', kind: 'full', label: 'DC Metal Force \u00b7 Full Episode \u00b7 Season 1 Episode 5' },
+          6: { id: 'C2Uo-OXIzhs', kind: 'full', label: 'DC Metal Force \u00b7 Full Episode \u00b7 Season 1 Episode 7' },
+          7: { id: 'xt7vOtU0-W4', kind: 'full', label: 'DC Metal Force \u00b7 Full Episode \u00b7 Season 1 Episode 8' }
         },
       };
       // Dramas with at least one verified official full episode on
@@ -14336,6 +14360,7 @@
           html += catBlock('Matt Hatter Chronicles', list.filter(function(d){ return d.section==='matthatter'; }), 'matthatter');
           html += catBlock('Dora the Explorer', list.filter(function(d){ return d.section==='doraexplorer'; }), 'doraexplorer');
           html += catBlock('Adventure Time', list.filter(function(d){ return d.section==='adventuretime'; }), 'adventuretime');
+          html += catBlock('DC Metal Force', list.filter(function(d){ return d.section==='dcmetalforce'; }), 'dcmetalforce');
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }), null, 'jpmovies');
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.', 'beyblade');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.', 'doraemon');
