@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '251';
+      window.__APP_VERSION__ = '252';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -130,7 +130,15 @@
       // for hours, so a new version would never reach it otherwise.
       // (The playback guard above means a video in progress is never
       // interrupted; the update lands once playback stops.)
-      setInterval(function () {
+      // v253: the poll handle lives on window so the player can
+      // pause it while a video plays on TV (see
+      // dfwPauseVersionPoll) and resume it when playback ends or
+      // closes — the poll itself is only a tiny fetch, but on a
+      // low-end TV even a 5-minute timer wakeup during playback is
+      // work the player does not need. The reload guard in
+      // dfwVersionCheck stays as the backstop: a version reload can
+      // never interrupt playback.
+      window.dfwVersionTimer = setInterval(function () {
         if (document.visibilityState === 'visible') dfwVersionCheck();
       }, 5 * 60 * 1000);
       window.addEventListener('focus', dfwVersionCheck);
@@ -13482,6 +13490,37 @@
           return o.q;
         } catch (e) { return 'hd720'; }
       }
+      // v253: hard-stall memory — the step-downs already save a low
+      // settled level, but a SILENT stall (frozen currentTime while
+      // PLAYING) never steps quality down, so the memory can still
+      // say 720p after a session full of stalls. Record every
+      // confirmed hard stall (the nudge in tvStallRecoverNudge is
+      // the confirmation — one per stall) with a timestamp; the
+      // start target drops one rung when a stall happened in the
+      // last 24h. Pruned on every read/write; capped at 20 entries.
+      var TV_STALL_MEMORY_KEY = 'dfw_tv_stalls_v1';
+      var TV_STALL_MEMORY_MAX_AGE = 24 * 60 * 60 * 1000;
+      function tvStallList24h() {
+        var list = [];
+        try {
+          var raw = localStorage.getItem(TV_STALL_MEMORY_KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          if (arr && arr.length) {
+            var cutoff = Date.now() - TV_STALL_MEMORY_MAX_AGE;
+            for (var i = 0; i < arr.length; i++) if (typeof arr[i] === 'number' && arr[i] >= cutoff) list.push(arr[i]);
+          }
+        } catch (e) { list = []; }
+        return list;
+      }
+      function tvRecordStall() {
+        try {
+          var list = tvStallList24h();
+          list.push(Date.now());
+          if (list.length > 20) list = list.slice(list.length - 20);
+          localStorage.setItem(TV_STALL_MEMORY_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+      function tvStallCount24h() { return tvStallList24h().length; }
       // v250: YouTube-style start-low target — a fresh video
       // starts at 480p ('large') at most, even when playback last
       // settled at 720p. The remembered level is still honoured
@@ -13492,6 +13531,12 @@
       function tvStartTarget() {
         var remembered = tvRememberedStart();
         if (TV_QUALITY_LADDER.indexOf(remembered) >= TV_QUALITY_LADDER.indexOf('large')) return remembered;
+        // v253: a hard stall in the last 24h drops the start-low
+        // target one rung (480p -> 360p 'medium'). A remembered
+        // level that is already low (below 480p) is honoured
+        // as-is — the memory already encodes those stalls — and
+        // the floor is 360p: never start below 'medium'.
+        if (tvStallCount24h() >= 1) return 'medium';
         return 'large';
       }
       var tvQualityCap = tvRememberedStart(); // v89: page-load value is the level playback last settled at (last 24h), capped at 720p — v250: each fresh video load re-targets it through tvStartTarget (480p at most) in startApiPlayer. v87: the level the TV player SHOULD be at (start, downgrades, manual picks) — onPlaybackQualityChange must never overwrite this, or a drift UP would become the new target
@@ -13537,6 +13582,39 @@
         if (tvWatchdogTimer) { clearInterval(tvWatchdogTimer); tvWatchdogTimer = null; }
         tvWatchdogLastTime = -1;
         tvWatchdogLastSeen = 0;
+      }
+      // v253: pause background work during TV playback — the
+      // 5-minute version-check poll and the hero carousel
+      // auto-advance. Both already no-op while a video is loaded
+      // (dfwVersionCheck refuses to reload during playback; the
+      // carousel tick returns early when playerCurrent is set),
+      // but on a low-end TV the timer wakeups and the version
+      // fetch themselves are work the player does not need while
+      // it is fighting for bandwidth. Paused on PLAYING, resumed
+      // when playback ends or the player closes. The version
+      // reload guard in dfwVersionCheck is untouched and stays
+      // the backstop; the visibilitychange/focus checks still run.
+      var heroPlaybackPaused = false; // v253: carousel held while a video plays on TV
+      function dfwPauseVersionPoll() {
+        try { if (window.dfwVersionTimer) { clearInterval(window.dfwVersionTimer); window.dfwVersionTimer = null; } } catch (e) {}
+      }
+      function dfwResumeVersionPoll() {
+        try {
+          if (window.dfwVersionTimer) return; // already polling
+          window.dfwVersionTimer = setInterval(function () {
+            if (document.visibilityState === 'visible') dfwVersionCheck();
+          }, 5 * 60 * 1000);
+        } catch (e) {}
+      }
+      function dfwPausePlaybackWork() { // v253: TV only — pause version poll + hero carousel while a video plays
+        if (!tvIsOn()) return;
+        heroPlaybackPaused = true;
+        dfwPauseVersionPoll();
+      }
+      function dfwResumePlaybackWork() { // v253: TV only — resume them when playback ends or the player closes
+        if (!tvIsOn()) return;
+        heroPlaybackPaused = false;
+        dfwResumeVersionPoll();
       }
       // v88: explicit screen wake lock (TV only). Sami's TV went
       // idle to its ambient/screensaver screen while a video was
@@ -13664,7 +13742,7 @@
         // v249: the step-downs were the whole recovery — after
         // them a wedged player sat buffering forever (Sami: Scooby
         // S1E17 buffered at 4:42 and never played again). A stall
-        // that is still buffering ~15s in now gets a seek nudge,
+        // that is still buffering ~12s in now gets a seek nudge,
         // then a reload at the same position (see below).
         if (!tvIsOn() || tvQualityManual) return;
         tvClearStepUp(); // v89: a stall resets the 30s smooth-playback timer (v250: was 60s)
@@ -13679,7 +13757,7 @@
           if (st !== window.YT.PlayerState.BUFFERING) { tvBufferStart = 0; return; }
           tvBufferStamps = [];
           tvStepDownQuality(1);
-          if (!playerPlayedOnce) { tvBufferStart = 0; tvStallArmNudge(13000, tvStallKey); return; } // v249: initial load — one rung, then the nudge still at ~15s (2s + 13s)
+          if (!playerPlayedOnce) { tvBufferStart = 0; tvStallArmNudge(10000, tvStallKey); return; } // v249: initial load — one rung, then the nudge still at ~12s (2s + 10s, v253: was ~15s)
           tvStallStepped = 1;
           tvStallTimer2 = setTimeout(function() {
             tvStallTimer2 = null;
@@ -13687,7 +13765,7 @@
             try { st2 = (ytPlayer && ytPlayer.getPlayerState) ? ytPlayer.getPlayerState() : ''; } catch (e) {}
             if (st2 === window.YT.PlayerState.BUFFERING) { tvStepDownQuality(1); tvStallStepped = 2; }
             tvBufferStart = 0;
-            tvStallArmNudge(10000, tvStallKey); // v249: nudge still at ~15s (1.5s + 3.5s + 10s)
+            tvStallArmNudge(7000, tvStallKey); // v249: nudge still at ~12s (1.5s + 3.5s + 7s, v253: was ~15s)
           }, 3500);
         }, wait);
       }
@@ -13742,6 +13820,15 @@
       function tvStallRecoverNudge() {
         if (!tvIsOn() || playerMode !== 'api' || !ytPlayer || !ytPlayerReady || !playerCurrent) return false;
         if (tvStallRecovered !== 0) return false;
+        // v253: a stall that survived the step-downs is a confirmed
+        // hard stall — record it (the next fresh load starts one
+        // rung lower) and drop TWO quality rungs at once (e.g.
+        // 480p -> 240p, 720p -> 360p) before the seek, so the
+        // reload (if the nudge fails) resumes at the lower level.
+        // Manual picks are untouched: tvStepDownQuality refuses
+        // them, and the nudge timers never arm for them anyway.
+        tvRecordStall();
+        tvStepDownQuality(2);
         var t = 0;
         try { t = ytPlayer.getCurrentTime() || 0; } catch (e) {}
         try { ytPlayer.seekTo(Math.max(0, t + 0.1), true); } catch (e) {}
@@ -13771,7 +13858,7 @@
           try { ytPlayer.loadVideoById({ videoId: vid, startSeconds: Math.max(0, t), suggestedQuality: tvQualityTarget() }); } catch (e2) {}
           tvStallRecovered = 2;
           tvStallArmSlowToast();
-        }, 10000);
+        }, 8000); // v253: reload ~8s after the nudge (was 10s) — the full stall-to-reload path is now ~20s instead of ~25s
       }
       function tvStallArmSlowToast() {
         if (tvStallTimer5) { clearTimeout(tvStallTimer5); tvStallTimer5 = null; }
@@ -14430,6 +14517,7 @@
               playerPlayedOnce = true;
               tvArmStepUp(); // v89: 30s of smooth playback from here steps up one rung toward 720p (v250: was 60s)
               tvArmWatchdog(); // v249: watch for silent stalls (frozen currentTime while PLAYING)
+              dfwPausePlaybackWork(); // v253: pause the version poll + hero carousel while the video plays on TV
               if (captionsOn && !captionsApplied && !captionsRetryTimer) applyCaptions(); // v249: the caption track list may only appear once playback starts — re-try it here
               // If the onReady seek did not take (video had not cued
               // yet), seek once now from the saved position.
@@ -14444,6 +14532,7 @@
             else if (e.data === window.YT.PlayerState.PAUSED) { hidePlayerLoading(); setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); tvResetStall(); if (tvIsOn()) tvWakeLockRelease(); }
             else if (e.data === window.YT.PlayerState.ENDED) {
               setPlayIcons(false); stopSeekTimer(); updateSeek(); tvResetStall(); if (tvIsOn()) tvWakeLockRelease();
+              dfwResumePlaybackWork(); // v253: playback ended — version poll + hero carousel resume
               var pv = currentVideo();
               // v87: multi-part episodes (Secret Garden) load the
               // next part with the TV quality target too — the plain
@@ -14942,6 +15031,7 @@
       function teardownPlayer() {
         saveCurrentProgress();
         tvWakeLockRelease(); // v88: stop holding the screen awake — nothing is playing now
+        dfwResumePlaybackWork(); // v253: player closed — version poll + hero carousel resume
         destroyApiPlayer();
         hideEndScreen();
         playerUpNext.hidden = true;
@@ -16222,6 +16312,10 @@
           // playerCurrent covers both the open player and the
           // minimized Now Playing bar; the detail dialog is checked
           // separately because it does not set playerCurrent.
+          // v253: held while a video plays on TV (see
+          // heroPlaybackPaused) — the playerCurrent gate below
+          // already stops rotation, this is the explicit pause.
+          if (heroPlaybackPaused) return;
           if (playerCurrent) return;
           var dd = document.getElementById('detailDialog');
           if (dd && dd.open) return;
