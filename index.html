@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '253';
+      window.__APP_VERSION__ = '254';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2500,7 +2500,7 @@
       <div class="player-wrap" id="playerWrap">
         <div class="player-api-host" id="playerApiHost"></div>
         <div class="player-loading" id="playerLoading" aria-hidden="true"><span class="player-spinner"></span></div>
-        <iframe id="playerFrame" title="Episode player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="playerFrame" tabindex="-1" title="Episode player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
         <div class="player-tap" id="playerTap" aria-hidden="true"></div>
         <button class="player-center" id="playerCenterBtn" type="button" aria-label="Play">
           <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
@@ -14498,6 +14498,14 @@
         var opts = { host: 'https://www.youtube-nocookie.com', playerVars: vars, events: {
           onReady: function(e) {
             ytPlayerReady = true;
+            // v254: keep the API iframe out of remote/keyboard
+            // focus — the YouTube embed can grab focus itself (its
+            // endscreen takes focus when a video ends), and a Back
+            // press while it holds focus never reaches this page's
+            // handler, so the TV app exits on one press. The
+            // watchdog below is the backstop; this keeps the iframe
+            // from ever being a keyboard stop in the first place.
+            try { var _f = e.target.getIframe && e.target.getIframe(); if (_f) _f.setAttribute('tabindex', '-1'); } catch (err) {}
             // Resume from a saved Continue Watching position, if any.
             try { if (playerResumePending > 0) { e.target.seekTo(playerResumePending, true); seekSettleUntil = Date.now() + 700; } } catch (err) {}
             try { e.target.playVideo(); } catch (err) {}
@@ -15042,7 +15050,7 @@
         // user would lose the visible focus. The bar never auto-hides
         // on TV, so the play button is always a visible target and
         // OK on it plays/pauses.
-        if (document.body.classList.contains('tv-mode')) playerPlayBtn.focus();
+        if (document.body.classList.contains('tv-mode')) { playerPlayBtn.focus(); tvFocusWatchStart(); }
       }
       // Closing the player stops playback and destroys the player in
       // every case (close button, Escape, TV remote Back): the
@@ -15056,6 +15064,7 @@
       function teardownPlayer() {
         saveCurrentProgress();
         tvWakeLockRelease(); // v88: stop holding the screen awake — nothing is playing now
+        tvFocusWatchStop(); // v254: player fully stopped — the focus watchdog stands down
         dfwResumePlaybackWork(); // v253: player closed — version poll + hero carousel resume
         destroyApiPlayer();
         hideEndScreen();
@@ -17076,15 +17085,57 @@
       // which closes the app (the WebView cannot go back). The app's
       // own controls do the work (disablekb: 1), so the iframe never
       // needs focus; if it grabs it, pull focus back to the play
-      // button at once.
+      // button at once. v254: while the end screen is up, the bar
+      // sits behind the overlay — pull focus to the end screen's
+      // feature button instead, or the remote strands on a button
+      // it cannot see.
       document.addEventListener('focusin', function(e) {
         if (!document.body.classList.contains('tv-mode')) return;
         if (!playerDlg.open) return;
         var ae = document.activeElement;
         // v88: show the bar too — the play button is the target,
         // and the focus ring is invisible while the bar is hidden.
-        if (ae && ae.tagName === 'IFRAME' && playerWrap.contains(ae)) { playerPlayBtn.focus(); showPlayerControls(); }
+        if (ae && ae.tagName === 'IFRAME' && playerWrap.contains(ae)) {
+          if (!playerEnd.hidden) playerEndFeature.focus();
+          else { playerPlayBtn.focus(); showPlayerControls(); }
+        }
       });
+      // v254: focus watchdog — the YouTube iframe can grab focus
+      // programmatically (its endscreen takes focus when a video
+      // ends; the API player can take it when playback starts), and
+      // a cross-origin focus grab fires no focusin on this page in
+      // the old TV WebView, so the guard above never runs. Then a
+      // Back press goes to the iframe and the app exits on one press
+      // (Sami: finished Scooby-Doo, one Back, out of the app). Poll
+      // while the player is open on TV: if focus is ever on an
+      // iframe inside the player, pull it back to a real parent
+      // control and show the bar. The app's own navigation never
+      // targets an iframe, so this can only fire in the
+      // should-never-happen state. Started in openPlayer, stopped
+      // in teardownPlayer (it keeps running while minimized, where
+      // the video is still loaded).
+      var tvFocusWatchTimer = null;
+      function tvFocusWatchTick() {
+        try {
+          if (!document.body.classList.contains('tv-mode')) return;
+          if (!playerDlg.open && !miniPlayerShown()) return;
+          var ae = document.activeElement;
+          if (ae && ae.tagName === 'IFRAME' && playerWrap.contains(ae)) {
+            if (playerDlg.open && !playerEnd.hidden) playerEndFeature.focus();
+            else if (playerDlg.open) { playerPlayBtn.focus(); showPlayerControls(); }
+            else if (miniPlayerShown()) miniPlayerPlayBtn.focus();
+          }
+          var apiFrame = playerApiHost.querySelector('iframe');
+          if (apiFrame && apiFrame.getAttribute('tabindex') !== '-1') apiFrame.setAttribute('tabindex', '-1');
+        } catch (e) {}
+      }
+      function tvFocusWatchStart() {
+        if (tvFocusWatchTimer) return;
+        tvFocusWatchTimer = setInterval(tvFocusWatchTick, 300);
+      }
+      function tvFocusWatchStop() {
+        if (tvFocusWatchTimer) { clearInterval(tvFocusWatchTimer); tvFocusWatchTimer = null; }
+      }
 // v72: OK / Enter and the remote's media keys on TV — rewritten
       // for Sami's report that OK-pause, subtitles and skip "don't
       // work" in the TV player. Two root causes: (1) the old handler
