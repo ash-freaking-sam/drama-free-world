@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '256';
+      window.__APP_VERSION__ = '257';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2377,6 +2377,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="prangers" type="button">Power Rangers</button>
         <button class="tab" role="tab" aria-selected="false" data-section="monsuno" type="button">Monsuno</button>
         <button class="tab" role="tab" aria-selected="false" data-section="beyblade" type="button">Beyblade</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="dbz" type="button">Dragon Ball Z</button>
         <button class="tab" role="tab" aria-selected="false" data-section="doraemon" type="button">Doraemon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="streetfighter" type="button">Street Fighter</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mrbean" type="button">Mr. Bean</button>
@@ -3132,7 +3133,12 @@
         // v180: Tomica Hero: Rescue Force Explosive Movie: Rescue the Mach Train! (Sami sent the movie posters 2026-12-08 18:36 +06 and tap-tested the movie link himself: "Play hoy, movie ta add koro" 2026-12-08 18:39 +06) — full movie, FAN upload on Game zone (no official full-movie upload exists anywhere; TOEI TOKUSATSU WORLD OFFICIAL has nothing), Japanese audio with HARDCODED English subtitles (verified visually from frames), oEmbed-verified at build time (author "Game zone", title "Tomica Hero Rescue Force Movie mach train", 4745s = 1h 19m 05s vs official runtime 75-78 min). The Recoil Machine cut (1:04:18, ~11 min short) and the Baazigar 19:54 cut were NOT used. Set between series EP38-EP39. Rating 7.3 (Plex audience). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section; NOT counted in drama episodes or FEF. Poster is Sami's own FIRST sent image (portrait movie poster), centre-cropped to 500x750.
         { id:'tomica-hero-rescue-force-movie', title:'Tomica Hero: Rescue Force Explosive Movie: Rescue the Mach Train!', section:'rescueforce', year:2008, rating:7.3, episodes:1, movie:true, runtime:'1h 19m', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'tomica hero rescue force movie mach train bakuretsu r0 reiji osakabe doktor madu', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#fbbf24)', syn:'The Rescue Force faces its biggest super-disaster yet: Doktor Madu hijacks the super express Mach Train with his Metal Train, planning to use it in the most devastating disaster ever. Set between episodes 38 and 39 of the series, with guest star Hiroshi Fujioka as Reiji Osakabe / R0. Directed by Itaru Era.', free:'Full movie free on Game zone\u2019s YouTube channel — Japanese audio with hardcoded English subtitles; fan upload, not an official upload.', watchNote:'Japanese audio, hardcoded English subtitles \u00b7 Fan upload' },
         // v216: Matt Hatter Chronicles: Rise of Primal (2018) — TV movie, FAN upload on "Matt Hatter Chronicles - HD ENGLISH" (no official full-movie upload exists anywhere; the official Platinum Films channel has only a 62s trailer), English audio, oEmbed-verified at build time (author "Matt Hatter Chronicles - HD ENGLISH", title "Matt Hatter Chronicles: TV Movie - Rise of Primal [FULL MOVIE]", 2635s = 43m 55s vs official runtime 44 min). Sami granted the fan exception for the series and tap-tested EP1 "Play hoy" in Bangladesh (2026-12-09). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section; NOT counted in drama episodes or FEF. Poster is a 2:3 blurred-fill rebuild of the video's maxres thumbnail (v110 pattern), visually verified.
-        { id:'matt-hatter-rise-of-primal', title:'Matt Hatter Chronicles: Rise of Primal', section:'matthatter', year:2018, episodes:1, movie:true, runtime:'44m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#450a0a,#b91c1c 55%,#f59e0b)', syn:'The 2018 Matt Hatter Chronicles TV movie \u2014 a feature-length adventure with Matt, Roxie and Gomez.', free:'Full movie free on Matt Hatter Chronicles - HD ENGLISH\u2019s YouTube channel — English audio; fan upload, not an official upload.', watchNote:'English audio \u00b7 Fan upload' }
+        { id:'matt-hatter-rise-of-primal', title:'Matt Hatter Chronicles: Rise of Primal', section:'matthatter', year:2018, episodes:1, movie:true, runtime:'44m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#450a0a,#b91c1c 55%,#f59e0b)', syn:'The 2018 Matt Hatter Chronicles TV movie \u2014 a feature-length adventure with Matt, Roxie and Gomez.', free:'Full movie free on Matt Hatter Chronicles - HD ENGLISH\u2019s YouTube channel — English audio; fan upload, not an official upload.', watchNote:'English audio \u00b7 Fan upload' },
+        // v257: Dragon Ball Z saga movie cuts (Sami chose "Saga movie hishebe add koro", 2026-12-09; Saiyan cut tap-tested "Play hoy" in Bangladesh) — 4 FAN-made saga compilation cuts (English dub, filler cut), one video per saga, NOT the episode-by-episode run and NOT official movies. No official full-episode run of DBZ exists on YouTube (Toei only posted EP1 premieres; Hindi dub is CN India TV-only); English-dub full episodes exist only as these multi-hour saga marathons. All 4 IDs oEmbed-verified at build time (200, authors as labelled) + yt-dlp (age_limit 0, not live; durations match the videos). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section (own 'dbz' section); NOT counted in drama episodes or FEF. Posters: Saiyan/Frieza/Cell are 2:3 blurred-fill rebuilds of each video's own thumbnail (visually verified saga-correct); Buu uses official Buu-saga key art (Kid Buu + Super Buu + SSJ3 Goku) from the DB Filmz upload's thumbnail — the entry video's own thumbnail shows only the Buu-era cast, no Buu. Rating 8.6 is the series' MAL rating (no per-saga rating exists).
+        { id:'dbz-saiyan-saga', title:'Dragon Ball Z: Saiyan Saga', section:'dbz', year:1989, rating:8.6, episodes:1, movie:true, runtime:'3h 22m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#fbbf24)', syn:'Raditz arrives on Earth, revealing Goku\u2019s Saiyan past \u2014 and Vegeta and Nappa follow. The whole Saiyan saga (EP1\u201335) as one fan-made movie cut, English dub, filler cut. Not the episode-by-episode run.', free:'Full saga cut free on Dragon Ball x anime\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbz-frieza-saga', title:'Dragon Ball Z: Frieza Saga', section:'dbz', year:1990, rating:8.6, episodes:1, movie:true, runtime:'9h 23m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#1e1b4b,#7c3aed 55%,#4ade80)', syn:'On Namek, the hunt for the Dragon Balls turns into a battle against Frieza and his Ginyu Force \u2014 until Goku becomes a Super Saiyan. The whole Frieza saga (EP36\u2013107) as one fan-made movie cut, English dub, filler cut. Not the episode-by-episode run.', free:'Full saga cut free on GokuSaiyanMultiverse\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbz-cell-saga', title:'Dragon Ball Z: Cell Saga', section:'dbz', year:1991, rating:8.6, episodes:1, movie:true, runtime:'3h 32m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#082f49,#0284c7 55%,#a5f3fc)', syn:'The Androids arrive, Cell absorbs them to reach perfection, and the Cell Games push Gohan beyond Super Saiyan. The whole Cell saga (EP108\u2013194) as one fan-made movie cut, English dub, filler cut. Not the episode-by-episode run.', free:'Full saga cut free on MultiverseDBZTheories\u2019 YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbz-buu-saga', title:'Dragon Ball Z: Buu Saga', section:'dbz', year:1993, rating:8.6, episodes:1, movie:true, runtime:'8h 6m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#500724,#db2777 55%,#f9a8d4)', syn:'Seven years later, the wizard Babidi frees the pink terror Majin Buu \u2014 and only Goku, Vegeta, Gohan, Goten and Trunks stand in his way. The whole Buu saga (EP195\u2013291) as one fan-made movie cut, English dub, filler cut. Not the episode-by-episode run.', free:'Full saga cut free on Goku Gaming DxD\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3171,7 +3177,12 @@
         // v180: Rescue Force Mach Train movie — full movie, FAN upload on Game zone, Japanese audio + hardcoded English subtitles, oEmbed-verified at build time. Sami tap-tested: PLAYS in Bangladesh.
         'tomica-hero-rescue-force-movie': { id:'voWVWwHb5-U', kind:'full', fan:true, fanKind:'Fan upload', label:'Game zone · Tomica Hero: Rescue Force Explosive Movie: Rescue the Mach Train!' },
         // v216: Rise of Primal — full movie, FAN upload on "Matt Hatter Chronicles - HD ENGLISH", English audio, oEmbed-verified at build time. Sami tap-tested the series EP1: PLAYS in Bangladesh.
-        'matt-hatter-rise-of-primal': { id:'CsUQMhBFplY', kind:'full', fan:true, fanKind:'Fan upload', label:'Matt Hatter Chronicles - HD ENGLISH · Matt Hatter Chronicles: Rise of Primal' }
+        'matt-hatter-rise-of-primal': { id:'CsUQMhBFplY', kind:'full', fan:true, fanKind:'Fan upload', label:'Matt Hatter Chronicles - HD ENGLISH · Matt Hatter Chronicles: Rise of Primal' },
+        // v257: DBZ saga cuts — FAN uploads, oEmbed-verified at build time (authors as labelled); Saiyan tap-tested "Play hoy" in Bangladesh.
+        'dbz-saiyan-saga': { id:'Hq4J6NONyHU', kind:'full', fan:true, fanKind:'Fan upload', label:'Dragon Ball x anime · Saiyan Saga (English Dub)' },
+        'dbz-frieza-saga': { id:'xEfMpemr2-Y', kind:'full', fan:true, fanKind:'Fan upload', label:'GokuSaiyanMultiverse · The Complete Frieza Saga (English Dub)' },
+        'dbz-cell-saga': { id:'Sdw73lAvfcc', kind:'full', fan:true, fanKind:'Fan upload', label:'MultiverseDBZTheories · The Cell Saga (FULL) - English Dub' },
+        'dbz-buu-saga': { id:'U7qOaVrnzUk', kind:'full', fan:true, fanKind:'Fan upload', label:'Goku Gaming DxD · Majin Buu Saga (FULL STORY) - English Dub' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -3181,7 +3192,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -15647,6 +15658,7 @@
               var mq0sf = mq0.filter(function(m){ return m.section==='streetfighter'; });
               var mq0rf = mq0.filter(function(m){ return m.section==='rescueforce'; });
               var mq0mh = mq0.filter(function(m){ return m.section==='matthatter'; });
+              var mq0dbz = mq0.filter(function(m){ return m.section==='dbz'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
@@ -15656,6 +15668,7 @@
               if (mq0sf.length) mhtml0 += movieSectionBlock('Street Fighter Movie', mq0sf);
               if (mq0rf.length) mhtml0 += movieSectionBlock('Tomica Hero: Rescue Force Movie', mq0rf, 'full film on YouTube — Japanese audio with hardcoded English subtitles; fan upload, not an official upload.');
               if (mq0mh.length) mhtml0 += movieSectionBlock('Matt Hatter Chronicles Movie', mq0mh, 'full film on YouTube — English audio; fan upload, not an official upload.');
+              if (mq0dbz.length) mhtml0 += movieSectionBlock('Dragon Ball Z', mq0dbz, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.');
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -15687,6 +15700,13 @@
           if (state.section === 'attackontitan') {
             var aom0 = MOVIES.filter(function(m){ return m.section==='attackontitan' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (aom0.length) { document.getElementById('resultCount').textContent = aom0.length + (aom0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Attack on Titan Movie', aom0); return; }
+          }
+          // v257: Dragon Ball Z is a movie-only section (no DRAMAS
+          // entries), so its tab renders here, mirroring Street
+          // Fighter / SPY x FAMILY above.
+          if (state.section === 'dbz') {
+            var dbm0 = MOVIES.filter(function(m){ return m.section==='dbz' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (dbm0.length) { document.getElementById('resultCount').textContent = dbm0.length + (dbm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Dragon Ball Z', dbm0, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.'); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -15759,6 +15779,7 @@
           html += movieSectionBlock('Street Fighter Movie', MOVIES.filter(function(m){ return m.section==='streetfighter'; }), null, 'streetfighter');
           html += movieSectionBlock('Tomica Hero: Rescue Force Movie', MOVIES.filter(function(m){ return m.section==='rescueforce'; }), 'full film on YouTube — Japanese audio with hardcoded English subtitles; fan upload, not an official upload.', 'rescueforce');
           html += movieSectionBlock('Matt Hatter Chronicles Movie', MOVIES.filter(function(m){ return m.section==='matthatter'; }), 'full film on YouTube — English audio; fan upload, not an official upload.', 'matthatter');
+          html += movieSectionBlock('Dragon Ball Z', MOVIES.filter(function(m){ return m.section==='dbz'; }), 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.', 'dbz');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -15795,6 +15816,7 @@
               var mqsf = mq.filter(function(m){ return m.section==='streetfighter'; });
               var mqrf = mq.filter(function(m){ return m.section==='rescueforce'; });
               var mqmh = mq.filter(function(m){ return m.section==='matthatter'; });
+              var mqdbz = mq.filter(function(m){ return m.section==='dbz'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -15803,6 +15825,7 @@
               if (mqsf.length) el.innerHTML += movieSectionBlock('Street Fighter Movie', mqsf);
               if (mqrf.length) el.innerHTML += movieSectionBlock('Tomica Hero: Rescue Force Movie', mqrf, 'full film on YouTube — Japanese audio with hardcoded English subtitles; fan upload, not an official upload.');
               if (mqmh.length) el.innerHTML += movieSectionBlock('Matt Hatter Chronicles Movie', mqmh, 'full film on YouTube — English audio; fan upload, not an official upload.');
+              if (mqdbz.length) el.innerHTML += movieSectionBlock('Dragon Ball Z', mqdbz, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.');
             }
           }
         }
