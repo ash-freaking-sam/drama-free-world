@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '271';
+      window.__APP_VERSION__ = '272';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2348,7 +2348,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">250 dramas</span>
+            <span id="statTotal">253 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2412,6 +2412,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="dcmetalforce" type="button">DC Metal Force</button>
         <button class="tab" role="tab" aria-selected="false" data-section="ultraman" type="button">Ultraman</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenriderzeztz" type="button">Kamen Rider ZEZTZ</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="justirisers" type="button">Justirisers</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3109,7 +3110,13 @@
         // v271: Ultra Galaxy Fight: New Generation Heroes (2019) — Sami chose it from the tokusatsu round-2 list. 13/13 official full episodes, English dub, on ULTRAMAN OFFICIAL by TSUBURAYA PROD. — short episodes, ~4-6 min each. All 13 IDs oEmbed-verified at build time (13/13, 0 failures, author "ウルトラマン公式 ULTRAMAN OFFICIAL by TSUBURAYA PROD.") + yt-dlp spot checks (EP1/EP7/EP13: age 0, embed True, ~4-6 min). The 50:25 full compilation was NOT mapped as singles. Keys 1-13 = EP1-13. Rating 8.3 IMDb (86 votes). Geo: NOT tap-tested by Sami before build — ask him to tap-test EP1 Ou1276qvtcc on phone/TV. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Own section 'ultraman'. Poster: official key art (TMDB — ULTRAMAN ULTRA GALAXY FIGHT NEW GENERATION HEROES in English), resized 2:3, visually verified.
         { id:'ultra-galaxy-fight-new-generation-heroes', title:'Ultra Galaxy Fight: New Generation Heroes', section:'ultraman', year:2019, rating:8.3, episodes:13, runtime:'5 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'ultra galaxy fight new generation heroes ultraman zero geed orb x ginga victory dark killer league of darkness tsuburaya english dub', grad:'linear-gradient(150deg,#451a03,#d97706 55%,#fcd34d)', syn:'The New Generation Ultras team up to fight the League of Darkness, led by Ultra Dark-Killer and his evil clones of the Ultras. Short 5-minute episodes, official English dub.', free:'Complete series 13/13 free in full on ULTRAMAN OFFICIAL by TSUBURAYA PROD. — official English dub.' },
         // v271: Power Rangers Ninja Steel (2017) — Sami chose it from the tokusatsu round-2 list. PARTIAL 20/22 honest count: E03-E22 singles are official full episodes on Power Rangers Official; E01-E02 exist only as one 46:49 two-episode block (ltNaA1jAsoE) and an E01-E05 movie — neither mapped as singles. All 20 IDs oEmbed-verified at build time (20/20, 0 failures, author "Power Rangers Official", titles carry matching E-numbers) + yt-dlp spot checks (E03/E12/E22: age 0, embed True, ~23 min). Keys 1-20 = E03-E22 (see epLabel). Rating 5.7 IMDb. Geo: NOT tap-tested by Sami before build — ask him to tap-test E03 h2aJASev2nc on phone/TV. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool (mapped episodes only). Section 'prangers'. Poster: official Saban key art (all 5 Rangers + POWER RANGERS NINJA STEEL logo), WEBP converted, 2:3 blurred-fill rebuild, visually verified.
-        { id:'power-rangers-ninja-steel', title:'Power Rangers Ninja Steel', section:'prangers', year:2017, rating:5.7, episodes:20, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], keywords:'power rangers ninja steel brody sarah preston calvin hayley levi galvanax ninja power stars nexus prism', grad:'linear-gradient(150deg,#0f172a,#334155 55%,#f43f5e)', syn:'Five teens become the Ninja Steel Rangers, wielding Ninja Power Stars to fight the alien champion Galvanax and his warriors for the fate of Earth.', free:'20 of 22 episodes free in full on Power Rangers’ official YouTube channel — original English audio. EP1–EP2 exist only as a two-episode block and are not mapped.' }
+        { id:'power-rangers-ninja-steel', title:'Power Rangers Ninja Steel', section:'prangers', year:2017, rating:5.7, episodes:20, runtime:'23 min', genres:['Action','Adventure','Sci-Fi'], keywords:'power rangers ninja steel brody sarah preston calvin hayley levi galvanax ninja power stars nexus prism', grad:'linear-gradient(150deg,#0f172a,#334155 55%,#f43f5e)', syn:'Five teens become the Ninja Steel Rangers, wielding Ninja Power Stars to fight the alien champion Galvanax and his warriors for the fate of Earth.', free:'20 of 22 episodes free in full on Power Rangers’ official YouTube channel — original English audio. EP1–EP2 exist only as a two-episode block and are not mapped.' },
+        // v272: Justirisers (Genseishin Justirisers, 2004) — Sami NAMED it himself and sent his own playlist (Claudio Lesmana, PLf7_N2f5z31DZqVRJgvWY9UGfFZTflaid, 58 items). 43/51 fan full episodes, honestly labelled partial: EP1 exists nowhere; EP2 only 28s/29s clips; EP41 nothing; EP43 only eight ~56s split parts; EP46 nothing; EP47&48 only as one 39:44 two-episode block; EP49 only inside the EP49&50 block — none mapped as singles; EP52 is a special. EP50 = "JUSTIRISER EPISOT 50 (HD&PRO VIDEO SPECIAL...)" cfvFr_bl7to (22:46, full-length, title says EPISOT 50 — mapped as EP50). EP51 = "JUSTIRISER EPISOT FINAL" oq98xz4jPXE (22:31, full-length; a separate 43s EP51 clip also exists, and the uploader admits he does not fully know the story — EP51 identity not 100% confirmed). Keys 1-43 = real EP03-51 (see epLabel). All 43 IDs oEmbed-verified THIS session (43/43, 0 failures) from a FRESH yt-dlp playlist dump — an earlier ID list for this title proved corrupt on re-check (39/43 dead), so these IDs come only from the fresh dump. Authors: Riser♦ShiroganeΩDadan[精神] (most), Dadan Dandi (Putra Tunggal) Indonesia (EP5,6,8,13,14,15,17,18,19,20,21,37,38,39 — same fan's second channel), Riser♠Shirogane★Dadan Rustandi (EP35). Per-episode language in OFFICIAL_VIDEOS labels: EP3 Indonesian subs (burned in, oEmbed title says "Sub Indonesia"), EP4 English subs (burned in), EP7 + EP12 Indonesian subs (burned in) with NO caption track, EP51 no subs and NO caption track; all others Japanese audio + auto EN captions (yt-dlp checked all 43: subs=[] everywhere, auto EN present except EP7/EP12/EP51). EP29 uses the Riser copy UKTWQ3myhuU — the playlist's own EP29 copy FCrDPuIAzaA is embed-disabled (oEmbed 401). Rating 8.6 IMDb (27 votes). Geo: NOT tap-tested by Sami before build — ask him to tap-test EP3 IRpkT9Buv-c (earliest full episode; no EP1 exists) on phone/TV. Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Own new section 'justirisers' (SECTION_NAMES + tab button added). Poster: official promo poster (3 heroes + 3 unmasked actors, "THE JUSTIRISERS" in English; wallpapercave 400px source, upscaled 1.25x), center-cropped 2:3, visually verified.
+        { id:'justirisers', title:'Justirisers', section:'justirisers', year:2004, rating:8.6, episodes:43, runtime:'24 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'justirisers genseishin justiriser riser glen shirogane dadan riseross shaderstar toho takara tomy', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#fbbf24)', syn:'Shouta, Yuka and Shinya are chosen by the Justirisers — ancient warriors reborn — to defend Earth from the invading Kaiser Hades and his army. The 2004 tokusatsu series, fan uploads with English or Indonesian subtitles. Not an official upload.', free:'43 of 51 episodes free in full on fan YouTube channels — Japanese audio with English or Indonesian subtitles (burned in) or auto captions. EP1 exists nowhere; EP2, EP41, EP43, EP46–EP49 are not mappable as singles.' },
+        // v272: Ultraman 80 (1980) — Sami picked BOTH Ultraman 80 and Ultraman Max ("Duitai"). 50/50 COMPLETE fan full episodes on Kyodai Hero Great Battle: the channel mislabeled the EP17 two-parter as one "EP17", shifting every later channel label by one — channel "EP49" is the real EP50 finale ("Ah! The Giraffes and Elephants Turned into Ice!!"); keys 1-50 = REAL EP01-50, verified title-by-title against the Ultraman Wiki episode list (EP17 Part 1, EP18 Part 2, EP19 Order to Destroy the Rogue Star, EP50 finale). All 50 IDs oEmbed-verified THIS session (50/50, 0 failures, author "Kyodai Hero Great Battle") from a FRESH yt-dlp channel dump + yt-dlp checked all 50 (age 0, embed True, auto EN captions on every episode). JP audio + auto EN captions only. Rating 7.1 IMDb. Geo: NOT tap-tested by Sami before build — ask him to tap-test EP1 WL6p5YW7Bgg on phone/TV. Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Existing 'ultraman' section. Poster: genuine 1980 TBS promo poster (Ultraman 80 + kaiju + UGM officer, big red ウルトラマン80 title, ©円谷プロ; Mandarake photo of the physical poster, border cropped), center-cropped 2:3, visually verified.
+        { id:'ultraman-80', title:'Ultraman 80', section:'ultraman', year:1980, rating:7.1, episodes:50, runtime:'24 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'ultraman 80 eighty ugm takeshi yamato tsuburaya', grad:'linear-gradient(150deg,#1e3a8a,#3b82f6 55%,#fbbf24)', syn:'Teacher Takeshi Yamato is secretly Ultraman 80, defending Earth from monsters alongside the UGM defence team. The 1980 series, complete on fan uploads with auto English captions. Not an official upload.', free:'Complete series 50/50 free in full on the Kyodai Hero Great Battle YouTube channel — Japanese audio with auto English captions. The channel mislabels the EP17 two-parter as one "EP17"; episode numbers here follow the real episode list.' },
+        // v272: Ultraman Max (2005) — Sami picked BOTH ("Duitai"). 37/39 fan full episodes on Ultramaniac (single consistent source): EP3 and EP15 have no full copy on the channel (full channel dump lists 37 Ultraman Max videos). EP6 IS present and playable (d7C6BQLJU8M, oEmbed OK, yt-dlp age 0 / embed True / auto EN) and EP37 IS present as "Ultraman Max - 37: Constellation Thief" (4dm-7vmV1Qw, oEmbed OK, age 0 / embed True / auto EN) — both were wrongly reported missing before. Keys 1-37 = real EP01-39 minus 3/15 (see epLabel). All 37 IDs oEmbed-verified THIS session (37/37, 0 failures, author "Ultramaniac") from a FRESH yt-dlp channel dump + yt-dlp checked all 37 (age 0, embed True; auto EN captions on all except EP1, EP4 and EP11, which have NO caption track at all). The Wide-Eyed Toku Fan has only EP1/2/4 with English subs — no usable run, so no source mixing. Rating 8.0 IMDb (311 votes). Geo: NOT tap-tested by Sami before build — ask him to tap-test EP1 LddND1ypHhA on phone/TV. Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Existing 'ultraman' section. Poster: official promo poster (Ultraman Max + DASH aircraft and kaiju + full 6-member DASH team, "MAXパワー! MAXスパーク!"; ruliweb 900px source), center-cropped 2:3, visually verified.
+        { id:'ultraman-max', title:'Ultraman Max', section:'ultraman', year:2005, rating:8.0, episodes:37, runtime:'24 min', genres:['Tokusatsu','Action','Sci-Fi'], keywords:'ultraman max dash kaito touma tsuburaya', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#fde047)', syn:'Kaito Touma joins DASH and merges with Ultraman Max to protect Earth from giant monsters and alien invaders. The 2005 series, fan uploads — Japanese audio, mostly with auto English captions. Not an official upload.', free:'37 of 39 episodes free in full on the Ultramaniac YouTube channel — Japanese audio with auto English captions (EP1, EP4 and EP11 have no captions). EP3 and EP15 have no full copy.' }
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -3197,7 +3204,9 @@
         { id:'dbog-king-piccolo-saga', title:'Dragon Ball: King Piccolo Saga', section:'dbog', year:1986, rating:8.0, episodes:1, movie:true, runtime:'2h 25m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#022c22,#059669 55%,#6ee7b7)', syn:'King Piccolo breaks free and kills Krillin and Master Roshi \u2014 Goku must drink the Ultra Divine Water to stand a chance. The whole King Piccolo saga (EP102\u2013122) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
         { id:'dbog-piccolo-jr-saga', title:'Dragon Ball: Piccolo Jr. Saga', section:'dbog', year:1986, rating:8.0, episodes:1, movie:true, runtime:'1h 37m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0f172a,#475569 55%,#e2e8f0)', syn:'Three years later, Piccolo Jr. enters the World Martial Arts Tournament to avenge his father \u2014 Goku\u2019s final battle of the original series. The whole Piccolo Jr. saga (EP123\u2013153) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
         // v266: Dragon Ball: Evolution (2009 live-action film, Hindi dub) — Sami SENT this exact link himself (2026-12-09 23:22 +06) and said "Add THIS, Name It Dragon Ball: Evolution". ID 4i_yVQEBAQA oEmbed-verified (author Filmy World, title "Latest Hollywood movie dubbed in hindi 2020 | DBZ") + yt-dlp at build time: 5127s = 1h 25m 27s (matches the film's 85-min runtime), age_limit 0, not live, playable_in_embed True. Hindi dub per uploader title; fan upload, NOT an official upload — labelled so everywhere. Rating 7.1 is the film's MAL score (7.09). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section (existing 'dbog' section, now 8 movies); NOT counted in drama episodes or FEF. Poster: the video's own thumbnail is a random live-action party frame (Chi-Chi) and is NOT usable — replaced with the official theatrical poster (Goku holding the four-star Dragon Ball, Bulma, Chi-Chi, Roshi, Mai; "THE LEGEND COMES TO LIFE / DRAGONBALL EVOLUTION"), 2:3 blurred-fill rebuild, visually verified Evolution-correct.
-        { id:'dbog-evolution', title:'Dragon Ball: Evolution', section:'dbog', year:2009, rating:7.1, episodes:1, movie:true, runtime:'1h 25m', genres:['Action','Adventure','Fantasy'], grad:'linear-gradient(150deg,#1e1b4b,#4338ca 55%,#a5b4fc)', syn:'Goku, a teenager with a hidden past, sets out to stop the evil Lord Piccolo from collecting the Dragon Balls and taking over the world. The 2009 live-action film, Hindi-dubbed fan upload. Not an official upload.', free:'Full film free on the Filmy World YouTube channel \u2014 Hindi dub; fan upload of the 2009 live-action film, not an official upload.', watchNote:'Hindi dub \u00b7 Live-action movie' }
+        { id:'dbog-evolution', title:'Dragon Ball: Evolution', section:'dbog', year:2009, rating:7.1, episodes:1, movie:true, runtime:'1h 25m', genres:['Action','Adventure','Fantasy'], grad:'linear-gradient(150deg,#1e1b4b,#4338ca 55%,#a5b4fc)', syn:'Goku, a teenager with a hidden past, sets out to stop the evil Lord Piccolo from collecting the Dragon Balls and taking over the world. The 2009 live-action film, Hindi-dubbed fan upload. Not an official upload.', free:'Full film free on the Filmy World YouTube channel \u2014 Hindi dub; fan upload of the 2009 live-action film, not an official upload.', watchNote:'Hindi dub \u00b7 Live-action movie' },
+        // v272: Sazer-X: The Movie (Chousei Kantai Sazer-X the Movie: Fight! Star Warriors, 2005) — Sami NAMED it himself. Single video A1f8koFBk7U, fan channel TokUKS, 4227s = 1h 10m 27s (matches the film's 70-min runtime), age 0, embed True, oEmbed-verified THIS session (author "TokUKS", title carries "[ENG SUB]") + yt-dlp checked (not live, no manual subtitle track, auto EN captions available; description confirms the film plot — Riki, space pirates). English subs are burned in per the uploader's "[ENG SUB]" claim. Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section (existing 'jpmovies' section). Poster: official theatrical poster (5 heroes + mecha, big セイザーX title, "戦え!星の戦士たち", credits + www.mushi-x.com; TMDB original 748px), center-cropped 2:3, visually verified.
+        { id:'sazer-x-movie', title:'Sazer-X: The Movie', section:'jpmovies', year:2005, rating:6.3, episodes:1, movie:true, runtime:'1h 10m', genres:['Tokusatsu','Action','Sci-Fi'], grad:'linear-gradient(150deg,#0f172a,#475569 55%,#38bdf8)', syn:'The Sazer-X team find a mysterious boy named Riki who claims to have amnesia — he was sent by the space pirates, and an ancient evil has awakened to consume Earth. The 2005 Chousei Kantai Sazer-X film, fan upload with burned-in English subtitles. Not an official upload.', free:'Full film free on the TokUKS YouTube channel — English subtitles burned in; fan upload, not an official upload.', watchNote:'English subs (burned in) · Fan upload' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3271,7 +3280,8 @@
         'dbog-tien-shinhan-saga': { id:'5ZCQiaV42y8', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema \u00b7 Dragon Ball: Tien Shinhan Saga | FULL MOVIE EDIT' },
         'dbog-king-piccolo-saga': { id:'T8oGwtbHFW0', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema \u00b7 Dragon Ball: King Piccolo Saga | FULL MOVIE EDIT' },
         'dbog-piccolo-jr-saga': { id:'QUWScnrneZs', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema \u00b7 Dragon Ball: Piccolo Jr. Saga | FULL MOVIE EDIT' },
-        'dbog-evolution': { id:'4i_yVQEBAQA', kind:'full', fan:true, fanKind:'Fan upload', label:'Filmy World \u00b7 Dragon Ball: Evolution (Hindi Dub)' }
+        'dbog-evolution': { id:'4i_yVQEBAQA', kind:'full', fan:true, fanKind:'Fan upload', label:'Filmy World \u00b7 Dragon Ball: Evolution (Hindi Dub)' },
+        'sazer-x-movie': { id:'A1f8koFBk7U', kind:'full', fan:true, fanKind:'Fan upload', label:'TokUKS \u00b7 Sazer-X: The Movie (English subs)' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -3281,7 +3291,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3751,6 +3761,18 @@
           var n21 = ep <= 6 ? ep : (ep <= 20 ? ep - 6 : (ep <= 32 ? ep - 20 : (ep <= 40 ? ep - 32 : (ep <= 50 ? ep - 40 : ep - 50))));
           return s21 + ' EP' + (n21 < 10 ? '0' + n21 : '' + n21);
         }
+        // v272: Justirisers — keys are contiguous 1-43 but the real episode numbers are gapped (only 43 of 51 are mappable: EP1 exists nowhere; EP2 only clips; EP41, EP43, EP46-EP49 not mappable as singles), so map keys to real numbers (Scooby-Doo / Ninja Steel pattern). Key 43 = "JUSTIRISER EPISOT FINAL", treated as EP51 (EP51 identity not 100% confirmed — see OFFICIAL_VIDEOS comment).
+        if (d && d.id === 'justirisers') {
+          var jr272 = [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,42,44,45,50,51];
+          return 'S1 EP' + (jr272[ep-1] < 10 ? '0' + jr272[ep-1] : '' + jr272[ep-1]);
+        }
+        // v272: Ultraman Max — keys are contiguous 1-37 but the real episode numbers are gapped (37 of 39: EP3 and EP15 have no full copy on Ultramaniac), so map keys to real numbers.
+        if (d && d.id === 'ultraman-max') {
+          var um272 = [1,2,4,5,6,7,8,9,10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39];
+          return 'S1 EP' + (um272[ep-1] < 10 ? '0' + um272[ep-1] : '' + um272[ep-1]);
+        }
+        // v272: Ultraman 80 — keys 1-50 = real EP01-50 (the channel mislabels the EP17 two-parter as one "EP17"; keys already use real numbers, verified against the Ultraman Wiki episode list).
+        if (d && d.id === 'ultraman-80') return 'S1 EP' + (ep < 10 ? '0' + ep : '' + ep);
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3809,6 +3831,9 @@
         if (d && d.id === 'adventure-time') return epLabel(d, ep);
         if (d && d.id === 'dc-metal-force') return epLabel(d, ep);
         if (d && d.id === 'power-rangers-ninja-steel') return epLabel(d, ep);
+        if (d && d.id === 'justirisers') return epLabel(d, ep);
+        if (d && d.id === 'ultraman-max') return epLabel(d, ep);
+        if (d && d.id === 'ultraman-80') return epLabel(d, ep);
         if (d && d.id === 'ultraman-regulos' && (ep === 7 || ep === 8)) return epLabel(d, ep);
         if (d && d.id === 'ultra-galaxy-fight-destined-crossroad' && ep === 11) return epLabel(d, ep);
         if (d && d.id === 'lost-you-forever') return epLabel(d, ep);
@@ -13645,6 +13670,145 @@
           18: { id: 'uq0AwPapSQ0', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
           19: { id: 'aSd4f_F0Lko', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' },
           20: { id: 'XcMEGgBWCRg', kind: 'full', label: 'Power Rangers Official · Full Episode · English audio' }
+        },
+        'justirisers': {
+          // v272: Justirisers — PARTIAL 43/51, fan. Keys 1-43 = real EP03-51 (see epLabel). EP1 exists nowhere; EP2 only 28s/29s clips; EP41, EP43 (8x~56s parts), EP46, EP47&48 (one block), EP49 (in EP49&50 block) not mapped. EP50 = cfvFr_bl7to (title says EPISOT 50, 22:46). Key 43 = oq98xz4jPXE 'JUSTIRISER EPISOT FINAL' as EP51 — EP51 identity not 100% confirmed. EP29 = UKTWQ3myhuU (Riser copy; playlist copy FCrDPuIAzaA is embed-disabled, oEmbed 401). All 43 IDs oEmbed-verified + yt-dlp checked (age 0, embed True) this session from a FRESH playlist dump. NOT in FULL_EPISODE_DRAMAS, NOT in Shuffle.
+          1: { id: 'IRpkT9Buv-c', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Indonesian subs (burned in) · auto EN captions' },
+          2: { id: 'TYHHhLujFP4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · English subs (burned in) · auto EN captions' },
+          3: { id: 'fbxDLOZ9-jQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          4: { id: 'g_osnFTJEHE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          5: { id: 'Z3EUSRzrRGk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Indonesian subs (burned in) · no captions' },
+          6: { id: 'yAlqi28-zgU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          7: { id: 'hytUTq4-_bc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          8: { id: 'cV_Gw72j9ho', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          9: { id: 'd3EvNgm1pAI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          10: { id: 'p1ESQumrTxs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Indonesian subs (burned in) · no captions' },
+          11: { id: 'TrqRP1I2EaE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          12: { id: 'i_BlkFzMqgU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          13: { id: 'ew-4eVGXe9E', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          14: { id: 'POJSw_9Tchk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          15: { id: '4FLL8E3vcys', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          16: { id: '4zMHDaXfwLk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          17: { id: 'hWLhHmKApjk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          18: { id: 'p2k6jdgXRBI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          19: { id: 'a9koPlMw67Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          20: { id: 'R3TL5-1iT74', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          21: { id: 'GsXI8-SYw8w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          22: { id: 'tgUX3EruMDQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          23: { id: '6iSZ8m4TS-0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          24: { id: 'so2zHAAmCwc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          25: { id: '5zUhVs-T9mw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          26: { id: 'vPAj2kkRpmA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          27: { id: 'UKTWQ3myhuU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          28: { id: '9xUHsbYSs_Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          29: { id: 'dWzSEYK7G-o', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          30: { id: 'IP_AYiciY7Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          31: { id: 'm-6EKPE-RFI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          32: { id: '1z2RPS_wDEc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          33: { id: 'NdAvpe9hxVI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♠Shirogane★Dadan Rustandi · Full Episode · Japanese audio · auto EN captions' },
+          34: { id: 'TlXL7hLY9lk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          35: { id: 'gjP-se7zgT0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          36: { id: 'r6nFtc5aPOQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          37: { id: 'qdChg63_DiM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Dadan Dandi · Full Episode · Japanese audio · auto EN captions' },
+          38: { id: 'pY23u1fYVik', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          39: { id: 'GZE-9bejW1g', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          40: { id: 'V9jnIrQMM5Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          41: { id: '3Vj2LEfbUQI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          42: { id: 'cfvFr_bl7to', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · auto EN captions' },
+          43: { id: 'oq98xz4jPXE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Riser♦ShiroganeΩDadan · Full Episode · Japanese audio · no captions' }
+        },
+        'ultraman-80': {
+          // v272: Ultraman 80 — COMPLETE 50/50, fan. Keys 1-50 = REAL EP01-50: the channel labels the EP17 two-parter as one 'EP17', so channel label N>=18 = real N+1 (verified title-by-title vs the Ultraman Wiki list; key 17 = Part 1, key 18 = Part 2, key 50 = channel 'EP49' finale 'Ah! The Giraffes and Elephants Turned into Ice!!'). All 50 IDs oEmbed-verified + yt-dlp checked (age 0, embed True, auto EN captions) this session from a FRESH channel dump. NOT in FULL_EPISODE_DRAMAS, NOT in Shuffle.
+          1: { id: 'WL6p5YW7Bgg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          2: { id: '6ZrZzTl28uc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          3: { id: '0D6w4x865lI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          4: { id: 'G_YguqIL1Pw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          5: { id: 'HCb8yBdBNww', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          6: { id: 'BqRLS-wcoGw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          7: { id: 'AGNBgkUMUqs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          8: { id: 'BbTqWvKka_Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          9: { id: 'KU9OTk86ic8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          10: { id: 'ka3qZ4gxGY8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          11: { id: 'ISX_FfJMsE4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          12: { id: 'jDyfZO9Z3tY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          13: { id: 'vp4Az9ATMUU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          14: { id: 'CgEQ7UWmGOA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          15: { id: 'lNqgOeyq0PI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          16: { id: 'vT5rtJrEMCk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          17: { id: '4gu523LDMmg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          18: { id: 'Y5AxN_UytwQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          19: { id: 'llPq5KTudzM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          20: { id: 'GvxggQtPzZg', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          21: { id: '2dNlB2aUnyY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          22: { id: 'mmLYeZTrgBs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          23: { id: 'fJQQ9aAqOG0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          24: { id: 'TmVhOv137uA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          25: { id: 'EXWoKnqId4Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          26: { id: 'txZGLKUZXaU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          27: { id: 'XOdcVZsLGr0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          28: { id: 'lKaOqZ1b4jM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          29: { id: 'jFe_r0-wOxs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          30: { id: 'UWKUOUbN8bU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          31: { id: 'WmHD5-YOvdU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          32: { id: '21rKoleLArM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          33: { id: 'mF9s4P96kNE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          34: { id: 'IE0Ez1qMLCw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          35: { id: 'HmLtJJvAGCQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          36: { id: 'iD-tD64C408', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          37: { id: 'aStQ_Ch2YMY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          38: { id: 'GB3AwwZfV54', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          39: { id: 'QpXoKWLBLL0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          40: { id: 'Sv-NnvD_M6Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          41: { id: '-ryHE75aCgM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          42: { id: 'JQNoPKkeQ48', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          43: { id: '2dTSxtmx6Ws', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          44: { id: 'HdBGKw5m-D8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          45: { id: 'YWBZ19rU2D8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          46: { id: 'VNz2M85BdTM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          47: { id: 'k8aPE5U5Igk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          48: { id: 'ZiKU-E8wH5U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          49: { id: 'vf191uS6zVU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' },
+          50: { id: 'C6EuEfoDlq4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Kyodai Hero Great Battle · Full Episode · Japanese audio · auto EN captions' }
+        },
+        'ultraman-max': {
+          // v272: Ultraman Max — PARTIAL 37/39, fan. Keys 1-37 = real EP01-39 minus 3/15 (see epLabel). EP3 and EP15 have no full copy on Ultramaniac (full channel dump lists 37 Ultraman Max videos). EP6 (d7C6BQLJU8M) and EP37 'Constellation Thief' (4dm-7vmV1Qw, titled 'Ultraman Max - 37:' without the word Episode) both exist and are mapped. All 37 IDs oEmbed-verified + yt-dlp checked (age 0, embed True) this session from a FRESH channel dump. No captions on EP1, EP4, EP11; auto EN captions on all others. NOT in FULL_EPISODE_DRAMAS, NOT in Shuffle.
+          1: { id: 'LddND1ypHhA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · no captions' },
+          2: { id: '10Lw-70ehmw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          3: { id: 'SQBkco8z2ZA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · no captions' },
+          4: { id: 'G8tBjFOLq3k', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          5: { id: 'd7C6BQLJU8M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          6: { id: '8ebds4kezho', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          7: { id: 'GF_3gXCfLLU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          8: { id: 'yofnwjTvheI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          9: { id: '4pfNmogTeEc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          10: { id: '-Ldh3HJVJYw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · no captions' },
+          11: { id: 'RcoAicGQXj0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          12: { id: 'JdZhLoaX-NQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          13: { id: 'IZhY38q-qUw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          14: { id: 'o_GAyhuLd5w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          15: { id: 'aqu0ef5_HBY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          16: { id: 'ReJ7n74CH8k', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          17: { id: 'sLzMGb57lz4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          18: { id: 'k0zMXB19TFk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          19: { id: 'NQm80iHVgjU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          20: { id: 'TCEF3QIcYxU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          21: { id: 'j_pGNlJ82KQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          22: { id: '2GOzMm_Z4Pk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          23: { id: 'y6S8AzYSq20', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          24: { id: 'kz54iF_fz90', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          25: { id: '_mn2DY-vEbU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          26: { id: 'mVtknP6LQxw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          27: { id: '2xlay3wcIHM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          28: { id: 'fbNkha7YXGk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          29: { id: 'VtiSOwdJY7Y', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          30: { id: 'yZFNY3FycgI', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          31: { id: 'lht1vVM0Tv0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          32: { id: 'ugGPVJjP9TQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          33: { id: 'ZwIeNczGGHU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          34: { id: '6WMgRfISZLE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          35: { id: '4dm-7vmV1Qw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          36: { id: '2DeQqMXxyOs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' },
+          37: { id: 'V6UhQDFKOQ0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Ultramaniac · Full Episode · Japanese audio · auto EN captions' }
         }
       };
       // Dramas with at least one verified official full episode on
