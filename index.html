@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '255';
+      window.__APP_VERSION__ = '256';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -14443,7 +14443,7 @@
         // previous video does not carry over.
         playerPlayedOnce = false;
         captionsNoTrackToasted = false; // v81: the "no subtitles" toast may fire again for the new video
-        captionsApplied = false; captionsRetryCount = 0; // v249: fresh caption attempt for the new video
+        captionsApplied = false; captionsRetryCount = 0; captionsRetryStartedAt = 0; // v249: fresh caption attempt for the new video
         tvResetStall();
         // v250: YouTube-style start low — a fresh video starts at
         // 480p at most (tvStartTarget), even when playback last
@@ -14800,18 +14800,24 @@
       // silently fail. Now the code reads the video's real caption
       // track list and picks the best one — English first, else
       // the first available track (including auto-captions) — and
-      // retries up to 3 times (1.2s, then +2s, then +3s) if the
-      // list is not ready yet. On a slow TV WebView the first
-      // attempts can all miss the track list, so only after the
-      // last retry fails is the video declared subtitle-free.
+      // keeps trying every ~3s for up to ~30s if the list is not
+      // ready yet. On a slow TV WebView the first attempts can all
+      // miss the track list, so only after the budget runs out is
+      // the video declared subtitle-free. (v256: the old 3-retry
+      // budget (~6s) was too short for late auto-caption tracks,
+      // and setOption was marked applied without ever verifying
+      // it — a silent failure then stopped all later retries.)
       // If the video has no captions at all, a toast says so
       // instead of silently doing nothing.
       var captionsOn = false;
       var captionsRetryTimer = null;
       var captionsNoTrackToasted = false; // toast once per video
       var captionsApplied = false; // v249: a track was successfully applied for this video
-      var captionsRetryCount = 0; // v249: retries used for this video (max 3)
-      var CAPTIONS_RETRY_DELAYS = [1200, 2000, 3000]; // v249: backoff between caption retries
+      var captionsRetryCount = 0; // v249: attempts used in this video's caption cycle
+      var captionsRetryStartedAt = 0; // v256: when the current caption retry cycle started (0 = none running)
+      var CAPTIONS_RETRY_INTERVAL = 3000; // v256: ms between caption attempts
+      var CAPTIONS_RETRY_BUDGET = 30000; // v256: stop a cycle after ~30s
+      var CAPTIONS_RETRY_MAX_ATTEMPTS = 12; // v256: safety cap if timers drift
       function pickCaptionTrack() {
         var list = null;
         try { list = ytPlayer.getOption('captions', 'tracklist'); } catch (e) {}
@@ -14822,43 +14828,69 @@
         }
         return list[0];
       }
+      // v256: two captions can name the same language differently
+      // ('en' vs 'en-GB') — match either way, the way
+      // pickCaptionTrack prefers English.
+      function captionsLangMatches(a, b) {
+        a = a || ''; b = b || '';
+        if (!a || !b) return false;
+        if (a === b) return true;
+        return a.indexOf(b + '-') === 0 || b.indexOf(a + '-') === 0;
+      }
+      // v256: read the active caption track back and check it is the
+      // one we asked for. setOption can fail silently while the
+      // captions module is still loading, so a missing or throwing
+      // read-back is NOT a confirmation.
+      function captionsTrackVerified(wantLc) {
+        var cur = null;
+        try { cur = ytPlayer.getOption('captions', 'track'); } catch (e) { return false; }
+        if (!cur) return false;
+        var lc = (typeof cur === 'string') ? cur : (cur.languageCode || '');
+        return captionsLangMatches(lc, wantLc);
+      }
       function applyCaptions() {
         if (playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
         if (captionsRetryTimer) { clearTimeout(captionsRetryTimer); captionsRetryTimer = null; }
         try {
           if (!captionsOn) { ytPlayer.unloadModule('captions'); return; }
+          if (!captionsRetryStartedAt) captionsRetryStartedAt = Date.now();
+          var vid = playerCurrent ? (playerCurrent.id + ':' + playerCurrent.ep) : '';
           ytPlayer.loadModule('captions');
           var track = pickCaptionTrack();
           if (track) {
             try { ytPlayer.setOption('captions', 'track', { languageCode: track.languageCode }); } catch (e2) {}
-            captionsApplied = true; // v249: a track is on for this video
+            // v256: only believe it once the read-back confirms the
+            // track is on. The old code marked it applied here
+            // unconditionally — a silent setOption failure then
+            // stopped every later retry (Hidden Love EP2 on TV: CC
+            // on, auto 'en' captions exist, nothing showed, no
+            // toast, because captionsApplied was already true).
+            if (captionsTrackVerified(track.languageCode)) { captionsApplied = true; captionsRetryStartedAt = 0; return; }
+          }
+          // No track yet, or the setOption above was not verified:
+          // keep trying every ~3s for up to ~30s. Toast only when
+          // the tracklist is confirmed empty — if a track exists
+          // but verification never confirmed, the subtitles may
+          // still be showing, so do not claim they are unavailable.
+          var elapsed = Date.now() - captionsRetryStartedAt;
+          if (elapsed + CAPTIONS_RETRY_INTERVAL < CAPTIONS_RETRY_BUDGET && captionsRetryCount < CAPTIONS_RETRY_MAX_ATTEMPTS) {
+            captionsRetryCount++;
+            captionsRetryTimer = setTimeout(function() {
+              captionsRetryTimer = null;
+              if (!captionsOn || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
+              var now = playerCurrent ? (playerCurrent.id + ':' + playerCurrent.ep) : '';
+              if (now !== vid) return; // a different episode loaded meanwhile
+              applyCaptions();
+            }, CAPTIONS_RETRY_INTERVAL);
             return;
           }
-          // Track list not ready yet (module still loading): retry
-          // up to 3 times — 1.2s, then +2s, then +3s. On a slow
-          // TV WebView the first attempts can all miss the list
-          // (this video has only auto-generated en-GB captions,
-          // which appear late); only after the last retry fails is
-          // the video declared subtitle-free.
-          var vid = playerCurrent ? (playerCurrent.id + ':' + playerCurrent.ep) : '';
-          var delay = CAPTIONS_RETRY_DELAYS[Math.min(captionsRetryCount, CAPTIONS_RETRY_DELAYS.length - 1)];
-          captionsRetryCount++;
-          captionsRetryTimer = setTimeout(function() {
-            captionsRetryTimer = null;
-            if (!captionsOn || playerMode !== 'api' || !ytPlayer || !ytPlayerReady) return;
-            var now = playerCurrent ? (playerCurrent.id + ':' + playerCurrent.ep) : '';
-            if (now !== vid) return; // a different episode loaded meanwhile
-            var t2 = null;
-            try { ytPlayer.loadModule('captions'); t2 = pickCaptionTrack(); } catch (e3) {}
-            if (t2) { try { ytPlayer.setOption('captions', 'track', { languageCode: t2.languageCode }); } catch (e4) {} captionsApplied = true; return; }
-            if (captionsRetryCount < CAPTIONS_RETRY_DELAYS.length) { applyCaptions(); return; } // v249: try again
-            if (!captionsNoTrackToasted) { captionsNoTrackToasted = true; toast('No subtitles available for this video'); }
-          }, delay);
+          captionsRetryStartedAt = 0;
+          if (!track && !captionsNoTrackToasted) { captionsNoTrackToasted = true; toast('No subtitles available for this video'); }
         } catch (e) {}
       }
       function setCaptions(on) {
         captionsOn = on;
-        if (on) { captionsApplied = false; captionsRetryCount = 0; } // v249: toggling CC back on restarts the retry budget
+        if (on) { captionsApplied = false; captionsRetryCount = 0; captionsRetryStartedAt = 0; } // v249: toggling CC back on restarts the retry budget
         playerCcBtn.classList.toggle('is-active', on);
         playerCcBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
         applyCaptions();
@@ -16940,6 +16972,30 @@
       // app). Safe to call twice in a row: a second call while
       // armed returns 'exit' and never closes a second layer.
       // Never throws: any error returns 'handled' (stay in app).
+      // v256: focus landing after a Back layer-close. Closing the
+      // player used to leave focus on a control inside the closed
+      // dialog, so it fell to <body> and the remote went dead (Up
+      // did nothing, homepage never came). If another dialog is
+      // still open (detail under the player), focus its Play
+      // button; otherwise focus the home hero Play button, else
+      // the first poster card.
+      function tvFocusHome() {
+        var hb = document.getElementById('heroPlayBtn');
+        if (hb) { hb.focus(); return; }
+        var f = document.querySelector('.poster-card');
+        if (f) f.focus();
+      }
+      function tvFocusAfterDialogClose() {
+        var remaining = document.querySelectorAll('dialog[open]');
+        if (remaining.length) {
+          var dlg = remaining[remaining.length - 1];
+          var play = dlg.querySelector('#detailPlayBtn');
+          if (play) { play.focus(); return; }
+          var btn = dlg.querySelector('button');
+          if (btn) { btn.focus(); return; }
+        }
+        tvFocusHome();
+      }
       window.dfwHandleTvBack = function dfwHandleTvBack() {
         try {
           if (!document.body.classList.contains('tv-mode')) return 'handled';
@@ -17002,13 +17058,15 @@
             var openDlgs87 = document.querySelectorAll('dialog[open]');
             if (openDlgs87.length) {
               openDlgs87[openDlgs87.length - 1].close();
-              // Only return focus to the grid once every dialog is closed.
-              if (openDlgs87.length === 1) {
-                var f87 = document.querySelector('.poster-card');
-                if (f87) f87.focus();
-              }
+              // v256: ALWAYS land focus after closing — the normal
+              // watch flow has the detail dialog under the player,
+              // and closing the player used to leave focus on a
+              // control inside the closed dialog, so it fell to
+              // <body> and the remote went dead.
+              tvFocusAfterDialogClose();
             } else if (miniPlayerShown()) {
               stopMiniPlayback();
+              tvFocusHome();
             }
             return 'handled';
           }
@@ -17018,16 +17076,13 @@
           if (openDlgs.length) {
             tvExitDisarm();
             openDlgs[openDlgs.length - 1].close();
-            // Only return focus to the grid once every dialog is closed.
-            if (openDlgs.length === 1) {
-              var first = document.querySelector('.poster-card');
-              if (first) first.focus();
-            }
+            // v256: always land focus (see tvFocusAfterDialogClose).
+            tvFocusAfterDialogClose();
             return 'handled';
           }
           // v47: with nothing open, Back stops background playback
           // instead of leaving the TV with audio and no visible UI.
-          if (miniPlayerShown()) { tvExitDisarm(); stopMiniPlayback(); return 'handled'; }
+          if (miniPlayerShown()) { tvExitDisarm(); stopMiniPlayback(); tvFocusHome(); return 'handled'; }
           // v85: nothing left to close. Back from a section / tab view
           // (or with a search query / era filter active) goes to the
           // homepage instead of closing the app; Back on the homepage
