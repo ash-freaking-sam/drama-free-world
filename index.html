@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '263';
+      window.__APP_VERSION__ = '264';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2381,6 +2381,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="dbgt" type="button">Dragon Ball GT</button>
         <button class="tab" role="tab" aria-selected="false" data-section="dbsuper" type="button">Dragon Ball Super</button>
         <button class="tab" role="tab" aria-selected="false" data-section="dbheroes" type="button">Super Dragon Ball Heroes</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="dbog" type="button">Dragon Ball</button>
         <button class="tab" role="tab" aria-selected="false" data-section="doraemon" type="button">Doraemon</button>
         <button class="tab" role="tab" aria-selected="false" data-section="streetfighter" type="button">Street Fighter</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mrbean" type="button">Mr. Bean</button>
@@ -3166,7 +3167,15 @@
         { id:'dbsuper-resurrection-f', title:'Dragon Ball Super: Resurrection \'F\'', section:'dbsuper', year:2015, rating:7.5, episodes:1, movie:true, runtime:'1h 29m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#422006,#a16207 55%,#fde68a)', syn:'Frieza returns, trained and golden \u2014 Goku and Vegeta must master Super Saiyan Blue to stop him. The Resurrection \'F\' arc (EP15\u201327) as the film itself, English dub. Not the episode-by-episode run.', free:'Full movie free on the Psycho Genesis YouTube channel \u2014 English dub; fan upload of the film, not an official upload.', watchNote:'English dub \u00b7 Movie' },
         { id:'dbsuper-universe-6', title:'Dragon Ball Super: Universe 6 Tournament', section:'dbsuper', year:2015, rating:7.5, episodes:1, movie:true, runtime:'1h 0m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#111827,#4f46e5 55%,#a5b4fc)', syn:'Universe 6 challenges Universe 7 \u2014 Goku faces Hit, the assassin who can skip time. The Universe 6 Tournament arc (EP28\u201346) as one fan-made movie cut, English dub, heavily abridged. Not the episode-by-episode run.', free:'Full arc cut free on the jason power YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
         { id:'dbsuper-goku-black', title:'Dragon Ball Super: Goku Black', section:'dbsuper', year:2015, rating:7.5, episodes:1, movie:true, runtime:'1h 19m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#18181b,#be185d 55%,#f9a8d4)', syn:'A dark Goku appears and Future Trunks returns to warn of Zamasu \u2014 the darkest arc of Super. The Goku Black arc (EP47\u201376) as one fan-made movie cut, English dub, heavily abridged. Not the episode-by-episode run.', free:'Full arc cut free on the Justin\'s Den YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
-        { id:'dbsuper-tournament-of-power', title:'Dragon Ball Super: Tournament of Power', section:'dbsuper', year:2015, rating:7.5, episodes:1, movie:true, runtime:'3h 1m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0c4a6e,#0284c7 55%,#fde047)', syn:'Eighty fighters, eight universes, one survivor \u2014 Goku unlocks Ultra Instinct in the Tournament of Power. The Universe Survival arc (EP77\u2013131) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full arc cut free on the MHM ANIME Asia YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' }
+        { id:'dbsuper-tournament-of-power', title:'Dragon Ball Super: Tournament of Power', section:'dbsuper', year:2015, rating:7.5, episodes:1, movie:true, runtime:'3h 1m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0c4a6e,#0284c7 55%,#fde047)', syn:'Eighty fighters, eight universes, one survivor \u2014 Goku unlocks Ultra Instinct in the Tournament of Power. The Universe Survival arc (EP77\u2013131) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full arc cut free on the MHM ANIME Asia YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        // v264: Dragon Ball saga movie cuts (Sami chose "Saga movie hishebe add koro", 2026-12-09; Emperor Pilaf cut tap-tested "Play hoy" in Bangladesh) \u2014 7 FAN-made saga compilation cuts (English dub), one video per saga, NOT the episode-by-episode run and NOT official movies. No numbered full-episode run of the original Dragon Ball exists on YouTube in any language (Hindi: 3\u20137 min clips only; English/JP+EN-sub: clips only). The sagas exist only as these movie edits, all 7 from the one channel Saiyan Cinema (same channel as the GT v258 cuts). All 7 IDs oEmbed-verified at build time (200, author "Saiyan Cinema") + yt-dlp (age_limit 0, not live; durations match the videos). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section (own 'dbog' section); NOT counted in drama episodes or FEF. Posters: all 7 are 2:3 blurred-fill rebuilds of each video's own thumbnail (visually verified saga-correct). Rating 8.0 is the series' MAL rating (7.98, no per-saga rating exists).
+        { id:'dbog-emperor-pilaf-saga', title:'Dragon Ball: Emperor Pilaf Saga', section:'dbog', year:1986, rating:8.0, episodes:1, movie:true, runtime:'1h 43m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#fbbf24)', syn:'Goku meets Bulma and the hunt for the Dragon Balls begins \u2014 Emperor Pilaf wants them for world domination. The whole Emperor Pilaf saga (EP1\u201313) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbog-tournament-saga', title:'Dragon Ball: Tournament Saga', section:'dbog', year:1986, rating:8.0, episodes:1, movie:true, runtime:'1h 27m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#1e3a8a,#3b82f6 55%,#93c5fd)', syn:'Goku enters the World Martial Arts Tournament, facing Krillin, Nam, Giran and the mysterious Jackie Chun. The whole Tournament saga (EP14\u201328) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbog-red-ribbon-army-saga', title:'Dragon Ball: Red Ribbon Army Saga', section:'dbog', year:1986, rating:8.0, episodes:1, movie:true, runtime:'2h 51m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#450a0a,#dc2626 55%,#fca5a5)', syn:'The Red Ribbon Army hunts the Dragon Balls, and Goku takes on their whole army alone \u2014 from Colonel Silver to General Blue and Commander Red. The whole Red Ribbon Army saga (EP29\u201367) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbog-fortune-teller-baba-saga', title:'Dragon Ball: Fortune Teller Baba Saga', section:'dbog', year:1986, rating:8.0, episodes:1, movie:true, runtime:'1h 16m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#3b0764,#7c3aed 55%,#c4b5fd)', syn:'Fortuneteller Baba\u2019s fighters stand between Goku and the last Dragon Ball \u2014 including a masked fighter who knows him all too well. The whole Fortune Teller Baba saga (EP68\u201378) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbog-tien-shinhan-saga', title:'Dragon Ball: Tien Shinhan Saga', section:'dbog', year:1986, rating:8.0, episodes:1, movie:true, runtime:'2h 14m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#14532d,#16a34a 55%,#86efac)', syn:'The Crane School\u2019s Tien Shinhan and Chiaotzu enter the tournament, and the final against Goku is decided by a truck. The whole Tien Shinhan saga (EP79\u2013101) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbog-king-piccolo-saga', title:'Dragon Ball: King Piccolo Saga', section:'dbog', year:1986, rating:8.0, episodes:1, movie:true, runtime:'2h 25m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#022c22,#059669 55%,#6ee7b7)', syn:'King Piccolo breaks free and kills Krillin and Master Roshi \u2014 Goku must drink the Ultra Divine Water to stand a chance. The whole King Piccolo saga (EP102\u2013122) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' },
+        { id:'dbog-piccolo-jr-saga', title:'Dragon Ball: Piccolo Jr. Saga', section:'dbog', year:1986, rating:8.0, episodes:1, movie:true, runtime:'1h 37m', genres:['Animation','Action','Adventure'], grad:'linear-gradient(150deg,#0f172a,#475569 55%,#e2e8f0)', syn:'Three years later, Piccolo Jr. enters the World Martial Arts Tournament to avenge his father \u2014 Goku\u2019s final battle of the original series. The whole Piccolo Jr. saga (EP123\u2013153) as one fan-made movie cut, English dub. Not the episode-by-episode run.', free:'Full saga cut free on Saiyan Cinema\u2019s YouTube channel \u2014 English dub; fan-made compilation, not an official upload.', watchNote:'English dub \u00b7 Fan movie cut' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3231,7 +3240,14 @@
         'dbsuper-resurrection-f': { id:'QlcLgARUOR0', kind:'full', fan:true, fanKind:'Fan upload', label:'Psycho Genesis · Dragon Ball Super: Resurrection \'F\' (English Dub)' },
         'dbsuper-universe-6': { id:'DxjqjQfTbdg', kind:'full', fan:true, fanKind:'Fan upload', label:'jason power · Dragon Ball Super: Universe 6 Tournament (English Dub)' },
         'dbsuper-goku-black': { id:'f7otoP_KQOE', kind:'full', fan:true, fanKind:'Fan upload', label:'Justin\'s Den · The Entire Goku Black Arc | Dragon Ball Super Anime' },
-        'dbsuper-tournament-of-power': { id:'DZxcWXtesEU', kind:'full', fan:true, fanKind:'Fan upload', label:'MHM ANIME Asia · Tournament Of Power Full Movie Eng Dub' }
+        'dbsuper-tournament-of-power': { id:'DZxcWXtesEU', kind:'full', fan:true, fanKind:'Fan upload', label:'MHM ANIME Asia · Tournament Of Power Full Movie Eng Dub' },
+        'dbog-emperor-pilaf-saga': { id:'bn2t3qVXYfo', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema \u00b7 Dragon Ball: Emperor Pilaf Saga | FULL MOVIE EDIT' },
+        'dbog-tournament-saga': { id:'m0BECpaSGeQ', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema \u00b7 Dragon Ball: Tournament Saga | FULL MOVIE EDIT' },
+        'dbog-red-ribbon-army-saga': { id:'GqvV5dvFDTg', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema \u00b7 Dragon Ball: Red Ribbon Army Saga | FULL MOVIE EDIT' },
+        'dbog-fortune-teller-baba-saga': { id:'ZpciA5iuANk', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema \u00b7 Dragon Ball: Fortune Teller Baba Saga | FULL MOVIE EDIT' },
+        'dbog-tien-shinhan-saga': { id:'5ZCQiaV42y8', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema \u00b7 Dragon Ball: Tien Shinhan Saga | FULL MOVIE EDIT' },
+        'dbog-king-piccolo-saga': { id:'T8oGwtbHFW0', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema \u00b7 Dragon Ball: King Piccolo Saga | FULL MOVIE EDIT' },
+        'dbog-piccolo-jr-saga': { id:'QUWScnrneZs', kind:'full', fan:true, fanKind:'Fan upload', label:'Saiyan Cinema \u00b7 Dragon Ball: Piccolo Jr. Saga | FULL MOVIE EDIT' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -3241,7 +3257,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -15779,6 +15795,7 @@
               var mq0dbz = mq0.filter(function(m){ return m.section==='dbz'; });
               var mq0dbgt = mq0.filter(function(m){ return m.section==='dbgt'; });
               var mq0dbsuper = mq0.filter(function(m){ return m.section==='dbsuper'; });
+              var mq0dbog = mq0.filter(function(m){ return m.section==='dbog'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
@@ -15791,6 +15808,7 @@
               if (mq0dbz.length) mhtml0 += movieSectionBlock('Dragon Ball Z', mq0dbz, 'saga cuts, films and specials on YouTube — fan uploads, not official.');
               if (mq0dbgt.length) mhtml0 += movieSectionBlock('Dragon Ball GT', mq0dbgt, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.');
               if (mq0dbsuper.length) mhtml0 += movieSectionBlock('Dragon Ball Super', mq0dbsuper, 'arc cuts and films on YouTube — English dub; fan uploads, not official.');
+              if (mq0dbog.length) mhtml0 += movieSectionBlock('Dragon Ball', mq0dbog, 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.');
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -15841,6 +15859,12 @@
           if (state.section === 'dbsuper') {
             var dsm0 = MOVIES.filter(function(m){ return m.section==='dbsuper' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (dsm0.length) { document.getElementById('resultCount').textContent = dsm0.length + (dsm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Dragon Ball Super', dsm0, 'arc cuts and films on YouTube — English dub; fan uploads, not official.'); return; }
+          }
+          // v264: Dragon Ball is a movie-only section (no DRAMAS
+          // entries), so its tab renders here, mirroring Dragon Ball Super.
+          if (state.section === 'dbog') {
+            var dbogm0 = MOVIES.filter(function(m){ return m.section==='dbog' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (dbogm0.length) { document.getElementById('resultCount').textContent = dbogm0.length + (dbogm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Dragon Ball', dbogm0, 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.'); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -15917,6 +15941,7 @@
           html += movieSectionBlock('Dragon Ball Z', MOVIES.filter(function(m){ return m.section==='dbz'; }), 'saga cuts, films and specials on YouTube — fan uploads, not official.', 'dbz');
           html += movieSectionBlock('Dragon Ball GT', MOVIES.filter(function(m){ return m.section==='dbgt'; }), 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.', 'dbgt');
           html += movieSectionBlock('Dragon Ball Super', MOVIES.filter(function(m){ return m.section==='dbsuper'; }), 'arc cuts and films on YouTube — English dub; fan uploads, not official.', 'dbsuper');
+          html += movieSectionBlock('Dragon Ball', MOVIES.filter(function(m){ return m.section==='dbog'; }), 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.', 'dbog');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -15956,6 +15981,7 @@
               var mqdbz = mq.filter(function(m){ return m.section==='dbz'; });
               var mqdbgt = mq.filter(function(m){ return m.section==='dbgt'; });
               var mqdbsuper = mq.filter(function(m){ return m.section==='dbsuper'; });
+              var mqdbog = mq.filter(function(m){ return m.section==='dbog'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -15967,6 +15993,7 @@
               if (mqdbz.length) el.innerHTML += movieSectionBlock('Dragon Ball Z', mqdbz, 'saga cuts, films and specials on YouTube — fan uploads, not official.');
               if (mqdbgt.length) el.innerHTML += movieSectionBlock('Dragon Ball GT', mqdbgt, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.');
               if (mqdbsuper.length) el.innerHTML += movieSectionBlock('Dragon Ball Super', mqdbsuper, 'arc cuts and films on YouTube — English dub; fan uploads, not official.');
+              if (mqdbog.length) el.innerHTML += movieSectionBlock('Dragon Ball', mqdbog, 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.');
             }
           }
         }
