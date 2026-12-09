@@ -34,9 +34,14 @@
       // class hides install UI from the very first paint; the same classes
       // are added to <body> as soon as it exists. Nothing is stored at
       // install time — this is live display-mode detection, every launch.
+      // v251: an Android WebView (the installed APKs) reports NO
+      // display-mode, so also check the UA — WebView UAs carry '; wv'.
+      // Without this the Download card showed inside the installed app.
       function dfwIsInstalled() {
         try {
-          return window.matchMedia('(display-mode: standalone)').matches ||
+          var ua = (window.navigator && window.navigator.userAgent) || '';
+          return /;\s*wv\)/.test(ua) ||
+            window.matchMedia('(display-mode: standalone)').matches ||
             window.matchMedia('(display-mode: fullscreen)').matches ||
             window.matchMedia('(display-mode: minimal-ui)').matches ||
             window.navigator.standalone === true;
@@ -63,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '250';
+      window.__APP_VERSION__ = '251';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
