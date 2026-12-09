@@ -63,7 +63,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '216';
+      window.__APP_VERSION__ = '217';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2335,7 +2335,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">209 dramas</span>
+            <span id="statTotal">210 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2389,6 +2389,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="paddlepop" type="button">Paddle Pop</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenrider" type="button">Kamen Rider Dragon Knight</button>
         <button class="tab-btn" data-section="matthatter" onclick="goSection('matthatter')">Matt Hatter</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="doraexplorer" type="button">Dora the Explorer</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3005,6 +3006,8 @@
         { id:'the-double', title:'The Double', section:'drama', year:2024, rating:8.8, episodes:40, runtime:'50 min', genres:['Historical','Romance','Mystery'], keywords:'the double mo yu yun jian wu jinyan wang xingyue xue fangfei jiang li xiao heng revenge historical youku', grad:'linear-gradient(150deg,#0c2420,#175c46 55%,#4c9a6d)', syn:'Xue Fangfei, a magistrate\u2019s daughter who loses everything, is saved by Jiang Li \u2014 and takes on her identity to return to the capital and take revenge on the people who destroyed her, with the cunning Duke Xiao Heng as her unlikely ally.', free:'All 40 episodes free in full on YOUKU English\u2019s official YouTube channel — Mandarin audio, English subtitles.' },
         // v216: Matt Hatter Chronicles — Sami asked to add it (2026-12-09 07:54 +06) and chose "Fan diye add koro" (2026-12-09 07:58 +06); EP1 tap-tested "Play hoy" in Bangladesh. 4 seasons x 13 = 52/52 FAN full episodes on "Matt Hatter Chronicles - HD ENGLISH" (channel UCpL35JhQ69KZzxKcBUB2rPg, 2,870 subs, empty description — fan re-upload; the official Platinum Films channel posts only teasers and ~5-7 min edits, NO full episodes). All 52 IDs oEmbed-verified at build time (52/52, 0 failures, author "Matt Hatter Chronicles - HD ENGLISH"). The Rise of Primal TV movie (2018, 44 min) is a separate movie entry. Entries carry fan: true, fanKind 'Fan upload'. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Rating 6.8 IMDb (sources range 6.7-7.1; IMDb's own page returned 202 bot-gate at build time, so 6.8 is the researched consensus — Pressplay attributes 6.8 to IMDb; TMDB 7.7, id 80391; TVMaze show 40915). Poster: official TVMaze key art 183/458205.jpg (680x1000, Matt Hatter with 3D glasses, logo intact), resized 2:3 to 500x750 + thumb 280x420, visually verified. Deployed under the id-based name matt-hatter-chronicles.jpg (the v179/v181 lesson).
         { id:'matt-hatter-chronicles', title:'Matt Hatter Chronicles', section:'matthatter', year:2011, rating:6.8, episodes:52, runtime:'22 min', genres:['Animation','Action','Adventure','Fantasy'], keywords:'matt hatter chronicles matt roxie gomez tenoroc multiverse coronet theatre villains cartoon network', grad:'linear-gradient(150deg,#450a0a,#b91c1c 55%,#f59e0b)', syn:'Schoolboy Matt Hatter discovers his family guards a gateway to the Multiverse at London\u2019s Coronet theatre \u2014 and with friends Roxie and Gomez he must recapture the movie villains who escape through it, before Lord Tenoroc uses them to take over the world.', note:'Fan upload \u2014 no official full episodes on YouTube (the official Platinum Films channel posts only teasers and short edits). All 52 episodes from the fan channel "Matt Hatter Chronicles - HD ENGLISH". Sami tap-tested EP1: plays in Bangladesh.' },
+        // v217: Dora the Explorer — Sami asked to add it (2026-12-09 08:11 +06) and chose the 32-episode partial explicitly ("32 ta add koro", 2026-12-09 08:19 +06). American educational preschool series, Nickelodeon / Nick Jr., 2000–2019, 8 seasons, 177 episodes total. Official "Dora & Friends" channel holds only 32 individual full episodes (S2 2/26, S4 7/27, S5 4/21, S6 4/18, S7 8/19, S8 7/20; S1 and S3 have none), all 32 oEmbed-verified at build time (32/32, 0 failures, author "Dora & Friends"). Keys 1-32 map to canonical season/episode numbers (see epLabel). BD-proven by public availability (no geo error on S2E06 + S8E19). Hindi run NOT addable (0 official full episodes). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Rating 4.5 IMDb (researched, ~10,400 votes; IMDb's own page returned 202 bot-gate at build time, same as v216; TVMaze 4.7, id 6489; TMDB 7.3, id 79). Poster: official TVMaze key art 448/1121183.jpg (1280x1920, Dora + Boots + Map + Swiper, Nickelodeon logo intact), resized 2:3 to 500x750 + thumb 280x420, visually verified. Deployed under the id-based name dora-the-explorer.jpg (the v179/v181 lesson).
+        { id:'dora-the-explorer', title:'Dora the Explorer', section:'doraexplorer', year:2000, rating:4.5, episodes:32, runtime:'23 min', genres:['Animation','Adventure','Educational'], keywords:'dora the explorer dora boots swiper map backpack diego nick jr nickelodeon preschool', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#f472b6)', syn:'Dora, a seven-year-old explorer, sets off on adventures with her monkey friend Boots, her talking Map and her Backpack \u2014 solving puzzles, singing songs and asking viewers for help along the way, while Swiper the fox tries to swipe their things.', note:'Only 32 of 177 episodes are on YouTube so far \u2014 Season 1 and Season 3 are missing entirely, and the other seasons are partial (S2 2, S4 7, S5 4, S6 4, S7 8, S8 7). (Official English full episodes from Dora & Friends\u2019 YouTube channel; Sami chose to add the partial now.)' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -3101,7 +3104,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3513,6 +3516,16 @@
           var n19 = ep <= 13 ? ep : ep <= 26 ? ep - 13 : ep <= 39 ? ep - 26 : ep - 39;
           return s19 + ' EP' + (n19 < 10 ? '0' + n19 : '' + n19);
         }
+        // v217: Dora the Explorer — keys are contiguous 1-32 but the
+        // real episode numbers are gapped (only 32 of 177 are public:
+        // S2 2/26, S4 7/27, S5 4/21, S6 4/18, S7 8/19, S8 7/20; S1
+        // and S3 have none), so map keys to real season/episode
+        // numbers (Art Attack / Hannah Montana pattern).
+        if (d && d.id === 'dora-the-explorer') {
+          var dora = [[2,6],[2,9],[4,1],[4,3],[4,13],[4,19],[4,22],[4,23],[4,25],[5,2],[5,3],[5,5],[5,14],[6,6],[6,7],[6,11],[6,12],[7,1],[7,5],[7,6],[7,7],[7,8],[7,9],[7,10],[7,11],[8,4],[8,5],[8,9],[8,11],[8,13],[8,15],[8,19]];
+          var dm = dora[ep-1];
+          return 'S' + dm[0] + ' EP' + (dm[1] < 10 ? '0' + dm[1] : '' + dm[1]);
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3567,6 +3580,7 @@
         if (d && d.id === 'mob-psycho-100') return epLabel(d, ep);
         if (d && d.id === 'overlord') return epLabel(d, ep);
         if (d && d.id === 'matt-hatter-chronicles') return epLabel(d, ep);
+        if (d && d.id === 'dora-the-explorer') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
         return 'EP ' + ep;
@@ -12104,6 +12118,41 @@
           51: { id: 'YNWg9snN860', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 12' },
           52: { id: 'IQhf1YqbMSM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'Matt Hatter Chronicles - HD ENGLISH \u00b7 Fan upload \u00b7 Season 4 Episode 13' }
         },
+        'dora-the-explorer': {
+          // v217: Dora the Explorer (2000-2019) — Sami asked to add it (2026-12-09 08:11 +06) and chose the 32-episode partial explicitly ("32 ta add koro", 2026-12-09 08:19 +06). Official "Dora & Friends" channel (UCkvPyGW-gsYucCK37UR0q2g, Nick Jr.) holds only 32 individual full episodes of 177: S2 2/26, S4 7/27, S5 4/21, S6 4/18, S7 8/19, S8 7/20; S1 and S3 have none. All 32 IDs oEmbed-verified at build time (32/32, 0 failures, author "Dora & Friends", title carries matching episode title). Keys 1-32 map to canonical season/episode numbers (see epLabel): key 1 = S2E06 "Rojo, the Fire Truck", key 32 = S8E19 "Dora and the Very Sleepy Bear". BD-proven by public availability (no geo error on S2E06 + S8E19 from the US VM). Hindi NOT addable (0 official full episodes; KCT World fan re-uploads of the 2024 reboot only). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Six double-length specials (~42-46 min): S4E03, S4E19, S4E23, S5E05, S5E14, S8E15.
+          1: { id: 'xgjb4gmjbA8', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 2 Episode 6' },
+          2: { id: 'L8A4XbM5sXA', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 2 Episode 9' },
+          3: { id: 'zwlbKEh-98w', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 4 Episode 1' },
+          4: { id: 'zAKcV-HFpxg', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 4 Episode 3' },
+          5: { id: 'slgfKWz5B8c', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 4 Episode 13' },
+          6: { id: '2jsk3yARUZ0', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 4 Episode 19' },
+          7: { id: 'YWAmlcjdRvM', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 4 Episode 22' },
+          8: { id: 'NK-R0SU6xOY', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 4 Episode 23' },
+          9: { id: 'pRtrqcniyaM', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 4 Episode 25' },
+          10: { id: 'JC33s-2W1WE', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 5 Episode 2' },
+          11: { id: 'gDmS5yvcfv4', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 5 Episode 3' },
+          12: { id: 'X2LGWFMQwYg', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 5 Episode 5' },
+          13: { id: 'a2J7uDjHQjo', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 5 Episode 14' },
+          14: { id: '1ZAUgtf7xcI', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 6 Episode 6' },
+          15: { id: 'qsUK0W0Yh0w', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 6 Episode 7' },
+          16: { id: 'UYTqxgDSDeM', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 6 Episode 11' },
+          17: { id: 'vmXm7rVXYjk', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 6 Episode 12' },
+          18: { id: '21D7QP9cN9s', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 7 Episode 1' },
+          19: { id: 'cOH3qNSDZIk', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 7 Episode 5' },
+          20: { id: 'SrLy8uc7rQo', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 7 Episode 6' },
+          21: { id: 'MgbVIAgNNHY', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 7 Episode 7' },
+          22: { id: 'OtalQpNt2UQ', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 7 Episode 8' },
+          23: { id: 'ixlSdqNeIE4', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 7 Episode 9' },
+          24: { id: 'dULCkv_UyoU', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 7 Episode 10' },
+          25: { id: 'vzkPzNmm5b4', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 7 Episode 11' },
+          26: { id: 'WiBnt0GUPOw', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 8 Episode 4' },
+          27: { id: '059k6TO-ds4', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 8 Episode 5' },
+          28: { id: '1wjtt6p4Sik', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 8 Episode 9' },
+          29: { id: 'MR-E0VN5R5Y', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 8 Episode 11' },
+          30: { id: 'NZ7F3ns8jqA', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 8 Episode 13' },
+          31: { id: 'sopPqpKgAnw', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 8 Episode 15' },
+          32: { id: 'J4m3kjE2gUg', kind: 'full', label: 'Dora & Friends \u00b7 Full Episode \u00b7 Season 8 Episode 19' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -14249,6 +14298,7 @@
           html += catBlock('Paddle Pop', list.filter(function(d){ return d.section==='paddlepop'; }), 'paddlepop');
           html += catBlock('Kamen Rider Dragon Knight', list.filter(function(d){ return d.section==='kamenrider'; }), 'kamenrider');
           html += catBlock('Matt Hatter Chronicles', list.filter(function(d){ return d.section==='matthatter'; }), 'matthatter');
+          html += catBlock('Dora the Explorer', list.filter(function(d){ return d.section==='doraexplorer'; }), 'doraexplorer');
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }), null, 'jpmovies');
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.', 'beyblade');
           html += movieSectionBlock('Doraemon', MOVIES.filter(function(m){ return m.section==='doraemon'; }), 'full films on YouTube — Hindi dubbed by fans, not official uploads.', 'doraemon');
