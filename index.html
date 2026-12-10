@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '277';
+      window.__APP_VERSION__ = '278';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2414,6 +2414,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="kamenriderzeztz" type="button">Kamen Rider ZEZTZ</button>
         <button class="tab" role="tab" aria-selected="false" data-section="justirisers" type="button">Justirisers</button>
         <button class="tab" role="tab" aria-selected="false" data-section="spiderman" type="button">Spider-Man</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="bollywood" type="button">Bollywood</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3226,6 +3227,8 @@
         { id:'spider-man-no-way-home', title:'Spider-Man: No Way Home', section:'spiderman', year:2021, rating:8.2, episodes:1, movie:true, runtime:'2h 23m', genres:['Action','Adventure','Sci-Fi'], keywords:'spider-man no way home peter parker tom holland doctor strange marvel multiverse green goblin mj', grad:'linear-gradient(150deg,#1a0505,#7f1d1d 55%,#1d4ed8)', syn:'Peter Parker\u2019s identity is revealed and his life falls apart \u2014 so he asks Doctor Strange for help, and accidentally unleashes villains from every universe. The 2021 Marvel film starring Tom Holland. Fan upload, not an official upload. Note: the source video\u2019s thumbnail shows Brand New Day poster art, but the film itself is No Way Home.', free:'Full film free on the Avengers.team6 YouTube channel \u2014 fan upload, not an official upload.', watchNote:'Fan upload' },
         // v277: Astro Boy (2009) \u2014 animated film, FAN upload on Sim Sou Filmes, English audio per Sami ("Ata English language ei" \u2014 he watched it; the upload's title/description are in Portuguese but the audio is English). Single video Wv9952AafzA, 5629s = 1h 33m 49s (matches the film's 94-min runtime), age 0, embed True, oEmbed-verified THIS session (author "Sim Sou Filmes", title "Astro Boy - DUBLADO (Completo) | Sim Sou Filmes"). No subtitles/captions on the video. Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section (existing 'jpmovies' section). Poster: official theatrical poster (Astro Boy flying with raised fist, giant robot behind, Cora + robots below, "ASTRO BOY" + "IN THEATERS 10.23.09"; impawards 510x755), center-cropped 2:3, visually verified.
         { id:'astro-boy', title:'Astro Boy', section:'jpmovies', year:2009, rating:6.3, episodes:1, movie:true, runtime:'1h 34m', genres:['Animation','Action','Adventure'], keywords:'astro boy atom tezuka metro city tenma', grad:'linear-gradient(150deg,#0f172a,#1d4ed8 55%,#38bdf8)', syn:'In futuristic Metro City, scientist Dr. Tenma builds a robot boy in the image of his lost son \u2014 but when Astro discovers he can never replace the real Toby, he sets out to find his own place in the world. The 2009 animated film from Osamu Tezuka\u2019s classic character. English audio. Fan upload, not an official upload. Note: the source video\u2019s title and description are in Portuguese, but the audio is English.', free:'Full film free on the Sim Sou Filmes YouTube channel \u2014 English audio; fan upload, not an official upload.', watchNote:'English audio \u00b7 Fan upload' },
+        // v278: Aladin (2009) \u2014 Bollywood Hindi movie, FAN upload on Amitabh Special, oEmbed-verified THIS session (author "Amitabh Special", title "Aladin (2009) Hindi Movie"). Single video v3abHc9SgMQ, 8388s = 2h 19m 48s, age 0, embed True. Sami sent the link himself and tap-tested: PLAYS in Bangladesh. Stars Amitabh Bachchan (Genius), Sanjay Dutt (Ring Master), Riteish Deshmukh (Aladin), Jacqueline Fernandez (Jasmine). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Own new section 'bollywood' (SECTION_NAMES + tab button + home row + search + section-view branch, mirroring Spider-Man). Poster: REAL ORIGINAL official theatrical poster (Amitabh Bachchan as Genius + Sanjay Dutt facing off on top, Riteish holding the golden lamp with Jacqueline, "ALADIN" gold lettering, Eros International; TMDB w500 500x750 native), visually verified \u2014 per Sami's instruction "poster Shob original dio".
+        { id:'aladin', title:'Aladin', section:'bollywood', year:2009, rating:4.7, episodes:1, movie:true, runtime:'2h 20m', genres:['Fantasy','Adventure','Comedy'], keywords:'aladin amitabh bachchan sanjay dutt riteish deshmukh jacqueline fernandez genie magic lamp bollywood hindi', grad:'linear-gradient(150deg,#0f172a,#92400e 55%,#f59e0b)', syn:'Aladin, an orphan tormented by bullies, discovers a magic lamp that grants him incredible powers \u2014 with the help of the genie Genius, he embarks on thrilling adventures to defeat the evil Ring Master. The 2009 Bollywood fantasy film starring Amitabh Bachchan, Sanjay Dutt, Riteish Deshmukh and Jacqueline Fernandez. Hindi audio. Fan upload, not an official upload.', free:'Full film free on the Amitabh Special YouTube channel \u2014 Hindi audio; fan upload, not an official upload.', watchNote:'Hindi audio \u00b7 Fan upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3307,6 +3310,8 @@
         'spider-man-no-way-home': { id:'p0-n95wiAss', kind:'full', fan:true, fanKind:'Fan upload', label:'Avengers.team6 \u00b7 Spider-Man: No Way Home' },
         // v277: Astro Boy (2009) \u2014 Sami sent the link + said the audio is English ("Ata English language ei").
         'astro-boy': { id:'Wv9952AafzA', kind:'full', fan:true, fanKind:'Fan upload', label:'Sim Sou Filmes \u00b7 Astro Boy (English Audio)' },
+        // v278: Aladin (2009) \u2014 Sami sent the link + tap-tested PLAYS in Bangladesh.
+        'aladin': { id:'v3abHc9SgMQ', kind:'full', fan:true, fanKind:'Fan upload', label:'Amitabh Special \u00b7 Aladin (2009) Hindi Movie' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -3316,7 +3321,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', spiderman:'Spider-Man', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', spiderman:'Spider-Man', bollywood:'Bollywood', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -16390,6 +16395,7 @@
               var mq0dbsuper = mq0.filter(function(m){ return m.section==='dbsuper'; });
               var mq0dbog = mq0.filter(function(m){ return m.section==='dbog'; });
               var mq0spm = mq0.filter(function(m){ return m.section==='spiderman'; });
+              var mq0bol = mq0.filter(function(m){ return m.section==='bollywood'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
@@ -16404,6 +16410,7 @@
               if (mq0dbsuper.length) mhtml0 += movieSectionBlock('Dragon Ball Super', mq0dbsuper, 'arc cuts and films on YouTube — English and Hindi fan dubs; fan uploads, not official.');
               if (mq0dbog.length) mhtml0 += movieSectionBlock('Dragon Ball', mq0dbog, 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.');
               if (mq0spm.length) mhtml0 += movieSectionBlock('Spider-Man Movie', mq0spm, 'full film on YouTube \u2014 fan upload, not an official upload.');
+              if (mq0bol.length) mhtml0 += movieSectionBlock('Bollywood Movie', mq0bol, 'full film on YouTube \u2014 fan upload, not an official upload.');
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -16466,6 +16473,12 @@
           if (state.section === 'spiderman') {
             var spm0 = MOVIES.filter(function(m){ return m.section==='spiderman' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (spm0.length) { document.getElementById('resultCount').textContent = spm0.length + (spm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Spider-Man Movie', spm0, 'full film on YouTube \u2014 fan upload, not an official upload.'); return; }
+          }
+          // v278: Bollywood is a movie-only section (no DRAMAS
+          // entries), so its tab renders here, mirroring Spider-Man.
+          if (state.section === 'bollywood') {
+            var bol0 = MOVIES.filter(function(m){ return m.section==='bollywood' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (bol0.length) { document.getElementById('resultCount').textContent = bol0.length + (bol0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Bollywood Movie', bol0, 'full film on YouTube \u2014 fan upload, not an official upload.'); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -16544,6 +16557,7 @@
           html += movieSectionBlock('Dragon Ball Super', MOVIES.filter(function(m){ return m.section==='dbsuper'; }), 'arc cuts and films on YouTube — English and Hindi fan dubs; fan uploads, not official.', 'dbsuper');
           html += movieSectionBlock('Dragon Ball', MOVIES.filter(function(m){ return m.section==='dbog'; }), 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.', 'dbog');
           html += movieSectionBlock('Spider-Man Movie', MOVIES.filter(function(m){ return m.section==='spiderman'; }), 'full film on YouTube \u2014 fan upload, not an official upload.', 'spiderman');
+          html += movieSectionBlock('Bollywood Movie', MOVIES.filter(function(m){ return m.section==='bollywood'; }), 'full film on YouTube \u2014 fan upload, not an official upload.', 'bollywood');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -16585,6 +16599,7 @@
               var mqdbsuper = mq.filter(function(m){ return m.section==='dbsuper'; });
               var mqdbog = mq.filter(function(m){ return m.section==='dbog'; });
               var mqspm = mq.filter(function(m){ return m.section==='spiderman'; });
+              var mqbol = mq.filter(function(m){ return m.section==='bollywood'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -16598,6 +16613,7 @@
               if (mqdbsuper.length) el.innerHTML += movieSectionBlock('Dragon Ball Super', mqdbsuper, 'arc cuts and films on YouTube — English and Hindi fan dubs; fan uploads, not official.');
               if (mqdbog.length) el.innerHTML += movieSectionBlock('Dragon Ball', mqdbog, 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.');
               if (mqspm.length) el.innerHTML += movieSectionBlock('Spider-Man Movie', mqspm, 'full film on YouTube \u2014 fan upload, not an official upload.');
+              if (mqbol.length) el.innerHTML += movieSectionBlock('Bollywood Movie', mqbol, 'full film on YouTube \u2014 fan upload, not an official upload.');
             }
           }
         }
