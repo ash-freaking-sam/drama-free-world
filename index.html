@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '324';
+      window.__APP_VERSION__ = '325';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -3331,6 +3331,8 @@
         { id:'five-centimeters-per-second', title:'5 Centimeters per Second', section:'bollywood', year:2007, rating:7.5, episodes:1, movie:true, runtime:'1h 03m', genres:['Animation','Romance','Drama'], keywords:'5 centimeters per second bollywood hindi dubbed 2007 makoto shinkai anime romance drama takaki akari', grad:'linear-gradient(150deg,#1e3a8a,#0f172a 55%,#f97316)', syn:'Takaki Tono and Akari Shinohara are childhood friends separated by distance \u2014 and over three chapters, from cherry blossoms to rockets, their lives drift further apart while the memory of each other never fades. The 2007 Makoto Shinkai film, Hindi dubbed. Uploaded on the Otakulaxy YouTube channel \u2014 an anime fan channel, not a studio channel. (The upload runs 1h 03m, matching the ~63-minute film \u2014 the full movie.)', free:'Full film free on the Otakulaxy YouTube channel \u2014 Hindi dubbed; upload on a fan channel, not an official studio upload.', watchNote:'Hindi-dubbed audio \u00b7 Otakulaxy upload' },
         // v324: Your Name (2016) — Makoto Shinkai (Kimi no Na wa / 君の名は。), Hindi-dubbed, on the Prmovies YouTube channel (a fan channel, NOT a studio channel — clearly a fan upload; honestly fan-labelled). Single video Z7tJIxjzKd8; oEmbed-verified THIS session (author "Prmovies", embedding enabled); yt-dlp public, duration 6399s (1h 46m 39s), playable_in_embed True, age 0, no geo error from the VM. FULL-MOVIE CHECK: film runs ~106 min; upload is 1h46m39s — the full film, essentially exact length. Sami sent the link + poster himself and tap-tested "Play hoy" in Bangladesh. POSTER: Sami's own file (official Your Name poster, Taki and Mitsuha under the comet sky, "君の名は。 / your name."; 736x1049, blurred-fill pad to 2:3, nothing cropped), visually verified.
         { id:'your-name', title:'Your Name', section:'bollywood', year:2016, rating:8.4, episodes:1, movie:true, runtime:'1h 47m', genres:['Animation','Romance','Fantasy'], keywords:'your name bollywood hindi dubbed 2016 makoto shinkai anime movie kimi no na wa taki mitsuha romance fantasy comet', grad:'linear-gradient(150deg,#4c1d95,#0f172a 55%,#f472b6)', syn:'Mitsuha, a high-school girl in the mountain town of Itomori, and Taki, a boy in Tokyo, keep waking up in each other\u2019s bodies \u2014 a body-swap that turns into a race against time when a comet threatens her whole town. The 2016 Makoto Shinkai film Your Name (\u541b\u306e\u540d\u306f\u3002), Hindi dubbed audio. Uploaded on the Prmovies YouTube channel \u2014 a fan channel, not a studio channel. (The upload runs 1h 47m, matching the ~106-minute film \u2014 the full movie.)', free:'Full film free on the Prmovies YouTube channel \u2014 Hindi dubbed audio; upload on a fan channel, not an official studio upload.', watchNote:'Hindi-dubbed audio \u00b7 Prmovies upload' },
+        // v325: The Incredibles (2004) — Nikitix_CoolVillain (fan upload, fan channel); honestly fan-labelled; upload matches the ~115-min film, full movie. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. AUDIO IS ENGLISH (confirmed by Sami) — goes in the existing 'hollywood' section, NOT 'bollywood'. Poster: Sami's own file (official The Incredibles poster: Mr. Incredible, Elastigirl, Violet, Dash, Jack-Jack on red, big THE INCREDIBLES title, Disney Pixar; 707x855, blurred-fill pad to 500x750 + 280x420, nothing cropped), visually verified.
+        { id:'the-incredibles', title:'The Incredibles', section:'hollywood', year:2004, rating:8.0, episodes:1, movie:true, runtime:'1h 55m', genres:['Animation','Action','Adventure'], keywords:'the incredibles disney pixar 2004 english animation superhero family mr incredible elastigirl violet dash jack-jack frozone syndrome brad bird', grad:'linear-gradient(150deg,#7f1d1d,#991b1b 55%,#f59e0b)', syn:'Bob Parr, once the superhero Mr. Incredible, lives a quiet suburban life with his super-powered family \u2014 until a mysterious message lures him back into action, and the whole Parr family must unite against the villain Syndrome. The 2004 Disney Pixar film The Incredibles, directed by Brad Bird, starring Craig T. Nelson, Holly Hunter, Samuel L. Jackson and Jason Lee, English audio. Uploaded on the Nikitix_CoolVillain YouTube channel \u2014 a fan channel, not a studio channel. (The upload runs 1h 55m, matching the ~115-minute film \u2014 the full movie.)', free:'Full film free on the Nikitix_CoolVillain YouTube channel \u2014 English audio; upload on a fan channel, not an official studio upload.', watchNote:'English audio \u00b7 Nikitix_CoolVillain upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3492,6 +3494,8 @@
         'five-centimeters-per-second': { id:'8TaLHQdJqbc', kind:'full', fan:true, fanKind:'Fan upload', label:'Otakulaxy \u00b7 5 Centimeters per Second (Hindi dubbed)' },
         // v324: Your Name (2016) — Prmovies (fan upload, fan channel); honestly fan-labelled; upload matches the ~106-min film, full movie.
         'your-name': { id:'Z7tJIxjzKd8', kind:'full', fan:true, fanKind:'Fan upload', label:'Prmovies \u00b7 Your Name (Hindi dubbed)' },
+        // v325: The Incredibles (2004) — Nikitix_CoolVillain (fan upload, fan channel); honestly fan-labelled; upload matches the ~115-min film, full movie.
+        'the-incredibles': { id:'9gKNIcI978U', kind:'full', fan:true, fanKind:'Fan upload', label:'Nikitix_CoolVillain \u00b7 The Incredibles (English)' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -16449,7 +16453,7 @@
       // id renders with its own card type (cardHTML for dramas,
       // movieCardHTML for movies). Home-only row like Trending Now —
       // no section view, no tab, no FEF/Shuffle effect.
-      var NEW_ARRIVALS_IDS = ['your-name', 'five-centimeters-per-second', 'jumanji-welcome-to-the-jungle', 'the-last-warrior', 'over-the-moon', 'a-silent-voice', 'weathering-with-you', 'suzume', 'chinese-zodiac', 'bodyguard', 'hard-hit', 'game-over'];
+      var NEW_ARRIVALS_IDS = ['the-incredibles', 'your-name', 'five-centimeters-per-second', 'jumanji-welcome-to-the-jungle', 'the-last-warrior', 'over-the-moon', 'a-silent-voice', 'weathering-with-you', 'suzume', 'chinese-zodiac', 'bodyguard', 'hard-hit'];
       function newArrivalsSectionHTML() {
         var cards = [];
         for (var i = 0; i < NEW_ARRIVALS_IDS.length; i++) {
