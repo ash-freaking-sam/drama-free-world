@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '306';
+      window.__APP_VERSION__ = '307';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -3295,6 +3295,8 @@
         { id:'force', title:'Force', section:'bollywood', year:2011, rating:6.5, episodes:1, movie:true, runtime:'2h 12m', genres:['Action','Thriller'], keywords:'force john abraham genelia dsouza action thriller hindi bollywood ncb narcotics', grad:'linear-gradient(150deg,#7f1d1d,#450a0a 55%,#f59e0b)', syn:'Yashvardhan, a tough Narcotics Control Bureau officer, hunts the drug lord Vishnu \u2014 while falling in love with Maya, a woman who wants him to leave the danger behind. The 2011 Bollywood action thriller Force, starring John Abraham and Genelia D\u2019Souza, directed by Nishikant Kamat, Hindi audio. Official upload on the Star Studios Premiere YouTube channel.', free:'Full film free on the Star Studios Premiere YouTube channel \u2014 Hindi audio; official upload.', watchNote:'Hindi audio \u00b7 Official upload' },
         // v306: Force 2 (2016) \u2014 Bollywood action thriller, Hindi, on the Skynet Cyberdyne YouTube channel (a fan/aggregator channel, not a studio channel). Single video zuwz0RaeqSY, 7456s = 2h 4m (theatrical runtime ~127 min; upload ~3 min shorter, likely trimmed credits), age 0, embed True, public. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. Stars John Abraham, Sonakshi Sinha, Tahir Raj Bhasin; directed by Abhinay Deo. Honestly labelled (channel named in syn/free/watchNote); Sami\u2019s explicit per-title ask covers the non-studio source. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Joins the existing 'bollywood' section \u2014 no new section needed. Poster: Sami supplied it himself (official theatrical poster: John Abraham centre, Sonakshi Sinha left, Tahir Raj Bhasin right, big FORCE 2 title, 18.11.16; 736x916, blurred-fill pad to 500x750 + 280x420, nothing cropped), visually verified.
         { id:'force-2', title:'Force 2', section:'bollywood', year:2016, rating:6.1, episodes:1, movie:true, runtime:'2h 4m', genres:['Action','Thriller'], keywords:'force 2 john abraham sonakshi sinha tahir raj bhasin spy raw action thriller hindi bollywood', grad:'linear-gradient(150deg,#0f172a,#1e3a8a 55%,#dc2626)', syn:'When a RAW agent is murdered, ACP Yashvardhan teams up with RAW officer KK to hunt the killer \u2014 a vengeful former agent who knows all their secrets. The 2016 Bollywood action thriller Force 2, starring John Abraham, Sonakshi Sinha and Tahir Raj Bhasin, directed by Abhinay Deo, Hindi audio. Uploaded on the Skynet Cyberdyne YouTube channel \u2014 a fan/aggregator channel, not a studio channel. (The upload runs 2h 4m, about 3 minutes shorter than the theatrical cut, likely trimmed credits.)', free:'Full film free on the Skynet Cyberdyne YouTube channel \u2014 Hindi audio; upload on a fan/aggregator channel, not an official studio upload.', watchNote:'Hindi audio \u00b7 Skynet Cyberdyne upload' },
+        // v307: Attack: Part 1 (2022) \u2014 Bollywood action sci-fi thriller, Hindi, on the OFFICIAL Zee Music Company YouTube channel (Zee's official channel); NO fan labelling. Single video S2MgzKx6hpY; oEmbed-verified THIS session (author "Zee Music Company", embedding enabled); yt-dlp public, duration 7010s (1h 57m), playable_in_embed True, age 0, no geo error from the VM. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. Stars John Abraham, Jacqueline Fernandez, Rakul Preet Singh, Prakash Raj; directed by Lakshya Raj Anand. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Section 'bollywood'. Poster: Sami's own file (official Attack: Part 1 poster, John Abraham with dual guns in the snow, big ATTACK PART 1 title; 736x1104 exact 2:3, resized 500x750 + 280x420), visually verified.
+        { id:'attack-part-1', title:'Attack: Part 1', section:'bollywood', year:2022, rating:6.7, episodes:1, movie:true, runtime:'1h 57m', genres:['Action','Sci-Fi','Thriller'], keywords:'attack part 1 bollywood hindi john abraham jacqueline fernandez rakul preet singh prakash raj action sci-fi super soldier', grad:'linear-gradient(150deg,#0f172a,#0369a1 55%,#38bdf8)', syn:'Arjun, a super-soldier with a robotic heart, takes on a terrorist siege to save the nation \u2014 and the woman he loves. The 2022 Bollywood action sci-fi thriller Attack: Part 1, starring John Abraham, Jacqueline Fernandez, Rakul Preet Singh and Prakash Raj, directed by Lakshya Raj Anand, Hindi audio. Official upload on the Zee Music Company YouTube channel.', free:'Full film free on the Zee Music Company YouTube channel \u2014 Hindi audio; official upload.', watchNote:'Hindi audio \u00b7 Official upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3421,6 +3423,8 @@
         'force': { id:'iPnNcQtSiEk', kind:'full', label:'Star Studios Premiere \u00b7 Force (Hindi)' },
         // v306: Force 2 (2016) \u2014 Skynet Cyberdyne (fan/aggregator channel, not a studio channel); honestly labelled fan upload.
         'force-2': { id:'zuwz0RaeqSY', kind:'full', fan:true, fanKind:'Fan upload', label:'Skynet Cyberdyne \u00b7 Force 2 (Hindi)' },
+        // v307: Attack: Part 1 (2022) \u2014 OFFICIAL Zee Music Company (Zee's official channel); NO fan labelling.
+        'attack-part-1': { id:'S2MgzKx6hpY', kind:'full', label:'Zee Music Company \u00b7 Attack: Part 1 (Hindi)' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -16378,7 +16382,7 @@
       // id renders with its own card type (cardHTML for dramas,
       // movieCardHTML for movies). Home-only row like Trending Now —
       // no section view, no tab, no FEF/Shuffle effect.
-      var NEW_ARRIVALS_IDS = ['force-2', 'force', 'zindagi-na-milegi-dobara', 'khamoshiyan', 'ek-villain', 'train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess', 'midnight', 'arafta', 'dabbe'];
+      var NEW_ARRIVALS_IDS = ['attack-part-1', 'force-2', 'force', 'zindagi-na-milegi-dobara', 'khamoshiyan', 'ek-villain', 'train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess', 'midnight', 'arafta'];
       function newArrivalsSectionHTML() {
         var cards = [];
         for (var i = 0; i < NEW_ARRIVALS_IDS.length; i++) {
