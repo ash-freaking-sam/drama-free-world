@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '283';
+      window.__APP_VERSION__ = '284';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -3236,6 +3236,8 @@
         { id:'astro-boy', title:'Astro Boy', section:'jpmovies', year:2009, rating:6.3, episodes:1, movie:true, runtime:'1h 34m', genres:['Animation','Action','Adventure'], keywords:'astro boy atom tezuka metro city tenma', grad:'linear-gradient(150deg,#0f172a,#1d4ed8 55%,#38bdf8)', syn:'In futuristic Metro City, scientist Dr. Tenma builds a robot boy in the image of his lost son \u2014 but when Astro discovers he can never replace the real Toby, he sets out to find his own place in the world. The 2009 animated film from Osamu Tezuka\u2019s classic character. English audio. Fan upload, not an official upload. Note: the source video\u2019s title and description are in Portuguese, but the audio is English.', free:'Full film free on the Sim Sou Filmes YouTube channel \u2014 English audio; fan upload, not an official upload.', watchNote:'English audio \u00b7 Fan upload' },
         // v278: Aladin (2009) \u2014 Bollywood Hindi movie, FAN upload on Amitabh Special, oEmbed-verified THIS session (author "Amitabh Special", title "Aladin (2009) Hindi Movie"). Single video v3abHc9SgMQ, 8388s = 2h 19m 48s, age 0, embed True. Sami sent the link himself and tap-tested: PLAYS in Bangladesh. Stars Amitabh Bachchan (Genius), Sanjay Dutt (Ring Master), Riteish Deshmukh (Aladin), Jacqueline Fernandez (Jasmine). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Own new section 'bollywood' (SECTION_NAMES + tab button + home row + search + section-view branch, mirroring Spider-Man). Poster: REAL ORIGINAL official theatrical poster (Amitabh Bachchan as Genius + Sanjay Dutt facing off on top, Riteish holding the golden lamp with Jacqueline, "ALADIN" gold lettering, Eros International; TMDB w500 500x750 native), visually verified \u2014 per Sami's instruction "poster Shob original dio".
         { id:'aladin', title:'Aladin', section:'bollywood', year:2009, rating:4.7, episodes:1, movie:true, runtime:'2h 20m', genres:['Fantasy','Adventure','Comedy'], keywords:'aladin amitabh bachchan sanjay dutt riteish deshmukh jacqueline fernandez genie magic lamp bollywood hindi', grad:'linear-gradient(150deg,#0f172a,#92400e 55%,#f59e0b)', syn:'Aladin, an orphan tormented by bullies, discovers a magic lamp that grants him incredible powers \u2014 with the help of the genie Genius, he embarks on thrilling adventures to defeat the evil Ring Master. The 2009 Bollywood fantasy film starring Amitabh Bachchan, Sanjay Dutt, Riteish Deshmukh and Jacqueline Fernandez. Hindi audio. Fan upload, not an official upload.', free:'Full film free on the Amitabh Special YouTube channel \u2014 Hindi audio; fan upload, not an official upload.', watchNote:'Hindi audio \u00b7 Fan upload' },
+        // v284: CJ7 (2008) \u2014 Stephen Chow's Hong Kong family fantasy, HINDI DUBBED full movie on the OFFICIAL Sony Pictures Hindi channel. Single video PxFeVNrfUl0. Sami sent the link himself and tap-tested: PLAYS in Bangladesh. Geo-allowlist from yt-dlp (VM is US-egress, so the video itself is geo-blocked here): Afghanistan, Bangladesh, Bhutan, India, Sri Lanka, Maldives, Nepal, Pakistan. oEmbed returned 401 from the VM \u2014 likely geo-related, NOT confirmed as embedding-disabled; Sami's tap-test stands as the playability proof. Official; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Joins the existing 'bollywood' section (Aladin) \u2014 no new section needed; Bollywood section note made neutral (was fan-only). Poster: Sami supplied it himself (official CJ7 DVD cover: Stephen Chow + the kid + the CJ7 creature, big green "CJ7" title), converted 500x750 + 280x420, visually verified.
+        { id:'cj7', title:'CJ7', section:'bollywood', year:2008, rating:6.5, episodes:1, movie:true, runtime:'1h 26m', genres:['Family','Comedy','Sci-Fi'], keywords:'cj7 stephen chow dickey chow alien pet hindi dubbed', grad:'linear-gradient(150deg,#052e16,#166534 55%,#a3e635)', syn:'Young Dickey Chow, a poor schoolboy, finds a mysterious green orb that hatches into CJ7 \u2014 a cute little alien with magical powers. Stephen Chow\u2019s 2008 Hong Kong family fantasy, Hindi dubbed. Official upload on the Sony Pictures Hindi YouTube channel.', free:'Full film free on the Sony Pictures Hindi YouTube channel \u2014 Hindi dubbed; official upload.', watchNote:'Hindi audio \u00b7 Official upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3319,6 +3321,8 @@
         'astro-boy': { id:'Wv9952AafzA', kind:'full', fan:true, fanKind:'Fan upload', label:'Sim Sou Filmes \u00b7 Astro Boy (English Audio)' },
         // v278: Aladin (2009) \u2014 Sami sent the link + tap-tested PLAYS in Bangladesh.
         'aladin': { id:'v3abHc9SgMQ', kind:'full', fan:true, fanKind:'Fan upload', label:'Amitabh Special \u00b7 Aladin (2009) Hindi Movie' },
+        // v284: CJ7 (2008) \u2014 Sami sent the link + tap-tested PLAYS in Bangladesh.
+        'cj7': { id:'PxFeVNrfUl0', kind:'full', label:'Sony Pictures Hindi \u00b7 CJ7 (Hindi Dubbed)' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -16506,7 +16510,7 @@
           // entries), so its tab renders here, mirroring Spider-Man.
           if (state.section === 'bollywood') {
             var bol0 = MOVIES.filter(function(m){ return m.section==='bollywood' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
-            if (bol0.length) { document.getElementById('resultCount').textContent = bol0.length + (bol0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Bollywood Movie', bol0, 'full film on YouTube \u2014 fan upload, not an official upload.'); return; }
+            if (bol0.length) { document.getElementById('resultCount').textContent = bol0.length + (bol0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Bollywood Movie', bol0, 'full films on YouTube \u2014 Hindi audio.'); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -16586,7 +16590,7 @@
           html += movieSectionBlock('Dragon Ball Super', MOVIES.filter(function(m){ return m.section==='dbsuper'; }), 'arc cuts and films on YouTube — English and Hindi fan dubs; fan uploads, not official.', 'dbsuper');
           html += movieSectionBlock('Dragon Ball', MOVIES.filter(function(m){ return m.section==='dbog'; }), 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.', 'dbog');
           html += movieSectionBlock('Spider-Man Movie', MOVIES.filter(function(m){ return m.section==='spiderman'; }), 'full film on YouTube \u2014 fan upload, not an official upload.', 'spiderman');
-          html += movieSectionBlock('Bollywood Movie', MOVIES.filter(function(m){ return m.section==='bollywood'; }), 'full film on YouTube \u2014 fan upload, not an official upload.', 'bollywood');
+          html += movieSectionBlock('Bollywood Movie', MOVIES.filter(function(m){ return m.section==='bollywood'; }), 'full films on YouTube \u2014 Hindi audio.', 'bollywood');
           // v280: chunked home render (S10) - the home page builds
           // ~50 sections / 6,268 nodes in one synchronous innerHTML
           // assignment, blocking the main thread for well over a
