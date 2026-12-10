@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '302';
+      window.__APP_VERSION__ = '303';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -3287,6 +3287,8 @@
         { id:'i-saw-the-devil', title:'I Saw the Devil', section:'bollywood', year:2010, rating:7.8, episodes:1, movie:true, runtime:'2h 21m', genres:['Thriller','Crime'], keywords:'i saw the devil korean thriller hindi dubbed lee byung-hun choi min-sik serial killer revenge kim jee-woon', grad:'linear-gradient(150deg,#111827,#7f1d1d 55%,#dc2626)', syn:'Kim Soo-hyun, a secret agent, sets out to hunt the sadistic serial killer who murdered his fiancee \u2014 a brutal game of revenge that turns hunter and hunted. The 2010 Korean thriller I Saw the Devil, starring Lee Byung-hun and Choi Min-sik, directed by Kim Jee-woon, Hindi dubbed. Uploaded on the IOF - Hindi YouTube channel \u2014 a Hindi-dubbed movie channel, not a studio channel.', free:'Full film free on the IOF - Hindi YouTube channel \u2014 Hindi dubbed; upload on a Hindi-dubbed movie channel, not an official studio upload.', watchNote:'Hindi audio \u00b7 IOF - Hindi upload' },
         // v302: Ek Villain (2014) — Bollywood romantic thriller, Hindi with English subtitles, on the Bollywood Premium YouTube channel (a Bollywood movie channel, not a studio channel); honestly labelled fan-tier. Single video 7u-6OIlS5wY; oEmbed-verified THIS session (author "Bollywood Premium", embedding enabled); yt-dlp public, duration 7840s (2h 11m), playable_in_embed True, age 0, no geo error from the VM. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Section 'bollywood'. Poster: Sami's own file (official Ek Villain poster, Sidharth holding Shraddha, Riteish in the torn-paper cutout, big red EK VILLAIN title; 736x1046, blurred-fill pad to 2:3, nothing cropped), visually verified.
         { id:'ek-villain', title:'Ek Villain', section:'bollywood', year:2014, rating:6.5, episodes:1, movie:true, runtime:'2h 11m', genres:['Thriller','Romance'], keywords:'ek villain bollywood hindi sidharth malhotra shraddha kapoor riteish deshmukh thriller romance', grad:'linear-gradient(150deg,#1e1b4b,#991b1b 55%,#f59e0b)', syn:'Guru, a feared hitman, leaves his violent past behind for love \u2014 but when a sadistic serial killer targets the woman he loves, revenge becomes his only way back. The 2014 Bollywood romantic thriller Ek Villain, starring Sidharth Malhotra, Shraddha Kapoor and Riteish Deshmukh, Hindi with English subtitles. Uploaded on the Bollywood Premium YouTube channel \u2014 a Bollywood movie channel, not a studio channel.', free:'Full film free on the Bollywood Premium YouTube channel \u2014 Hindi with English subtitles; upload on a Bollywood movie channel, not an official studio upload.', watchNote:'Hindi audio \u00b7 Bollywood Premium upload' },
+        // v303: Khamoshiyan (2015) — Bollywood supernatural thriller, Hindi, on the OFFICIAL Star Studios YouTube channel (Fox Star Studios); NO fan labelling. Single video pUe6ryQ-w0Q; oEmbed-verified THIS session (author "Star Studios", embedding enabled); yt-dlp public, duration 7082s (1h 58m), playable_in_embed True, age 0, no geo error from the VM. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Section 'bollywood'. Poster: Sami's own file (official Khamoshiyan DVD-cover art, couple in smoke with orange butterflies, big KHAMOSHIYAN title; 735x658 landscape-ish, blurred-fill pad to 2:3, nothing cropped), visually verified.
+        { id:'khamoshiyan', title:'Khamoshiyan', section:'bollywood', year:2015, rating:4.1, episodes:1, movie:true, runtime:'1h 58m', genres:['Horror','Thriller','Romance'], keywords:'khamoshiyan silences have secrets ali fazal gurmeet choudhary sapna pabbi supernatural thriller horror hindi bollywood kashmir', grad:'linear-gradient(150deg,#0f172a,#334155 55%,#f97316)', syn:'Kabir, a struggling novelist, travels to Kashmir for inspiration and is drawn to Meera, a mysterious woman trapped with her bedridden husband Jaidev \u2014 who hides a demonic secret. The 2015 Bollywood supernatural thriller Khamoshiyan, starring Ali Fazal, Gurmeet Choudhary and Sapna Pabbi, directed by Karan Darra, Hindi audio. Official upload on the Star Studios YouTube channel.', free:'Full film free on the Star Studios YouTube channel \u2014 Hindi audio; official upload.', watchNote:'Hindi audio \u00b7 Official upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3405,6 +3407,8 @@
         'i-saw-the-devil': { id:'r_zfiP-D5gY', kind:'full', fan:true, fanKind:'Fan upload', label:'IOF - Hindi \u00b7 I Saw the Devil (Hindi)' },
         // v302: Ek Villain (2014) — Bollywood Premium (Bollywood movie channel, not a studio channel); honestly labelled fan upload.
         'ek-villain': { id:'7u-6OIlS5wY', kind:'full', fan:true, fanKind:'Fan upload', label:'Bollywood Premium \u00b7 Ek Villain (Hindi)' },
+        // v303: Khamoshiyan (2015) — OFFICIAL Star Studios (Fox Star Studios); NO fan labelling.
+        'khamoshiyan': { id:'pUe6ryQ-w0Q', kind:'full', label:'Star Studios \u00b7 Khamoshiyan (Hindi)' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -16362,7 +16366,7 @@
       // id renders with its own card type (cardHTML for dramas,
       // movieCardHTML for movies). Home-only row like Trending Now —
       // no section view, no tab, no FEF/Shuffle effect.
-      var NEW_ARRIVALS_IDS = ['ek-villain', 'train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess', 'midnight', 'arafta', 'dabbe', 'blackpink-house', 'english-vinglish', 'housefull-2', 'housefull-3'];
+      var NEW_ARRIVALS_IDS = ['khamoshiyan', 'ek-villain', 'train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess', 'midnight', 'arafta', 'dabbe', 'blackpink-house', 'english-vinglish', 'housefull-2'];
       function newArrivalsSectionHTML() {
         var cards = [];
         for (var i = 0; i < NEW_ARRIVALS_IDS.length; i++) {
