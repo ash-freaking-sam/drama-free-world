@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '308';
+      window.__APP_VERSION__ = '309';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -3299,6 +3299,8 @@
         { id:'attack-part-1', title:'Attack: Part 1', section:'bollywood', year:2022, rating:6.7, episodes:1, movie:true, runtime:'1h 57m', genres:['Action','Sci-Fi','Thriller'], keywords:'attack part 1 bollywood hindi john abraham jacqueline fernandez rakul preet singh prakash raj action sci-fi super soldier', grad:'linear-gradient(150deg,#0f172a,#0369a1 55%,#38bdf8)', syn:'Arjun, a super-soldier with a robotic heart, takes on a terrorist siege to save the nation \u2014 and the woman he loves. The 2022 Bollywood action sci-fi thriller Attack: Part 1, starring John Abraham, Jacqueline Fernandez, Rakul Preet Singh and Prakash Raj, directed by Lakshya Raj Anand, Hindi audio. Official upload on the Zee Music Company YouTube channel.', free:'Full film free on the Zee Music Company YouTube channel \u2014 Hindi audio; official upload.', watchNote:'Hindi audio \u00b7 Official upload' },
         // v308: Race 2 (2013) — Bollywood crime thriller, Hindi, on the OFFICIAL Star Studios Romance YouTube channel (Star Studios family channel — same studio family as Star Studios / Star Studios Premiere, the official Khamoshiyan and Force channels); NO fan labelling. Single video L5gYG8DyI3g; oEmbed-verified THIS session (author "Star Studios Romance", embedding enabled); yt-dlp verified by parent (public, duration 8358s (2h 19m), playable_in_embed True, age 0, no geo error) — yt-dlp hit a transient bot-check from the VM this session, oEmbed iframe works. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. Stars Saif Ali Khan, John Abraham, Deepika Padukone, Anil Kapoor, Jacqueline Fernandez, Ameesha Patel; directed by Abbas-Mustan. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Section 'bollywood'. Poster: Sami's own file (official theatrical poster: Saif Ali Khan centre, John Abraham left, Anil Kapoor right, big RACE 2 title, 25TH JANUARY 2013; 682x988, blurred-fill pad to 500x750 + 280x420, nothing cropped), visually verified.
         { id:'race-2', title:'Race 2', section:'bollywood', year:2013, rating:6.5, episodes:1, movie:true, runtime:'2h 19m', genres:['Action','Thriller','Crime'], keywords:'race 2 bollywood hindi saif ali khan john abraham deepika padukone anil kapoor jacqueline fernandez ameesha patel crime thriller abbas mustan', grad:'linear-gradient(150deg,#0f172a,#1e3a8a 55%,#7c3aed)', syn:'Ranvir Singh returns to settle the score for his wife\u2019s death, infiltrating a high-stakes world of conmen, casinos and betrayal \u2014 where every ally has a hidden agenda. The 2013 Bollywood crime thriller Race 2, starring Saif Ali Khan, John Abraham, Deepika Padukone, Anil Kapoor, Jacqueline Fernandez and Ameesha Patel, directed by Abbas-Mustan, Hindi audio. Official upload on the Star Studios Romance YouTube channel.', free:'Full film free on the Star Studios Romance YouTube channel \u2014 Hindi audio; official upload.', watchNote:'Hindi audio \u00b7 Official upload' },
+        // v309: Machine (2017) — Bollywood romantic thriller, Hindi, on the OFFICIAL Zee Movies Hindi YouTube channel (Zee's official movie channel); NO fan labelling. Single video Egg4DhybVj0; oEmbed-verified THIS session (author "Zee Movies Hindi", embedding enabled); yt-dlp public, duration 6159s (1h 43m), playable_in_embed True, age 0, no geo error from the VM. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. Stars debutant Mustafa Burmawalla and Kiara Advani; directed by Abbas-Mustan. DURATION NOTE: upload 1h 43m is ~27 min shorter than the ~130-min theatrical cut (likely an edited/TV cut) — stated honestly in the syn. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Section 'bollywood'. Poster: Sami's own file (official theatrical poster: Mustafa Burmawalla in the car mirror, Kiara Advani, big MACHINE title, RACING IN CINEMAS 17TH MARCH; 736x919, blurred-fill pad to 500x750 + 280x420, nothing cropped), visually verified.
+        { id:'machine', title:'Machine', section:'bollywood', year:2017, rating:2.8, episodes:1, movie:true, runtime:'1h 43m', genres:['Romance','Thriller'], keywords:'machine bollywood hindi mustafa burmawalla kiara advani abbas mustan racing thriller romance', grad:'linear-gradient(150deg,#7f1d1d,#0f172a 55%,#db2777)', syn:'Racing enthusiasts Sarah, the daughter of a rich businessman, and Ransh meet by chance \u2014 but Ransh is a machine with no heart, made to fall in love with girls, then kill them and steal their money. The 2017 Bollywood romantic thriller Machine, starring debutant Mustafa Burmawalla and Kiara Advani, directed by Abbas-Mustan, Hindi audio. Official upload on the Zee Movies Hindi YouTube channel. (The upload runs 1h 43m, about 27 minutes shorter than the ~130-minute theatrical cut, likely an edited/TV cut.)', free:'Full film free on the Zee Movies Hindi YouTube channel \u2014 Hindi audio; official upload.', watchNote:'Hindi audio \u00b7 Official upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3429,6 +3431,8 @@
         'attack-part-1': { id:'S2MgzKx6hpY', kind:'full', label:'Zee Music Company \u00b7 Attack: Part 1 (Hindi)' },
         // v308: Race 2 (2013) — OFFICIAL Star Studios Romance (Star Studios family channel); NO fan labelling.
         'race-2': { id:'L5gYG8DyI3g', kind:'full', label:'Star Studios Romance \u00b7 Race 2 (Hindi)' },
+        // v309: Machine (2017) — OFFICIAL Zee Movies Hindi (Zee's official movie channel); NO fan labelling.
+        'machine': { id:'Egg4DhybVj0', kind:'full', label:'Zee Movies Hindi \u00b7 Machine (Hindi)' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -16386,7 +16390,7 @@
       // id renders with its own card type (cardHTML for dramas,
       // movieCardHTML for movies). Home-only row like Trending Now —
       // no section view, no tab, no FEF/Shuffle effect.
-      var NEW_ARRIVALS_IDS = ['race-2', 'attack-part-1', 'force-2', 'force', 'zindagi-na-milegi-dobara', 'khamoshiyan', 'ek-villain', 'train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess', 'midnight'];
+      var NEW_ARRIVALS_IDS = ['machine', 'race-2', 'attack-part-1', 'force-2', 'force', 'zindagi-na-milegi-dobara', 'khamoshiyan', 'ek-villain', 'train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess'];
       function newArrivalsSectionHTML() {
         var cards = [];
         for (var i = 0; i < NEW_ARRIVALS_IDS.length; i++) {
