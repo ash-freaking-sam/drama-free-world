@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '298';
+      window.__APP_VERSION__ = '299';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2422,6 +2422,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="tomandjerry" type="button">Tom and Jerry</button>
         <button class="tab" role="tab" aria-selected="false" data-section="blackpinkhouse" type="button">BLACKPINK HOUSE</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bangla" type="button">Bangla</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="hollywood" type="button">Hollywood</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3272,6 +3273,8 @@
         { id:'villainess', title:'The Villainess', section:'bollywood', year:2017, rating:6.5, episodes:1, movie:true, runtime:'2h 04m', genres:['Action','Thriller'], keywords:'villainess korean action thriller hindi dubbed kim ok-bin shin ha-kyun assassin revenge', grad:'linear-gradient(150deg,#0f172a,#be185d 55%,#38bdf8)', syn:'Sook-hee, a highly trained assassin, is recruited by a secret agency that promises her freedom after ten years of service \u2014 but her violent past refuses to let go. The 2017 Korean action thriller The Villainess, starring Kim Ok-bin and Shin Ha-kyun, Hindi dubbed. Uploaded on the Vista Hindi - PictureWorks YouTube channel \u2014 a Hindi-dubbed movie channel, not a studio channel.', free:'Full film free on the Vista Hindi - PictureWorks YouTube channel \u2014 Hindi dubbed; upload on a Hindi-dubbed movie channel, not an official studio upload.', watchNote:'Hindi audio \u00b7 Vista Hindi - PictureWorks upload' },
         // v298: Train to Busan (2016) \u2014 Korean zombie horror/action, Hindi dubbed, on the WorldMoviesLocal_Hindi YouTube channel (a Hindi-dubbed movie channel, not a studio channel \u2014 same channel as Midnight); honestly labelled fan-tier. Single video eKwcg4mveTg; oEmbed-verified THIS session (author "WorldMoviesLocal_Hindi", embedding enabled); yt-dlp geo-blocked from the VM with allowlist Afghanistan, Bangladesh, Bhutan, India, Sri Lanka, Maldives, Nepal, Pakistan \u2014 Bangladesh IS on it, so Bangladesh-proven by geo allowlist (same as Midnight/CJ7/Kung Fu Hustle/Jumanji/The Villainess). Exact upload duration not VM-verifiable (geo-block); film runtime ~118 min. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Section 'bollywood'. Poster: Sami's own file (official Train to Busan poster, Gong Yoo carrying his daughter running from the train, big TRAIN TO BUSAN title), already 2:3, resized 500x750 + 280x420, visually verified.
         { id:'train-to-busan', title:'Train to Busan', section:'bollywood', year:2016, rating:7.6, episodes:1, movie:true, runtime:'1h 58m', genres:['Horror','Action','Thriller'], keywords:'train to busan korean zombie horror hindi dubbed gong yoo jung yu-mi ma dong-seok', grad:'linear-gradient(150deg,#0f172a,#991b1b 55%,#f97316)', syn:'A father and his young daughter board a bullet train to Busan \u2014 and a zombie outbreak turns the journey into a desperate fight for survival. The 2016 Korean zombie horror film Train to Busan, starring Gong Yoo, Jung Yu-mi and Ma Dong-seok, Hindi dubbed. Uploaded on the WorldMoviesLocal_Hindi YouTube channel \u2014 a Hindi-dubbed movie channel, not a studio channel.', free:'Full film free on the WorldMoviesLocal_Hindi YouTube channel \u2014 Hindi dubbed; upload on a Hindi-dubbed movie channel, not an official studio upload.', watchNote:'Hindi audio \u00b7 WorldMoviesLocal_Hindi upload' },
+        // v299: Jungle (2017) \u2014 survival thriller starring Daniel Radcliffe, based on the true story of Yossi Ghinsberg lost in the Bolivian Amazon, on the Boxoffice | NEW Full Movies in English YouTube channel (an English full-movie channel, not a studio channel); honestly labelled fan-tier. Single video p41kjCNwAm8; oEmbed-verified THIS session (author "Boxoffice | NEW Full Movies in English", embedding enabled); yt-dlp public, duration 6772s (1h 53m), playable_in_embed True, age 0, no geo error from the VM. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. NEW section 'hollywood' (SECTION_NAMES + tab button + home row + search + section-view branch, mirroring Bollywood) \u2014 Jungle is in English, so it does not go in 'bollywood'. Poster: Sami's own file (official Jungle poster, Daniel Radcliffe in the rainforest, big orange JUNGLE title; 708x1000, blurred-fill pad to 2:3, nothing cropped), visually verified.
+        { id:'jungle', title:'Jungle', section:'hollywood', year:2017, rating:6.7, episodes:1, movie:true, runtime:'1h 53m', genres:['Adventure','Thriller','Survival'], keywords:'jungle daniel radcliffe survival thriller true story amazon rainforest english yossi ghinsberg greg mclean', grad:'linear-gradient(150deg,#052e16,#166534 55%,#84cc16)', syn:'Yossi Ghinsberg, a young adventurer, heads into the uncharted Amazon rainforest with two friends and a guide \u2014 and when the group splits up, he is left alone to survive. The 2017 survival thriller Jungle, starring Daniel Radcliffe, based on a true story, in English. Uploaded on the Boxoffice | NEW Full Movies in English YouTube channel \u2014 an English full-movie channel, not a studio channel.', free:'Full film free on the Boxoffice | NEW Full Movies in English YouTube channel \u2014 English audio; upload on an English full-movie channel, not an official studio upload.', watchNote:'English audio \u00b7 Boxoffice | NEW Full Movies in English upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3384,6 +3387,8 @@
         'villainess': { id:'GEAiO3YGxfw', kind:'full', fan:true, fanKind:'Fan upload', label:'Vista Hindi - PictureWorks \u00b7 The Villainess (Hindi)' },
         // v298: Train to Busan (2016) \u2014 WorldMoviesLocal_Hindi (Hindi-dubbed movie channel, not a studio channel); honestly labelled fan upload.
         'train-to-busan': { id:'eKwcg4mveTg', kind:'full', fan:true, fanKind:'Fan upload', label:'WorldMoviesLocal_Hindi \u00b7 Train to Busan (Hindi)' },
+        // v299: Jungle (2017) \u2014 Boxoffice | NEW Full Movies in English (English full-movie channel, not a studio channel); honestly labelled fan upload.
+        'jungle': { id:'p41kjCNwAm8', kind:'full', fan:true, fanKind:'Fan upload', label:'Boxoffice | NEW Full Movies in English \u00b7 Jungle (English)' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -3393,7 +3398,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', spiderman:'Spider-Man', bollywood:'Bollywood', tomandjerry:'Tom and Jerry', blackpinkhouse:'BLACKPINK HOUSE', bangla:'Bangla', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', spiderman:'Spider-Man', bollywood:'Bollywood', tomandjerry:'Tom and Jerry', blackpinkhouse:'BLACKPINK HOUSE', bangla:'Bangla', hollywood:'Hollywood', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -16513,6 +16518,7 @@
               var mq0spm = mq0.filter(function(m){ return m.section==='spiderman'; });
               var mq0bol = mq0.filter(function(m){ return m.section==='bollywood'; });
               var mq0ban = mq0.filter(function(m){ return m.section==='bangla'; });
+              var mq0hol = mq0.filter(function(m){ return m.section==='hollywood'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
@@ -16529,6 +16535,7 @@
               if (mq0spm.length) mhtml0 += movieSectionBlock('Spider-Man Movie', mq0spm, 'full film on YouTube \u2014 fan upload, not an official upload.');
               if (mq0bol.length) mhtml0 += movieSectionBlock('Bollywood Movie', mq0bol, 'full film on YouTube \u2014 fan upload, not an official upload.');
               if (mq0ban.length) mhtml0 += movieSectionBlock('Bangla Movie', mq0ban, 'full film on YouTube \u2014 Bangla audio.');
+              if (mq0hol.length) mhtml0 += movieSectionBlock('Hollywood Movie', mq0hol, 'full film on YouTube \u2014 English audio.');
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -16603,6 +16610,12 @@
           if (state.section === 'bangla') {
             var ban0 = MOVIES.filter(function(m){ return m.section==='bangla' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (ban0.length) { document.getElementById('resultCount').textContent = ban0.length + (ban0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Bangla Movie', ban0, 'full films on YouTube \u2014 Bangla audio.'); return; }
+          }
+          // v299: Hollywood is a movie-only section (no DRAMAS
+          // entries), so its tab renders here, mirroring Bollywood.
+          if (state.section === 'hollywood') {
+            var hol0 = MOVIES.filter(function(m){ return m.section==='hollywood' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (hol0.length) { document.getElementById('resultCount').textContent = hol0.length + (hol0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Hollywood Movie', hol0, 'full film on YouTube \u2014 English audio.'); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -16686,6 +16699,7 @@
           html += movieSectionBlock('Bollywood Movie', MOVIES.filter(function(m){ return m.section==='bollywood'; }), 'full films on YouTube \u2014 Hindi audio.', 'bollywood');
           html += catBlock('Bangla', list.filter(function(d){ return d.section==='bangla'; }), 'bangla');
           html += movieSectionBlock('Bangla Movie', MOVIES.filter(function(m){ return m.section==='bangla'; }), 'full films on YouTube \u2014 Bangla audio.', 'bangla');
+          html += movieSectionBlock('Hollywood Movie', MOVIES.filter(function(m){ return m.section==='hollywood'; }), 'full film on YouTube \u2014 English audio.', 'hollywood');
           // v280: chunked home render (S10) - the home page builds
           // ~50 sections / 6,268 nodes in one synchronous innerHTML
           // assignment, blocking the main thread for well over a
@@ -16756,6 +16770,7 @@
               var mqspm = mq.filter(function(m){ return m.section==='spiderman'; });
               var mqbol = mq.filter(function(m){ return m.section==='bollywood'; });
               var mqban = mq.filter(function(m){ return m.section==='bangla'; });
+              var mqhol = mq.filter(function(m){ return m.section==='hollywood'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -16771,6 +16786,7 @@
               if (mqspm.length) el.innerHTML += movieSectionBlock('Spider-Man Movie', mqspm, 'full film on YouTube \u2014 fan upload, not an official upload.');
               if (mqbol.length) el.innerHTML += movieSectionBlock('Bollywood Movie', mqbol, 'full film on YouTube \u2014 fan upload, not an official upload.');
               if (mqban.length) el.innerHTML += movieSectionBlock('Bangla Movie', mqban, 'full film on YouTube \u2014 Bangla audio.');
+              if (mqhol.length) el.innerHTML += movieSectionBlock('Hollywood Movie', mqhol, 'full film on YouTube \u2014 English audio.');
             }
           }
         }
