@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '293';
+      window.__APP_VERSION__ = '294';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2421,6 +2421,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="bollywood" type="button">Bollywood</button>
         <button class="tab" role="tab" aria-selected="false" data-section="tomandjerry" type="button">Tom and Jerry</button>
         <button class="tab" role="tab" aria-selected="false" data-section="blackpinkhouse" type="button">BLACKPINK HOUSE</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="bangla" type="button">Bangla</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3261,6 +3262,8 @@
         { id:'housefull-4', title:'Housefull 4', section:'bollywood', year:2019, rating:5.5, episodes:1, movie:true, runtime:'2h 24m', genres:['Comedy','Fantasy'], keywords:'housefull 4 akshay kumar riteish deshmukh bobby deol kriti sanon pooja hegde reincarnation comedy hindi bollywood', grad:'linear-gradient(150deg,#14532d,#16a34a 55%,#fbbf24)', syn:'Sometimes it takes two lifetimes to fall in love \u2014 three couples are reborn 600 years later and must untangle their past-life love stories. A 2019 Bollywood reincarnation comedy starring Akshay Kumar, Riteish Deshmukh, Bobby Deol, Kriti Sanon and Pooja Hegde, directed by Farhad Samji, Hindi audio. Uploaded on the Purani Movie YouTube channel \u2014 a small fan channel, not a studio channel.', free:'Full film free on the Purani Movie YouTube channel \u2014 Hindi audio; fan upload, not an official studio upload.', watchNote:'Hindi audio \u00b7 Purani Movie upload' },
         // v292: English Vinglish (2012) \u2014 Bollywood comedy-drama, Hindi full movie on the Eros Universe Big Picture YouTube channel (an Eros-related channel, NOT the main official Eros Now channel). Single video jaKvU3A28vY, 7700s (~2h 08m) vs the film's 134-min theatrical runtime \u2014 about 6 min shorter, likely trimmed credits; runtime shown is the actual video length. Sami sent the link himself and tap-tested: PLAYS in Bangladesh. oEmbed-verified THIS session (author \"Eros Universe Big Picture\", embedding enabled); yt-dlp public, playable_in_embed True, no geo error from the VM. Honestly labelled (channel named in syn/free/watchNote, fanKind Fan upload), same tier as Housefull (2010)/Housefull 3. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Joins the existing 'bollywood' section \u2014 no new section needed. Poster: real official Hindi theatrical poster (Sridevi in beige trench coat holding a coffee cup, NYC skyline, ENGLISH VINGLISH with Devanagari letters; the TMDB main poster file copy carried a koimoi.com watermark, so the clean high-res copy of the same official poster was used instead), converted 500x750 + 280x420 with blurred-fill pad, visually verified.
         { id:'english-vinglish', title:'English Vinglish', section:'bollywood', year:2012, rating:7.8, episodes:1, movie:true, runtime:'2h 08m', genres:['Drama','Comedy'], keywords:'english vinglish sridevi adil hussain mehdi nebbou priya anand gauri shinde new york english class comedy drama hindi bollywood', grad:'linear-gradient(150deg,#78350f,#d97706 55%,#fbbf24)', syn:'Shashi, a homemaker mocked by her family for not speaking English, secretly enrols in an English class in New York and finds her confidence \u2014 a 2012 Bollywood comedy-drama starring Sridevi, Adil Hussain and Mehdi Nebbou, directed by Gauri Shinde, Hindi audio. Uploaded on the Eros Universe Big Picture YouTube channel \u2014 an Eros-related channel, not the main official Eros Now channel.', free:'Full film free on the Eros Universe Big Picture YouTube channel \u2014 Hindi audio; upload on an Eros-related channel, not an official studio upload.', watchNote:'Hindi audio \u00b7 Eros Universe Big Picture upload' },
+        // v294: Dabbe (2012) \u2014 Bangla-dubbed Turkish horror film Dabbe: Bir Cin Vakası (Dabbe 3), on the OFFICIAL Deepto TV YouTube channel (a Bangladeshi TV channel). Single video Tr6BXM5qsTg, 6853s (~1h 54m), public, playable_in_embed True. Sami sent the link himself, named it "Dabbe", and tap-tested: PLAYS in Bangladesh. oEmbed-verified THIS session (author "Deepto TV", embedding enabled); yt-dlp public, no geo error from the VM. The video's own description confirms the film: Turkish supernatural thriller, Kübra Duran possessed by a jinn, Dr. Ebru Karaduman + exorcism expert Faruk Akat, director/writer Hasan Karacadağ \u2014 i.e. Dabbe: Bir Cin Vakası (2012), aired by Deepto TV as "Jiner Abhishap" (Curse of the Jinn). OFFICIAL \u2014 no fan labelling. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. New section 'bangla' (SECTION_NAMES + tab button + home row + search + section-view branch, mirroring Bollywood). Poster: REAL ORIGINAL official theatrical poster (possessed woman's green face in a camera viewfinder, REC overlay, "dabbe BİR CİN VAKASI", HASAN KARACADAĞ FİLMİ; TMDB w500 500x750 native), visually verified.
+        { id:'dabbe', title:'Dabbe', section:'bangla', year:2012, rating:5.7, episodes:1, movie:true, runtime:'1h 54m', genres:['Horror','Supernatural','Thriller'], keywords:'dabbe bir cin vakasi jiner abhishap jinn horror turkish bangla dubbed deepto tv hasan karacadag kubra duran', grad:'linear-gradient(150deg,#052e16,#16a34a 55%,#4ade80)', syn:'Kübra Duran becomes possessed by a powerful and dangerous jinn during her henna night \u2014 psychiatrist Dr. Ebru Karaduman and exorcism expert Faruk Akat join forces as science and faith collide. The 2012 Turkish horror film Dabbe: Bir Cin Vakası, directed by Hasan Karacadağ, Bangla dubbed and aired by Deepto TV as "Jiner Abhishap" (Curse of the Jinn). Official upload on the Deepto TV YouTube channel.', free:'Full film free on the Deepto TV YouTube channel \u2014 Bangla dubbed; official upload.', watchNote:'Bangla audio \u00b7 Official upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3366,6 +3369,7 @@
         'housefull-4': { id:'iXw1yyepAco', kind:'full', fan:true, fanKind:'Fan upload', label:'Purani Movie \u00b7 Housefull 4 (Hindi)' },
         // v292: English Vinglish (2012) \u2014 Eros Universe Big Picture (Eros-related, not Eros Now); honestly labelled fan-tier.
         'english-vinglish': { id:'jaKvU3A28vY', kind:'full', fan:true, fanKind:'Fan upload', label:'Eros Universe Big Picture \u00b7 English Vinglish (Hindi)' },
+        'dabbe': { id:'Tr6BXM5qsTg', kind:'full', label:'Deepto TV \u00b7 Dabbe (Bangla)' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -3375,7 +3379,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', spiderman:'Spider-Man', bollywood:'Bollywood', tomandjerry:'Tom and Jerry', blackpinkhouse:'BLACKPINK HOUSE', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', spiderman:'Spider-Man', bollywood:'Bollywood', tomandjerry:'Tom and Jerry', blackpinkhouse:'BLACKPINK HOUSE', bangla:'Bangla', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -16486,6 +16490,7 @@
               var mq0dbog = mq0.filter(function(m){ return m.section==='dbog'; });
               var mq0spm = mq0.filter(function(m){ return m.section==='spiderman'; });
               var mq0bol = mq0.filter(function(m){ return m.section==='bollywood'; });
+              var mq0ban = mq0.filter(function(m){ return m.section==='bangla'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
@@ -16501,6 +16506,7 @@
               if (mq0dbog.length) mhtml0 += movieSectionBlock('Dragon Ball', mq0dbog, 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.');
               if (mq0spm.length) mhtml0 += movieSectionBlock('Spider-Man Movie', mq0spm, 'full film on YouTube \u2014 fan upload, not an official upload.');
               if (mq0bol.length) mhtml0 += movieSectionBlock('Bollywood Movie', mq0bol, 'full film on YouTube \u2014 fan upload, not an official upload.');
+              if (mq0ban.length) mhtml0 += movieSectionBlock('Bangla Movie', mq0ban, 'full film on YouTube \u2014 Bangla audio.');
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -16569,6 +16575,12 @@
           if (state.section === 'bollywood') {
             var bol0 = MOVIES.filter(function(m){ return m.section==='bollywood' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (bol0.length) { document.getElementById('resultCount').textContent = bol0.length + (bol0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Bollywood Movie', bol0, 'full films on YouTube \u2014 Hindi audio.'); return; }
+          }
+          // v294: Bangla is a movie-only section (no DRAMAS
+          // entries), so its tab renders here, mirroring Bollywood.
+          if (state.section === 'bangla') {
+            var ban0 = MOVIES.filter(function(m){ return m.section==='bangla' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (ban0.length) { document.getElementById('resultCount').textContent = ban0.length + (ban0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Bangla Movie', ban0, 'full films on YouTube \u2014 Bangla audio.'); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -16650,6 +16662,7 @@
           html += movieSectionBlock('Dragon Ball', MOVIES.filter(function(m){ return m.section==='dbog'; }), 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.', 'dbog');
           html += movieSectionBlock('Spider-Man Movie', MOVIES.filter(function(m){ return m.section==='spiderman'; }), 'full film on YouTube \u2014 fan upload, not an official upload.', 'spiderman');
           html += movieSectionBlock('Bollywood Movie', MOVIES.filter(function(m){ return m.section==='bollywood'; }), 'full films on YouTube \u2014 Hindi audio.', 'bollywood');
+          html += movieSectionBlock('Bangla Movie', MOVIES.filter(function(m){ return m.section==='bangla'; }), 'full films on YouTube \u2014 Bangla audio.', 'bangla');
           // v280: chunked home render (S10) - the home page builds
           // ~50 sections / 6,268 nodes in one synchronous innerHTML
           // assignment, blocking the main thread for well over a
@@ -16714,6 +16727,7 @@
               var mqdbog = mq.filter(function(m){ return m.section==='dbog'; });
               var mqspm = mq.filter(function(m){ return m.section==='spiderman'; });
               var mqbol = mq.filter(function(m){ return m.section==='bollywood'; });
+              var mqban = mq.filter(function(m){ return m.section==='bangla'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -16728,6 +16742,7 @@
               if (mqdbog.length) el.innerHTML += movieSectionBlock('Dragon Ball', mqdbog, 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.');
               if (mqspm.length) el.innerHTML += movieSectionBlock('Spider-Man Movie', mqspm, 'full film on YouTube \u2014 fan upload, not an official upload.');
               if (mqbol.length) el.innerHTML += movieSectionBlock('Bollywood Movie', mqbol, 'full film on YouTube \u2014 fan upload, not an official upload.');
+              if (mqban.length) el.innerHTML += movieSectionBlock('Bangla Movie', mqban, 'full film on YouTube \u2014 Bangla audio.');
             }
           }
         }
