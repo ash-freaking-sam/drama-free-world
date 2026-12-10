@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '279';
+      window.__APP_VERSION__ = '280';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -165,6 +165,7 @@
         --radius: 14px;
       }
       html { scroll-behavior: smooth; }
+      html.tv-scroll { scroll-behavior: auto; } /* v280: TV mode never smooth-scrolls - on the slow TV WebView smooth scrolls queue behind rapid D-pad presses and the view lags the focus ring. Toggled on <html> by setTvMode() (body.tv-mode cannot select html). */
       body {
         margin: 0;
         background: var(--bg);
@@ -1134,6 +1135,8 @@
       .tv-side-btn svg { width: clamp(26px, 2.8vw, 34px); height: clamp(26px, 2.8vw, 34px); fill: currentColor; }
       .tv-side-btn:hover { color: #fff; background: rgba(255,255,255,.08); }
       .tv-side-btn[aria-selected="true"] { background: var(--gold); color: #1a1405; }
+      /* v280: rail buttons get a gold tint on focus - the global TV :focus-visible ring is already 6px (not the 2px the audit assumed), so the tint is what makes the focused rail button unmistakable at 10 ft. */
+      body.tv-mode .tv-side-btn:focus-visible { background: rgba(255,179,64,.18); }
       /* v96: Netflix-style expanding rail — while a rail button is
          focused (or hovered) the rail widens and each button shows
          its label beside the icon, like Netflix's TV sidebar. When
@@ -1156,10 +1159,10 @@
          TV WebView), and keeping it separate from :focus-within
          means simpler engines still apply it. */
       body.tv-mode .tv-sidebar.rail-expanded { width: 230px; align-items: stretch; padding: 16px 10px; }
-      .tv-side-label { display: none; font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+      .tv-side-label { display: inline-block; opacity: 0; width: 0; overflow: hidden; font-weight: 800; font-size: 1.05rem; white-space: nowrap; transition: opacity 120ms ease; } /* v280: labels fade in/out (opacity only) instead of snapping - the rail width itself still has no transition (v215). width:0 keeps the collapsed round button undisturbed. */
       body.tv-mode .tv-sidebar:focus-within .tv-side-label,
-      body.tv-mode .tv-sidebar:hover .tv-side-label { display: inline; }
-      body.tv-mode .tv-sidebar.rail-expanded .tv-side-label { display: inline; }
+      body.tv-mode .tv-sidebar:hover .tv-side-label { display: inline-block; opacity: 1; width: auto; }
+      body.tv-mode .tv-sidebar.rail-expanded .tv-side-label { display: inline-block; opacity: 1; width: auto; }
       body.tv-mode .tv-sidebar:focus-within .tv-side-btn,
       body.tv-mode .tv-sidebar:hover .tv-side-btn {
         width: auto; height: 56px; border-radius: 14px;
@@ -1331,8 +1334,11 @@
          an ellipsis, like the photo. This supersedes the v73 "names
          never cut off" rule for TV rows ONLY — Sami chose this look
          — and the full title is still discoverable: on the focused
-         card the clamp is lifted so the whole title shows. Grid
-         views (tabs) keep the full info block. */
+         title attribute. v280: the clamp is NO LONGER lifted on
+         focus - unclamping made the focused card taller, stretched
+         its row and shifted every row below on every focus move
+         (the page "breathing" while scrolling). Grid views (tabs)
+         keep the full info block. */
       body.tv-mode #catalog.home-rows .section-head { margin: 24px 0 10px; }
       body.tv-mode #catalog.home-rows .section-head h2 { font-size: 2rem; }
       body.tv-mode #catalog.home-rows .section-head .section-note { flex: 0 1 auto; margin: 0 0 0 14px; font-size: 1.15rem; }
@@ -1341,8 +1347,6 @@
         font-size: clamp(.9rem, 1.7vw, 1.35rem); line-height: 1.25;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
-      body.tv-mode #catalog.home-rows .poster-card:focus .card-body h3,
-      body.tv-mode #catalog.home-rows .poster-card:focus-visible .card-body h3 { display: block; }
       body.tv-mode #catalog.home-rows .poster-card .card-meta { display: none; }
       body.tv-mode #catalog.home-rows .poster-card .card-genre { display: none; }
       /* ---------- v96: Top 10 row (Netflix) ---------- */
@@ -1393,7 +1397,7 @@
         outline: 6px solid var(--gold); outline-offset: 4px;
         box-shadow: 0 0 0 10px rgba(255, 179, 64, .3);
       }
-      body.tv-mode .poster-card:focus-visible { transform: translateY(-4px) scale(1.05); border-color: var(--gold); }
+      body.tv-mode .poster-card:focus-visible { transform: none; border-color: var(--gold); } /* v280: no scale(1.05) on TV - the zoom made the card overlap its neighbours, so every focus move repainted the card plus the overlapped region. The 6px gold outline + border are the focus signal now. */
       /* v38: on a TV the remote's focus must ALWAYS be visible. Some
          TV browsers never report :focus-visible for D-pad moves, so
          the same gold ring applies to plain :focus too — the focused
@@ -1402,13 +1406,13 @@
         outline: 6px solid var(--gold); outline-offset: 4px;
         box-shadow: 0 0 0 10px rgba(255, 179, 64, .3);
       }
-      body.tv-mode .poster-card:focus { transform: translateY(-4px) scale(1.05); border-color: var(--gold); }
+      body.tv-mode .poster-card:focus { transform: none; border-color: var(--gold); } /* v280: same as :focus-visible above - some TV browsers never report :focus-visible for D-pad moves. */
       body.tv-mode .player-btn:focus, body.tv-mode .player-center:focus {
         outline: 6px solid var(--gold); outline-offset: 3px;
         box-shadow: 0 0 0 10px rgba(255, 179, 64, .35);
       }
       /* v38: carousel dots big enough to see and hit with a remote. */
-      body.tv-mode .hero-dots { gap: 14px; right: 24px; bottom: 20px; }
+      body.tv-mode .hero-dots { gap: 14px; left: 24px; right: auto; bottom: 20px; } /* v280: was bottom-right, where the dots covered the still's subject on some slides. */
       body.tv-mode .hero-dot { width: 20px; height: 20px; }
       body.tv-mode .hero-dot[aria-selected="true"] { transform: scale(1.3); }
       // v81: the player bar now auto-hides on TV too, like on
@@ -2037,7 +2041,7 @@
       /* Offscreen home sections skip rendering until near the viewport
          (the hero is static markup outside #catalog, so it is never
          deferred); poster cards are self-contained for the compositor. */
-      #catalog section { content-visibility: auto; contain-intrinsic-size: 520px; }
+      #catalog section { content-visibility: auto; contain-intrinsic-size: auto 380px; } /* v280: was 520px - a home section (header + one ~285px row) is ~350-400px, so the placeholder overestimated and the scrollbar thumb jumped as sections rendered. auto keeps the last measured size when known. */
       .poster-card { contain: content; }
       /* ---------- v44: TV first screen must fit, posters bigger ---------- */
       /* Sami's Singer TV opens the site in a ~540px-tall viewport
@@ -2056,7 +2060,7 @@
          the hero is the first thing a TV viewer sees, and it must
          feel cinematic. The rows still start below the fold with
          the first row peeking, as before. */
-      body.tv-mode .hero { min-height: clamp(260px, 56vh, 430px); }
+      body.tv-mode .hero { min-height: clamp(240px, 48vh, 360px); } /* v280: was clamp(260px, 56vh, 430px) = ~302px - the first row's posters started below the fold. ~260px lets them peek in. */
       /* v97 (Sami: "Shudhu hero na, Heroine too"): on TV the hero
          backdrop is object-fit: contain, right-aligned — the full
          16:9 still is visible (cover crops the sides, which is
@@ -2100,7 +2104,7 @@
          so every featured title wraps to 2 lines inside the solid
          panel instead of running across the photo (v97: "The Story
          of Ming Lan" ended at hero x 586, past the feather). */
-      body.tv-mode .hero h1 { font-size: clamp(2.2rem, 5vw, 2.8rem); max-width: 340px; margin: 4px 0 6px; }
+      body.tv-mode .hero h1 { font-size: clamp(2.2rem, 5vw, 2.8rem); max-width: 340px; margin: 4px 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } /* v280: a long title wrapped to 3+ lines and pushed the hero (and the first row) taller per slide. */
       /* v98: dialog-like synopsis on TV — 2 lines, 360px wide, so
          the longest line ends at ~388px, inside the 40% panel's
          feather (v97: 3 lines at 560px ran to ~587px, across the
@@ -2334,7 +2338,7 @@
              The static src is Hidden Love EP1; renderHero() swaps it
              per slide via setBackdropImg(), which falls back to
              hqdefault, then the poster, if maxres is unavailable. -->
-        <img class="hero-backdrop" id="heroBackdrop" fetchpriority="high" src="https://i.ytimg.com/vi/voCcuTGDqhk/maxresdefault.jpg" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='assets/posters/hidden-love.jpg'" />
+        <img class="hero-backdrop" id="heroBackdrop" fetchpriority="high" decoding="async" src="https://i.ytimg.com/vi/voCcuTGDqhk/maxresdefault.jpg" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='assets/posters/hidden-love.jpg'" />
         <div class="hero-body">
           <div class="hero-kicker" id="heroKicker">Featured · C-Drama</div>
           <h1 id="heroTitle">Hidden Love</h1>
@@ -15425,6 +15429,7 @@
         // leaves the end screen up to pick from.
         if (hasNext && autoplayOn) startEndCountdown(next); else cancelEndCountdown();
         if (document.body.classList.contains('tv-mode')) playerEndFeature.focus();
+        tvInvalidateFocus(); // v280: the end-screen rows were rebuilt - the cached focusable list is stale
       }
       function showEndScreen() { buildEndScreen(); showPlayerControls(); }
       // Autoplay countdown (v24): a plain interval, cancelled by
@@ -15792,6 +15797,7 @@
           buildUpNextRow();
           buildChannelRow(v);
           buildActionRow();
+          tvInvalidateFocus(); // v280: the rows above added focusable buttons inside the player dialog - see S1
         };
         // v71: on TV the All Episodes list (up to 218 rows) + comments
         // + recs used to build in the same idle chunk as the rows
@@ -15804,6 +15810,7 @@
           buildAllEpisodes();
           buildComments();
           buildRecs();
+          tvInvalidateFocus(); // v280: the episode list + comments + recs added focusable buttons inside the player dialog - see S1
         };
         if (document.body.classList.contains('tv-mode') && window.requestIdleCallback) {
           requestIdleCallback(buildBelow, { timeout: 800 });
@@ -16103,23 +16110,23 @@
       // page, 11.6 MB of full posters vs 3.0 MB of thumbnails. That
       // is the crash fix — a low-end TV WebView can be killed for
       // memory, which looks exactly like the app suddenly closing.
-      // Phones and single-section grids keep the full 500×750
-      // posters. A missing thumbnail falls back to the full poster,
-      // never a broken image. render() sets tvThumbRows for the TV
-      // home-rows view only; every other view leaves it false.
+      // Phones keep the full 500×750 posters. A missing thumbnail
+      // falls back to the full poster, never a broken image. v280:
+      // on TV every grid view uses thumbnails now - section/search/
+      // My List grids used to load full posters (see render()).
       var tvThumbRows = false;
       function posterSrc(id) { return 'assets/posters/' + (tvThumbRows ? 'thumb/' : '') + id + '.jpg'; }
-      function posterImgTag(d) {
+      function posterImgTag(d, eager) { // v280: eager for the first ~12 cards of a row/section, so fast Right-scrolling does not outrun image fetch+decode and show placeholders.
         var onerr = tvThumbRows
           ? 'if(this.dataset.fb){this.parentNode.classList.remove(\'has-img\');this.remove()}else{this.dataset.fb=\'1\';this.src=\'assets/posters/' + d.id + '.jpg\'}'
           : 'this.parentNode.classList.remove(\'has-img\');this.remove()';
-        return '<img class="poster-img" src="' + posterSrc(d.id) + '" alt="' + esc(d.title) + ' poster" loading="lazy" decoding="async" onerror="' + onerr + '" />';
+        return '<img class="poster-img" src="' + posterSrc(d.id) + '" alt="' + esc(d.title) + ' poster" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async" onerror="' + onerr + '" />';
       }
 
-      function cardHTML(d) {
-        return '<button class="poster-card" type="button" data-open-drama="' + d.id + '">' +
+      function cardHTML(d, eager) {
+        return '<button class="poster-card" type="button" data-open-drama="' + d.id + '" title="' + esc(d.title) + '">' +
           '<span class="poster' + (d.custom ? '' : ' has-img') + '" data-initials="' + initials(d.title) + '" style="background:' + d.grad + '">' +
-            (d.custom ? '' : posterImgTag(d)) +
+            (d.custom ? '' : posterImgTag(d, eager)) +
             '<span class="poster-badge">' + SECTION_NAMES[d.section] + '</span>' +
             (d.custom ? '<span class="poster-custom">ADDED BY YOU</span>' : '') +
             '<span class="poster-title">' + esc(d.title) + '</span>' +
@@ -16160,7 +16167,7 @@
         var top = top10List();
         if (!top.length) return '';
         var items = top.map(function(d, i) {
-          return '<div class="top10-item"><span class="top10-rank" aria-hidden="true">' + (i + 1) + '</span>' + cardHTML(d) + '</div>';
+          return '<div class="top10-item"><span class="top10-rank" aria-hidden="true">' + (i + 1) + '</span>' + cardHTML(d, i < 12) + '</div>';
         }).join('');
         return '<section><div class="section-head"><h2>Top 10</h2><p class="section-note">The highest-rated dramas in the catalog right now.</p></div><div class="grid">' + items + '</div></section>';
       }
@@ -16185,18 +16192,18 @@
           ? '<div class="section-head" tabindex="0" role="button" data-section-open="' + key + '" aria-label="Open ' + esc(name) + ' section">'
           : '<div class="section-head">';
         return '<section>' + head + '<h2>' + name + '</h2>' + (note ? '<p class="section-note">' + note + '</p>' : '') + '</div><div class="grid">' +
-          list.map(cardHTML).join('') + '</div></section>';
+          list.map(function(d, i) { return cardHTML(d, i < 12); }).join('') + '</div></section>';
       }
 
       // ---------- Japanese Movies cards (v48) ----------
       // Same poster-card shape as dramas, but the badge says
       // "Japanese Movie" and the meta shows year + runtime (no
       // episode count). Ratings show only when TMDB had one.
-      function movieCardHTML(m) {
+      function movieCardHTML(m, eager) {
         var meta = (m.rating ? '<span class="star">★</span> ' + m.rating.toFixed(1) + ' &nbsp;·&nbsp; ' : '') + m.year + ' &nbsp;·&nbsp; ' + m.runtime;
         return '<button class="poster-card" type="button" data-open-movie="' + m.id + '">' +
           '<span class="poster has-img" data-initials="' + initials(m.title) + '" style="background:' + m.grad + '">' +
-            posterImgTag(m) +
+            posterImgTag(m, eager) +
             '<span class="poster-badge">' + (m.section === 'jpmovies' ? 'Japanese Movie' : (SECTION_NAMES[m.section] || 'Movie') + ' Movie') + '</span>' +
             '<span class="poster-title">' + esc(m.title) + '</span>' +
           '</span>' +
@@ -16212,7 +16219,7 @@
           ? '<div class="section-head" tabindex="0" role="button" data-section-open="' + key + '" aria-label="Open ' + esc(name) + ' section">'
           : '<div class="section-head">';
         return '<section>' + mhead + '<h2>' + name + '</h2><p class="section-note">' + list.length + (list.length === 1 ? ' movie' : ' movies') + ' — ' + (note || 'full films free on YouTube, Japanese audio with English subtitles.') + '</p></div><div class="grid">' +
-          list.map(movieCardHTML).join('') + '</div></section>';
+          list.map(function(m, i) { return movieCardHTML(m, i < 12); }).join('') + '</div></section>';
       }
 
       // Trending Now (v24): the 8 highest-rated dramas in the
@@ -16221,7 +16228,7 @@
       function trendingSectionHTML() {
         var top = DRAMAS.slice().sort(function(a, b) { return b.rating - a.rating; }).slice(0, 8);
         if (!top.length) return '';
-        return '<section><div class="section-head"><h2>Trending Now</h2><p class="section-note">The highest-rated dramas in the catalog right now.</p></div><div class="grid">' + top.map(cardHTML).join('') + '</div></section>';
+        return '<section><div class="section-head"><h2>Trending Now</h2><p class="section-note">The highest-rated dramas in the catalog right now.</p></div><div class="grid">' + top.map(function(d, i) { return cardHTML(d, i < 12); }).join('') + '</div></section>';
       }
 
       // Continue Watching (v23): episodes with a saved playback
@@ -16231,7 +16238,7 @@
         var map = loadContinue();
         var keys = Object.keys(map).sort(function(a, b) { return (map[b].at || 0) - (map[a].at || 0); }).slice(0, 10);
         var items = [];
-        keys.forEach(function(key) {
+        keys.forEach(function(key, idx) {
           var parts = key.split(':');
           var d = byId(parts[0]);
           if (!d) return;
@@ -16244,7 +16251,7 @@
           items.push(
             '<button class="poster-card continue-card" type="button" data-continue="' + key + '">' +
             '<span class="poster' + (d.custom ? '' : ' has-img') + '" data-initials="' + initials(d.title) + '" style="background:' + d.grad + '">' +
-            (d.custom ? '' : posterImgTag(d)) +
+            (d.custom ? '' : posterImgTag(d, idx < 12)) +
             '<span class="poster-badge">' + SECTION_NAMES[d.section] + '</span>' +
             '<span class="poster-title">' + esc(d.title) + '</span>' +
             '<span class="continue-ep-chip">' + epShort(d, ep) + ' · ' + leftTxt + '</span>' +
@@ -16310,8 +16317,14 @@
       // render and every search keystroke. The filters below read
       // these fields, falling back to norm() if one is missing.
       DRAMAS.forEach(function(d){ d._nt = norm(d.title); d._ng = norm(d.genres.join(' ')); d._nk = norm(d.keywords || ''); });
+      // v280: generation counter for the chunked home render below -
+      // a stale idle callback must never append into a view the user
+      // has already left (another render() bumps renderGen).
+      var renderGen = 0;
       function render() {
-        tvThumbRows = false; // v89: only the TV home-rows branch below opts into thumbnails
+        renderGen++;
+        tvInvalidateFocus(); // v280: render() rebuilds the catalog DOM - the cached focusable list and rects are stale from here on
+        tvThumbRows = tvIsOn(); // v280: TV uses thumbnails in EVERY grid view now (was: home rows only). Section/search/My List grids loaded full 500x750 posters - ~9 MB of decodes for the Anime section alone. The onerror fallback to the full poster still covers a missing thumb.
         var q = state.query.trim().toLowerCase();
         var nq = q.replace(/[^a-z0-9]/g, '');
         var list = DRAMAS.filter(function(d) {
@@ -16511,7 +16524,7 @@
           // the first K-drama with official full episodes (v36, SBS World,
           // each episode in 3 parts, played in order); no J-drama in the
           var fe = FULL_EPISODE_DRAMAS.map(function(id){ return byId(id); }).filter(function(d){ return !!d; });
-          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube — tap a drama, then ▶ Watch.</p></div><div class="grid">' + fe.map(cardHTML).join('') + '</div></section>';
+          if (fe.length) html += '<section><div class="section-head"><h2>Full Episode Free</h2><p class="section-note">Official full episodes on YouTube — tap a drama, then ▶ Watch.</p></div><div class="grid">' + fe.map(function(d, i) { return cardHTML(d, i < 12); }).join('') + '</div></section>';
           html += catBlock('Anime', list.filter(function(d){ return d.section==='anime'; }), 'anime');
           html += catBlock('Drama', list.filter(function(d){ return d.section==='drama'; }), 'drama');
           html += catBlock('Power Rangers', list.filter(function(d){ return d.section==='prangers'; }), 'prangers');
@@ -16558,7 +16571,29 @@
           html += movieSectionBlock('Dragon Ball', MOVIES.filter(function(m){ return m.section==='dbog'; }), 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.', 'dbog');
           html += movieSectionBlock('Spider-Man Movie', MOVIES.filter(function(m){ return m.section==='spiderman'; }), 'full film on YouTube \u2014 fan upload, not an official upload.', 'spiderman');
           html += movieSectionBlock('Bollywood Movie', MOVIES.filter(function(m){ return m.section==='bollywood'; }), 'full film on YouTube \u2014 fan upload, not an official upload.', 'bollywood');
-          el.innerHTML = html;
+          // v280: chunked home render (S10) - the home page builds
+          // ~50 sections / 6,268 nodes in one synchronous innerHTML
+          // assignment, blocking the main thread for well over a
+          // second on the slow TV WebView. Render the first 3
+          // sections now and append the rest on idle, so the app is
+          // interactive sooner. Split on <section> boundaries - every
+          // home section is a <section>...</section> string. The
+          // generation guard stops a stale idle callback appending
+          // into a view the user has already left.
+          var homeParts = html.split(/(?=<section)/);
+          el.innerHTML = homeParts.slice(0, 3).join('');
+          (function(gen, rest) {
+            var appendHome = function() {
+              if (gen !== renderGen) return;
+              if (state.section !== 'home' || state.query.trim() || state.era !== 'all') return;
+              if (!rest) return;
+              el.insertAdjacentHTML('beforeend', rest);
+              tvInvalidateFocus();
+            };
+            if (window.requestIdleCallback) requestIdleCallback(appendHome, { timeout: 2000 });
+            else if (window.requestAnimationFrame) requestAnimationFrame(appendHome);
+            else setTimeout(appendHome, 0);
+          })(renderGen, homeParts.slice(3).join(''));
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
           el.innerHTML = sectionBlock(name, list);
@@ -16791,13 +16826,17 @@
       // data-fb chain in detailBackdropErr is superseded by this —
       // the function is kept only because the static HTML still
       // names it in the backdrop img's onerror attribute.)
-      function setBackdropImg(img, videoId, posterId) {
+      function setBackdropImg(img, videoId, posterId, preferHq) {
         if (!img) return;
         img.removeAttribute('data-fb');
         img.style.display = '';
         img.hidden = false;
         var tries = [];
-        if (videoId) tries.push('https://i.ytimg.com/vi/' + videoId + '/maxresdefault.jpg');
+        // v280: on the TV home hero, hqdefault (480x360) is tried
+        // first - the backdrop displays at ~498px wide, so decoding
+        // a 1280x720 maxres every 6 s was ~6x wasted work on the
+        // slow TV. The dialog backdrop keeps maxres-first (bigger).
+        if (videoId && !preferHq) tries.push('https://i.ytimg.com/vi/' + videoId + '/maxresdefault.jpg');
         if (videoId) tries.push('https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg');
         if (posterId) tries.push('assets/posters/' + posterId + '.jpg');
         var i = 0;
@@ -16809,9 +16848,11 @@
         }
         img.onerror = function() { next(); };
         img.onload = function() {
-          // Only the maxres attempt (i === 0) can be the grey
-          // placeholder: a real maxres is 1280 wide, the placeholder
-          // is 120 wide. hqdefault (480) and posters are real images.
+          // Only the maxres attempt can be the grey placeholder:
+          // a real maxres is 1280 wide, the placeholder is 120 wide.
+          // hqdefault (480) and posters are real images. (With
+          // preferHq, i === 0 is hq - 480 wide, never the placeholder
+          // - so this check stays safe.)
           if (i === 0 && img.naturalWidth && img.naturalWidth < 320) next();
         };
         if (tries.length) { img.src = tries[0]; }
@@ -16977,6 +17018,7 @@
         if (detailClose) { try { detailClose.focus({ preventScroll: true }); } catch (e) { detailClose.focus(); } }
         resetDetailTop();
         if (window.requestAnimationFrame) requestAnimationFrame(resetDetailTop);
+        tvInvalidateFocus(); // v280: the dialog's episode list + More Like This were rebuilt - the cached focusable list is stale
       }
 
       // ---------- Japanese Movies detail (v48) ----------
@@ -17035,6 +17077,7 @@
         if (movieClose) { try { movieClose.focus({ preventScroll: true }); } catch (e) { movieClose.focus(); } }
         resetMovieTop();
         if (window.requestAnimationFrame) requestAnimationFrame(resetMovieTop);
+        tvInvalidateFocus(); // v280: the dialog's Watch button + More Like This were rebuilt - see openDrama
       }
 
       function updateListBtn() {
@@ -17131,7 +17174,7 @@
           // both leads stay visible on every slide.
           if (hero) hero.style.setProperty('--hero-panel', (HERO_PANEL[d.id] || 50) + '%');
           var bd = document.getElementById('heroBackdrop');
-          if (bd) setBackdropImg(bd, firstMappedVideoId(d), d.id);
+          if (bd) setBackdropImg(bd, firstMappedVideoId(d), d.id, tvIsOn()); // v280: TV home hero uses hqdefault (see setBackdropImg)
           document.getElementById('heroKicker').textContent = 'Featured · ' + (SECTION_NAMES[d.section] || 'Drama');
           document.getElementById('heroTitle').textContent = d.title;
           document.getElementById('heroMeta').innerHTML =
@@ -17682,6 +17725,10 @@
         // the audio would keep playing with no way to stop it.
         if (!on && miniPlayerShown()) stopMiniPlayback();
         document.body.classList.toggle('tv-mode', on);
+        // v280: TV never smooth-scrolls (see html.tv-scroll) - the
+        // class lives on <html> because body.tv-mode cannot select it.
+        document.documentElement.classList.toggle('tv-scroll', on);
+        renderHero(heroIndex, true); // v280: re-apply the current slide so the backdrop (hq on TV, maxres otherwise) follows the new mode
         if (tvToggle) tvToggle.setAttribute('aria-pressed', on ? 'true' : 'false');
         if (on) {
           var first = document.querySelector('.poster-card');
@@ -17717,7 +17764,9 @@
       }
       if (tvParamOn() || isTvScreen() || /Android TV|SmartTV|SMART-TV|HbbTV|BRAVIA|AFT|Tizen|Web0S|NetCast/i.test(navigator.userAgent || '')) {
         document.body.classList.add('tv-mode');
+        document.documentElement.classList.add('tv-scroll'); // v280: see setTvMode
         if (tvToggle) tvToggle.setAttribute('aria-pressed', 'true');
+        renderHero(heroIndex, true); // v280: re-apply the first slide now TV mode is on - the init render ran before tv-mode was set, so the backdrop was maxres instead of hq
       }
       // v100: TV clock — a small HH:MM in the header, the touch a real
       // TV app has (the WebView has no system status bar). TV only;
@@ -18221,13 +18270,27 @@
           }
           if (sc) {
             var r = el.getBoundingClientRect(), c = sc.getBoundingClientRect();
+            var st0 = sc.scrollTop;
             if (r.top < c.top) sc.scrollTop -= (c.top - r.top);
             else if (r.bottom > c.bottom) sc.scrollTop += (r.bottom - c.bottom);
+            // v280: invalidate the cached centres ONLY if the scroll
+            // actually moved - the target is usually already in view,
+            // and throwing the cache away on every focus move would
+            // make it useless.
+            if (sc.scrollTop !== st0) tvInvalidateRects();
             return;
           }
         } catch (err) {}
+        // v280: invalidate the cached centres only if the scroll
+        // actually moved something - compare the element's own rect
+        // before/after, which catches page, dialog and row scrolling
+        // alike. (The capture-phase scroll listener is the backstop
+        // for scrolls this check cannot see.)
+        var rv0 = el.getBoundingClientRect();
         try { el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' }); }
         catch (err2) { try { el.scrollIntoView(); } catch (e3) {} }
+        var rv1 = el.getBoundingClientRect();
+        if (rv0.top !== rv1.top || rv0.left !== rv1.left) tvInvalidateRects();
       }
       // v86: offsetParent is null for position:fixed elements in
       // Chrome — even when they are on screen. The old check threw
@@ -18245,7 +18308,57 @@
         }
         return true;
       }
+      // v280: TV focus cache (S1) - Sami: "Scroll" is slow on the TV.
+      // Every D-pad press rebuilt the focusable list from scratch
+      // (739 selector matches, ~629 focusables, ~41 ms of JS alone
+      // per press on a fast VM) and re-measured ~629 rects. The list
+      // is now cached per scope and rebuilt only when the DOM that
+      // feeds it can have changed; the rects are cached too and
+      // rebuilt only when positions can have moved.
+      // Correctness: the list key is the scope element PLUS a cheap
+      // state signature covering everything the filter depends on
+      // that scope alone cannot see (end screen, player menus,
+      // mini-player, search view, detail dialog). render() and the
+      // detail openers rebuild DOM, so they invalidate explicitly.
+      // Scroll/resize invalidate the rects only - the element list
+      // is unaffected by scrolling.
+      var tvFocusCacheScope = null;
+      var tvFocusCacheKey = null;
+      var tvFocusCacheEls = null;
+      var tvRectCacheEls = null;
+      var tvRectCache = null;
+      function tvFocusStateKey() {
+        var s = '';
+        try {
+          if (playerDlg.open) s += 'P';
+          if (!playerEnd.hidden) s += 'E';
+          if (playerQualityMenu.classList.contains('open')) s += 'Q';
+          if (playerSpeedMenu.classList.contains('open')) s += 'S';
+          if (playerSleepMenu.classList.contains('open')) s += 'L';
+          if (miniPlayer && !miniPlayer.hidden) s += 'M';
+          var sv = document.getElementById('searchView');
+          if (sv && !sv.hidden) s += 'V';
+          var dd = document.getElementById('detailDialog');
+          if (dd && dd.open) s += 'D';
+        } catch (e) {}
+        return s;
+      }
+      function tvInvalidateFocus() { tvFocusCacheEls = null; tvFocusCacheKey = null; tvRectCache = null; tvRectCacheEls = null; }
+      function tvInvalidateRects() { tvRectCache = null; tvRectCacheEls = null; }
+      // v280: scrolling or resizing moves every card, so the cached
+      // centres go stale. scroll does not bubble, so listen in the
+      // capture phase (catches every scroller); tvReveal also
+      // invalidates directly, because a key repeat can arrive before
+      // the async scroll event fires. The handler only clears the
+      // cache - it never measures.
+      document.addEventListener('scroll', tvInvalidateRects, true);
+      window.addEventListener('resize', tvInvalidateRects);
       function tvFocusables(scope) {
+        // v280: return the cached list when the scope and the state
+        // signature match - the query + filter below is the expensive
+        // part (~41 ms per press uncached).
+        var fkey = tvFocusStateKey();
+        if (tvFocusCacheEls && tvFocusCacheScope === scope && tvFocusCacheKey === fkey) return tvFocusCacheEls;
         var els = Array.prototype.slice.call((scope || document).querySelectorAll(
           'button:not([disabled]), a[href], input, select, [tabindex="0"]'
         )).filter(function(el) {
@@ -18277,6 +18390,9 @@
           if (scope) return true;
           return !el.closest('dialog:not([open])');
         });
+        tvFocusCacheScope = scope;
+        tvFocusCacheKey = fkey;
+        tvFocusCacheEls = els;
         return els;
       }
       // v73: after Back blurs a text field / select, put the focus
@@ -18321,7 +18437,22 @@
         // centre points — the fallback pass below used to call
         // getBoundingClientRect() on every candidate a second time,
         // and each call forces layout on a ~450-card DOM.
-        var rects = [];
+        // v280: the centres are cached across presses (tvRectCache,
+        // parallel to els) and rebuilt only on scroll / resize /
+        // render / dialog change - measuring ~629 rects per press
+        // was the other half of the scroll bottleneck. The cache
+        // holds every element (including cur, which the passes skip)
+        // so it stays valid whichever element is current.
+        var rects;
+        if (tvRectCache && tvRectCacheEls === els) rects = tvRectCache;
+        else {
+          rects = [];
+          for (var ri = 0; ri < els.length; ri++) {
+            b = els[ri].getBoundingClientRect();
+            rects.push({ el: els[ri], x: b.left + b.width / 2, y: b.top + b.height / 2 });
+          }
+          tvRectCache = rects; tvRectCacheEls = els;
+        }
         for (i = 0; i < els.length; i++) {
           if (els[i] === cur) continue;
           // v86: Down never lands on a section header — a header
@@ -18339,9 +18470,7 @@
           // destination only; when focus is already on the rail,
           // Up/Down still walks the rail buttons.
           if ((dir === 'up' || dir === 'down') && !curOnRail && els[i].closest && els[i].closest('#tvSidebar')) continue;
-          b = els[i].getBoundingClientRect();
-          x = b.left + b.width / 2; y = b.top + b.height / 2;
-          rects.push({ el: els[i], x: x, y: y });
+          x = rects[i].x; y = rects[i].y;
           dx = x - cx; dy = y - cy;
           if (dir === 'left') { if (dx >= -4) continue; primary = -dx; cross = Math.abs(dy); }
           else if (dir === 'right') { if (dx <= 4) continue; primary = dx; cross = Math.abs(dy); }
@@ -18359,6 +18488,7 @@
         // above — no second round of getBoundingClientRect calls.)
         bestScore = Infinity;
         for (i = 0; i < rects.length; i++) {
+          if (rects[i].el === cur) continue; // v280: the cached rects now cover every element (including cur) - the old rects list never contained cur
           // v86: same header skip as the banded pass (Down only).
           if (dir === 'down' && rects[i].el.hasAttribute && rects[i].el.hasAttribute('data-section-open')) continue;
           // v215: same rail skip as the banded pass - Up/Down from
@@ -18389,8 +18519,13 @@
           // row's header, and Right from there had nowhere sensible
           // to go (the cards sit left of the header's centre).
           if (els[i].hasAttribute && els[i].hasAttribute('data-section-open')) continue;
-          var b = els[i].getBoundingClientRect();
-          var x = b.left + b.width / 2, y = b.top + b.height / 2;
+          // v280 (S9): reuse tvGeometric's cached centres when they
+          // are for this same element list - the wrap used to call
+          // getBoundingClientRect() on every candidate a second time
+          // on every row-edge press.
+          var x, y;
+          if (tvRectCache && tvRectCacheEls === els) { x = tvRectCache[i].x; y = tvRectCache[i].y; }
+          else { var b = els[i].getBoundingClientRect(); x = b.left + b.width / 2; y = b.top + b.height / 2; }
           if (dir === 'right') {
             if (y <= cy + 8) continue;
             if (rowY === null || y < rowY - 8) { rowY = y; best = els[i]; bestX = x; }
@@ -18526,6 +18661,10 @@
         if (!document.body.classList.contains('tv-mode')) return;
         var dir = tvKeyDir(e);
         if (!dir) return;
+        // v280: pause the hero carousel for 10 s after any D-pad
+        // press - a slide swap mid-scroll decodes a new still on
+        // the main thread while the user is navigating.
+        heroPauseAuto();
         var ae = document.activeElement;
         var tag = ae && ae.tagName;
         // v73: text fields and selects on TV. Left/Right in a text
