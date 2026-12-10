@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '304';
+      window.__APP_VERSION__ = '305';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -3291,6 +3291,8 @@
         { id:'khamoshiyan', title:'Khamoshiyan', section:'bollywood', year:2015, rating:4.1, episodes:1, movie:true, runtime:'1h 58m', genres:['Horror','Thriller','Romance'], keywords:'khamoshiyan silences have secrets ali fazal gurmeet choudhary sapna pabbi supernatural thriller horror hindi bollywood kashmir', grad:'linear-gradient(150deg,#0f172a,#334155 55%,#f97316)', syn:'Kabir, a struggling novelist, travels to Kashmir for inspiration and is drawn to Meera, a mysterious woman trapped with her bedridden husband Jaidev \u2014 who hides a demonic secret. The 2015 Bollywood supernatural thriller Khamoshiyan, starring Ali Fazal, Gurmeet Choudhary and Sapna Pabbi, directed by Karan Darra, Hindi audio. Official upload on the Star Studios YouTube channel.', free:'Full film free on the Star Studios YouTube channel \u2014 Hindi audio; official upload.', watchNote:'Hindi audio \u00b7 Official upload' },
         // v304: Zindagi Na Milegi Dobara (2011) — Bollywood drama, Hindi, on the MOVIESMASTERS YouTube channel (a movie channel, not a studio channel). Single video fx00LnAgP54, 9257s = 2h 34m, age 0, embed True, public. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. Stars Hrithik Roshan, Farhan Akhtar, Abhay Deol, Katrina Kaif, Kalki Koechlin; directed by Zoya Akhtar. Honestly labelled (channel named in syn/free/watchNote); Sami's explicit per-title ask covers the non-studio source. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Joins the existing 'bollywood' section — no new section needed. Poster: Sami supplied it himself (official theatrical poster: the four friends in the convertible, big yellow "Zindagi Na Milegi Dobara" title), low-res source 375x562 exact 2:3 upscaled to 500x750 + 280x420, visually verified (slightly soft from the upscale, title and faces fully readable).
         { id:'zindagi-na-milegi-dobara', title:'Zindagi Na Milegi Dobara', section:'bollywood', year:2011, rating:8.2, episodes:1, movie:true, runtime:'2h 34m', genres:['Drama','Comedy'], keywords:'zindagi na milegi dobara znmd hrithik roshan farhan akhtar abhay deol katrina kaif kalki koechlin bollywood hindi drama comedy', grad:'linear-gradient(150deg,#0ea5e9,#0369a1 55%,#f59e0b)', syn:'Three friends \u2014 Kabir, Imran and Arjun \u2014 head to Spain for Kabir\u2019s bachelor party, where skydiving, deep-sea diving and the running of the bulls force each of them to face his fears and rethink what life is for. The 2011 Bollywood drama Zindagi Na Milegi Dobara, starring Hrithik Roshan, Farhan Akhtar, Abhay Deol, Katrina Kaif and Kalki Koechlin, directed by Zoya Akhtar, Hindi audio. Uploaded on the MOVIESMASTERS YouTube channel \u2014 a movie channel, not a studio channel.', free:'Full film free on the MOVIESMASTERS YouTube channel \u2014 Hindi audio; upload on a movie channel, not an official studio upload.', watchNote:'Hindi audio \u00b7 MOVIESMASTERS upload' },
+        // v305: Force (2011) — Bollywood action thriller, Hindi, on the OFFICIAL Star Studios Premiere YouTube channel (Star Studios / Fox Star Studios family, same studio as the v303 Khamoshiyan channel); NO fan labelling. Single video iPnNcQtSiEk, 7927s = 2h 12m, age 0, embed True, public. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. Stars John Abraham, Genelia D'Souza; directed by Nishikant Kamat. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Joins the existing 'bollywood' section — no new section needed. Poster: Sami supplied it himself (official theatrical poster: John Abraham shirtless with gun and dog tags, big FORCE title, SEPTEMBER 2011; 700x1014 near 2:3, blurred-fill pad to 500x750 + 280x420, nothing cropped), visually verified.
+        { id:'force', title:'Force', section:'bollywood', year:2011, rating:6.5, episodes:1, movie:true, runtime:'2h 12m', genres:['Action','Thriller'], keywords:'force john abraham genelia dsouza action thriller hindi bollywood ncb narcotics', grad:'linear-gradient(150deg,#7f1d1d,#450a0a 55%,#f59e0b)', syn:'Yashvardhan, a tough Narcotics Control Bureau officer, hunts the drug lord Vishnu \u2014 while falling in love with Maya, a woman who wants him to leave the danger behind. The 2011 Bollywood action thriller Force, starring John Abraham and Genelia D\u2019Souza, directed by Nishikant Kamat, Hindi audio. Official upload on the Star Studios Premiere YouTube channel.', free:'Full film free on the Star Studios Premiere YouTube channel \u2014 Hindi audio; official upload.', watchNote:'Hindi audio \u00b7 Official upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3413,6 +3415,8 @@
         'khamoshiyan': { id:'pUe6ryQ-w0Q', kind:'full', label:'Star Studios \u00b7 Khamoshiyan (Hindi)' },
         // v304: Zindagi Na Milegi Dobara (2011) — MOVIESMASTERS (movie channel, not a studio channel); honestly labelled fan upload, Sami's explicit per-title ask.
         'zindagi-na-milegi-dobara': { id:'fx00LnAgP54', kind:'full', fan:true, fanKind:'Fan upload', label:'MOVIESMASTERS \u00b7 Zindagi Na Milegi Dobara (Hindi)' },
+        // v305: Force (2011) — OFFICIAL Star Studios Premiere (Star Studios family); NO fan labelling.
+        'force': { id:'iPnNcQtSiEk', kind:'full', label:'Star Studios Premiere \u00b7 Force (Hindi)' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -16370,7 +16374,7 @@
       // id renders with its own card type (cardHTML for dramas,
       // movieCardHTML for movies). Home-only row like Trending Now —
       // no section view, no tab, no FEF/Shuffle effect.
-      var NEW_ARRIVALS_IDS = ['zindagi-na-milegi-dobara', 'khamoshiyan', 'ek-villain', 'train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess', 'midnight', 'arafta', 'dabbe', 'blackpink-house', 'english-vinglish'];
+      var NEW_ARRIVALS_IDS = ['force', 'zindagi-na-milegi-dobara', 'khamoshiyan', 'ek-villain', 'train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess', 'midnight', 'arafta', 'dabbe', 'blackpink-house'];
       function newArrivalsSectionHTML() {
         var cards = [];
         for (var i = 0; i < NEW_ARRIVALS_IDS.length; i++) {
