@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '282';
+      window.__APP_VERSION__ = '283';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2352,7 +2352,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">259 dramas</span>
+            <span id="statTotal">260 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -2419,6 +2419,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="justirisers" type="button">Justirisers</button>
         <button class="tab" role="tab" aria-selected="false" data-section="spiderman" type="button">Spider-Man</button>
         <button class="tab" role="tab" aria-selected="false" data-section="bollywood" type="button">Bollywood</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="tomandjerry" type="button">Tom and Jerry</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3135,6 +3136,8 @@
         { id:'overtake', title:'Overtake!', section:'anime', year:2023, rating:7.5, episodes:12, runtime:'23 min', genres:['Animation','Sports','Drama'], keywords:'overtake haruka asahina koya madoka komaki motors f4 formula racing troyca', grad:'linear-gradient(150deg,#0f172a,#1d4ed8 55%,#ef4444)', syn:'High-school F4 driver Haruka Asahina races for the family-run Komaki Motors team — until washed-up photographer Koya Madoka decides to help him reach the podium.', free:'Complete series 12/12 free in full on the Ani-One Asia YouTube channel — Japanese audio with English subtitles.' },
         // v275: HIGHSPEED Etoile (2024) — Sami chose BOTH racing anime ("Duitai"). 12/12 COMPLETE official full episodes on Ani-One Asia (JP audio + EN subs). All 12 IDs oEmbed-verified at build time (24/24 with Overtake!, 0 failures, author "Ani-One Asia") from a FRESH yt-dlp playlist dump (PLxSscENEp7Jhhi9iqzrkcPvd4rBEfPFZM); playlist titles carry "(ENG sub | JP dub)". Keys 1-12 = EP01-12. Rating 6.1 MAL (6.13). Geo: Bangladesh on the allowlist (EP1/EP12). Sami's EP1 tap-test still owed. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Shared 'anime' section. Poster: official key visual (Rin + cast with pink NEX race car, TMDB w500), center-cropped 2:3, visually verified.
         { id:'highspeed-etoile', title:'HIGHSPEED Étoile', section:'anime', year:2024, rating:6.1, episodes:12, runtime:'24 min', genres:['Animation','Sports','Sci-Fi'], keywords:'highspeed etoile rin rindo nex race hyper lorenzo salvatore studio a-cat', grad:'linear-gradient(150deg,#500724,#db2777 55%,#f472b6)', syn:'In a future where HyPER tech lets race cars hit 500 km/h, ex-ballerina Rin Rindo enters the NEX Race after setting a world record in a racing game — chasing the undefeated champion Lorenzo M. Salvatore.', free:'Complete series 12/12 free in full on the Ani-One Asia YouTube channel — Japanese audio with English subtitles.' },
+        // v283: Tom and Jerry (1940) — Sami asked "Also add Tom And Jerry Episodes, Movies if possible" (2026-12-10). No complete official run exists anywhere and no free full movie exists (all paid rentals/previews) — only 4 classic theatrical shorts as public singles on official Warner Bros. Classics, yt-dlp-verified THIS session (uploader + channel "Warner Bros. Classics", all public, no geo error): Dr. Jekyll And Mr. Mouse (1947) zqpNT-OfD7E 454s, Quiet Please! (1945) Gkysb_8N9os 458s, Designs on Jerry (1955) 8KiYj1NrmiI 408s, Tall in the Trap (1962) NAjaOUbfCDs 466s. Honest partial 4/114, standalone shorts (no episode numbers — see epLabel). Sami tap-tested key 1 (Dr. Jekyll And Mr. Mouse) "Play hoy" in Bangladesh (2026-12-10); keys 2-4 not tap-tested (same official channel). Rating 8.5 IMDb. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool (partial). Own new section 'tomandjerry' (SECTION_NAMES + tab button + home row). Poster: official classic key art (TMDB tv/3936 main poster — Tom + Jerry with TOM and JERRY title on red), resized 2:3, visually verified.
+        { id:'tom-and-jerry', title:'Tom and Jerry', section:'tomandjerry', year:1940, rating:8.5, episodes:4, runtime:'7 min', genres:['Animation','Comedy','Classic'], keywords:'tom and jerry tom jerry classic shorts warner bros hanna barbera mgm dr jekyll mr mouse quiet please designs on jerry tall in the trap', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#f59e0b)', syn:'The timeless cat-and-mouse chase \u2014 four classic theatrical shorts from the golden age of animation, with Tom forever scheming and Jerry forever outsmarting him. Dialogue-free slapstick, so no subtitles needed.', free:'Only 4 of the 114 classic shorts are free as full singles on the official Warner Bros. Classics YouTube channel \u2014 the rest exist only as compilations. All 4 shorts free in full here.', note:'Honest partial: 4/114 classic shorts. The four shorts are standalone \u2014 they have no episode numbers, so each row shows its real short title and year.' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -3325,7 +3328,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', spiderman:'Spider-Man', bollywood:'Bollywood', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', spiderman:'Spider-Man', bollywood:'Bollywood', tomandjerry:'Tom and Jerry', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -3815,6 +3818,11 @@
         }
         // v272: Ultraman 80 — keys 1-50 = real EP01-50 (the channel mislabels the EP17 two-parter as one "EP17"; keys already use real numbers, verified against the Ultraman Wiki episode list).
         if (d && d.id === 'ultraman-80') return 'S1 EP' + (ep < 10 ? '0' + ep : '' + ep);
+        // v283: Tom and Jerry — the 4 shorts are standalone (no episode numbers), so each row shows its real short title + year.
+        if (d && d.id === 'tom-and-jerry') {
+          var tj283 = ['Dr. Jekyll And Mr. Mouse (1947)', 'Quiet Please! (1945)', 'Designs on Jerry (1955)', 'Tall in the Trap (1962)'];
+          return tj283[ep - 1] || 'Episode ' + ep;
+        }
         return 'Episode ' + ep;
       }
       function epShort(d, ep) {
@@ -3883,6 +3891,7 @@
         if (d && d.id === 'lost-you-forever') return epLabel(d, ep);
         if (d && d.id === 'art-attack') return epLabel(d, ep);
         if (d && d.id === 'hannah-montana') return epLabel(d, ep);
+        if (d && d.id === 'tom-and-jerry') return epLabel(d, ep);
         return 'EP ' + ep;
       }
       // v62: A Love So Beautiful has a 26-min bonus special (the
@@ -14002,6 +14011,13 @@
           11: { id: 'SG6B0ysgbv4', kind: 'full', label: 'Ani-One Asia · Japanese audio · English subs · Episode 11' },
           12: { id: '2LdGyX2KkVE', kind: 'full', label: 'Ani-One Asia · Japanese audio · English subs · Episode 12' }
         },
+        'tom-and-jerry': {
+          // v283: Tom and Jerry — 4 classic shorts, honest partial 4/114, official Warner Bros. Classics. All 4 IDs yt-dlp-verified THIS session (uploader + channel "Warner Bros. Classics", all public, no geo error; oEmbed 403 from VM). Keys 1-4 are standalone shorts in tap-test order (see epLabel for titles). Sami tap-tested key 1 (Dr. Jekyll And Mr. Mouse) "Play hoy" in Bangladesh (2026-12-10); keys 2-4 not tap-tested. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool (partial).
+          1: { id: 'zqpNT-OfD7E', kind: 'full', label: 'Warner Bros. Classics · Full Short · Dr. Jekyll And Mr. Mouse (1947)' },
+          2: { id: 'Gkysb_8N9os', kind: 'full', label: 'Warner Bros. Classics · Full Short · Quiet Please! (1945)' },
+          3: { id: '8KiYj1NrmiI', kind: 'full', label: 'Warner Bros. Classics · Full Short · Designs on Jerry (1955)' },
+          4: { id: 'NAjaOUbfCDs', kind: 'full', label: 'Warner Bros. Classics · Full Short · Tall in the Trap (1962)' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -16555,6 +16571,7 @@
           html += catBlock('Dora the Explorer', list.filter(function(d){ return d.section==='doraexplorer'; }), 'doraexplorer');
           html += catBlock('Adventure Time', list.filter(function(d){ return d.section==='adventuretime'; }), 'adventuretime');
           html += catBlock('DC Metal Force', list.filter(function(d){ return d.section==='dcmetalforce'; }), 'dcmetalforce');
+          html += catBlock('Tom and Jerry', list.filter(function(d){ return d.section==='tomandjerry'; }), 'tomandjerry');
           html += catBlock('Super Dragon Ball Heroes', list.filter(function(d){ return d.section==='dbheroes'; }), 'dbheroes');
           html += movieSectionBlock('Japanese Movies', MOVIES.filter(function(m){ return m.section==='jpmovies'; }), null, 'jpmovies');
           html += movieSectionBlock('Beyblade Movie', MOVIES.filter(function(m){ return m.section==='beyblade'; }), 'full film on YouTube — Hindi dubbed by fans, not an official upload.', 'beyblade');
