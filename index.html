@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '300';
+      window.__APP_VERSION__ = '301';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -983,6 +983,13 @@
       }
       .credit::after { background: linear-gradient(90deg, var(--gold), transparent); }
       .hero-credit { margin-top: 18px; font-size: .92rem; color: #ffd98a; }
+      /* v301: v300 milestone badge on the hero — a small gold pill
+         next to the "Made By" credit. Inline, no extra height, so
+         the compact TV hero (~260px) is untouched. */
+      .hero-milestone { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px; background: rgba(255,179,64,.16); border: 1px solid rgba(255,179,64,.45); color: #ffd98a; font-size: .78rem; font-weight: 800; letter-spacing: .06em; vertical-align: middle; }
+      /* v301: one-line v300 milestone note in the footer (phone only —
+         the footer is display:none on TV; the hero badge covers TV). */
+      .footer-milestone { margin-top: 12px; font-size: .88rem; color: #ffd98a; opacity: .9; }
       .hero-credit::before, .hero-credit::after { width: 18px; }
       footer .credit { font-size: 1.02rem; }
       .footer-credit { text-align: center; margin-bottom: 14px; }
@@ -2357,7 +2364,7 @@
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
           </div>
-          <div><span class="credit hero-credit">Made By Ashrafi Islam Sami</span></div>
+          <div><span class="credit hero-credit">Made By Ashrafi Islam Sami</span><span class="hero-milestone" id="heroMilestone">🎉 300 Versions</span></div>
         </div>
         <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured dramas"></div>
       </section>
@@ -2447,6 +2454,7 @@
       <footer>
         <div class="footer-credit"><span class="credit">Made By Ashrafi Islam Sami</span></div>
         Drama Free World — a catalog of Korean, Chinese, Japanese, Philippines and Pakistani dramas. Episode ▶ Watch buttons play video inside the app — official full episodes where the owners have posted them on YouTube (YOUKU, WeTV and others), otherwise the top result of an official search, labelled honestly.
+        <div class="footer-milestone">🎉 v300 — 300 versions of Drama Free World, made for phone + TV.</div>
       </footer>
     </main>
 
@@ -16343,6 +16351,27 @@
         return '<section><div class="section-head"><h2>Trending Now</h2><p class="section-note">The highest-rated dramas in the catalog right now.</p></div><div class="grid">' + top.map(function(d, i) { return cardHTML(d, i < 12); }).join('') + '</div></section>';
       }
 
+      // New Arrivals (v301 — v300 milestone): the most recent
+      // additions, newest first. A hardcoded curated list (no
+      // `addedIn` field on entries) — refresh the list in a future
+      // build when newer titles land. Mixed dramas + movies, so each
+      // id renders with its own card type (cardHTML for dramas,
+      // movieCardHTML for movies). Home-only row like Trending Now —
+      // no section view, no tab, no FEF/Shuffle effect.
+      var NEW_ARRIVALS_IDS = ['train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess', 'midnight', 'arafta', 'dabbe', 'blackpink-house', 'english-vinglish', 'housefull-2', 'housefull-3', 'housefull-4'];
+      function newArrivalsSectionHTML() {
+        var cards = [];
+        for (var i = 0; i < NEW_ARRIVALS_IDS.length; i++) {
+          var d = byId(NEW_ARRIVALS_IDS[i]);
+          if (d) { cards.push(cardHTML(d, true)); continue; }
+          for (var j = 0; j < MOVIES.length; j++) {
+            if (MOVIES[j].id === NEW_ARRIVALS_IDS[i]) { cards.push(movieCardHTML(MOVIES[j], true)); break; }
+          }
+        }
+        if (!cards.length) return '';
+        return '<section><div class="section-head"><h2>\u2728 New Arrivals</h2><p class="section-note">The latest additions \u2014 newest first.</p></div><div class="grid">' + cards.join('') + '</div></section>';
+      }
+
       // Continue Watching (v23): episodes with a saved playback
       // position, most recent first. The progress bar and the episode
       // chip sit on the poster so they show in the installed app too.
@@ -16638,6 +16667,7 @@
           };
           var my = list.filter(function(d){ return !!state.myList[d.id]; });
           html += continueSectionHTML();
+          html += newArrivalsSectionHTML(); // v301: New Arrivals row, right after Continue Watching
           html += top10SectionHTML(); // v96: Top 10 row, after Continue Watching
           html += lusiSectionHTML(); // v100: Zhao Lusi row, right after Top 10
           if (my.length && document.body.classList.contains('tv-mode')) html += catBlock('My List', my, 'mylist'); // v100: TV home — My List right after Lusi
@@ -18419,7 +18449,7 @@
             // actually moved - the target is usually already in view,
             // and throwing the cache away on every focus move would
             // make it useless.
-            if (sc.scrollTop !== st0) tvInvalidateRects();
+            if (sc.scrollTop !== st0) tvInvalidateRectsFor(sc); // v301: only this scroller's cards moved
             return;
           }
         } catch (err) {}
@@ -18440,12 +18470,28 @@
       // mini-player buttons) were unreachable by the remote. The
       // fallback walks the element and its ancestors, excluding
       // only display:none / hidden ones; the fast path is unchanged.
-      function tvIsShown(el) {
+      // v301 (S7): the ancestor walk below used to call
+      // getComputedStyle() on every ancestor of every card — ~4,800
+      // calls per focusable-list build in jsdom (every offscreen card
+      // in a content-visibility-skipped section takes the walk, since
+      // it has no boxes and offsetParent is null). Cards in one
+      // section share the same ancestors, so the display state of
+      // each ancestor is now memoized for the duration of a single
+      // tvFocusables() build. Exact same results (no DOM/style change
+      // can happen during the synchronous filter pass) — just fewer
+      // calls. Callers outside a build pass no memo and behave
+      // exactly as before.
+      function tvIsShown(el, memo) {
         if (el.offsetParent !== null) return true;
         var n = el;
         while (n) {
           if (n.hidden) return false;
-          if (n.nodeType === 1 && getComputedStyle(n).display === 'none') return false;
+          if (n.nodeType === 1) {
+            var disp;
+            if (memo && memo.has(n)) disp = memo.get(n);
+            else { disp = getComputedStyle(n).display; if (memo) memo.set(n, disp); }
+            if (disp === 'none') return false;
+          }
           n = n.parentElement;
         }
         return true;
@@ -18485,15 +18531,52 @@
         } catch (e) {}
         return s;
       }
-      function tvInvalidateFocus() { tvFocusCacheEls = null; tvFocusCacheKey = null; tvRectCache = null; tvRectCacheEls = null; }
-      function tvInvalidateRects() { tvRectCache = null; tvRectCacheEls = null; }
+      // v301: scoped rect invalidation. Measurement (jsdom, TV mode):
+      // a warm press costs ~2 getBoundingClientRect calls, but the
+      // press right after ANY scroll cost ~658 — every row/page scroll
+      // nuked ALL cached centres, so the next press re-measured every
+      // focusable. During real scrolling (hold Right/Down) almost
+      // every press is a post-scroll press, so that full re-measure
+      // was the dominant remaining scroll cost. A horizontal row
+      // scroll moves only that row's cards, so only those are marked
+      // stale now; a page scroll still clears everything (correct —
+      // every card moved). Same centres, fewer measurements; phone
+      // behaviour untouched (TV-only cache).
+      var tvRectDirty = null; // null = no cache / all dirty; a Set = only these elements are stale
+      function tvInvalidateFocus() { tvFocusCacheEls = null; tvFocusCacheKey = null; tvRectCache = null; tvRectCacheEls = null; tvRectDirty = null; }
+      function tvInvalidateRects() { tvRectCache = null; tvRectCacheEls = null; tvRectDirty = null; }
+      function tvInvalidateRectsFor(target) {
+        if (!tvRectCache || !tvRectCacheEls) return; // nothing cached — the next build is full anyway
+        if (!target || !target.contains || target === document || target === document.documentElement || target === document.body) { tvInvalidateRects(); return; }
+        if (!tvRectDirty) tvRectDirty = new Set();
+        for (var i = 0; i < tvRectCacheEls.length; i++) {
+          if (target.contains(tvRectCacheEls[i])) tvRectDirty.add(tvRectCacheEls[i]);
+        }
+      }
+      // v301: refresh only the stale centres in the cached rect list.
+      // Called by tvGeometric and tvWrap before they read the cache,
+      // so both always see fresh centres.
+      function tvRefreshDirtyRects(els) {
+        if (!tvRectCache || tvRectCacheEls !== els || !tvRectDirty || !tvRectDirty.size) return;
+        for (var i = 0; i < els.length; i++) {
+          if (tvRectDirty.has(els[i])) {
+            var b = els[i].getBoundingClientRect();
+            tvRectCache[i] = { el: els[i], x: b.left + b.width / 2, y: b.top + b.height / 2 };
+          }
+        }
+        tvRectDirty.clear();
+      }
       // v280: scrolling or resizing moves every card, so the cached
       // centres go stale. scroll does not bubble, so listen in the
       // capture phase (catches every scroller); tvReveal also
       // invalidates directly, because a key repeat can arrive before
       // the async scroll event fires. The handler only clears the
       // cache - it never measures.
-      document.addEventListener('scroll', tvInvalidateRects, true);
+      // v301: the scroll listener scopes invalidation to the scroller
+      // (see tvInvalidateRectsFor) — a row scroll no longer nukes the
+      // centres of every other row. The handler only marks stale, it
+      // never measures.
+      document.addEventListener('scroll', function(e) { tvInvalidateRectsFor(e.target); }, true);
       window.addEventListener('resize', tvInvalidateRects);
       function tvFocusables(scope) {
         // v280: return the cached list when the scope and the state
@@ -18501,10 +18584,14 @@
         // part (~41 ms per press uncached).
         var fkey = tvFocusStateKey();
         if (tvFocusCacheEls && tvFocusCacheScope === scope && tvFocusCacheKey === fkey) return tvFocusCacheEls;
+        // v301 (S7): one memo per list build for tvIsShown's ancestor
+        // display checks (see tvIsShown) — shared ancestors (section,
+        // grid, #catalog) are measured once per build, not once per card.
+        var visMemo = new Map();
         var els = Array.prototype.slice.call((scope || document).querySelectorAll(
           'button:not([disabled]), a[href], input, select, [tabindex="0"]'
         )).filter(function(el) {
-          if (!tvIsShown(el)) return false;
+          if (!tvIsShown(el, visMemo)) return false;
           // v38: the big centre play button is invisible while the
           // video plays, so it must never take the remote's focus.
           if (el.id === 'playerCenterBtn') return false;
@@ -18586,14 +18673,14 @@
         // holds every element (including cur, which the passes skip)
         // so it stays valid whichever element is current.
         var rects;
-        if (tvRectCache && tvRectCacheEls === els) rects = tvRectCache;
+        if (tvRectCache && tvRectCacheEls === els) { tvRefreshDirtyRects(els); rects = tvRectCache; }
         else {
           rects = [];
           for (var ri = 0; ri < els.length; ri++) {
             b = els[ri].getBoundingClientRect();
             rects.push({ el: els[ri], x: b.left + b.width / 2, y: b.top + b.height / 2 });
           }
-          tvRectCache = rects; tvRectCacheEls = els;
+          tvRectCache = rects; tvRectCacheEls = els; tvRectDirty = new Set();
         }
         for (i = 0; i < els.length; i++) {
           if (els[i] === cur) continue;
@@ -18650,6 +18737,7 @@
         // first card of the next row down; Left before the first
         // card goes to the last card of the row above. Without this
         // the remote hit a dead end at every row edge.
+        tvRefreshDirtyRects(els); // v301: refresh stale centres before reading the cache (no-op when clean)
         var r = cur.getBoundingClientRect();
         var cy = r.top + r.height / 2;
         var rowY = null, best = null, bestX = null;
