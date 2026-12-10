@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '295';
+      window.__APP_VERSION__ = '296';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2352,7 +2352,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">261 dramas</span>
+            <span id="statTotal">262 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -3142,6 +3142,8 @@
         { id:'tom-and-jerry', title:'Tom and Jerry', section:'tomandjerry', year:1940, rating:8.5, episodes:4, runtime:'7 min', genres:['Animation','Comedy','Classic'], keywords:'tom and jerry tom jerry classic shorts warner bros hanna barbera mgm dr jekyll mr mouse quiet please designs on jerry tall in the trap', grad:'linear-gradient(150deg,#7f1d1d,#dc2626 55%,#f59e0b)', syn:'The timeless cat-and-mouse chase \u2014 four classic theatrical shorts from the golden age of animation, with Tom forever scheming and Jerry forever outsmarting him. Dialogue-free slapstick, so no subtitles needed.', free:'Only 4 of the 114 classic shorts are free as full singles on the official Warner Bros. Classics YouTube channel \u2014 the rest exist only as compilations. All 4 shorts free in full here.', note:'Honest partial: 4/114 classic shorts. The four shorts are standalone \u2014 they have no episode numbers, so each row shows its real short title and year.' },
         // v293: BLACKPINK HOUSE (2018) — Sami sent the official playlist himself (PLNF8K9Ddz0kJWl_ftRAo0aNJCSZlQVkRd, 60 items) and tap-tested EP1-1 "Play hoy" in Bangladesh (2026-12-10). 12/12 official full episodes on BLACKPINK's official YouTube channel, Korean audio with manual English subtitles (CC) — each episode in 5 parts (EP12 in 4 parts), app plays parts one after another (Secret Garden pattern). All 59 part IDs oEmbed-verified THIS session (59/59, author "BLACKPINK", embedding enabled) + yt-dlp spot checks (EP1-1 + EP12-4: public, playable_in_embed True, age 0; EN subs on EP1-1/EP6-3/EP11-5/EP12-4). EP12 has NO 5th part on the official channel (channel search finds only a "BLACKPINK TV" re-upload of EP.12-2 and a fan "Episode 12 [live]" — neither official); the EP.12 PREVIEW (eC6JWE47lFg) is NOT mapped. Rating 8.5 TMDB. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool (+12). Own new section 'blackpinkhouse' (SECTION_NAMES + tab button + home row). Poster: official YG key art — BLACK PINK HOUSE title, all four members with sunglasses on pink stripes (TheTVDB series 340433 main poster), resized 2:3, visually verified.
         { id:'blackpink-house', title:'BLACKPINK HOUSE', section:'blackpinkhouse', year:2018, rating:8.5, episodes:12, runtime:'45 min', genres:['Reality','Variety'], keywords:'blackpink house blpinkhouse jennie jisoo lisa rose blackpink reality variety kpop yg jtbc', grad:'linear-gradient(150deg,#2b0d1a,#e91e63 55%,#f48fb1)', syn:'BLACKPINK\u2019s own reality show \u2014 Jennie, Jisoo, Lisa and Ros\u00e9 move into a pink house for 100 days of vacation: cooking, playing, surprising fans and just being themselves. From a surprise fan meeting to a trip to Thailand, 12 episodes of the four members at their most relaxed and real.', free:'All 12 episodes free in full on BLACKPINK\u2019s official YouTube channel \u2014 each episode in 5 parts (EP12 in 4 parts), Korean audio with manual English subtitles (CC); the app plays all parts one after another.', note:'EP12 has only 4 parts on the official channel \u2014 no 5th part exists there. The EP.12 PREVIEW video is not mapped.' },
+        // v296: Arafta (Bound by Fate) — Sami asked twice to add it ("26 ta add kro", "Full episode paile add kre dio"). Honest partial 5/100 of S1: only EP1–EP5 can play in-app — EP6+ have embedding disabled on YouTube (oEmbed 401 + playable_in_embed False, re-verified THIS session; EP6 wvay9jrKkRU 401). Bangla dub on "Arafta - Bengali" has EP1–EP26 released (EP27 premiering), still uploading ~1 ep per 2 days. All 5 IDs oEmbed-verified THIS session (200, author "Arafta - Bengali", embedding enabled). Sami sent EP1 himself and tap-tested "Play hoy" in Bangladesh (2026-12-10). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool (partial + embed-blocked). Poster: real official key art Sami sent himself (736x414 16:9, blurred-fill pad to 2:3), visually verified. Shares section 'bangla' with Dabbe (movie) — drama row + movie row both render on home; section view shows drama grid + Bangla Movie block. Rating 6.5 IMDb.
+        { id:'arafta', title:'Arafta', section:'bangla', year:2025, rating:6.5, episodes:5, runtime:'90 min', genres:['Romance','Drama'], keywords:'arafta bound by fate turkish bangla dubbed arafta bengali mercan ates ilsudemirci emin gunenc rains goquest', grad:'linear-gradient(150deg,#7c2d12,#ea580c 55%,#fbbf24)', syn:'Ate\u015f Karahan seeks revenge on a family through a 187-day arranged marriage to Mercan Y\u0131ld\u0131r\u0131m \u2014 but the marriage slowly turns into real love. The Turkish hit Arafta (Bound by Fate), Bangla dubbed, on the Arafta - Bengali YouTube channel.', free:'First 5 episodes free in full on the Arafta - Bengali YouTube channel \u2014 Bangla dubbed.', note:'Honest partial: only 5 of 100 Season 1 episodes. Episodes 6 onward have embedding disabled on YouTube, so they cannot play inside this app \u2014 only these 5 are mapped. The Bangla dub is still uploading (26 of 100 released so far).' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -14088,6 +14090,14 @@
           11: { id: 'ZffRm82GL6g', kind: 'full', parts: ['ZffRm82GL6g', 'vC69F6i8Cvg', 'zqx-ARiZugQ', 'JszqGay42-Y', 'hvBIzqad6Ng'], label: 'BLACKPINK · Episode 11 in 5 parts — English subtitles (CC)' },
           12: { id: 'P-LmmW4xNFw', kind: 'full', parts: ['P-LmmW4xNFw', 'mQSbaGNzNzc', 'SYLSJHtisiE', 'wpMn2cFX_EQ'], label: 'BLACKPINK · Episode 12 in 4 parts — English subtitles (CC)' }
         },
+        'arafta': {
+          // v296: Arafta - honest partial 5/100. All 5 IDs oEmbed-verified THIS session (200, author "Arafta - Bengali", embedding enabled). EP6+ NOT mapped (embedding disabled, oEmbed 401). Sami tap-tested EP1 "Play hoy" in Bangladesh (2026-12-10). NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: 'DKBoUIKoKWs', kind: 'full', label: 'Arafta - Bengali · Full Episode 1 · Bangla dubbed' },
+          2: { id: 'NOHptcqfomg', kind: 'full', label: 'Arafta - Bengali · Full Episode 2 · Bangla dubbed' },
+          3: { id: 'gwmMZV2Jq-U', kind: 'full', label: 'Arafta - Bengali · Full Episode 3 · Bangla dubbed' },
+          4: { id: 'LxT-ljm8HZE', kind: 'full', label: 'Arafta - Bengali · Full Episode 4 · Bangla dubbed' },
+          5: { id: 'GcDnZK0ieFM', kind: 'full', label: 'Arafta - Bengali · Full Episode 5 · Bangla dubbed' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -16666,6 +16676,7 @@
           html += movieSectionBlock('Dragon Ball', MOVIES.filter(function(m){ return m.section==='dbog'; }), 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.', 'dbog');
           html += movieSectionBlock('Spider-Man Movie', MOVIES.filter(function(m){ return m.section==='spiderman'; }), 'full film on YouTube \u2014 fan upload, not an official upload.', 'spiderman');
           html += movieSectionBlock('Bollywood Movie', MOVIES.filter(function(m){ return m.section==='bollywood'; }), 'full films on YouTube \u2014 Hindi audio.', 'bollywood');
+          html += catBlock('Bangla', list.filter(function(d){ return d.section==='bangla'; }), 'bangla');
           html += movieSectionBlock('Bangla Movie', MOVIES.filter(function(m){ return m.section==='bangla'; }), 'full films on YouTube \u2014 Bangla audio.', 'bangla');
           // v280: chunked home render (S10) - the home page builds
           // ~50 sections / 6,268 nodes in one synchronous innerHTML
@@ -16712,6 +16723,11 @@
           if (state.section === 'matthatter') {
             var mm = MOVIES.filter(function(m){ return m.section==='matthatter' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (mm.length) el.innerHTML += movieSectionBlock('Matt Hatter Chronicles Movie', mm, 'full film on YouTube — English audio; fan upload, not an official upload.');
+          }
+          // v296: Bangla now has a drama too (Arafta), so the section view appends the Bangla Movie block after the drama grid, mirroring Beyblade.
+          if (state.section === 'bangla') {
+            var banm = MOVIES.filter(function(m){ return m.section==='bangla' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (banm.length) el.innerHTML += movieSectionBlock('Bangla Movie', banm, 'full films on YouTube \u2014 Bangla audio.');
           }
           // v48: a home search also matches Japanese Movies.
           if (q && state.section === 'home') {
