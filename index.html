@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '303';
+      window.__APP_VERSION__ = '304';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -3289,6 +3289,8 @@
         { id:'ek-villain', title:'Ek Villain', section:'bollywood', year:2014, rating:6.5, episodes:1, movie:true, runtime:'2h 11m', genres:['Thriller','Romance'], keywords:'ek villain bollywood hindi sidharth malhotra shraddha kapoor riteish deshmukh thriller romance', grad:'linear-gradient(150deg,#1e1b4b,#991b1b 55%,#f59e0b)', syn:'Guru, a feared hitman, leaves his violent past behind for love \u2014 but when a sadistic serial killer targets the woman he loves, revenge becomes his only way back. The 2014 Bollywood romantic thriller Ek Villain, starring Sidharth Malhotra, Shraddha Kapoor and Riteish Deshmukh, Hindi with English subtitles. Uploaded on the Bollywood Premium YouTube channel \u2014 a Bollywood movie channel, not a studio channel.', free:'Full film free on the Bollywood Premium YouTube channel \u2014 Hindi with English subtitles; upload on a Bollywood movie channel, not an official studio upload.', watchNote:'Hindi audio \u00b7 Bollywood Premium upload' },
         // v303: Khamoshiyan (2015) — Bollywood supernatural thriller, Hindi, on the OFFICIAL Star Studios YouTube channel (Fox Star Studios); NO fan labelling. Single video pUe6ryQ-w0Q; oEmbed-verified THIS session (author "Star Studios", embedding enabled); yt-dlp public, duration 7082s (1h 58m), playable_in_embed True, age 0, no geo error from the VM. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Section 'bollywood'. Poster: Sami's own file (official Khamoshiyan DVD-cover art, couple in smoke with orange butterflies, big KHAMOSHIYAN title; 735x658 landscape-ish, blurred-fill pad to 2:3, nothing cropped), visually verified.
         { id:'khamoshiyan', title:'Khamoshiyan', section:'bollywood', year:2015, rating:4.1, episodes:1, movie:true, runtime:'1h 58m', genres:['Horror','Thriller','Romance'], keywords:'khamoshiyan silences have secrets ali fazal gurmeet choudhary sapna pabbi supernatural thriller horror hindi bollywood kashmir', grad:'linear-gradient(150deg,#0f172a,#334155 55%,#f97316)', syn:'Kabir, a struggling novelist, travels to Kashmir for inspiration and is drawn to Meera, a mysterious woman trapped with her bedridden husband Jaidev \u2014 who hides a demonic secret. The 2015 Bollywood supernatural thriller Khamoshiyan, starring Ali Fazal, Gurmeet Choudhary and Sapna Pabbi, directed by Karan Darra, Hindi audio. Official upload on the Star Studios YouTube channel.', free:'Full film free on the Star Studios YouTube channel \u2014 Hindi audio; official upload.', watchNote:'Hindi audio \u00b7 Official upload' },
+        // v304: Zindagi Na Milegi Dobara (2011) — Bollywood drama, Hindi, on the MOVIESMASTERS YouTube channel (a movie channel, not a studio channel). Single video fx00LnAgP54, 9257s = 2h 34m, age 0, embed True, public. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. Stars Hrithik Roshan, Farhan Akhtar, Abhay Deol, Katrina Kaif, Kalki Koechlin; directed by Zoya Akhtar. Honestly labelled (channel named in syn/free/watchNote); Sami's explicit per-title ask covers the non-studio source. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Joins the existing 'bollywood' section — no new section needed. Poster: Sami supplied it himself (official theatrical poster: the four friends in the convertible, big yellow "Zindagi Na Milegi Dobara" title), low-res source 375x562 exact 2:3 upscaled to 500x750 + 280x420, visually verified (slightly soft from the upscale, title and faces fully readable).
+        { id:'zindagi-na-milegi-dobara', title:'Zindagi Na Milegi Dobara', section:'bollywood', year:2011, rating:8.2, episodes:1, movie:true, runtime:'2h 34m', genres:['Drama','Comedy'], keywords:'zindagi na milegi dobara znmd hrithik roshan farhan akhtar abhay deol katrina kaif kalki koechlin bollywood hindi drama comedy', grad:'linear-gradient(150deg,#0ea5e9,#0369a1 55%,#f59e0b)', syn:'Three friends \u2014 Kabir, Imran and Arjun \u2014 head to Spain for Kabir\u2019s bachelor party, where skydiving, deep-sea diving and the running of the bulls force each of them to face his fears and rethink what life is for. The 2011 Bollywood drama Zindagi Na Milegi Dobara, starring Hrithik Roshan, Farhan Akhtar, Abhay Deol, Katrina Kaif and Kalki Koechlin, directed by Zoya Akhtar, Hindi audio. Uploaded on the MOVIESMASTERS YouTube channel \u2014 a movie channel, not a studio channel.', free:'Full film free on the MOVIESMASTERS YouTube channel \u2014 Hindi audio; upload on a movie channel, not an official studio upload.', watchNote:'Hindi audio \u00b7 MOVIESMASTERS upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3409,6 +3411,8 @@
         'ek-villain': { id:'7u-6OIlS5wY', kind:'full', fan:true, fanKind:'Fan upload', label:'Bollywood Premium \u00b7 Ek Villain (Hindi)' },
         // v303: Khamoshiyan (2015) — OFFICIAL Star Studios (Fox Star Studios); NO fan labelling.
         'khamoshiyan': { id:'pUe6ryQ-w0Q', kind:'full', label:'Star Studios \u00b7 Khamoshiyan (Hindi)' },
+        // v304: Zindagi Na Milegi Dobara (2011) — MOVIESMASTERS (movie channel, not a studio channel); honestly labelled fan upload, Sami's explicit per-title ask.
+        'zindagi-na-milegi-dobara': { id:'fx00LnAgP54', kind:'full', fan:true, fanKind:'Fan upload', label:'MOVIESMASTERS \u00b7 Zindagi Na Milegi Dobara (Hindi)' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -16366,7 +16370,7 @@
       // id renders with its own card type (cardHTML for dramas,
       // movieCardHTML for movies). Home-only row like Trending Now —
       // no section view, no tab, no FEF/Shuffle effect.
-      var NEW_ARRIVALS_IDS = ['khamoshiyan', 'ek-villain', 'train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess', 'midnight', 'arafta', 'dabbe', 'blackpink-house', 'english-vinglish', 'housefull-2'];
+      var NEW_ARRIVALS_IDS = ['zindagi-na-milegi-dobara', 'khamoshiyan', 'ek-villain', 'train-to-busan', 'i-saw-the-devil', 'jungle', 'villainess', 'midnight', 'arafta', 'dabbe', 'blackpink-house', 'english-vinglish'];
       function newArrivalsSectionHTML() {
         var cards = [];
         for (var i = 0; i < NEW_ARRIVALS_IDS.length; i++) {
