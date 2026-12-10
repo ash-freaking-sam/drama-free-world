@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '275';
+      window.__APP_VERSION__ = '276';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2413,6 +2413,7 @@
         <button class="tab" role="tab" aria-selected="false" data-section="ultraman" type="button">Ultraman</button>
         <button class="tab" role="tab" aria-selected="false" data-section="kamenriderzeztz" type="button">Kamen Rider ZEZTZ</button>
         <button class="tab" role="tab" aria-selected="false" data-section="justirisers" type="button">Justirisers</button>
+        <button class="tab" role="tab" aria-selected="false" data-section="spiderman" type="button">Spider-Man</button>
         <button class="tab" role="tab" aria-selected="false" data-section="mylist" type="button">My List</button>
         <button class="tab" role="tab" aria-selected="false" data-section="history" type="button">History</button>
       </nav>
@@ -3220,7 +3221,9 @@
         // v272: Sazer-X: The Movie (Chousei Kantai Sazer-X the Movie: Fight! Star Warriors, 2005) — Sami NAMED it himself. Single video A1f8koFBk7U, fan channel TokUKS, 4227s = 1h 10m 27s (matches the film's 70-min runtime), age 0, embed True, oEmbed-verified THIS session (author "TokUKS", title carries "[ENG SUB]") + yt-dlp checked (not live, no manual subtitle track, auto EN captions available; description confirms the film plot — Riki, space pirates). English subs are burned in per the uploader's "[ENG SUB]" claim. Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. IS in the movies section (existing 'jpmovies' section). Poster: official theatrical poster (5 heroes + mecha, big セイザーX title, "戦え!星の戦士たち", credits + www.mushi-x.com; TMDB original 748px), center-cropped 2:3, visually verified.
         { id:'sazer-x-movie', title:'Sazer-X: The Movie', section:'jpmovies', year:2005, rating:6.3, episodes:1, movie:true, runtime:'1h 10m', genres:['Tokusatsu','Action','Sci-Fi'], grad:'linear-gradient(150deg,#0f172a,#475569 55%,#38bdf8)', syn:'The Sazer-X team find a mysterious boy named Riki who claims to have amnesia — he was sent by the space pirates, and an ancient evil has awakened to consume Earth. The 2005 Chousei Kantai Sazer-X film, fan upload with burned-in English subtitles. Not an official upload.', free:'Full film free on the TokUKS YouTube channel — English subtitles burned in; fan upload, not an official upload.', watchNote:'English subs (burned in) · Fan upload' },
         // v274: AKIRA (1988) — full movie, FAN upload on Anime Manga Official, English dub, oEmbed-verified at build time (author "Anime Manga Official", title "Full Movie | AKIRA (English Dub)", lengthSeconds 7479 = 2h 4m 39s). Sami sent the link himself and tap-tested: PLAYS in Bangladesh.
-        { id:'akira', title:'AKIRA', section:'jpmovies', year:1988, rating:8.0, episodes:1, movie:true, runtime:'2h 4m', genres:['Animation','Action','Sci-Fi'], grad:'linear-gradient(150deg,#1a0505,#7f1d1d 55%,#dc2626)', syn:'In Neo-Tokyo 2019, biker gang leader Kaneda tries to rescue his friend Tetsuo after a mysterious accident awakens terrifying psychic powers — powers that could destroy the city. Katsuhiro Otomo\u2019s landmark 1988 anime film. English dubbed. Fan upload, not an official upload.', free:'Full film free on the Anime Manga Official YouTube channel — English dubbed; fan upload, not an official upload.', watchNote:'English dub \u00b7 Fan upload' }
+        { id:'akira', title:'AKIRA', section:'jpmovies', year:1988, rating:8.0, episodes:1, movie:true, runtime:'2h 4m', genres:['Animation','Action','Sci-Fi'], grad:'linear-gradient(150deg,#1a0505,#7f1d1d 55%,#dc2626)', syn:'In Neo-Tokyo 2019, biker gang leader Kaneda tries to rescue his friend Tetsuo after a mysterious accident awakens terrifying psychic powers — powers that could destroy the city. Katsuhiro Otomo\u2019s landmark 1988 anime film. English dubbed. Fan upload, not an official upload.', free:'Full film free on the Anime Manga Official YouTube channel — English dubbed; fan upload, not an official upload.', watchNote:'English dub \u00b7 Fan upload' },
+        // v276: Spider-Man: No Way Home (2021) — Sami sent the link himself, corrected the title twice ("Nh spider man no way home") and tap-tested: PLAYS in Bangladesh. Single video p0-n95wiAss, fan channel Avengers.team6, 8579s = 2h 22m 59s, age 0, embed True, oEmbed-verified THIS session (author "Avengers.team6"; the upload's own title says "Brand New Day" and its thumbnail shows Brand New Day poster art, but Sami says the film itself is No Way Home — the entry carries an honest note about the thumbnail). Honestly labelled fan; NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool. Own new section 'spiderman' (SECTION_NAMES + tab button + home row + search + section-view branches, mirroring Street Fighter). Poster: official theatrical poster (Spider-Man + Doctor Strange + MJ, Doc Ock tentacles, Green Goblin glider, "SPIDER-MAN No Way Home"; TMDB w500 500x750 native), visually verified.
+        { id:'spider-man-no-way-home', title:'Spider-Man: No Way Home', section:'spiderman', year:2021, rating:8.2, episodes:1, movie:true, runtime:'2h 23m', genres:['Action','Adventure','Sci-Fi'], keywords:'spider-man no way home peter parker tom holland doctor strange marvel multiverse green goblin mj', grad:'linear-gradient(150deg,#1a0505,#7f1d1d 55%,#1d4ed8)', syn:'Peter Parker\u2019s identity is revealed and his life falls apart \u2014 so he asks Doctor Strange for help, and accidentally unleashes villains from every universe. The 2021 Marvel film starring Tom Holland. Fan upload, not an official upload. Note: the source video\u2019s thumbnail shows Brand New Day poster art, but the film itself is No Way Home.', free:'Full film free on the Avengers.team6 YouTube channel \u2014 fan upload, not an official upload.', watchNote:'Fan upload' }
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3297,7 +3300,9 @@
         'dbog-evolution': { id:'4i_yVQEBAQA', kind:'full', fan:true, fanKind:'Fan upload', label:'Filmy World \u00b7 Dragon Ball: Evolution (Hindi Dub)' },
         'sazer-x-movie': { id:'A1f8koFBk7U', kind:'full', fan:true, fanKind:'Fan upload', label:'TokUKS \u00b7 Sazer-X: The Movie (English subs)' },
         // v274: AKIRA (1988) — full movie, FAN upload on Anime Manga Official, English dub, oEmbed-verified at build time. Sami sent the link himself and tap-tested: PLAYS in Bangladesh.
-        'akira': { id:'YvfWrC5prvU', kind:'full', fan:true, fanKind:'Fan upload', label:'Anime Manga Official \u00b7 AKIRA (English Dub)' }
+        'akira': { id:'YvfWrC5prvU', kind:'full', fan:true, fanKind:'Fan upload', label:'Anime Manga Official \u00b7 AKIRA (English Dub)' },
+        // v276: Spider-Man: No Way Home — Sami sent the link + tap-tested PLAYS in Bangladesh.
+        'spider-man-no-way-home': { id:'p0-n95wiAss', kind:'full', fan:true, fanKind:'Fan upload', label:'Avengers.team6 \u00b7 Spider-Man: No Way Home' }
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -3307,7 +3312,7 @@
       // keeps using byId / DRAMAS / OFFICIAL_VIDEOS.
       function byAny(id) { return byId(id) || byMovie(id); }
 
-      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', history:'History' };
+      var SECTION_NAMES = { anime:'Anime', drama:'Drama', jpmovies:'Japanese Movies', prangers:'Power Rangers', monsuno:'Monsuno', beyblade:'Beyblade', doraemon:'Doraemon', streetfighter:'Street Fighter', mrbean:'Mr. Bean', supastrikas:'Supa Strikas', artattack:'Art Attack', wowp:'Wizards of Waverly Place', hannahmontana:'Hannah Montana', scooby:'Scooby-Doo! Mystery Incorporated', phineasandferb:'Phineas and Ferb', ultimatespiderman:'Ultimate Spider-Man', avengersassemble:'Avengers Assemble', hulksmash:'Hulk & The Agents of S.M.A.S.H.', earthsmightiestheroes:'Avengers: Earth\'s Mightiest Heroes', spectacularspiderman:'The Spectacular Spider-Man', rescueforce:'Tomica Hero: Rescue Force', sonicboom:'Sonic Boom', rimbaracer:'Rimba Racer', galactikfootball:'Galactik Football', kamenridergavv:'Kamen Rider Gavv', martinmystery:'Martin Mystery', winxclub:'Winx Club', shogunsteel:'Beyblade Shogun Steel', paddlepop:'Paddle Pop', kamenrider:'Kamen Rider Dragon Knight', matthatter:'Matt Hatter Chronicles', doraexplorer:'Dora the Explorer', adventuretime:'Adventure Time', dcmetalforce:'DC Metal Force', dbz:'Dragon Ball Z', dbgt:'Dragon Ball GT', dbsuper:'Dragon Ball Super', dbheroes:'Super Dragon Ball Heroes', dbog:'Dragon Ball', spyxfamily:'SPY x FAMILY', attackontitan:'Attack on Titan', lusi:'Zhao Lusi', ultraman:'Ultraman', kamenriderzeztz:'Kamen Rider ZEZTZ', justirisers:'Justirisers', spiderman:'Spider-Man', history:'History' };
       var state = { section:'home', era:'all', query:'', sort:'featured', myList:{} };
       var currentDrama = null;
 
@@ -16380,6 +16385,7 @@
               var mq0dbgt = mq0.filter(function(m){ return m.section==='dbgt'; });
               var mq0dbsuper = mq0.filter(function(m){ return m.section==='dbsuper'; });
               var mq0dbog = mq0.filter(function(m){ return m.section==='dbog'; });
+              var mq0spm = mq0.filter(function(m){ return m.section==='spiderman'; });
               var mhtml0 = '';
               if (mq0jp.length) mhtml0 += movieSectionBlock('Japanese Movies', mq0jp);
               if (mq0bey.length) mhtml0 += movieSectionBlock('Beyblade Movie', mq0bey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
@@ -16393,6 +16399,7 @@
               if (mq0dbgt.length) mhtml0 += movieSectionBlock('Dragon Ball GT', mq0dbgt, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.');
               if (mq0dbsuper.length) mhtml0 += movieSectionBlock('Dragon Ball Super', mq0dbsuper, 'arc cuts and films on YouTube — English and Hindi fan dubs; fan uploads, not official.');
               if (mq0dbog.length) mhtml0 += movieSectionBlock('Dragon Ball', mq0dbog, 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.');
+              if (mq0spm.length) mhtml0 += movieSectionBlock('Spider-Man Movie', mq0spm, 'full film on YouTube \u2014 fan upload, not an official upload.');
               document.getElementById('resultCount').textContent = mq0.length + (mq0.length === 1 ? ' movie' : ' movies'); el.innerHTML = mhtml0; return;
             }
           }
@@ -16449,6 +16456,12 @@
           if (state.section === 'dbog') {
             var dbogm0 = MOVIES.filter(function(m){ return m.section==='dbog' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (dbogm0.length) { document.getElementById('resultCount').textContent = dbogm0.length + (dbogm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Dragon Ball', dbogm0, 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.'); return; }
+          }
+          // v276: Spider-Man is a movie-only section (no DRAMAS
+          // entries), so its tab renders here, mirroring Dragon Ball.
+          if (state.section === 'spiderman') {
+            var spm0 = MOVIES.filter(function(m){ return m.section==='spiderman' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (spm0.length) { document.getElementById('resultCount').textContent = spm0.length + (spm0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Spider-Man Movie', spm0, 'full film on YouTube \u2014 fan upload, not an official upload.'); return; }
           }
           el.innerHTML = '<p class="empty">' + (state.section === 'mylist'
             ? 'Your list is empty for this session — open a drama and tap “+ My List” to add it here.'
@@ -16526,6 +16539,7 @@
           html += movieSectionBlock('Dragon Ball GT', MOVIES.filter(function(m){ return m.section==='dbgt'; }), 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.', 'dbgt');
           html += movieSectionBlock('Dragon Ball Super', MOVIES.filter(function(m){ return m.section==='dbsuper'; }), 'arc cuts and films on YouTube — English and Hindi fan dubs; fan uploads, not official.', 'dbsuper');
           html += movieSectionBlock('Dragon Ball', MOVIES.filter(function(m){ return m.section==='dbog'; }), 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.', 'dbog');
+          html += movieSectionBlock('Spider-Man Movie', MOVIES.filter(function(m){ return m.section==='spiderman'; }), 'full film on YouTube \u2014 fan upload, not an official upload.', 'spiderman');
           el.innerHTML = html;
         } else {
           var name = state.section === 'mylist' ? 'My List' : (state.section === 'home' ? 'Results' : SECTION_NAMES[state.section]);
@@ -16566,6 +16580,7 @@
               var mqdbgt = mq.filter(function(m){ return m.section==='dbgt'; });
               var mqdbsuper = mq.filter(function(m){ return m.section==='dbsuper'; });
               var mqdbog = mq.filter(function(m){ return m.section==='dbog'; });
+              var mqspm = mq.filter(function(m){ return m.section==='spiderman'; });
               if (mqjp.length) el.innerHTML += movieSectionBlock('Japanese Movies', mqjp);
               if (mqbey.length) el.innerHTML += movieSectionBlock('Beyblade Movie', mqbey, 'full film on YouTube — Hindi dubbed by fans, not an official upload.');
               if (mqdor.length) el.innerHTML += movieSectionBlock('Doraemon', mqdor, 'full films on YouTube — Hindi dubbed by fans, not official uploads.');
@@ -16578,6 +16593,7 @@
               if (mqdbgt.length) el.innerHTML += movieSectionBlock('Dragon Ball GT', mqdbgt, 'full saga cuts on YouTube — English dub; fan-made compilations, not official uploads.');
               if (mqdbsuper.length) el.innerHTML += movieSectionBlock('Dragon Ball Super', mqdbsuper, 'arc cuts and films on YouTube — English and Hindi fan dubs; fan uploads, not official.');
               if (mqdbog.length) el.innerHTML += movieSectionBlock('Dragon Ball', mqdbog, 'full saga cuts on YouTube \u2014 English dub; fan-made compilations, not official uploads.');
+              if (mqspm.length) el.innerHTML += movieSectionBlock('Spider-Man Movie', mqspm, 'full film on YouTube \u2014 fan upload, not an official upload.');
             }
           }
         }
