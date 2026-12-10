@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '326';
+      window.__APP_VERSION__ = '327';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -3333,6 +3333,8 @@
         { id:'your-name', title:'Your Name', section:'animation', year:2016, rating:8.4, episodes:1, movie:true, runtime:'1h 47m', genres:['Animation','Romance','Fantasy'], keywords:'your name bollywood hindi dubbed 2016 makoto shinkai anime movie kimi no na wa taki mitsuha romance fantasy comet', grad:'linear-gradient(150deg,#4c1d95,#0f172a 55%,#f472b6)', syn:'Mitsuha, a high-school girl in the mountain town of Itomori, and Taki, a boy in Tokyo, keep waking up in each other\u2019s bodies \u2014 a body-swap that turns into a race against time when a comet threatens her whole town. The 2016 Makoto Shinkai film Your Name (\u541b\u306e\u540d\u306f\u3002), Hindi dubbed audio. Uploaded on the Prmovies YouTube channel \u2014 a fan channel, not a studio channel. (The upload runs 1h 47m, matching the ~106-minute film \u2014 the full movie.)', free:'Full film free on the Prmovies YouTube channel \u2014 Hindi dubbed audio; upload on a fan channel, not an official studio upload.', watchNote:'Hindi-dubbed audio \u00b7 Prmovies upload' },
         // v325: The Incredibles (2004) — Nikitix_CoolVillain (fan upload, fan channel); honestly fan-labelled; upload matches the ~115-min film, full movie. Sami sent the link + poster himself and tap-tested: PLAYS in Bangladesh. AUDIO IS ENGLISH (confirmed by Sami) — goes in the existing 'hollywood' section, NOT 'bollywood'. Poster: Sami's own file (official The Incredibles poster: Mr. Incredible, Elastigirl, Violet, Dash, Jack-Jack on red, big THE INCREDIBLES title, Disney Pixar; 707x855, blurred-fill pad to 500x750 + 280x420, nothing cropped), visually verified.
         { id:'the-incredibles', title:'The Incredibles', section:'animation', year:2004, rating:8.0, episodes:1, movie:true, runtime:'1h 55m', genres:['Animation','Action','Adventure'], keywords:'the incredibles disney pixar 2004 english animation superhero family mr incredible elastigirl violet dash jack-jack frozone syndrome brad bird', grad:'linear-gradient(150deg,#7f1d1d,#991b1b 55%,#f59e0b)', syn:'Bob Parr, once the superhero Mr. Incredible, lives a quiet suburban life with his super-powered family \u2014 until a mysterious message lures him back into action, and the whole Parr family must unite against the villain Syndrome. The 2004 Disney Pixar film The Incredibles, directed by Brad Bird, starring Craig T. Nelson, Holly Hunter, Samuel L. Jackson and Jason Lee, English audio. Uploaded on the Nikitix_CoolVillain YouTube channel \u2014 a fan channel, not a studio channel. (The upload runs 1h 55m, matching the ~115-minute film \u2014 the full movie.)', free:'Full film free on the Nikitix_CoolVillain YouTube channel \u2014 English audio; upload on a fan channel, not an official studio upload.', watchNote:'English audio \u00b7 Nikitix_CoolVillain upload' },
+        // v327: Incredibles 2 (2018) — Jill the HDMI 1.4 Shill (fan upload, fan channel); honestly fan-labelled; upload matches the ~118-min film, full movie.
+        { id:'incredibles-2', title:'Incredibles 2', section:'animation', year:2018, rating:7.6, episodes:1, movie:true, runtime:'1h 58m', genres:['Animation','Action','Adventure'], keywords:'incredibles 2 disney pixar 2018 english animation superhero family mr incredible elastigirl violet dash jack-jack frozone screenslaver brad bird', grad:'linear-gradient(150deg,#7f1d1d,#991b1b 55%,#f59e0b)', syn:'Elastigirl takes the spotlight in a new mission to bring Supers back into the light, while Bob Parr stays home with Violet, Dash and Jack-Jack \u2014 whose powers are only just beginning to show. The 2018 Disney Pixar film Incredibles 2, directed by Brad Bird, starring Craig T. Nelson, Holly Hunter, Samuel L. Jackson and Huckleberry Milner, English audio. Uploaded on the Jill the HDMI 1.4 Shill YouTube channel \u2014 a fan channel, not a studio channel. (The upload runs 1h 58m, matching the ~118-minute film \u2014 the full movie.)', free:'Full film free on the Jill the HDMI 1.4 Shill YouTube channel \u2014 English audio; upload on a fan channel, not an official studio upload.', watchNote:'English audio \u00b7 Jill the HDMI 1.4 Shill upload' },
       ];
       // Movie videos, same shape as OFFICIAL_VIDEOS entries so the
       // player (startApiPlayer, setPlayerLabel, channelName) works
@@ -3496,6 +3498,8 @@
         'your-name': { id:'Z7tJIxjzKd8', kind:'full', fan:true, fanKind:'Fan upload', label:'Prmovies \u00b7 Your Name (Hindi dubbed)' },
         // v325: The Incredibles (2004) — Nikitix_CoolVillain (fan upload, fan channel); honestly fan-labelled; upload matches the ~115-min film, full movie.
         'the-incredibles': { id:'9gKNIcI978U', kind:'full', fan:true, fanKind:'Fan upload', label:'Nikitix_CoolVillain \u00b7 The Incredibles (English)' },
+        // v327: Incredibles 2 (2018) — Jill the HDMI 1.4 Shill (fan upload, fan channel); honestly fan-labelled; upload matches the ~118-min film, full movie.
+        'incredibles-2': { id:'j8Ia5uLxQ68', kind:'full', fan:true, fanKind:'Fan upload', label:'Jill the HDMI 1.4 Shill \u00b7 Incredibles 2 (English)' },
       };
       function byMovie(id) { for (var i=0;i<MOVIES.length;i++) if (MOVIES[i].id===id) return MOVIES[i]; return null; }
       // byAny: dramas and movies alike — used only where the player
@@ -16453,7 +16457,7 @@
       // id renders with its own card type (cardHTML for dramas,
       // movieCardHTML for movies). Home-only row like Trending Now —
       // no section view, no tab, no FEF/Shuffle effect.
-      var NEW_ARRIVALS_IDS = ['the-incredibles', 'your-name', 'five-centimeters-per-second', 'jumanji-welcome-to-the-jungle', 'the-last-warrior', 'over-the-moon', 'a-silent-voice', 'weathering-with-you', 'suzume', 'chinese-zodiac', 'bodyguard', 'hard-hit'];
+      var NEW_ARRIVALS_IDS = ['incredibles-2', 'the-incredibles', 'your-name', 'five-centimeters-per-second', 'jumanji-welcome-to-the-jungle', 'the-last-warrior', 'over-the-moon', 'a-silent-voice', 'weathering-with-you', 'suzume', 'chinese-zodiac', 'bodyguard'];
       function newArrivalsSectionHTML() {
         var cards = [];
         for (var i = 0; i < NEW_ARRIVALS_IDS.length; i++) {
