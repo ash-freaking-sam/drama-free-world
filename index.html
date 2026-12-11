@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '336';
+      window.__APP_VERSION__ = '337';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2359,7 +2359,7 @@
             <button class="btn btn-ghost" id="heroShuffleBtn" type="button">🔀 Shuffle</button>
           </div>
           <div class="hero-stats" aria-label="Catalog highlights">
-            <span id="statTotal">265 dramas</span>
+            <span id="statTotal">266 dramas</span>
             <span>K · C · J · PH · PK</span>
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
@@ -3161,6 +3161,8 @@
         { id:'mickey-mouse-clubhouse', title:'Mickey Mouse Clubhouse', section:'mickey-mouse-clubhouse', year:2006, rating:6.8, episodes:27, runtime:'24 min', genres:['Animation','Comedy','Kids'], keywords:'mickey mouse clubhouse 2006 disney junior mickey minnie donald goofy daisy pluto preschool mouseketools', grad:'linear-gradient(150deg,#b91c1c,#0f172a 55%,#fbbf24)', syn:'Mickey and his friends invite you into the Clubhouse for songs, games and problem-solving adventures \u2014 with a little help from the Mouseketools. The Disney Junior preschool classic (2006), on the official Disney Jr. YouTube channel.', free:'26 of 27 Season 1 episodes free in full on the official Disney Jr. YouTube channel \u2014 English audio. Episode 27 is not posted on the official channel.', note:'Honest partial: only 26 of 27 Season 1 episodes (26 of 125 overall). Episode 27, \u201cMickey\u2019s Great Clubhouse Hunt\u201d, is not on the official Disney Jr. channel, so it cannot play inside this app \u2014 only these 26 are mapped. Seasons 2\u20134 are not on official YouTube either.' },
         // v333: Mickey Mouse Clubhouse+ (2025) — Sami chose it with Season 1 + Wonderland (2026-12-11). The Disney Jr. revival, still airing: only 5 episodes are posted as full episodes on the official Disney Jr. YouTube channel so far. All 5 IDs oEmbed-verified THIS session (author "Disney Jr.") + yt-dlp (public, age 0, playable_in_embed True, ~24 min each). English audio. IS in FULL_EPISODE_DRAMAS and in the Shuffle pool. Rating 7.9 TMDB (17 votes). Poster: real official key art (TMDB tv/232869 main poster — Mickey + friends + Little Helper, "MICKEY MOUSE CLUBHOUSE+"), resized 2:3, visually verified.
         { id:'mickey-mouse-clubhouse-plus', title:'Mickey Mouse Clubhouse+', section:'mickey-mouse-clubhouse', year:2025, rating:7.9, episodes:5, runtime:'24 min', genres:['Animation','Comedy','Kids'], keywords:'mickey mouse clubhouse plus 2025 disney junior revival mickey minnie donald goofy little helper', grad:'linear-gradient(150deg,#1d4ed8,#0f172a 55%,#38bdf8)', syn:'Mickey and pals welcome everyone back to the clubhouse for all-new adventures filled with songs, laughs, handy helping, and fun new surprises \u2014 including the new Laughing Loft and an adorable new friend, Little Helper. The 2025 Disney Jr. revival, on the official Disney Jr. YouTube channel. Still airing \u2014 more episodes will be added here as Disney Jr. posts them.', free:'5 episodes free in full on the official Disney Jr. YouTube channel \u2014 English audio. The series is still airing; more episodes will be added as they appear.', note:'Still airing: only 5 episodes are posted on the official Disney Jr. YouTube channel so far. More will be added as new episodes appear.' },
+        // v337: Mobile Suit Gundam (1979) — Sami said "Series add kro then movie" (2026-12-11), chose English dub + tap-tested EP1 "Play hoy". 43/43: EP1-14 + EP16-43 English dub from MSG Universe (fan), EP15 English-subbed from All That Gundam (fan) — EP15 was never dubbed. All 43 IDs oEmbed-verified at build time (43/43, authors "MSG Universe" / "All That Gundam"). EP16 runs ~2 min shorter. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool (fan run). Placed BEFORE the Char's Counterattack movie in the 'gundam' section.
+        { id:'mobile-suit-gundam', title:'Mobile Suit Gundam', section:'gundam', year:1979, rating:7.9, episodes:43, runtime:'25 min', genres:['Animation','Sci-Fi','Action','Drama'], keywords:'mobile suit gundam 1979 gundam amuro char rx-78 zeon white base mecha anime first gundam', grad:'linear-gradient(150deg,#1e3a8a,#0f172a 55%,#ef4444)', syn:'Universal Century 0079: teenager Amuro Ray stumbles into the Earth Federation\u2019s prototype mobile suit, the RX-78-2 Gundam, when Zeon attacks his space colony \u2014 and the refugees aboard the warship White Base must fight their way home, with the masked Char Aznable hunting them at every turn. The 1979 series that started Gundam, directed by Yoshiyuki Tomino.', note:'Episodes are fan uploads \u2014 not official. (No complete official run on YouTube: the official GUNDAM CHANNEL INTL has EP1 only. EP1\u2013EP14 and EP16\u2013EP43 are the English dub from the MSG Universe fan channel; EP15 was never English-dubbed, so it is the Japanese audio with English subtitles from the All That Gundam fan channel. EP16 runs about 2 minutes shorter than the other episodes.)' },
       ];
 
       // ---------- Japanese Movies (v48) ----------
@@ -14500,6 +14502,52 @@
           4: { id: 'zbswCMcWq5s', kind: 'full', label: 'Disney Jr. · Donald\u2019s Clubhouse Sleepover · Full Episode' },
           5: { id: 'ebys5pG24pc', kind: 'full', label: 'Disney Jr. · Halloween on Magic Island! · Full Episode' }
         },
+        'mobile-suit-gundam': {
+          // v337: Mobile Suit Gundam (1979) — 43/43, English dub (MSG Universe, fan) + EP15 English-subbed (All That Gundam, fan). All 43 IDs oEmbed-verified THIS session (43/43, 0 failures). EP16 is 1415s, ~2 min shorter than the other ~1547s episodes. NOT in FULL_EPISODE_DRAMAS, NOT in the Shuffle pool.
+          1: { id: 'DDjcZ_792YA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          2: { id: 'HhXde2hukXM', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          3: { id: 'uZ1EXGk49Zo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          4: { id: 'g4EpzUUUZxA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          5: { id: 'DEXNSaSmeK0', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          6: { id: 'RZTt-oyafwE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          7: { id: 'CzU0TQGbEt4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          8: { id: 'OEMh1tgk23I', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          9: { id: 'yzFjxQ5Mj4U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          10: { id: 'b0k8zkKpkIc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          11: { id: 'P6j-qHavyok', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          12: { id: 'jujeGLz3wwU', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          13: { id: 'rylsWbF1g-s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          14: { id: '-xD8r1u9b7U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          15: { id: '5t9Qk3z3eZ8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'All That Gundam · Fan upload (English subbed)' },
+          16: { id: 'Z_emeZNt76U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          17: { id: '1GjZOET2Axk', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          18: { id: 'HTkjcCH0KMo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          19: { id: 'Hj_IXfxapIo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          20: { id: 'b-KYIDQhv68', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          21: { id: 'f98lkDpkSDw', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          22: { id: 'hV3Zj3w8cns', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          23: { id: 'vmdbWvAxyu4', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          24: { id: 'HLXqYgt_MMo', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          25: { id: 'cFJva5GNUMY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          26: { id: 'nupww72o2Ps', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          27: { id: '7NFcJicZU8w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          28: { id: 'LNPpDjfJV0E', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          29: { id: 'jf5KCKO6hHQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          30: { id: '0n6cfdJtA-w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          31: { id: 'a4XLRQhFB7M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          32: { id: 'MHKnsqltfrY', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          33: { id: 'Qewxc0RE93w', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          34: { id: '3FDQds8ZX3U', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          35: { id: 'I-h_BXsGzUs', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          36: { id: 'zDS3Da7em2Q', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          37: { id: 'jebyyoYolcE', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          38: { id: 'rUZ1EJjz0FQ', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          39: { id: 'jfdHBWQo70s', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          40: { id: 'Fly4VPf_Soc', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          41: { id: 'k8h_4OgyO5M', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          42: { id: 'n13Dg9Kz5s8', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' },
+          43: { id: 'bjslCt16bRA', kind: 'full', fan: true, fanKind: 'Fan upload', label: 'MSG Universe · Fan upload (English dub)' }
+        },
       };
       // Dramas with at least one verified official full episode on
       // YouTube — shown in the "Full Episode Free" row on Home.
@@ -16735,7 +16783,7 @@
       // id renders with its own card type (cardHTML for dramas,
       // movieCardHTML for movies). Home-only row like Trending Now —
       // no section view, no tab, no FEF/Shuffle effect.
-      var NEW_ARRIVALS_IDS = ['junooniyat', 'gundam-chars-counterattack', 'yugioh-bonds-beyond-time', 'blue-lock-episode-nagi', 'fairy-tail-phoenix-priestess', 'to-every-you-ive-loved-before', 'kurokos-basketball-last-game', 'appleseed-alpha', 'wish-dragon', 'modest-heroes', 'saint-seiya-legend-of-sanctuary', 'ghost-in-the-shell-arise-border-1', 'legend-of-hei-ii', 'maboroshi', 'jiang-ziya', 'doraemon-nobitas-new-dinosaur', 'nausicaa-valley-of-the-wind', 'tokyo-godfathers', 'flavors-of-youth', 'doraemon-nobitas-treasure-island', 'mickey-mouse-clubhouse', 'mickey-mouse-clubhouse-plus', 'mickeys-adventures-in-wonderland', 'doraemon-nobita-bana-superhero', 'toy-story-4', 'toy-story-3', 'toy-story-2', 'toy-story', 'vampire-hunter-d-bloodlust', 'vampire-hunter-d', 'bleach-hell-verse', 'monkey-king-hero-is-back', 'the-wind-guardians', 'princess-arete', 'violet-evergarden-eternity-and-the-auto-memory-doll', 'my-hero-academia-youre-next', 'hakubo', 'white-snake-2-green-snake', 'white-snake', 'i-want-to-eat-your-pancreas', 'detective-conan-countdown-to-heaven', 'a-whisker-away', 'pokemon-mewtwo-returns', 'pokemon-lucario', 'pokemon-volcanion', 'pokemon-hoopa', 'pokemon-rise-of-darkrai', 'pokemon-i-choose-you', 'doraemon-birth-of-japan', 'doraemon-peko-exploration-party', 'doraemon-space-heroes'];
+      var NEW_ARRIVALS_IDS = ['mobile-suit-gundam', 'junooniyat', 'gundam-chars-counterattack', 'yugioh-bonds-beyond-time', 'blue-lock-episode-nagi', 'fairy-tail-phoenix-priestess', 'to-every-you-ive-loved-before', 'kurokos-basketball-last-game', 'appleseed-alpha', 'wish-dragon', 'modest-heroes', 'saint-seiya-legend-of-sanctuary', 'ghost-in-the-shell-arise-border-1', 'legend-of-hei-ii', 'maboroshi', 'jiang-ziya', 'doraemon-nobitas-new-dinosaur', 'nausicaa-valley-of-the-wind', 'tokyo-godfathers', 'flavors-of-youth', 'doraemon-nobitas-treasure-island', 'mickey-mouse-clubhouse', 'mickey-mouse-clubhouse-plus', 'mickeys-adventures-in-wonderland', 'doraemon-nobita-bana-superhero', 'toy-story-4', 'toy-story-3', 'toy-story-2', 'toy-story', 'vampire-hunter-d-bloodlust', 'vampire-hunter-d', 'bleach-hell-verse', 'monkey-king-hero-is-back', 'the-wind-guardians', 'princess-arete', 'violet-evergarden-eternity-and-the-auto-memory-doll', 'my-hero-academia-youre-next', 'hakubo', 'white-snake-2-green-snake', 'white-snake', 'i-want-to-eat-your-pancreas', 'detective-conan-countdown-to-heaven', 'a-whisker-away', 'pokemon-mewtwo-returns', 'pokemon-lucario', 'pokemon-volcanion', 'pokemon-hoopa', 'pokemon-rise-of-darkrai', 'pokemon-i-choose-you', 'doraemon-birth-of-japan', 'doraemon-peko-exploration-party', 'doraemon-space-heroes'];
       function newArrivalsSectionHTML() {
         var cards = [];
         for (var i = 0; i < NEW_ARRIVALS_IDS.length; i++) {
@@ -17033,11 +17081,11 @@
             var ani0 = MOVIES.filter(function(m){ return m.section==='animation' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (ani0.length) { document.getElementById('resultCount').textContent = ani0.length + (ani0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Animation Movies', ani0, 'full animated films on YouTube \u2014 Hindi dubbed and English audio.'); return; }
           }
-          // v335: Gundam is a movie-only section (no DRAMAS
-          // entries), so its tab renders here, mirroring Animation.
-          // Char's Counterattack (1988) is the official GUNDAM
-          // CHANNEL INTL upload; the 1979 series lands here in
-          // v337, placed BEFORE the movie.
+          // v335: Gundam was a movie-only section until v337;
+          // the 1979 series is now a DRAMAS entry, so this branch
+          // only runs when the drama list is empty (e.g. a search
+          // matching only the movie). Char's Counterattack (1988)
+          // is the official GUNDAM CHANNEL INTL upload.
           if (state.section === 'gundam') {
             var gun0 = MOVIES.filter(function(m){ return m.section==='gundam' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (gun0.length) { document.getElementById('resultCount').textContent = gun0.length + (gun0.length === 1 ? ' movie' : ' movies'); el.innerHTML = movieSectionBlock('Gundam Movie', gun0, 'full film on YouTube \u2014 official GUNDAM CHANNEL INTL upload.'); return; }
@@ -17128,6 +17176,7 @@
           html += movieSectionBlock('Hollywood Movie', MOVIES.filter(function(m){ return m.section==='hollywood'; }), 'full film on YouTube \u2014 English audio.', 'hollywood');
           html += movieSectionBlock('Animation Movies', MOVIES.filter(function(m){ return m.section==='animation'; }), 'full animated films on YouTube \u2014 Hindi dubbed and English audio.', 'animation');
           html += movieSectionBlock('Mickey Mouse Clubhouse Movie', MOVIES.filter(function(m){ return m.section==='mickey-mouse-clubhouse'; }), 'full film on YouTube \u2014 official Disney Jr. upload.', 'mickey-mouse-clubhouse');
+          html += catBlock('Gundam', list.filter(function(d){ return d.section==='gundam'; }), 'gundam');
           html += movieSectionBlock('Gundam Movie', MOVIES.filter(function(m){ return m.section==='gundam'; }), 'full film on YouTube \u2014 official GUNDAM CHANNEL INTL upload.', 'gundam');
           // v280: chunked home render (S10) - the home page builds
           // ~50 sections / 6,268 nodes in one synchronous innerHTML
@@ -17184,6 +17233,11 @@
           if (state.section === 'mickey-mouse-clubhouse') {
             var mmcm = MOVIES.filter(function(m){ return m.section==='mickey-mouse-clubhouse' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
             if (mmcm.length) el.innerHTML += movieSectionBlock('Mickey Mouse Clubhouse Movie', mmcm, 'full film on YouTube \u2014 official Disney Jr. upload.');
+          }
+          // v337: Gundam now has a drama too (the 1979 series), so the section view appends the Gundam Movie block after the drama grid, mirroring Bangla.
+          if (state.section === 'gundam') {
+            var gunm = MOVIES.filter(function(m){ return m.section==='gundam' && (!q || norm(m.title).indexOf(nq) !== -1 || norm(m.genres.join(' ')).indexOf(nq) !== -1); });
+            if (gunm.length) el.innerHTML += movieSectionBlock('Gundam Movie', gunm, 'full film on YouTube \u2014 official GUNDAM CHANNEL INTL upload.');
           }
           // v48: a home search also matches Japanese Movies.
           if (q && state.section === 'home') {
