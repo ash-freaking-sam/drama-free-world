@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '356';
+      window.__APP_VERSION__ = '357';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -629,9 +629,10 @@
       }
       /* In the plain-iframe fallback (API failed to load) there is no
          play/pause or seek to control — only the fullscreen toggle
-         stays, and the bar never auto-hides. */
+         stays. On phones the bar never auto-hides; on TV it hides
+         like the API bar (v357) and any keypress brings it back. */
       .player-wrap.player-fallback .player-center, .player-wrap.player-fallback #playerPlayBtn, .player-wrap.player-fallback .player-seek, .player-wrap.player-fallback .player-time, .player-wrap.player-fallback #playerVolBtn, .player-wrap.player-fallback .player-vol, .player-wrap.player-fallback #playerCcBtn { display: none; }
-      .player-wrap.player-fallback.controls-hidden .player-bar { opacity: 1; pointer-events: auto; }
+      body:not(.tv-mode) .player-wrap.player-fallback.controls-hidden .player-bar { opacity: 1; pointer-events: auto; }
       body.tv-mode .player-center { width: 110px; height: 110px; }
       body.tv-mode .player-center svg { width: 48px; height: 48px; }
       body.tv-mode .player-btn { width: 54px; height: 54px; }
@@ -1297,6 +1298,7 @@
          still the way to close it). It comes back when paused, on
          the end screen, or when the player closes. */
       body.tv-mode #playerDialog.is-playing > .dialog-close { display: none !important; }
+      body.tv-mode #playerDialog.controls-hidden > .dialog-close { display: none !important; }
       body.tv-mode .sort-select { font-size: 1.2rem; padding: 14px 20px; }
       body.tv-mode .search-view-bar input { font-size: 1.4rem; padding: 16px 24px; min-height: 64px; }
       body.tv-mode .player-comment-form input { font-size: 1.15rem; padding: 12px 16px; min-height: 52px; }
@@ -14754,6 +14756,7 @@
       var ytPlayer = null;
       var ytPlayerReady = false;
       var ytApiPromise = null;
+      var ytApiScriptAdded = false;
       var playerMode = 'api'; // 'api' | 'iframe'
       var playerHideTimer = null;
       var playerSeeking = false;
@@ -15598,18 +15601,36 @@
       });
 
       function ensureYtApi() {
+        // v357: Sami's TV sat in the plain-iframe fallback for a
+        // whole session (bar never auto-hid, X always up) because a
+        // failed/timed-out API load was cached forever: the idle
+        // pre-warm timed out on the slow TV network, and even after
+        // the API script arrived, every episode still fell back.
+        // Never cache a failure — a late-arriving API counts, and
+        // the next episode retries the load.
+        if (window.YT && window.YT.Player) return Promise.resolve(true);
         if (ytApiPromise) return ytApiPromise;
         ytApiPromise = new Promise(function(resolve) {
-          if (window.YT && window.YT.Player) { resolve(true); return; }
+          var done = false;
+          function finish(ok) {
+            if (done) return;
+            done = true;
+            if (!ok) ytApiPromise = null;
+            resolve(ok);
+          }
           var prev = window.onYouTubeIframeAPIReady;
-          window.onYouTubeIframeAPIReady = function() { if (prev) prev(); resolve(true); };
-          var s = document.createElement('script');
-          s.src = 'https://www.youtube.com/iframe_api';
-          s.async = true;
-          s.onerror = function() { resolve(false); };
-          document.head.appendChild(s);
-          // Give up after 8s: the plain iframe fallback plays instead.
-          setTimeout(function() { resolve(!!(window.YT && window.YT.Player)); }, 8000);
+          window.onYouTubeIframeAPIReady = function() { if (prev) prev(); finish(true); };
+          if (!ytApiScriptAdded) {
+            ytApiScriptAdded = true;
+            var s = document.createElement('script');
+            s.src = 'https://www.youtube.com/iframe_api';
+            s.async = true;
+            s.onerror = function() { ytApiScriptAdded = false; finish(false); };
+            document.head.appendChild(s);
+          }
+          // Give up after 8s: the plain iframe fallback plays
+          // instead — for this episode only; the next one retries.
+          setTimeout(function() { finish(!!(window.YT && window.YT.Player)); }, 8000);
         });
         return ytApiPromise;
       }
@@ -15718,19 +15739,29 @@
       }
       function showPlayerControls() {
         playerWrap.classList.remove('controls-hidden');
+        playerDlg.classList.remove('controls-hidden');
         if (playerHideTimer) { clearTimeout(playerHideTimer); playerHideTimer = null; }
-        // Auto-hide only while playing (and never in the iframe
-        // fallback, where the bar holds the only fullscreen button).
+        // Auto-hide only while playing. v357: on TV the plain-iframe
+        // fallback auto-hides too — Sami watched Mickey Mouse with
+        // the bar stuck on screen because that session had fallen
+        // back (see ensureYtApi) and the fallback bar never hid.
+        // The fallback has no state events, so on TV it is treated
+        // as playing; any remote keypress brings the bar back (the
+        // keydown handler below), so the fullscreen button is never
+        // stranded. Phones keep the old never-hide fallback.
         // v81: TV now auto-hides too — Sami asked for the bottom
         // row to disappear during playback and come back with OK.
         // The bar hides ~4s after the last keypress/activity while
         // playing; any keypress (or OK) shows it again. It never
         // hides while paused, while a menu or the end screen is
         // open, or while the player is minimized.
-        if (playerPlaying && playerMode === 'api' && playerDlg.open) {
+        var tvFallback = playerMode === 'iframe' && document.body.classList.contains('tv-mode');
+        if (((playerPlaying && playerMode === 'api') || tvFallback) && playerDlg.open) {
           playerHideTimer = setTimeout(function() {
             playerHideTimer = null;
-            if (!playerPlaying || playerMode !== 'api' || !playerDlg.open) return;
+            if (!playerDlg.open) return;
+            if (playerMode === 'api' && !playerPlaying) return;
+            if (playerMode !== 'api' && !document.body.classList.contains('tv-mode')) return;
             if (!playerEnd.hidden) return; // end screen up: keep the bar
             if (playerQualityMenu.classList.contains('open') || playerSpeedMenu.classList.contains('open') || document.querySelector('.player-sleep-menu.open')) {
               // A menu is open: check again in 4s instead of hiding
@@ -15739,6 +15770,7 @@
               return;
             }
             playerWrap.classList.add('controls-hidden');
+            playerDlg.classList.add('controls-hidden');
             playerQualityMenu.classList.remove('open');
             playerSpeedMenu.classList.remove('open');
             // v81: TV hides after ~4s; phones keep their old 3s
@@ -16517,6 +16549,7 @@
         playerFrame.style.display = 'none';
         hidePlayerLoading();
         playerWrap.classList.remove('player-fallback', 'controls-hidden');
+        playerDlg.classList.remove('controls-hidden');
         playerQualityMenu.classList.remove('open');
         playerSpeedMenu.classList.remove('open');
         playerSleepMenu.classList.remove('open');
