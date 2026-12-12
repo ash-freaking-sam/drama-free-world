@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '401';
+      window.__APP_VERSION__ = '402';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -306,7 +306,12 @@
         box-shadow: 0 12px 32px rgba(0,0,0,.42);
         transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
       }
-      .poster-card:hover, .poster-card:focus-visible { transform: translateY(-4px); border-color: rgba(255,179,64,.55); box-shadow: 0 16px 34px rgba(0,0,0,.45); }
+      .poster-card:focus-visible { transform: translateY(-4px); border-color: rgba(255,179,64,.55); box-shadow: 0 16px 34px rgba(0,0,0,.45); }
+      /* v402 P7: hover lift only where a real hover exists - touch
+         phones got sticky-hover shadow repaints while scrolling. */
+      @media (hover: hover) {
+        .poster-card:hover { transform: translateY(-4px); border-color: rgba(255,179,64,.55); box-shadow: 0 16px 34px rgba(0,0,0,.45); }
+      }
       .poster {
         aspect-ratio: 2 / 3; position: relative; display: flex; align-items: flex-end;
         padding: 14px; overflow: hidden;
@@ -946,9 +951,11 @@
       }
 
       .poster-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
-      .poster-card:hover {
-        transform: translateY(-5px); border-color: #574a78;
-        box-shadow: 0 18px 38px rgba(0,0,0,.5);
+      @media (hover: hover) {
+        .poster-card:hover {
+          transform: translateY(-5px); border-color: #574a78;
+          box-shadow: 0 18px 38px rgba(0,0,0,.5);
+        }
       }
       .poster::after {
         content: ""; position: absolute; inset: 0;
@@ -1400,7 +1407,7 @@
       body.tv-mode .section-head[data-section-open] h2::after { content: ' \203A'; color: var(--gold); }
       body.tv-mode .card-body { padding: 18px 18px 20px; }
       body.tv-mode .card-body h3 { line-height: 1.3; }
-      body.tv-mode .poster-card:focus, body.tv-mode .poster-card:focus-visible { position: relative; z-index: 3; box-shadow: 0 24px 48px rgba(0,0,0,.55); }
+      body.tv-mode .poster-card:focus, body.tv-mode .poster-card:focus-visible { position: relative; z-index: 3; box-shadow: 0 0 0 10px rgba(255, 179, 64, .3); } /* v402 P7: dropped the big 24/48 blur shadow - a large-area repaint on every D-pad move. The 6px gold outline + this gold halo are the focus signal. */
       body.tv-mode .poster-card:focus .card-body h3, body.tv-mode .poster-card:focus-visible .card-body h3 { color: #fff; }
       body.tv-mode :focus-visible {
         outline: 6px solid var(--gold); outline-offset: 4px;
@@ -1910,12 +1917,19 @@
       .section-head h2::before { width: 5px; background: var(--brand-grad); }
       /* --- poster cards: rounder, deeper shadow, image zoom on hover --- */
       .poster-card { border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.4); }
-      .poster-card:hover, .poster-card:focus-visible {
+      .poster-card:focus-visible {
         border-color: rgba(124,92,255,.65);
         box-shadow: 0 20px 44px rgba(0,0,0,.55), 0 0 0 1px rgba(124,92,255,.35);
       }
       .poster-img { transition: transform .35s ease; }
-      .poster-card:hover .poster-img, .poster-card:focus-visible .poster-img { transform: scale(1.05); }
+      .poster-card:focus-visible .poster-img { transform: scale(1.05); }
+      @media (hover: hover) {
+        .poster-card:hover {
+          border-color: rgba(124,92,255,.65);
+          box-shadow: 0 20px 44px rgba(0,0,0,.55), 0 0 0 1px rgba(124,92,255,.35);
+        }
+        .poster-card:hover .poster-img { transform: scale(1.05); }
+      }
       .poster::after { background: linear-gradient(180deg, transparent 48%, rgba(5,3,10,.62) 100%); }
       .card-body h3 {
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -2195,7 +2209,7 @@
          toolbar and end-screen card shadows shrink the same way.
          Opacity-only carousel fades and content-visibility stay. */
       body.tv-mode .poster-card { box-shadow: 0 4px 14px rgba(0,0,0,.35); transition: transform .2s ease, border-color .2s ease; }
-      body.tv-mode .poster-card:hover, body.tv-mode .poster-card:focus-visible, body.tv-mode .poster-card:focus { box-shadow: 0 8px 20px rgba(0,0,0,.4); }
+      body.tv-mode .poster-card:hover, body.tv-mode .poster-card:focus-visible, body.tv-mode .poster-card:focus { box-shadow: 0 0 0 10px rgba(255, 179, 64, .3); } /* v402 P7: gold halo only, no big blur repaint per D-pad move */
       body.tv-mode .hero { box-shadow: 0 8px 24px rgba(0,0,0,.4); }
       body.tv-mode .toolbar { box-shadow: 0 4px 12px rgba(0,0,0,.35); }
       body.tv-mode .player-end-feature { box-shadow: 0 8px 24px rgba(0,0,0,.45); }
@@ -2347,7 +2361,7 @@
              The static src is Hidden Love EP1; renderHero() swaps it
              per slide via setBackdropImg(), which falls back to
              hqdefault, then the poster, if maxres is unavailable. -->
-        <img class="hero-backdrop" id="heroBackdrop" fetchpriority="high" decoding="async" src="https://i.ytimg.com/vi/voCcuTGDqhk/maxresdefault.jpg" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='assets/posters/hidden-love.jpg'" />
+        <img class="hero-backdrop" id="heroBackdrop" fetchpriority="high" decoding="async" src="https://i.ytimg.com/vi/voCcuTGDqhk/hqdefault.jpg" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='assets/posters/hidden-love.jpg'" />
         <div class="hero-body">
           <div class="hero-kicker" id="heroKicker">Featured · C-Drama</div>
           <h1 id="heroTitle">Hidden Love</h1>
@@ -17526,11 +17540,21 @@
       // My List grids used to load full posters (see render()).
       var tvThumbRows = false;
       function posterSrc(id) { return 'assets/posters/' + (tvThumbRows ? 'thumb/' : '') + id + '.jpg'; }
-      function posterImgTag(d, eager) { // v280: eager for the first ~12 cards of a row/section, so fast Right-scrolling does not outrun image fetch+decode and show placeholders.
+      // v402 P1 (Special Smooth Update): eager-image budget. Every
+      // home row used to mark its first 12 cards eager - 396 eager
+      // posters competing with first paint, the hero and the first
+      // scroll. render() now sets a budget (16 on home = first ~2
+      // rows, 12 in a single section/search grid) and posterImgTag
+      // spends it in build order; everything past the budget is
+      // lazy. Same posters, same sizes - only fetch timing changes.
+      var eagerLeft = 16, eagerUsed = 0;
+      function posterImgTag(d, eager) {
         var onerr = tvThumbRows
           ? 'if(this.dataset.fb){this.parentNode.classList.remove(\'has-img\');this.remove()}else{this.dataset.fb=\'1\';this.src=\'assets/posters/' + d.id + '.jpg\'}'
           : 'this.parentNode.classList.remove(\'has-img\');this.remove()';
-        return '<img class="poster-img" src="' + posterSrc(d.id) + '" alt="' + esc(d.title) + ' poster" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async" onerror="' + onerr + '" />';
+        var eg = !!(eager && eagerLeft > 0), fp = '';
+        if (eg) { eagerLeft--; eagerUsed++; if (eagerUsed <= 4) fp = ' fetchpriority="high"'; }
+        return '<img class="poster-img" src="' + posterSrc(d.id) + '" alt="' + esc(d.title) + ' poster" loading="' + (eg ? 'eager' : 'lazy') + '"' + fp + ' decoding="async" onerror="' + onerr + '" />';
       }
 
       function cardHTML(d, eager) {
@@ -17758,6 +17782,7 @@
         tvThumbRows = tvIsOn(); // v280: TV uses thumbnails in EVERY grid view now (was: home rows only). Section/search/My List grids loaded full 500x750 posters - ~9 MB of decodes for the Anime section alone. The onerror fallback to the full poster still covers a missing thumb.
         var q = state.query.trim().toLowerCase();
         var nq = q.replace(/[^a-z0-9]/g, '');
+        eagerLeft = (state.section === 'home' && !q && state.era === 'all') ? 16 : 12; eagerUsed = 0; // v402 P1: see posterImgTag
         var list = DRAMAS.filter(function(d) {
           if (state.section === 'mylist' && !state.myList[d.id]) return false;
           if (state.section === 'lusi' && LUSI_IDS.indexOf(d.id) === -1) return false;
@@ -18414,8 +18439,49 @@
         box.hidden = false;
       }
 
+      // v402 P5 (Special Smooth Update): chunked episode rows.
+      // openDrama used to build every row + thumbnail in one
+      // innerHTML before showModal (Fairy Tail 328 rows, Mr Bean
+      // Animated 182) - the dialog-open hitch on TV/phone. Now the
+      // first 30 rows render synchronously and the rest append in
+      // idle chunks of 60, same row DOM. Anything that needs the
+      // complete list forces it synchronously first: season-pill
+      // jumps and ANY D-pad press inside the detail dialog (so the
+      // TV episode walk can never dead-end at the chunk boundary).
+      // A generation counter stops stale chunks from a previous
+      // dialog appending into the new one.
+      var epChunkGen = 0, epPending = null; // { d, rows, next }
+      function epRowsHTML(d, rows, from, to) {
+        var out = '';
+        for (var i = from; i < to && i < rows.length; i++) out += epRowHTML(d, rows[i].ep, rows[i].dur, rows[i].s);
+        return out;
+      }
+      function epChunkStep(gen) {
+        if (gen !== epChunkGen || !epPending) return;
+        var p = epPending;
+        var to = Math.min(p.rows.length, p.next + 60);
+        document.getElementById('epList').insertAdjacentHTML('beforeend', epRowsHTML(p.d, p.rows, p.next, to));
+        p.next = to;
+        tvInvalidateFocus(); // new focusable rows joined the dialog
+        if (p.next < p.rows.length) {
+          if (window.requestIdleCallback) requestIdleCallback(function() { epChunkStep(gen); }, { timeout: 1000 });
+          else setTimeout(function() { epChunkStep(gen); }, 16);
+        } else {
+          epPending = null;
+          if (epSynopses) fillEpSynopses(p.d); // attribution + any late synopses
+        }
+      }
+      function forceCompleteEpRows() {
+        if (!epPending) return;
+        epChunkGen++; // cancel the idle chain
+        var p = epPending; epPending = null;
+        document.getElementById('epList').insertAdjacentHTML('beforeend', epRowsHTML(p.d, p.rows, p.next, p.rows.length));
+        tvInvalidateFocus();
+        if (epSynopses) fillEpSynopses(p.d);
+      }
       function openDrama(id) {
         var d = byId(id); if (!d) return;
+        epChunkGen++; epPending = null; // v402 P5: cancel any chunk chain from the previous dialog
         currentDrama = d;
         currentMovie = null;
         // v93: Netflix-style backdrop hero — the first episode's
@@ -18442,6 +18508,7 @@
         document.getElementById('detailFreeNote').textContent = d.free || d.note || 'Tap ▶ Watch to play the episode inside the app — official uploads only. Where the owner hasn’t posted a full episode, the player shows the top result of the official search.';
         updateListBtn();
         var eps = '';
+        var epRowsData = null; // v402 P5: full row data when chunking
         var pills = document.getElementById('seasonPills');
         if (d.netflix) {
           // v45: Netflix-only drama — no episode rows, no in-app
@@ -18501,9 +18568,17 @@
             document.getElementById('detailEpHeading').textContent = 'Episodes & More — ' + d.episodes + ' episodes';
             pills.innerHTML = ''; pills.hidden = true;
           }
-          eps = rows.map(function(r) { return epRowHTML(d, r.ep, r.dur, r.s); }).join('');
+          epRowsData = rows;
+          eps = epRowsHTML(d, rows, 0, 30); // v402 P5: first 30 now, rest idle-chunked below
         }
         document.getElementById('epList').innerHTML = eps;
+        if (epRowsData && epRowsData.length > 30) {
+          epPending = { d: d, rows: epRowsData, next: 30 };
+          (function(gen) {
+            if (window.requestIdleCallback) requestIdleCallback(function() { epChunkStep(gen); }, { timeout: 1000 });
+            else setTimeout(function() { epChunkStep(gen); }, 16);
+          })(epChunkGen);
+        }
         // v94: per-episode synopses — fill in now if the JSON is
         // already loaded, otherwise fetch it lazily and fill in
         // when it arrives. Netflix-only dramas have no episode
@@ -18554,6 +18629,7 @@
       var currentMovie = null;
       function openMovie(id) {
         var m = byMovie(id); if (!m) return;
+        epChunkGen++; epPending = null; // v402 P5: movies have no episode list - cancel any drama chunk chain
         currentMovie = m;
         currentDrama = null;
         // v93: same Netflix-style hero — the movie's own YouTube
@@ -18699,7 +18775,8 @@
           // both leads stay visible on every slide.
           if (hero) hero.style.setProperty('--hero-panel', (HERO_PANEL[d.id] || 50) + '%');
           var bd = document.getElementById('heroBackdrop');
-          if (bd) setBackdropImg(bd, firstMappedVideoId(d), d.id, tvIsOn()); // v280: TV home hero uses hqdefault (see setBackdropImg)
+          if (bd) setBackdropImg(bd, firstMappedVideoId(d), d.id, true); // v402 P6: hqdefault on phone too - the hero is ~390px wide, decoding 1280x720 maxres every 6s hitched scrolling (TV already used hq since v280)
+          heroPreloadNext(); // v402 P6: warm the next slide's backdrop on idle
           document.getElementById('heroKicker').textContent = 'Featured · ' + (SECTION_NAMES[d.section] || 'Drama');
           document.getElementById('heroTitle').textContent = d.title;
           document.getElementById('heroMeta').innerHTML =
@@ -18717,6 +18794,19 @@
         setTimeout(apply, 250);
       }
       function heroPauseAuto() { heroResumeAt = Date.now() + 10000; }
+      // v402 P6: preload the NEXT hero slide's backdrop (hqdefault)
+      // on idle, so the 6s swap never waits on the network and the
+      // decode happens off the scroll path.
+      var heroPreloadImg = null;
+      function heroPreloadNext() {
+        var nd = byId(HERO_FEATURED[(heroIndex + 1) % HERO_FEATURED.length]);
+        if (!nd) return;
+        var vid = firstMappedVideoId(nd);
+        var src = vid ? 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg' : 'assets/posters/' + nd.id + '.jpg';
+        var load = function() { heroPreloadImg = new Image(); heroPreloadImg.decoding = 'async'; heroPreloadImg.src = src; };
+        if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 3000 });
+        else setTimeout(load, 800);
+      }
       function heroNext() { renderHero(heroIndex + 1); heroPauseAuto(); }
       function heroPrev() { renderHero(heroIndex - 1); heroPauseAuto(); }
       function startHeroCarousel() {
@@ -18742,6 +18832,14 @@
             var dx = e.changedTouches[0].clientX - startX; startX = null;
             if (Math.abs(dx) > 40) { if (dx < 0) heroNext(); else heroPrev(); }
           }, { passive: true });
+        }
+        // v402 P6: on the phone, touching/scrolling home pauses the
+        // carousel for 10s - a slide swap mid-scroll repainted the
+        // hero under the user's finger. (TV already pauses on
+        // D-pad keydown; programmatic TV scrolls must not hold it.)
+        if (!tvIsOn()) {
+          window.addEventListener('touchstart', heroPauseAuto, { passive: true });
+          window.addEventListener('scroll', heroPauseAuto, { passive: true });
         }
         if (heroTimer) clearInterval(heroTimer);
         heroTimer = setInterval(function() {
@@ -19056,6 +19154,7 @@
       document.addEventListener('click', function(e) {
         var pill = e.target.closest('[data-season-jump]');
         if (!pill) return;
+        forceCompleteEpRows(); // v402 P5: the target season's rows may not be rendered yet
         var row = document.querySelector('#epList .ep-row[data-season="' + pill.getAttribute('data-season-jump') + '"]');
         if (!row) return;
         try { row.focus({ preventScroll: true }); } catch (err) { row.focus(); }
@@ -19796,6 +19895,10 @@
           if (sc) {
             var r = el.getBoundingClientRect(), c = sc.getBoundingClientRect();
             var st0 = sc.scrollTop;
+            // v402 P4: baseline for the translate below - keep the
+            // recorded one (it predates the native focus scroll, so
+            // the delta includes it); only seed when none exists.
+            if (!tvScrollPos || !tvScrollPos.get(sc)) tvRecordScroll(sc);
             if (r.top < c.top) sc.scrollTop -= (c.top - r.top);
             else if (r.bottom > c.bottom) sc.scrollTop += (r.bottom - c.bottom);
             // v280: invalidate the cached centres ONLY if the scroll
@@ -19812,10 +19915,40 @@
         // alike. (The capture-phase scroll listener is the backstop
         // for scrolls this check cannot see.)
         var rv0 = el.getBoundingClientRect();
+        // v402 P4: baselines recorded BEFORE focus() scrolled (scroll
+        // events + cache-build seeding keep them current), so the
+        // page/row deltas below include the native focus scroll.
+        var pg0 = tvPagePos || tvScrollerPos(document);
+        var rowEl = el.closest ? el.closest('.grid, .more-like-row, .player-end-row, .player-upnext-row') : null;
+        var row0 = rowEl ? ((tvScrollPos && tvScrollPos.get(rowEl)) || tvScrollerPos(rowEl)) : null;
         try { el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'auto' }); }
         catch (err2) { try { el.scrollIntoView(); } catch (e3) {} }
         var rv1 = el.getBoundingClientRect();
-        if (rv0.top !== rv1.top || rv0.left !== rv1.left) tvInvalidateRects();
+        // Translate cached centres by the known scroll deltas
+        // instead of clearing the whole cache (the old behaviour
+        // re-measured ~1,000 rects on the next press). This runs
+        // even when scrollIntoView itself did not move the element:
+        // the native focus() scroll before tvReveal may already
+        // have moved the page/row since the recorded baseline.
+        // The el centre check below is the safety net: any movement
+        // the deltas do not explain falls back to a full clear.
+        var pg1 = tvScrollerPos(document);
+        var row1 = rowEl ? tvScrollerPos(rowEl) : null;
+        var moved = (rv0.top !== rv1.top || rv0.left !== rv1.left) ||
+          pg1.l !== pg0.l || pg1.t !== pg0.t ||
+          (rowEl && (row1.l !== row0.l || row1.t !== row0.t));
+        if (moved) {
+          tvTranslateRects(document, pg1.l - pg0.l, pg1.t - pg0.t);
+          if (rowEl) tvTranslateRects(rowEl, row1.l - row0.l, row1.t - row0.t);
+          if (tvRectCache && tvRectCacheEls) {
+            var ci = tvRectCacheEls.indexOf(el);
+            if (ci !== -1) {
+              var cr = tvRectCache[ci];
+              if (Math.abs(rv1.left + rv1.width / 2 - cr.x) > 1.5 || Math.abs(rv1.top + rv1.height / 2 - cr.y) > 1.5) tvInvalidateRects();
+            }
+          }
+        }
+        tvRecordScroll(document); if (rowEl) tvRecordScroll(rowEl);
       }
       // v86: offsetParent is null for position:fixed elements in
       // Chrome — even when they are on screen. The old check threw
@@ -19896,15 +20029,66 @@
       // every card moved). Same centres, fewer measurements; phone
       // behaviour untouched (TV-only cache).
       var tvRectDirty = null; // null = no cache / all dirty; a Set = only these elements are stale
+      // v402 P4 (Special Smooth Update): translate, don't invalidate.
+      // A page scroll used to clear ALL cached centres, so the next
+      // D-pad press re-measured ~1,000 rects on the TV - and during
+      // held-Down scrolling almost every press is a post-scroll
+      // press. Scrolling moves centres by exactly the scroll delta,
+      // so the cache now shifts by that delta (O(n) arithmetic, no
+      // forced layout). Fixed elements (rail, mini-player, search
+      // view) and dialog contents do not move with the page and are
+      // skipped on page scrolls; a row/dialog scroller shifts only
+      // the elements it contains. Every translate verifies one
+      // shifted centre against a real measurement - any mismatch
+      // (layout changed under us) falls back to the old full clear,
+      // so focus targets can never silently drift.
+      var tvScrollPos = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
+      var tvPagePos = null;
       function tvInvalidateFocus() { tvFocusCacheEls = null; tvFocusCacheKey = null; tvRectCache = null; tvRectCacheEls = null; tvRectDirty = null; }
       function tvInvalidateRects() { tvRectCache = null; tvRectCacheEls = null; tvRectDirty = null; }
-      function tvInvalidateRectsFor(target) {
-        if (!tvRectCache || !tvRectCacheEls) return; // nothing cached — the next build is full anyway
-        if (!target || !target.contains || target === document || target === document.documentElement || target === document.body) { tvInvalidateRects(); return; }
-        if (!tvRectDirty) tvRectDirty = new Set();
-        for (var i = 0; i < tvRectCacheEls.length; i++) {
-          if (target.contains(tvRectCacheEls[i])) tvRectDirty.add(tvRectCacheEls[i]);
+      function tvScrollerPos(target) {
+        if (!target || target === document || target === document.documentElement || target === document.body)
+          return { l: window.scrollX || 0, t: window.scrollY || 0, page: true };
+        return { l: target.scrollLeft || 0, t: target.scrollTop || 0, page: false };
+      }
+      function tvRecordScroll(target) {
+        var p = tvScrollerPos(target);
+        if (p.page) tvPagePos = p;
+        else if (tvScrollPos) tvScrollPos.set(target, p);
+        return p;
+      }
+      function tvTranslateRects(target, dx, dy) {
+        if (!tvRectCache || !tvRectCacheEls || (!dx && !dy)) return;
+        var page = !target || target === document || target === document.documentElement || target === document.body;
+        var check = null;
+        for (var i = 0; i < tvRectCache.length; i++) {
+          var r = tvRectCache[i];
+          if (page) { if (r.fixed || r.inDialog) continue; }
+          else if (!target.contains(r.el)) continue;
+          r.x -= dx; r.y -= dy;
+          if (!check) check = r;
         }
+        if (check && document.contains(check.el)) {
+          var b = check.el.getBoundingClientRect();
+          if (Math.abs(b.left + b.width / 2 - check.x) > 1.5 || Math.abs(b.top + b.height / 2 - check.y) > 1.5) tvInvalidateRects();
+        }
+      }
+      function tvInvalidateRectsFor(target) {
+        var now = tvScrollerPos(target);
+        var last = now.page ? tvPagePos : (tvScrollPos ? tvScrollPos.get(target) : null);
+        tvRecordScroll(target);
+        if (!tvRectCache || !tvRectCacheEls) return; // nothing cached - the next build is full anyway
+        if (!last) {
+          // First sighting of this scroller: delta unknown, keep the
+          // v301 scoped-dirty / full-clear fallback.
+          if (now.page || !target.contains) { tvInvalidateRects(); return; }
+          if (!tvRectDirty) tvRectDirty = new Set();
+          for (var i = 0; i < tvRectCacheEls.length; i++) {
+            if (target.contains(tvRectCacheEls[i])) tvRectDirty.add(tvRectCacheEls[i]);
+          }
+          return;
+        }
+        tvTranslateRects(target, now.l - last.l, now.t - last.t);
       }
       // v301: refresh only the stale centres in the cached rect list.
       // Called by tvGeometric and tvWrap before they read the cache,
@@ -19914,7 +20098,8 @@
         for (var i = 0; i < els.length; i++) {
           if (tvRectDirty.has(els[i])) {
             var b = els[i].getBoundingClientRect();
-            tvRectCache[i] = { el: els[i], x: b.left + b.width / 2, y: b.top + b.height / 2 };
+            var old = tvRectCache[i]; // v402 P4: keep the precomputed flags
+            tvRectCache[i] = { el: els[i], x: b.left + b.width / 2, y: b.top + b.height / 2, isHeader: old.isHeader, onRail: old.onRail, fixed: old.fixed, inDialog: old.inDialog };
           }
         }
         tvRectDirty.clear();
@@ -20031,9 +20216,27 @@
           rects = [];
           for (var ri = 0; ri < els.length; ri++) {
             b = els[ri].getBoundingClientRect();
-            rects.push({ el: els[ri], x: b.left + b.width / 2, y: b.top + b.height / 2 });
+            // v402 P4: precompute the per-candidate flags the passes
+            // below used to re-derive with hasAttribute()/closest()
+            // on every press (~1,160 DOM walks per Up/Down press).
+            rects.push({ el: els[ri], x: b.left + b.width / 2, y: b.top + b.height / 2,
+              isHeader: !!(els[ri].hasAttribute && els[ri].hasAttribute('data-section-open')),
+              onRail: !!(els[ri].closest && els[ri].closest('#tvSidebar')),
+              fixed: !!(els[ri].closest && els[ri].closest('#tvSidebar, #miniPlayer, #searchView')),
+              inDialog: !!(els[ri].closest && els[ri].closest('dialog')) });
           }
           tvRectCache = rects; tvRectCacheEls = els; tvRectDirty = new Set();
+          // v402 P4: seed scroll baselines (page + every row grid in
+          // the list) so the first scroll after this build can
+          // translate instead of falling back to dirty/full-clear.
+          tvRecordScroll(document);
+          if (tvScrollPos) {
+            var seenRows = new Set();
+            for (var si = 0; si < els.length; si++) {
+              var rowEl2 = els[si].closest ? els[si].closest('.grid, .more-like-row, .player-end-row, .player-upnext-row, .dialog-body') : null;
+              if (rowEl2 && !seenRows.has(rowEl2)) { seenRows.add(rowEl2); tvRecordScroll(rowEl2); }
+            }
+          }
         }
         for (i = 0; i < els.length; i++) {
           if (els[i] === cur) continue;
@@ -20042,7 +20245,7 @@
           // stopped on the next header first and row-to-row moves
           // cost two presses. Headers stay reachable: Up from a
           // row's own cards lands on its header (nearest above).
-          if (dir === 'down' && els[i].hasAttribute && els[i].hasAttribute('data-section-open')) continue;
+          if (dir === 'down' && rects[i].isHeader) continue; // v402 P4: precomputed flag
           // v215: Up/Down from content never lands on a rail button.
           // The rail is fixed, so its buttons sit at fixed viewport
           // heights while the content scrolls - Down from a
@@ -20051,7 +20254,7 @@
           // "All eras" chip -> History). The rail is a Left/Right
           // destination only; when focus is already on the rail,
           // Up/Down still walks the rail buttons.
-          if ((dir === 'up' || dir === 'down') && !curOnRail && els[i].closest && els[i].closest('#tvSidebar')) continue;
+          if ((dir === 'up' || dir === 'down') && !curOnRail && rects[i].onRail) continue; // v402 P4: precomputed flag
           x = rects[i].x; y = rects[i].y;
           dx = x - cx; dy = y - cy;
           if (dir === 'left') { if (dx >= -4) continue; primary = -dx; cross = Math.abs(dy); }
@@ -20072,10 +20275,10 @@
         for (i = 0; i < rects.length; i++) {
           if (rects[i].el === cur) continue; // v280: the cached rects now cover every element (including cur) - the old rects list never contained cur
           // v86: same header skip as the banded pass (Down only).
-          if (dir === 'down' && rects[i].el.hasAttribute && rects[i].el.hasAttribute('data-section-open')) continue;
+          if (dir === 'down' && rects[i].isHeader) continue; // v402 P4: precomputed flag
           // v215: same rail skip as the banded pass - Up/Down from
           // content never targets a rail button.
-          if ((dir === 'up' || dir === 'down') && !curOnRail && rects[i].el.closest && rects[i].el.closest('#tvSidebar')) continue;
+          if ((dir === 'up' || dir === 'down') && !curOnRail && rects[i].onRail) continue; // v402 P4: precomputed flag
           x = rects[i].x; y = rects[i].y;
           dx = x - cx; dy = y - cy;
           if (dir === 'up') { if (dy >= -4) continue; primary = -dy; cross = Math.abs(dx); }
@@ -20101,7 +20304,9 @@
           // without this a Right at row end stopped on the next
           // row's header, and Right from there had nowhere sensible
           // to go (the cards sit left of the header's centre).
-          if (els[i].hasAttribute && els[i].hasAttribute('data-section-open')) continue;
+          var isHdr = (tvRectCache && tvRectCacheEls === els) ? tvRectCache[i].isHeader
+            : (els[i].hasAttribute && els[i].hasAttribute('data-section-open')); // v402 P4: precomputed flag when cached
+          if (isHdr) continue;
           // v280 (S9): reuse tvGeometric's cached centres when they
           // are for this same element list - the wrap used to call
           // getBoundingClientRect() on every candidate a second time
@@ -20278,6 +20483,10 @@
         var openDlgs = document.querySelectorAll('dialog[open]');
         var scope = openDlgs.length ? openDlgs[openDlgs.length - 1] : null;
         if (!scope && !document.getElementById('searchView').hidden) scope = document.getElementById('searchView');
+        // v402 P5: any D-pad press inside the detail dialog first
+        // completes the chunked episode list, so the walk below
+        // sees exactly the rows it saw before chunking existed.
+        if (scope && scope.id === 'detailDialog') forceCompleteEpRows();
         // Player-specific arrow handling (bar walk, seek slider,
         // menus). True = handled, no generic navigation.
         if (playerDlg.open && playerEnd.hidden && tvPlayerArrow(dir, ae, e)) return;
