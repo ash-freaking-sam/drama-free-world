@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '503';
+      window.__APP_VERSION__ = '504';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -144,6 +144,8 @@
       window.addEventListener('focus', dfwVersionCheck);
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+    <link rel="preconnect" href="https://www.youtube.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
@@ -24679,13 +24681,11 @@
           }, 5 * 60 * 1000);
         } catch (e) {}
       }
-      function dfwPausePlaybackWork() { // v253: TV only — pause version poll + hero carousel while a video plays
-        if (!tvIsOn()) return;
+      function dfwPausePlaybackWork() { // v504: phone + TV — pause version poll + hero carousel while a video plays
         heroPlaybackPaused = true;
         dfwPauseVersionPoll();
       }
-      function dfwResumePlaybackWork() { // v253: TV only — resume them when playback ends or the player closes
-        if (!tvIsOn()) return;
+      function dfwResumePlaybackWork() { // v504: phone + TV — resume them when playback ends or the player closes
         heroPlaybackPaused = false;
         dfwResumeVersionPoll();
       }
@@ -24705,7 +24705,7 @@
       var tvWakeLockWant = false; // a video is playing: the lock should be held
       var tvWakeLockPending = false; // a request is in flight (don't double-request)
       function tvWakeLockRequest() {
-        if (!tvIsOn() || !tvWakeLockWant) return;
+        if (!tvWakeLockWant) return; // v504: phone + TV
         if (tvWakeLock || tvWakeLockPending) return; // already held / in flight
         try {
           if (!navigator.wakeLock || !navigator.wakeLock.request) return;
@@ -25296,8 +25296,8 @@
       // Watch tap is fast even if no drama detail was opened first.
       // The script itself is small; it loads no video until a
       // player is created.
-      if (window.requestIdleCallback) requestIdleCallback(function() { ensureYtApi(); }, { timeout: 4000 });
-      else setTimeout(function() { ensureYtApi(); }, 2500);
+      if (window.requestIdleCallback) requestIdleCallback(function() { ensureYtApi(); }, { timeout: 2000 });
+      else setTimeout(function() { ensureYtApi(); }, 1500);
 
       function fmtTime(sec) {
         sec = Math.max(0, Math.floor(sec || 0));
@@ -25342,7 +25342,7 @@
       // back to the old position before YouTube reports the new one.
       // The loop runs only while playing; it stops on pause, end and
       // close, and restarts on the next PLAYING event.
-      var playerSeekRaf = null;
+      var playerSeekRaf = null; var lastSeekTick = 0; // v504: throttle seek updates to ~20fps, CPU stays with decode
       var lastSeekPct = -1, lastSeekTxt = '', lastSeekBuf = -1;
       var seekSettleUntil = 0;
       function updateSeek() {
@@ -25387,7 +25387,7 @@
           playerSeekSlowTimer = setTimeout(seekLoop, 2000);
           return;
         }
-        updateSeek();
+        var _now = Date.now(); if (_now - lastSeekTick >= 50) { lastSeekTick = _now; updateSeek(); }
         playerSeekRaf = requestAnimationFrame(seekLoop);
       }
       function startSeekTimer() { stopSeekTimer(); if (playerPlaying) playerSeekRaf = requestAnimationFrame(seekLoop); }
@@ -25642,7 +25642,7 @@
               // mid-video because a stall (or a WebView that never
               // propagates the player's own wake lock) let it
               // think nothing was playing.
-              if (tvIsOn()) { tvWakeLockWant = true; tvWakeLockRequest(); }
+              { tvWakeLockWant = true; tvWakeLockRequest(); } // v504: phone + TV
               tvCapPending = false;
               tvNoteBufferEnd();
               playerPlayedOnce = true;
@@ -25660,9 +25660,9 @@
               }
             }
             else if (e.data === window.YT.PlayerState.BUFFERING) { showPlayerLoading(); tvNoteBufferStart(); }
-            else if (e.data === window.YT.PlayerState.PAUSED) { hidePlayerLoading(); setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); tvResetStall(); if (tvIsOn()) tvWakeLockRelease(); }
+            else if (e.data === window.YT.PlayerState.PAUSED) { hidePlayerLoading(); setPlayIcons(false); stopSeekTimer(); updateSeek(); saveCurrentProgress(); showPlayerControls(); tvResetStall(); tvWakeLockRelease(); }
             else if (e.data === window.YT.PlayerState.ENDED) {
-              setPlayIcons(false); stopSeekTimer(); updateSeek(); tvResetStall(); if (tvIsOn()) tvWakeLockRelease();
+              setPlayIcons(false); stopSeekTimer(); updateSeek(); tvResetStall(); tvWakeLockRelease(); // v504: phone + TV
               dfwResumePlaybackWork(); // v253: playback ended — version poll + hero carousel resume
               var pv = currentVideo();
               // v87: multi-part episodes (Secret Garden) load the
@@ -25679,7 +25679,7 @@
               else if (!playerDlg.open) { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); }
               else { if (playerCurrent) clearContinue(playerCurrent.id, playerCurrent.ep); showEndScreen(); }
             }
-            else if (e.data === window.YT.PlayerState.CUED) { hidePlayerLoading(); setPlayIcons(false); showPlayerControls(); tvResetStall(); if (tvIsOn()) tvWakeLockRelease(); }
+            else if (e.data === window.YT.PlayerState.CUED) { hidePlayerLoading(); setPlayIcons(false); showPlayerControls(); tvResetStall(); tvWakeLockRelease(); }
           },
           onPlaybackQualityChange: function(e) {
             // v87: YouTube Auto can drift the quality back UP
@@ -25729,7 +25729,7 @@
         // v88: the fallback embed has no state events, so there is
         // no PLAYING event to request the wake lock from — hold it
         // from the start (teardownPlayer releases it).
-        if (document.body.classList.contains('tv-mode')) { tvWakeLockWant = true; tvWakeLockRequest(); }
+        { tvWakeLockWant = true; tvWakeLockRequest(); } // v504: phone + TV fallback
       }
 
       // ---------- End screen (v24) ----------
