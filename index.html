@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '502';
+      window.__APP_VERSION__ = '503';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -2503,7 +2503,7 @@
          and Stop. It stays hidden on phones, where closing the
          player stops playback as before. -->
     <div class="mini-player" id="miniPlayer" hidden>
-      <span class="mini-player-poster"><img id="miniPlayerPosterImg" src="" alt="" onerror="this.style.display='none'" /></span>
+      <span class="mini-player-poster"><img id="miniPlayerPosterImg" src="" alt="" decoding="async" onerror="this.style.display='none'" /></span>
       <span class="mini-player-info">
         <span class="mini-player-title" id="miniPlayerTitle"></span>
         <span class="mini-player-ep" id="miniPlayerEp"></span>
@@ -25245,7 +25245,7 @@
         playerRecsList.innerHTML = list.map(function(x) {
           return '<button class="player-rec-item" type="button" data-rec="' + x.id + '" aria-label="Open ' + esc(x.title) + '">' +
             '<span class="player-rec-poster" style="background:' + (x.grad || '#2a2140') + '">' +
-            (x.custom ? '' : '<img src="assets/posters/' + x.id + '.jpg" alt="" loading="lazy" onerror="this.remove()" />') + '</span>' +
+            (x.custom ? '' : '<img src="assets/posters/' + x.id + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" />') + '</span>' +
             '<span class="player-rec-info"><span class="player-rec-title">' + esc(x.title) + '</span>' +
             '<span class="player-rec-meta">★ ' + x.rating.toFixed(1) + ' · ' + x.year + ' · ' + x.episodes + ' eps</span></span></button>';
         }).join('');
@@ -25742,7 +25742,7 @@
       // featured card becomes a Replay, and the row lists earlier
       // episodes. The overlay appears ONLY on ended.
       function posterEndImg(d) {
-        return '<img src="assets/posters/' + d.id + '.jpg" alt="" loading="lazy" onerror="this.remove()" />';
+        return '<img src="assets/posters/' + d.id + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" />';
       }
       function hideEndScreen() { cancelEndCountdown(); playerEnd.hidden = true; }
       function buildEndScreen() {
@@ -26480,8 +26480,8 @@
         var onerr = tvThumbRows
           ? 'if(this.dataset.fb){this.parentNode.classList.remove(\'has-img\');this.remove()}else{this.dataset.fb=\'1\';this.src=\'assets/posters/' + d.id + '.jpg\'}'
           : 'this.parentNode.classList.remove(\'has-img\');this.remove()';
-        var eg = !!(eager && eagerLeft > 0), fp = '';
-        if (eg) { eagerLeft--; eagerUsed++; if (eagerUsed <= 4) fp = ' fetchpriority="high"'; }
+        var eg = !!(eager && eagerLeft > 0), fp = ' fetchpriority="low"'; // v503: lazy posters yield bandwidth/decode to hero + eager row
+        if (eg) { eagerLeft--; eagerUsed++; fp = (eagerUsed <= 4) ? ' fetchpriority="high"' : ''; }
         return '<img class="poster-img" src="' + posterSrc(d.id) + '" alt="' + esc(d.title) + ' poster" loading="' + (eg ? 'eager' : 'lazy') + '"' + fp + ' decoding="async" onerror="' + onerr + '" />';
       }
 
@@ -26670,7 +26670,7 @@
           items.push(
             '<button class="history-row" type="button" data-continue="' + key + '">' +
             '<span class="history-poster" style="background:' + (d.grad || '#2a2140') + '">' +
-            (d.custom ? '' : '<img src="assets/posters/' + d.id + '.jpg" alt="" loading="lazy" onerror="this.remove()" />') +
+            (d.custom ? '' : '<img src="assets/posters/' + d.id + '.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" />') +
             '</span>' +
             '<span class="history-info">' +
             '<span class="history-title">' + esc(d.title) + ' — ' + epLabel(d, ep) + '</span>' +
@@ -29064,7 +29064,7 @@
       // (see tvInvalidateRectsFor) — a row scroll no longer nukes the
       // centres of every other row. The handler only marks stale, it
       // never measures.
-      document.addEventListener('scroll', function(e) { tvInvalidateRectsFor(e.target); }, true);
+      document.addEventListener('scroll', function(e) { tvInvalidateRectsFor(e.target); }, { capture: true, passive: true }); // v503: handler never preventDefaults - passive keeps scrolling off the main thread's critical path (phone + TV)
       window.addEventListener('resize', tvInvalidateRects);
       function tvFocusables(scope) {
         // v280: return the cached list when the scope and the state
