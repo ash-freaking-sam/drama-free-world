@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '531';
+      window.__APP_VERSION__ = '532';
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -145,6 +145,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+    <link rel="preconnect" href="https://i.ytimg.com" /> <!-- v532: hero backdrop + episode thumbs -->
     <link rel="preconnect" href="https://www.youtube.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1598,7 +1599,7 @@
       /* Home rows: sideways-scrolling poster strips, not a desktop grid. */
       html.is-installed body:not(.tv-mode) #catalog.home-rows .grid {
         display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
-        scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x proximity /* v532: mandatory snap fought fling momentum on Redmi 13 */; -webkit-overflow-scrolling: touch;
         gap: 12px; margin: 10px -16px 0; padding: 4px 16px 16px; scrollbar-width: none;
       }
       html.is-installed body:not(.tv-mode) #catalog.home-rows .grid::-webkit-scrollbar { display: none; }
@@ -1672,7 +1673,7 @@
         body:not(.tv-mode) .section-head h2::before { display: none; }
         body:not(.tv-mode) #catalog.home-rows .grid {
           display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
-          scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+          scroll-snap-type: x proximity /* v532: mandatory snap fought fling momentum on Redmi 13 */; -webkit-overflow-scrolling: touch;
           gap: 12px; margin: 10px -16px 0; padding: 4px 16px 16px; scrollbar-width: none;
         }
         body:not(.tv-mode) #catalog.home-rows .grid::-webkit-scrollbar { display: none; }
@@ -31753,6 +31754,15 @@
           playerSeekSlowTimer = setTimeout(seekLoop, 2000);
           return;
         }
+        if (playerWrap.classList.contains('controls-hidden')) {
+          // v532: bar is invisible — skip seek painting entirely,
+          // just record resume position on the slow cadence so
+          // decode keeps the CPU. Showing controls restarts via
+          // the next PLAYING/show path; also self-resume below.
+          updateSeekMinimized();
+          playerSeekSlowTimer = setTimeout(seekLoop, 2000);
+          return;
+        }
         var _now = Date.now(); if (_now - lastSeekTick >= 50) { lastSeekTick = _now; updateSeek(); }
         playerSeekRaf = requestAnimationFrame(seekLoop);
       }
@@ -31762,6 +31772,9 @@
         if (playerSeekSlowTimer) { clearTimeout(playerSeekSlowTimer); playerSeekSlowTimer = null; }
       }
       function showPlayerControls() {
+        // v532: bar visible again — restart fast seek painting
+        // (it idles on the slow cadence while controls-hidden).
+        if (playerPlaying && playerMode === 'api') startSeekTimer();
         playerWrap.classList.remove('controls-hidden');
         playerDlg.classList.remove('controls-hidden');
         if (playerHideTimer) { clearTimeout(playerHideTimer); playerHideTimer = null; }
@@ -35023,7 +35036,7 @@
       }
       function tvFocusWatchStart() {
         if (tvFocusWatchTimer) return;
-        tvFocusWatchTimer = setInterval(tvFocusWatchTick, 300);
+        tvFocusWatchTimer = setInterval(tvFocusWatchTick, 600); // v532: half the polling during playback, still catches iframe focus fast
       }
       function tvFocusWatchStop() {
         if (tvFocusWatchTimer) { clearInterval(tvFocusWatchTimer); tvFocusWatchTimer = null; }
