@@ -68,7 +68,7 @@
       // assets/version.json (never from cache) against the version baked
       // into this build; if the server has a newer one, it reloads once so
       // the fresh page replaces the stale cached copy.
-      window.__APP_VERSION__ = '600' // v600: 10 titles Sami shob 2026-12-29 afternoon; Love Script held EP7/8 no EN sub. //; // v599: 11 evening titles Sami 'Shob play hoy, add kro shob' 2026-12-29. C/K official complete manual EN CC (Bride burned-in confirmed), anime Muse Asia subtitle form unconfirmed, Cheer Boys 12+5.5 recap, 3 Hindi PAL-speed EN subs unconfirmed. Original posters visually verified. // v598: 11 titles Sami 'Shob play hoy, add kro shob' 2026-12-29 (2026-12-28 evening batch). C/K official complete, subtitle form unconfirmed, outside FEF/Shuffle until Sami confirms; anime Muse Asia subtitle form unconfirmed, in FEF/Shuffle; 3 Hindi movies official PAL-speed, EN subs unconfirmed. Original posters visually verified (Yeonu no portrait poster found, official KBS still). // v597: 11 titles Sami 'Shob play hoy, add kro shob' 2026-12-28 afternoon batch. C/K official complete (My Precious subtitle form partly unconfirmed, outside FEF), anime Muse Asia subtitle form unconfirmed, 3 Hindi movies. Original posters visually verified. // v596: 11 titles Sami 'Shob play hoy, add kro shob' 2026-12-28 morning batch. C/K official complete (Forget EP17/33 + Waiting subtitle form unconfirmed, outside FEF), anime Muse Asia subtitle form unconfirmed, 3 Hindi movies official. Original posters visually verified. // v594: 11 titles Sami 'Shob play hoy, add kro shob' 2026-12-27 afternoon batch. C/K official complete EN-sub verified, anime Muse Asia subtitle form unconfirmed, 3 Hindi movies official. Original posters visually verified.
+      window.__APP_VERSION__ = '601' // v601: 600 Special smooth TV+phone + features (Back-to-Top phone, offline/online toast, lite mode slow/data-saver, reduced-motion hero pause, 600 milestone). No catalog change. // v600: 10 titles Sami shob 2026-12-29 afternoon; Love Script held EP7/8 no EN sub. //; // v599: 11 evening titles Sami 'Shob play hoy, add kro shob' 2026-12-29. C/K official complete manual EN CC (Bride burned-in confirmed), anime Muse Asia subtitle form unconfirmed, Cheer Boys 12+5.5 recap, 3 Hindi PAL-speed EN subs unconfirmed. Original posters visually verified. // v598: 11 titles Sami 'Shob play hoy, add kro shob' 2026-12-29 (2026-12-28 evening batch). C/K official complete, subtitle form unconfirmed, outside FEF/Shuffle until Sami confirms; anime Muse Asia subtitle form unconfirmed, in FEF/Shuffle; 3 Hindi movies official PAL-speed, EN subs unconfirmed. Original posters visually verified (Yeonu no portrait poster found, official KBS still). // v597: 11 titles Sami 'Shob play hoy, add kro shob' 2026-12-28 afternoon batch. C/K official complete (My Precious subtitle form partly unconfirmed, outside FEF), anime Muse Asia subtitle form unconfirmed, 3 Hindi movies. Original posters visually verified. // v596: 11 titles Sami 'Shob play hoy, add kro shob' 2026-12-28 morning batch. C/K official complete (Forget EP17/33 + Waiting subtitle form unconfirmed, outside FEF), anime Muse Asia subtitle form unconfirmed, 3 Hindi movies official. Original posters visually verified. // v594: 11 titles Sami 'Shob play hoy, add kro shob' 2026-12-27 afternoon batch. C/K official complete EN-sub verified, anime Muse Asia subtitle form unconfirmed, 3 Hindi movies official. Original posters visually verified.
       // v74: never interrupt playback for an update — if a video is
       // playing (player dialog open or mini-player showing), skip the
       // reload; the next check picks it up once playback stops.
@@ -1005,6 +1005,18 @@
         text-align: center;
       }
       .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      /* ---------- v601: 600 Special smooth + features ---------- */
+      .back-to-top { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); z-index: 80; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,179,64,.55); background: rgba(23,20,31,.92); color: #ffd98a; font-size: 22px; font-weight: 800; cursor: pointer; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .2s ease, transform .2s ease; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+      .back-to-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+      body.tv-mode .back-to-top { display: none !important; }
+      /* Lite mode (slow connection / Data Saver): less paint work while scrolling. */
+      body.lite-mode .poster-card { box-shadow: none !important; transition: none !important; }
+      body.lite-mode .poster-img { transition: none !important; }
+      body.lite-mode .poster-card:hover .poster-img, body.lite-mode .poster-card:focus-visible .poster-img { transform: none !important; }
+      body.lite-mode .hero { box-shadow: none !important; }
+      @media (prefers-reduced-motion: reduce) { .back-to-top { transition: none; } }
+
 
       /* ---------- credit ---------- */
       .credit {
@@ -2407,7 +2419,7 @@
             <span>Classics to 2024</span>
             <span>Official YouTube sources</span>
           </div>
-          <div><span class="credit hero-credit">Made By Ashrafi Islam Sami</span><span class="hero-milestone" id="heroMilestone">🎉 500 Versions</span></div>
+          <div><span class="credit hero-credit">Made By Ashrafi Islam Sami</span><span class="hero-milestone" id="heroMilestone">🎉 600 Special</span></div>
         </div>
         <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured dramas"></div>
       </section>
@@ -2523,7 +2535,7 @@
       <footer>
         <div class="footer-credit"><span class="credit">Made By Ashrafi Islam Sami</span></div>
         Drama Free World — a catalog of Korean, Chinese, Japanese, Philippines and Pakistani dramas. Episode ▶ Watch buttons play video inside the app — official full episodes where the owners have posted them on YouTube (YOUKU, WeTV and others), otherwise the top result of an official search, labelled honestly.
-        <div class="footer-milestone">🎉 v400 — 400 versions of Drama Free World, made for phone + TV.</div>
+        <div class="footer-milestone">🎉 v601 — 600 Special update of Drama Free World, made smooth for phone + TV.</div>
       </footer>
     </main>
 
@@ -2773,6 +2785,7 @@
       </div>
     </dialog>
 
+    <button class="back-to-top" id="backToTopBtn" type="button" aria-label="Back to top" title="Back to top">↑</button>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <!-- Bottom app navigation (phones): the app's tab bar -->
@@ -36561,7 +36574,7 @@
         tvThumbRows = tvIsOn(); // v280: TV uses thumbnails in EVERY grid view now (was: home rows only). Section/search/My List grids loaded full 500x750 posters - ~9 MB of decodes for the Anime section alone. The onerror fallback to the full poster still covers a missing thumb.
         var q = state.query.trim().toLowerCase();
         var nq = q.replace(/[^a-z0-9]/g, '');
-        eagerLeft = (state.section === 'home' && !q && state.era === 'all') ? 16 : 12; eagerUsed = 0; // v402 P1: see posterImgTag
+        eagerLeft = window.__dfwLiteMode ? 6 : ((state.section === 'home' && !q && state.era === 'all') ? 16 : 12); // v601 lite mode: fewer eager posters on slow/Data-Saver eagerUsed = 0; // v402 P1: see posterImgTag
         var list = DRAMAS.filter(function(d) {
           if (state.section === 'mylist' && !state.myList[d.id]) return false;
           if (state.section === 'lusi' && LUSI_IDS.indexOf(d.id) === -1) return false;
@@ -37603,7 +37616,7 @@
       // on idle, so the 6s swap never waits on the network and the
       // decode happens off the scroll path.
       var heroPreloadImg = null;
-      function heroPreloadNext() {
+      function heroPreloadNext() { if (window.__dfwLiteMode) return; // v601: save data/bandwidth in lite mode
         var nd = byId(HERO_FEATURED[(heroIndex + 1) % HERO_FEATURED.length]);
         if (!nd) return;
         var vid = firstMappedVideoId(nd);
@@ -37649,6 +37662,7 @@
         if (heroTimer) clearInterval(heroTimer);
         heroTimer = setInterval(function() {
           if (document.hidden) return;
+          try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {} // v601
           if (Date.now() < heroResumeAt) return;
           if (state.section !== 'home') return;
           // v71: never rotate the hero while a video is loaded or a
@@ -39391,6 +39405,44 @@
           best.focus(); tvReveal(best);
         }
       });
+
+
+      // ---------- v601: 600 Special smooth + features ----------
+      (function v601Special() {
+        try {
+          var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+          var lite = !!(conn && (conn.saveData || /^(slow-2g|2g|3g)$/.test(conn.effectiveType || '')));
+          if (lite) document.body.classList.add('lite-mode');
+          window.__dfwLiteMode = lite;
+        } catch (e) { window.__dfwLiteMode = false; }
+        // Offline / online toast (phone + TV) — plain words, no reload.
+        window.addEventListener('offline', function() { toast('Internet nai — connection check kro'); });
+        window.addEventListener('online', function() { toast('Internet fire esheche 😁'); });
+        // Back to Top (phone only; hidden on TV so D-pad focus never lands on it).
+        var btn = document.getElementById('backToTopBtn');
+        if (btn) {
+          var ticking = false;
+          var updateBtn = function() {
+            ticking = false;
+            var y = window.scrollY || document.documentElement.scrollTop || 0;
+            var main = document.querySelector('main');
+            if (main && main.scrollTop > y) y = main.scrollTop;
+            btn.classList.toggle('show', y > 900 && !document.body.classList.contains('tv-mode'));
+          };
+          var onScroll = function() { if (!ticking) { ticking = true; requestAnimationFrame(updateBtn); } };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          var mainEl = document.querySelector('main');
+          if (mainEl) mainEl.addEventListener('scroll', onScroll, { passive: true });
+          btn.addEventListener('click', function() {
+            var reduce = false;
+            try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+            var m = document.querySelector('main');
+            if (m && m.scrollTo) m.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); else if (m) m.scrollTop = 0;
+            if (window.scrollTo) window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+          });
+          updateBtn();
+        }
+      })();
 
       render();
 
